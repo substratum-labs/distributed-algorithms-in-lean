@@ -4,7 +4,7 @@
 
 Lemma 10.1 derives an enabled action of each trying or exiting process from mutual exclusion’s global progress conditions. Dijkstra’s register algorithm gives global progress under process fairness. The printed peer scan has a singleton boundary.
 
-<a href="index.en.html#stars/chapter/10"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 239 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
@@ -20,7 +20,7 @@ Lynch, Distributed Algorithms (1996), §§10.1–10.2. Each user moves from rema
 
 ## §10.2 · Lemma 10.1 · An enabled action at every active boundary
 
-Lynch, pp. 264–265. The proof replaces the users while preserving the given prefix’s labels, machine states and regions. At the boundary they have all stopped requesting. Choose a fair extension. A holder that never released would continuously enable its user task, whose only possible action is now release. Count the remaining port transitions as 3 in T, 2 in C, 1 in E and 0 in R. At a minimum count, a holder, a waiter with no holder, or an exiting user would force another decrease. Thus every user is in R there. A disabled process in T or E could never reach this boundary, since no user input can move it and other processes can only change its view of shared memory. [fair_execution_extension](../DistributedAlgorithms/IOA/FairExtension.lean#L50) · [enabled_of_active](../DistributedAlgorithms/MutualExclusion/Enabledness.lean#L72) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.enabled_of_active)
+Lynch, pp. 264–265. The proof replaces the users while preserving the given prefix’s labels, machine states and regions. At the boundary they have all stopped requesting. Choose a fair extension. A holder that never released would continuously enable its user task, whose only possible action is now release. Count the remaining port transitions as 3 in T, 2 in C, 1 in E and 0 in R. At a minimum count, a holder, a waiter with no holder, or an exiting user would force another decrease. Thus every user is in R there. A disabled process in T or E could never reach this boundary, since no user input can move it and other processes can only change its view of shared memory. [fair_execution_extension](../DistributedAlgorithms/IOA/FairExtension.lean#L50) · [enabled_of_active](../DistributedAlgorithms/MutualExclusion/Enabledness.lean#L72) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.enabled_of_active)
 
 <a id="section-10-3"></a>
 
@@ -38,7 +38,7 @@ Lynch, pp. 265–269. Turn initially names any process, and every flag starts at
 
 ## §§10.3.2–10.3.3 · Theorem 10.6
 
-A holder has checked every peer. Two different holders would therefore have checked each other, which the scan invariant excludes. This and cyclic user interactions hold on every reachable prefix. For progress, suppose someone is trying, nobody holds the resource, and nobody ever enters. Eventually the nonempty set of contenders stops changing. Turn reaches a contender; outstanding writes made possible by older reads drain, and turn settles on one owner. The other contenders eventually lower their flags below 2. Each successful check by the final owner consumes a fresh peer. Weak fairness of each process now forces a grant. An exiting process likewise finishes its reset and remainder output. A user may withhold release indefinitely. [reachable_mutex](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L116) · [reachable_cyclic](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L127) · [final_owner](../DistributedAlgorithms/MutualExclusion/DijkstraProgress.lean#L247) · [global_progress](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L137) · [literal_theorem_10_6](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L171) · [How can a waiting process enter while turn keeps changing?](chapter-10.en.md#dijkstra-mutual-exclusion) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_theorem_10_6)
+A holder has checked every peer. Two different holders would therefore have checked each other, which the scan invariant excludes. This and cyclic user interactions hold on every reachable prefix. For progress, suppose someone is trying, nobody holds the resource, and nobody ever enters. Eventually the nonempty set of contenders stops changing. Turn reaches a contender; outstanding writes made possible by older reads drain, and turn settles on one owner. The other contenders eventually lower their flags below 2. Each successful check by the final owner consumes a fresh peer. Weak fairness of each process now forces a grant. An exiting process likewise finishes its reset and remainder output. A user may withhold release indefinitely. [reachable_mutex](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L116) · [reachable_cyclic](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L127) · [final_owner](../DistributedAlgorithms/MutualExclusion/DijkstraProgress.lean#L247) · [global_progress](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L137) · [literal_theorem_10_6](../DistributedAlgorithms/MutualExclusion/DijkstraTheorem.lean#L171) · [How can a waiting process enter while turn keeps changing?](chapter-10.en.md#dijkstra-mutual-exclusion) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_theorem_10_6)
 
 <a id="section-10-6"></a>
 
@@ -56,7 +56,7 @@ Lynch, pp. 274–276, Theorem 10.7. Start at any execution boundary where someon
 
 ## Counting scans that overlap
 
-Before the first grant, allow 2 intervals to finish old exits, n+4 to reach a turn test, 3 to make turn name a contender and 2 to clear pending writes. The other processes can finish their old scans in the same n+3 intervals. The final owner has n+5 more. For n ≥ 2 the total 3n+19 is at most 13n. Thus some user enters within 13nℓ. The constant is independent of the critical residence bound c because the interval starts without a holder and ends at entry. A particular waiting user can still starve. At n = 1 the printed scan can stop with a request outstanding even when all its event times are zero. [testTurn_or_grant](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L103) · [grant_in_rounds](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L281) · [grantRounds_eq](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L197) · [literal_theorem_10_7](../DistributedAlgorithms/MutualExclusion/DijkstraTiming.lean#L80) · [How long can every contender be kept waiting?](chapter-10.en.md#dijkstra-entry-time) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_theorem_10_7)
+Before the first grant, allow 2 intervals to finish old exits, n+4 to reach a turn test, 3 to make turn name a contender and 2 to clear pending writes. The other processes can finish their old scans in the same n+3 intervals. The final owner has n+5 more. For n ≥ 2 the total 3n+19 is at most 13n. Thus some user enters within 13nℓ. The constant is independent of the critical residence bound c because the interval starts without a holder and ends at entry. A particular waiting user can still starve. At n = 1 the printed scan can stop with a request outstanding even when all its event times are zero. [testTurn_or_grant](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L103) · [grant_in_rounds](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L281) · [grantRounds_eq](../DistributedAlgorithms/MutualExclusion/DijkstraWindow.lean#L197) · [literal_theorem_10_7](../DistributedAlgorithms/MutualExclusion/DijkstraTiming.lean#L80) · [How long can every contender be kept waiting?](chapter-10.en.md#dijkstra-entry-time) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_theorem_10_7)
 
 <a id="section-10-9"></a>
 
@@ -74,13 +74,13 @@ Suppose i stays in T. Lemma 10.1 keeps its process task enabled, so weak fairnes
 
 ## From peer grants to individual service
 
-If i never receives a grant, every grant after its first step belongs to a peer. Finitely many peers with at most k positions each give a finite set of positions. Choosing a boundary beyond that set forces one more grant, a contradiction. Exit service is supplied separately for every fair execution, even if a holder keeps the resource. In a completed finite execution, repeated terminal states supply no extra grant or done event. [trying_service_of_bounded_bypass](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L121) · [LockoutFree](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L39) · [theorem_10_8](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L145) · [Guided proof](chapter-10.en.md#bounded-bypass-lockout) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_8)
+If i never receives a grant, every grant after its first step belongs to a peer. Finitely many peers with at most k positions each give a finite set of positions. Choosing a boundary beyond that set forces one more grant, a contradiction. Exit service is supplied separately for every fair execution, even if a holder keeps the resource. In a completed finite execution, repeated terminal states supply no extra grant or done event. [trying_service_of_bounded_bypass](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L121) · [LockoutFree](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L39) · [theorem_10_8](../DistributedAlgorithms/MutualExclusion/BoundedBypass.lean#L145) · [Guided proof](chapter-10.en.md#bounded-bypass-lockout) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_8)
 
 <a id="section-10-12"></a>
 
 ## §10.4 · Theorem 10.9 · Putting times on a fair execution
 
-Lynch, pp. 277–278. Fix a fair execution and a user waiting for a reply. To use a time bound, assign times to the events already on that execution. Event k takes the state from boundary k to k+1 and bears the time at k+1. Timestamps may tie. The elapsed time for trying starts at tryEntry, and the elapsed time for exit starts at release. [Guided proof](chapter-10.en.md#individual-time-bounds) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_9)
+Lynch, pp. 277–278. Fix a fair execution and a user waiting for a reply. To use a time bound, assign times to the events already on that execution. Event k takes the state from boundary k to k+1 and bears the time at k+1. Timestamps may tie. The elapsed time for trying starts at tryEntry, and the elapsed time for exit starts at release. [Guided proof](chapter-10.en.md#individual-time-bounds) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_9)
 
 | Part of the proof | What the execution must supply | Lean |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ A process step can be a local computation or a register access. Individual servi
 
 ## §10.5.1 · Theorem 10.13 · Peterson2P
 
-Lynch, pp. 279–283. Exactly two processes share turn and each writes its own flag. Initially both flags are clear and turn may name either process. A waiting process reads the peer’s flag first. If it sees a raised flag, its next check reads turn in a separate step. [Guided proof](chapter-10.en.md#peterson-two-process) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Peterson.theorem_10_13)
+Lynch, pp. 279–283. Exactly two processes share turn and each writes its own flag. Initially both flags are clear and turn may name either process. A waiting process reads the peer’s flag first. If it sees a raised flag, its next check reads turn in a separate step. [Guided proof](chapter-10.en.md#peterson-two-process) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Peterson.theorem_10_13)
 
 | Claim | Argument | Lean |
 | --- | --- | --- |
@@ -111,7 +111,7 @@ Theorem 10.13 combines the cycle and safety proof, global progress, and individu
 
 ## §10.5.1 · Theorem 10.14 · Peterson2P trying time
 
-Lynch §10.5.1 with the time assumptions of §10.3.4. For the split-register Peterson2P machine, a user receives its first grant within c + 13ℓ of its trying request. [Guided proof](chapter-10.en.md#peterson-two-process-timing) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Peterson.theorem_10_14)
+Lynch §10.5.1 with the time assumptions of §10.3.4. For the split-register Peterson2P machine, a user receives its first grant within c + 13ℓ of its trying request. [Guided proof](chapter-10.en.md#peterson-two-process-timing) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Peterson.theorem_10_14)
 
 | Time charged | What the execution must do | Lean |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ Under the process-step and first-release deadlines, the same requesting user rec
 
 ## §10.5.2 · Lemma 10.15 · PetersonNP mutual exclusion
 
-Lynch’s PetersonNP algorithm guarantees mutual exclusion for every finite population of at least two processes. Each register access is separate and peer flags can be scanned in any order. [Guided proof](chapter-10.en.md#peterson-n-process) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.lemma_10_15)
+Lynch’s PetersonNP algorithm guarantees mutual exclusion for every finite population of at least two processes. Each register access is separate and peer flags can be scanned in any order. [Guided proof](chapter-10.en.md#peterson-n-process) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.lemma_10_15)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ The claim holds at every reachable boundary, independently of fairness and proce
 
 ## §10.5.2 · Theorem 10.16 · PetersonNP trying time
 
-Under a positive process-step deadline ℓ and a bound c from each grant to that holder’s first release, the original requester first enters within 2^(n−1) · (c + (3n + 11)ℓ) for every n ≥ 2. [Guided proof](chapter-10.en.md#peterson-n-process-timing) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.theorem_10_16)
+Under a positive process-step deadline ℓ and a bound c from each grant to that holder’s first release, the original requester first enters within 2^(n−1) · (c + (3n + 11)ℓ) for every n ≥ 2. [Guided proof](chapter-10.en.md#peterson-n-process-timing) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.theorem_10_16)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ Times are taken at event poststates. The proof orders the first grant and the pe
 
 ## §10.5.2 · Theorem 10.17 · PetersonNP lockout freedom
 
-For every population of at least two processes, PetersonNP solves mutual exclusion and is lockout-free under one weakly fair task per process. Every requester eventually enters if holders return. Every exiting user completes even if a peer retains the resource. [Guided proof](chapter-10.en.md#peterson-n-process-lockout) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.theorem_10_17)
+For every population of at least two processes, PetersonNP solves mutual exclusion and is lockout-free under one weakly fair task per process. Every requester eventually enters if holders return. Every exiting user completes even if a peer retains the resource. [Guided proof](chapter-10.en.md#peterson-n-process-lockout) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.PetersonNP.theorem_10_17)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -174,7 +174,7 @@ All claims use the split-register machine and well-formed cyclic users. The solu
 
 ## §10.5.3 · Lemma 10.18 · Tournament mutual exclusion
 
-The Tournament arranges 2^h processes at the leaves of a complete binary tree. At each ancestor a process raises its own flag, writes its child role to that node’s turn register, and tests one opponent flag at a time. A complete pass observing only lower flags or a read of the opposite turn lets it advance. The proof keeps the observations made before the current step, since an opponent can raise its flag after being scanned. [Guided proof](chapter-10.en.md#tournament-mutual-exclusion) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.lemma_10_18)
+The Tournament arranges 2^h processes at the leaves of a complete binary tree. At each ancestor a process raises its own flag, writes its child role to that node’s turn register, and tests one opponent flag at a time. A complete pass observing only lower flags or a read of the opposite turn lets it advance. The proof keeps the observations made before the current step, since an opponent can raise its flag after being scanned. [Guided proof](chapter-10.en.md#tournament-mutual-exclusion) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.lemma_10_18)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ Lemma 10.18 concerns reachable prefixes with arbitrary initial turn values. This
 
 ## §10.5.3 · Theorem 10.19 · Tournament trying time
 
-For n = 2^h processes, Lynch's Tournament theorem bounds entry time by (n − 1)c + O(n²ℓ). Lean gives the explicit bound (n − 1)c + 12n²ℓ. In a fair execution of the printed split-register machine with cyclic users, every active process has a controlled step due within ℓ, and every holder first releases within c of its own grant. The clock uses nonnegative real times. The bound runs from a user's trying entry to that same user's first grant. [Guided proof](chapter-10.en.md#tournament-trying-time) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.theorem_10_19)
+For n = 2^h processes, Lynch's Tournament theorem bounds entry time by (n − 1)c + O(n²ℓ). Lean gives the explicit bound (n − 1)c + 12n²ℓ. In a fair execution of the printed split-register machine with cyclic users, every active process has a controlled step due within ℓ, and every holder first releases within c of its own grant. The clock uses nonnegative real times. The bound runs from a user's trying entry to that same user's first grant. [Guided proof](chapter-10.en.md#tournament-trying-time) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.theorem_10_19)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ The root costs one grant step. Each lower level contributes twice the upper-leve
 
 ## §10.5.3 · Theorem 10.20 · Tournament lockout freedom
 
-For a complete binary Tournament with n = 2^h processes, the printed split-register machine solves mutual exclusion and is lockout-free with cyclic users and one weakly fair task per process. Initial turn values are arbitrary. Each trying user eventually receives its own grant when holders return. Each exiting user eventually receives its own done even if another holder keeps the resource. [Guided proof](chapter-10.en.md#tournament-lockout) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.theorem_10_20)
+For a complete binary Tournament with n = 2^h processes, the printed split-register machine solves mutual exclusion and is lockout-free with cyclic users and one weakly fair task per process. Initial turn values are arbitrary. Each trying user eventually receives its own grant when holders return. Each exiting user eventually receives its own done even if another holder keeps the resource. [Guided proof](chapter-10.en.md#tournament-lockout) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.theorem_10_20)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -227,7 +227,7 @@ At height zero there is one process and no competition. Its entry and exit use t
 
 ## §10.5.3 · Tournament unbounded bypass
 
-For a complete binary Tournament with at least four leaves, one peer can receive arbitrarily many grants after another process has taken a controlled trying step. The witness pauses the waiter at its bottom node while the peer repeatedly enters and returns the resource. [Guided proof](chapter-10.en.md#tournament-bypass) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.not_boundedBypass)
+For a complete binary Tournament with at least four leaves, one peer can receive arbitrarily many grants after another process has taken a controlled trying step. The witness pauses the waiter at its bottom node while the peer repeatedly enters and returns the resource. [Guided proof](chapter-10.en.md#tournament-bypass) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Tournament.not_boundedBypass)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -242,7 +242,7 @@ A finite prefix suffices to refute any proposed bypass bound. Weak fairness sets
 
 ## §10.6 · BurnsME with single-writer registers
 
-BurnsME uses one Boolean register per process and guarantees mutual exclusion in every execution. It guarantees global progress under one weakly fair task per process. [Guided proof](chapter-10.en.md#burns-mutual-exclusion) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Burns.theorem_10_23)
+BurnsME uses one Boolean register per process and guarantees mutual exclusion in every execution. It guarantees global progress under one weakly fair task per process. [Guided proof](chapter-10.en.md#burns-mutual-exclusion) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Burns.theorem_10_23)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -257,7 +257,7 @@ A failed lower scan returns to the instruction that clears the flag. A failed up
 
 ## §10.7 · Bakery with atomic single-writer registers
 
-Lynch, pp. 296–300, Lemmas 10.24–10.27 and Theorem 10.28 in the atomic register model. Each process owns a choosing flag and a natural-number ticket. It takes a ticket using separate peer reads and breaks ties with its index. For each peer it waits separately on the flag and the ticket. Weak process fairness gives global progress, and each waiting user eventually enters when holders return. A releasing user eventually finishes even if another holder retains the resource. [Guided proof](chapter-10.en.md#bakery-mutual-exclusion) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.theorem_10_28)
+Lynch, pp. 296–300, Lemmas 10.24–10.27 and Theorem 10.28 in the atomic register model. Each process owns a choosing flag and a natural-number ticket. It takes a ticket using separate peer reads and breaks ties with its index. For each peer it waits separately on the flag and the ticket. Weak process fairness gives global progress, and each waiting user eventually enters when holders return. A releasing user eventually finishes even if another holder retains the resource. [Guided proof](chapter-10.en.md#bakery-mutual-exclusion) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.theorem_10_28)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -274,7 +274,7 @@ The printed safe-register extension and trying-time bound require separate argum
 
 ## §10.7 · Bakery doorway ordering
 
-Lynch §10.7, pp. 296–300. In the atomic Bakery algorithm, a requester finishes its doorway after a bounded number of its own controlled steps, even if every peer stops taking steps. If a later request arrives after that doorway, its process must wait for the earlier requester's grant. At most two grants per peer can bypass a requester after its first controlled trying action. A legal two-process run shows why the request and first-action times alone cannot order grants. [Guided proof](chapter-10.en.md#bakery-doorway-order) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.fifo_after_doorway)
+Lynch §10.7, pp. 296–300. In the atomic Bakery algorithm, a requester finishes its doorway after a bounded number of its own controlled steps, even if every peer stops taking steps. If a later request arrives after that doorway, its process must wait for the earlier requester's grant. At most two grants per peer can bypass a requester after its first controlled trying action. A legal two-process run shows why the request and first-action times alone cannot order grants. [Guided proof](chapter-10.en.md#bakery-doorway-order) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.fifo_after_doorway)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -289,7 +289,7 @@ The choosing and ticket polls are distinct shared-memory accesses. The doorway c
 
 ## §10.7 · Bakery trying time
 
-Lynch §10.7, p. 299 and Exercise 10.27. With atomic single-writer registers, a deadline ℓ for each active process's next controlled step, and a bound c from each grant to that holder's first release, Bakery grants the original request within (n−1)c + 25n²ℓ. New requests can arrive during the wait. [Guided proof](chapter-10.en.md#bakery-trying-time) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.trying_time_bound)
+Lynch §10.7, p. 299 and Exercise 10.27. With atomic single-writer registers, a deadline ℓ for each active process's next controlled step, and a bound c from each grant to that holder's first release, Bakery grants the original request within (n−1)c + 25n²ℓ. New requests can arrive during the wait. [Guided proof](chapter-10.en.md#bakery-trying-time) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.trying_time_bound)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -304,7 +304,7 @@ The clock measures the first grant to this requester from its request. Timestamp
 
 ## §10.7 · Bakery with safe registers
 
-Lynch §10.7, pp. 296–299 and Exercise 10.24. Bakery uses safe single-writer registers. A read with no overlapping write to its register sees the latest completed value. A read that overlaps a write may return any value of the register's type. [Guided proof](chapter-10.en.md#bakery-safe-registers) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.Safe.theorem_10_28_safe)
+Lynch §10.7, pp. 296–299 and Exercise 10.24. Bakery uses safe single-writer registers. A read with no overlapping write to its register sees the latest completed value. A read that overlaps a write may return any value of the register's type. [Guided proof](chapter-10.en.md#bakery-safe-registers) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.Bakery.Safe.theorem_10_28_safe)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -321,7 +321,7 @@ Safety holds on every legal prefix. Under weak process fairness, exiting users f
 
 ## §10.8 · Single-writer register-count lower bound
 
-Lynch §§10.8.1–10.8.2, pp. 300–302, Theorem 10.32. Any solution of basic mutual exclusion for n ≥ 2 processes using atomic single-writer read/write registers needs at least n registers. The number of values each register can hold is unrestricted. [Guided proof](chapter-10.en.md#register-count-single-writer) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.RegisterCount.theorem_10_32)
+Lynch §§10.8.1–10.8.2, pp. 300–302, Theorem 10.32. Any solution of basic mutual exclusion for n ≥ 2 processes using atomic single-writer read/write registers needs at least n registers. The number of values each register can hold is unrestricted. [Guided proof](chapter-10.en.md#register-count-single-writer) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.RegisterCount.theorem_10_32)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -336,7 +336,7 @@ As in Lynch §10.2, a process can take protocol steps only in its trying or exit
 
 ## §10.8.3 · Multi-writer register-count lower bound
 
-Lynch §10.8.3, pp. 302–309. With n ≥ 2 processes, basic mutual exclusion under weak task fairness requires at least n atomic read/write registers, even when several processes may write each register and value types are unrestricted. [Guided proof](chapter-10.en.md#register-count-multi-writer) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.RegisterCount.multi_writer_register_count)
+Lynch §10.8.3, pp. 302–309. With n ≥ 2 processes, basic mutual exclusion under weak task fairness requires at least n atomic read/write registers, even when several processes may write each register and value types are unrestricted. [Guided proof](chapter-10.en.md#register-count-multi-writer) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.RegisterCount.multi_writer_register_count)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -352,9 +352,9 @@ The proof uses blind writes. A pending write can replay the same payload and loc
 
 ## §10.9.1 · Theorem 10.38 · TrivialME
 
-Lynch §10.9.1, Theorem 10.38, pp. 309–311. TrivialME uses one Boolean read-modify-write cell. With cyclic users and one weakly fair task per process, it guarantees that someone enters when a user is trying and nobody holds the resource, and that an exit completes when a user is exiting. [Guided proof](chapter-10.en.md#trivial-me) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TrivialME.theorem_10_38)
+Lynch §10.9.1, Theorem 10.38, pp. 309–311. TrivialME uses one Boolean read-modify-write cell. With cyclic users and one weakly fair task per process, it guarantees that someone enters when a user is trying and nobody holds the resource, and that an exit completes when a user is exiting. [Guided proof](chapter-10.en.md#trivial-me) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TrivialME.theorem_10_38)
 
-Lynch §10.9.2 contrasts basic progress with lockout freedom. One initialized infinite two-user execution gives the waiter a failed test every cycle. The peer always releases, and the waiter’s request remains pending forever. [Starvation proof in the atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TrivialME.trivialME_not_lockoutFree)
+Lynch §10.9.2 contrasts basic progress with lockout freedom. One initialized infinite two-user execution gives the waiter a failed test every cycle. The peer always releases, and the waiter’s request remains pending forever. [Starvation proof in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TrivialME.trivialME_not_lockoutFree)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -375,7 +375,7 @@ A successful test reserves the resource before the separate grant output. Reset 
 
 ## §10.9.2 · Theorem 10.39 · QueueME
 
-Lynch §10.9.2, Theorem 10.39, pp. 311–312. QueueME keeps the queue in a single atomic read-modify-write cell. With cyclic users and one weakly fair task per process, it solves mutual exclusion. Enqueue order governs entry and each peer can pass a waiter at most once after the waiter takes its first controlled trying step. [Guided proof](chapter-10.en.md#queue-me) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.QueueME.theorem_10_39)
+Lynch §10.9.2, Theorem 10.39, pp. 311–312. QueueME keeps the queue in a single atomic read-modify-write cell. With cyclic users and one weakly fair task per process, it solves mutual exclusion. Enqueue order governs entry and each peer can pass a waiter at most once after the waiter takes its first controlled trying step. [Guided proof](chapter-10.en.md#queue-me) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.QueueME.theorem_10_39)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -394,7 +394,7 @@ Exercise 10.34 supplies the proof for this main-text theorem. A peer already ahe
 
 ## §10.9.2 · Theorem 10.40 · TicketME
 
-Lynch §10.9.2 and §10.9.4, Theorem 10.40 and Lemmas 10.45–10.46. For n positive, TicketME stores two residues modulo n in a single atomic read-modify-write cell. The infinite-ticket reference explains why wrapping the finite counters preserves enqueue order and progress with cyclic users and weak process-task fairness. [Guided proof](chapter-10.en.md#ticket-me) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TicketME.theorem_10_40)
+Lynch §10.9.2 and §10.9.4, Theorem 10.40 and Lemmas 10.45–10.46. For n positive, TicketME stores two residues modulo n in a single atomic read-modify-write cell. The infinite-ticket reference explains why wrapping the finite counters preserves enqueue order and progress with cyclic users and weak process-task fairness. [Guided proof](chapter-10.en.md#ticket-me) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.TicketME.theorem_10_40)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -412,7 +412,7 @@ Exercise 10.43 supplies a step of the main-text simulation. The n² count descri
 
 ## §10.9.2 · Theorem 10.41 · One-cell value lower bound
 
-An n-process solution with one atomic read-modify-write variable and a finite bypass bound needs at least n possible values in that variable. [Guided proof](chapter-10.en.md#rmw-value-lower-bound) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.ValueLowerBound.theorem_10_41)
+An n-process solution with one atomic read-modify-write variable and a finite bypass bound needs at least n possible values in that variable. [Guided proof](chapter-10.en.md#rmw-value-lower-bound) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.ValueLowerBound.theorem_10_41)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -427,7 +427,7 @@ Progress finds legal steps at the earlier snapshot. The replay need only be a le
 
 ## §10.9.2 · Theorem 10.42 · BufferMainME
 
-BufferMainME registers contenders in a buffer and moves them into the main cohort before choosing the next owner. [Guided proof](chapter-10.en.md#buffer-main-me) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.BufferMainME.theorem_10_42)
+BufferMainME registers contenders in a buffer and moves them into the main cohort before choosing the next owner. [Guided proof](chapter-10.en.md#buffer-main-me) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.BufferMainME.theorem_10_42)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -444,7 +444,7 @@ Lynch §10.9.2, pp. 316–319. Exercise 10.36 supplies the distributed transitio
 
 ## §10.9.3 · Theorem 10.43 · Executive
 
-When the arrival count wraps, the executive finds the hidden waiters, puts them to sleep and later wakes them into the main area. [Guided proof](chapter-10.en.md#executive-me) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.ExecutiveME.theorem_10_43)
+When the arrival count wraps, the executive finds the hidden waiters, puts them to sleep and later wakes them into the main area. [Guided proof](chapter-10.en.md#executive-me) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.ExecutiveME.theorem_10_43)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
@@ -461,7 +461,7 @@ Lynch §10.9.3, pp. 319–320. The construction uses the STOP and GO exchanges o
 
 ## §10.9.3 · Theorem 10.44 · One-cell lockout freedom lower bound
 
-For k ≥ 2 and n ≥ k(k − 1)/2 + 1, any lockout-free mutual exclusion solution using one atomic read-modify-write cell reaches at least k distinct values of the cell. [Guided proof](chapter-10.en.md#rmw-lockout-value-bound) · [Proof atlas](index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_44)
+For k ≥ 2 and n ≥ k(k − 1)/2 + 1, any lockout-free mutual exclusion solution using one atomic read-modify-write cell reaches at least k distinct values of the cell. [Guided proof](chapter-10.en.md#rmw-lockout-value-bound) · [Proof atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/10/DistributedAlgorithms.MutualExclusion.theorem_10_44)
 
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |

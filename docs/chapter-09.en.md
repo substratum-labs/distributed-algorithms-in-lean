@@ -4,7 +4,7 @@
 
 Atomic access and the state visible to each process determine which executions it can distinguish.
 
-<a href="index.en.html#stars/chapter/9"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 230 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
@@ -18,7 +18,7 @@ Lynch, Distributed Algorithms (1996), Example 9.1.1, pp. 240–241. Exercise 9.1
 
 Each process owns one task containing access and every decision value. The environment may withhold input. A finite fair path ends with all tasks disabled. On an infinite fair path each task acts infinitely often or is disabled infinitely often. Repeated inputs alone can keep a process in access forever on an unfair path. On a fair path the first input is followed by a decision. An input in done leaves that decision as the only one. The additional specifications in Exercise 9.1(b) remain open. Section 9.2 closes the system by supplying one user per process.
 
-[Follow the overwrite example](#atomic-first-agreement) · [Locate fair trace inclusion in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.AtomicFirstAgreement.fair_satisfies) · [Terminal condition for finite paths](../DistributedAlgorithms/IOA/FairProjection.lean#L33) · [Task condition for infinite paths](../DistributedAlgorithms/IOA/FairProjection.lean#L53)
+[Follow the overwrite example](#atomic-first-agreement) · [Locate fair trace inclusion in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.AtomicFirstAgreement.fair_satisfies) · [Terminal condition for finite paths](../DistributedAlgorithms/IOA/FairProjection.lean#L33) · [Task condition for infinite paths](../DistributedAlgorithms/IOA/FairProjection.lean#L53)
 
 <a id="section-9-2"></a>
 
@@ -28,7 +28,7 @@ Lynch, Distributed Algorithms, Example 9.2.1, pp. 241–243, with the proof assi
 
 Closing the system synchronizes each delivery with a process that has already accessed the register. At every reachable boundary the user is requesting exactly while the process is idle, waiting through access and decide, and finished after delivery. This excludes error on ordinary prefixes. If a user never supplies a value, its task stays enabled because V is nonempty. A finite fair run cannot stop there, and on an infinite fair run that task must act. Its only reachable action is a proposal. Fair projection onto the algorithm then supplies the decision. For arbitrary n, Q requires exactly one proposal followed by exactly one decision at each process. All decisions carry the same value, and an earlier proposal supplied that value. Projection preserves the visible positions witnessing these claims. Exercise 9.3 gives a separate invariant problem.
 
-[Follow the two-user execution](#closed-user-agreement) · [Fair inclusion in Q](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.ClosedUserAgreement.fair_satisfies) · [Task enabledness in a product](../DistributedAlgorithms/IOA/TaskPartition.lean#L103) · [Projecting a fair execution](../DistributedAlgorithms/IOA/FairProjection.lean#L117) · [First-input progress in Example 9.1.1](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L411)
+[Follow the two-user execution](#closed-user-agreement) · [Fair inclusion in Q](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.ClosedUserAgreement.fair_satisfies) · [Task enabledness in a product](../DistributedAlgorithms/IOA/TaskPartition.lean#L103) · [Projecting a fair execution](../DistributedAlgorithms/IOA/FairProjection.lean#L117) · [First-input progress in Example 9.1.1](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L411)
 
 <a id="section-9-3"></a>
 
@@ -40,7 +40,7 @@ Section 9.3 defines when two states are indistinguishable to i. Compare the stat
 
 To derive replay, fix one allowed step in the first state. Its primitive rules see the same arguments in the second state, so choose the same outcome and retain the second state’s other process and user records. The successor views agree. Induction repeats this argument for any finite fragment whose labels all belong to i, beginning at any pair of equal views. This reasoning uses neither reachability nor fairness.
 
-[Compare the three changes](#shared-memory-local-replay) · [§9.3 state equality](../DistributedAlgorithms/SharedMemory/LocalReplay.lean#L265) · [§8.7 execution projection](../DistributedAlgorithms/IOA/Indistinguishability.lean#L21) · [One-step replay](../DistributedAlgorithms/SharedMemory/LocalReplay.lean#L267) · [Finite replay in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LocalReplay.replay_fragment)
+[Compare the three changes](#shared-memory-local-replay) · [§9.3 state equality](../DistributedAlgorithms/SharedMemory/LocalReplay.lean#L265) · [§8.7 execution projection](../DistributedAlgorithms/IOA/Indistinguishability.lean#L21) · [One-step replay](../DistributedAlgorithms/SharedMemory/LocalReplay.lean#L267) · [Finite replay in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LocalReplay.replay_fragment)
 
 <a id="section-9-4"></a>
 
@@ -54,7 +54,7 @@ On p. 246, consider process 0 just after it receives u in the original atomic al
 
 Let processes 0 and 1 propose 4 and 9. Both can read the empty cell before either writes. The observable trace is init(0,4), init(1,9), decide(0,4), decide(1,9). This finite prefix violates agreement. Example 9.1.1 performs its test and update in one access, and its agreement theorem excludes this trace. The comparison concerns these two transition systems. The proof uses ordinary finite executions and requires no fairness hypothesis. This trace supplies the concrete disagreement requested in Exercise 9.4. Its stronger characterization remains open. [Example 9.4.5](#section-9-8) composes two named registers.
 
-[Publisher’s record](https://www.educate.elsevier.com/book/details/9781558603486) · [Follow both saved outputs](#split-register-agreement) · [Typed transition](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L30) · [Local access guard](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L162) · [Initialized schedule](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L192) · [Observable trace](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L203) · [Atomic agreement](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L230) · [Disagreement in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.SplitRegisterAgreement.reachable_disagreement) · [One invocation on two reachable cells](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L230) · [Single-invocation proof in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.SplitRegisterAgreement.single_invocation_mismatch)
+[Publisher’s record](https://www.educate.elsevier.com/book/details/9781558603486) · [Follow both saved outputs](#split-register-agreement) · [Typed transition](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L30) · [Local access guard](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L162) · [Initialized schedule](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L192) · [Observable trace](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L203) · [Atomic agreement](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L230) · [Disagreement in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.SplitRegisterAgreement.reachable_disagreement) · [One invocation on two reachable cells](../DistributedAlgorithms/SharedMemory/SplitRegisterAgreement.lean#L230) · [Single-invocation proof in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.SplitRegisterAgreement.single_invocation_mismatch)
 
 <a id="section-9-5"></a>
 
@@ -68,7 +68,7 @@ Why does the phase guard suffice? In an initialized execution a ready process ho
 
 For arbitrary n and V, compare the successors for access(i). The cell and process i agree in each case, and every peer retains its record. This identifies the entire successor in both directions. The same labels, ports and initial state then give equal automata. Every ordinary trace inherits safety. With the original process tasks, the fair trace languages coincide and the four agreement clauses follow, including a unique decision for a process with exactly one input.
 
-[Trace both accesses](#read-modify-write-agreement) · [Variable interface](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L11) · [Input at a reachable ready state](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L474) · [Whole successor](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L45) · [Fair specification](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L132) · [Automaton equality in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.ReadModifyWriteAgreement.system_eq)
+[Trace both accesses](#read-modify-write-agreement) · [Variable interface](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L11) · [Input at a reachable ready state](../DistributedAlgorithms/SharedMemory/AtomicFirstAgreement.lean#L474) · [Whole successor](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L45) · [Fair specification](../DistributedAlgorithms/SharedMemory/ReadModifyWriteAgreement.lean#L132) · [Automaton equality in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.ReadModifyWriteAgreement.system_eq)
 
 <a id="section-9-6"></a>
 
@@ -82,7 +82,7 @@ For fetch-and-add(u), form h(x) by adding u on the right of x. The response is x
 
 These equations describe one atomic access. [Example 9.4.4](#section-9-7) follows a sequence of register accesses. [Example 9.4.5](#section-9-8) composes two named registers.
 
-[Compare the five outcomes](#restricted-read-modify-write) · [CAS](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L29) · [swap](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L37) · [test-and-set](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L43) · [fetch-and-add](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L50) · [RMW specialization in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.RestrictedReadModifyWrite.restrict_apply)
+[Compare the five outcomes](#restricted-read-modify-write) · [CAS](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L29) · [swap](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L37) · [test-and-set](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L43) · [fetch-and-add](../DistributedAlgorithms/SharedMemory/RestrictedReadModifyWrite.lean#L50) · [RMW specialization in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.RestrictedReadModifyWrite.restrict_apply)
 
 <a id="section-9-7"></a>
 
@@ -94,7 +94,7 @@ For any deterministic variable type, each invocation and current state determine
 
 These are executions of one variable type. [Example 9.4.5](#section-9-8) composes two named registers.
 
-[Follow the three accesses](#legal-register-traces) · [Finite replay criterion](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L38) · [Infinite projection](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L61) · [Printed trace](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L74) · [Stale final read](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L79) · [Legality proof in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LegalRegisterTraces.printed_trace) · [Exclusion proof in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LegalRegisterTraces.stale_read_illegal)
+[Follow the three accesses](#legal-register-traces) · [Finite replay criterion](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L38) · [Infinite projection](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L61) · [Printed trace](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L74) · [Stale final read](../DistributedAlgorithms/SharedMemory/LegalRegisterTraces.lean#L79) · [Legality proof in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LegalRegisterTraces.printed_trace) · [Exclusion proof in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.LegalRegisterTraces.stale_read_illegal)
 
 <a id="section-9-8"></a>
 
@@ -106,7 +106,7 @@ The state is a dependent product. Its i-coordinate starts at the initial value o
 
 In Example 9.4.5 the names are x and y. They may have different value types and start at any pair (x₀, y₀). A read of y returns (y, old y) and preserves the pair. A write of v to x returns (x, ack) and leaves (v, old y). Even if both registers already contain v, writing v to x or y produces distinguishable acknowledgments. These are single-access equations and require no fairness assumption. [Section 9.5](#section-9-9) measures time on executions and space from the declared variables.
 
-[Follow the four accesses](#variable-type-composition) · [Distinguishing acknowledgments in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.VariableTypeComposition.write_responses_ne)
+[Follow the four accesses](#variable-type-composition) · [Distinguishing acknowledgments in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.VariableTypeComposition.write_responses_ne)
 
 | Book location | Lean source |
 | --- | --- |
@@ -127,7 +127,7 @@ For static shared space, count the declared names and record how many values eac
 
 Continue to [stopping failures](#section-9-10).
 
-[Compare the two clocks](#shared-memory-complexity) · [Timing witness in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.Complexity.one_access_two_timings)
+[Compare the two clocks](#shared-memory-complexity) · [Timing witness in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.Complexity.one_access_two_timings)
 
 | Book passage | Lean source |
 | --- | --- |
@@ -150,7 +150,7 @@ The effect of later inputs is a separate choice. In the register example, stoppi
 
 [§9.7 · Probabilistic shared memory](#section-9-11) · [§9.9 · Exercise evidence](#section-9-13)
 
-[Can a stopped process still receive a proposal?](#shared-memory-stopping-failures) · [Register example in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.StoppingFailures.changing_input_peer_access)
+[Can a stopped process still receive a proposal?](#shared-memory-stopping-failures) · [Register example in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.StoppingFailures.changing_input_peer_access)
 
 | Book passage | Lean source |
 | --- | --- |
@@ -177,7 +177,7 @@ For the closed example, users have ordinary transitions. At a synchronized port 
 
 For comparison, Leslie models coin flips at several processes and a subsequent tally. Its agreement_qualitative statement asserts the existence of a positive real number without relating it to an output event. An agreement probability against an adversarial scheduler remains a separate question. [Leslie common-coin example](https://github.com/rupakm/leslie/blob/58e58b2502b2a570e4ce4fdb6b40748c3cb30e5d/Leslie/Examples/Prob/CommonCoin.lean)
 
-[What can one fixed access write?](#shared-memory-probabilistic) · [One-step masses in the atlas](index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.Probabilistic.Example.one_step_mass) · [§9.8 · Model references](#section-9-12)
+[What can one fixed access write?](#shared-memory-probabilistic) · [One-step masses in the atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/9/DistributedAlgorithms.SharedMemory.Probabilistic.Example.one_step_mass) · [§9.8 · Model references](#section-9-12)
 
 <a id="section-9-12"></a>
 

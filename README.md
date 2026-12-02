@@ -7,7 +7,7 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 **[Browse the book](docs/README.en.md)** · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Track coverage](docs/STATUS.md)
 
 <p align="center">
-  <a href="docs/index.en.html#stars"><img src="docs/stars.svg" width="410" alt="Radial proof atlas with one colored sector per chapter and a highlighted shortest dependency path"></a>
+  <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars"><img src="docs/stars.svg" width="410" alt="Radial proof atlas with one colored sector per chapter and a highlighted shortest dependency path"></a>
   <br>
   <sub>Each sector is a chapter. Each point is a Lean declaration. Each line is a direct reference.</sub>
 </p>
@@ -21,7 +21,7 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 | Follow the textbook | [Browse the 25-chapter outline](docs/README.en.md) |
 | Learn through one example | [Read why a ring can or cannot elect a leader](docs/chapter-03.en.md) |
 | Inspect a verified chapter | [Explore agreement in shared memory](docs/chapter-12.en.md) |
-| Trace proof dependencies | [Open the interactive atlas offline](docs/index.en.html#stars) or [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) |
+| Trace proof dependencies | [Open the interactive atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars) or [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) |
 
 <a id="example-leader-election-in-a-ring"></a>
 
@@ -56,7 +56,7 @@ lake env lean checks/Ring.lean
 
 The second command checks the ring-election examples and prints the axioms used by the main theorems. To use the library in Lean, write `import DistributedAlgorithms`.
 
-To use the interactive atlas, [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip), extract it, and open `docs/index.en.html` in your browser. Select **Star atlas**, then choose a chapter or Lean module. [Reader build instructions](docs/reader/README.en.md) cover regeneration and consistency checks.
+To use the atlas offline, [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip), extract it, and open `docs/index.en.html` in your browser. Select **Star atlas**, then choose a chapter or Lean module. [Reader build instructions](docs/reader/README.en.md) cover regeneration and consistency checks.
 
 <a id="contributing"></a>
 
