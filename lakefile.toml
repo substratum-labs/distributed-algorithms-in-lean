@@ -1,0 +1,12 @@
+name = "distributed-algorithms-lean"
+version = "0.1.0"
+defaultTargets = ["DistributedAlgorithms"]
+
+[[lean_lib]]
+name = "DistributedAlgorithms"
+allowNonModules = true
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "8571b5d4e4514b17e30de75708e198142b33b1ae"

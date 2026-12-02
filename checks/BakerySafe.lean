@@ -1,0 +1,12 @@
+import DistributedAlgorithms.MutualExclusion.BakerySafeProgress
+
+open DistributedAlgorithms.MutualExclusion.Bakery.Safe
+
+#check theorem_10_28_safe
+#check overlap_read_arbitrary_witness
+#check clean_read_excludes_arbitrary
+#check individual_trying_progress
+#check individual_exit_progress
+#print axioms theorem_10_28_safe
+#print axioms overlap_read_arbitrary_witness
+#print axioms clean_read_excludes_arbitrary

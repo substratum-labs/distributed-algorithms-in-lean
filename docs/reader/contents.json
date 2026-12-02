@@ -1,0 +1,157 @@
+[
+  {
+    "part": "Introduction",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "What distributed algorithms specify",
+        "summary": "Models determine what an execution can do and which observations count as a solution."
+      }
+    ]
+  },
+  {
+    "part": "I · Synchronous networks",
+    "chapters": [
+      {
+        "number": 2,
+        "title": "A network running in rounds",
+        "summary": "Separate sending, delivery and state updates, then define the cost of a round."
+      },
+      {
+        "number": 3,
+        "title": "Electing a leader on a ring",
+        "summary": "Local symmetry limits what can be elected. Identifiers change both the outcome and its communication cost."
+      },
+      {
+        "number": 4,
+        "title": "Beyond the ring",
+        "summary": "Flooding and local updates build global graph structures."
+      },
+      {
+        "number": 5,
+        "title": "When messages can be lost",
+        "summary": "A sender cannot tell whether its last message arrived."
+      },
+      {
+        "number": 6,
+        "title": "Agreement despite faulty processes",
+        "summary": "The fault model, topology, population and number of rounds constrain agreement."
+      },
+      {
+        "number": 7,
+        "title": "Variants of agreement",
+        "summary": "Weaker decision requirements change solvability. Atomic commitment adds constraints on votes."
+      }
+    ]
+  },
+  {
+    "part": "II · Asynchronous systems",
+    "chapters": [
+      {
+        "number": 8,
+        "title": "An asynchronous execution model",
+        "summary": "I/O automata connect internal steps, observable traces and specifications."
+      }
+    ]
+  },
+  {
+    "part": "IIA · Shared memory",
+    "chapters": [
+      {
+        "number": 9,
+        "title": "Processes sharing memory",
+        "summary": "Atomic access and the state visible to each process determine which executions it can distinguish."
+      },
+      {
+        "number": 10,
+        "title": "Taking turns in shared memory",
+        "summary": "Lemma 10.1 derives an enabled action of each trying or exiting process from mutual exclusion’s global progress conditions. Dijkstra’s register algorithm gives global progress under process fairness. The printed peer scan has a singleton boundary."
+      },
+      {
+        "number": 11,
+        "title": "Competition for resources",
+        "summary": "Contention, symmetry and random choices influence who can acquire resources."
+      },
+      {
+        "number": 12,
+        "title": "Agreement in shared memory",
+        "summary": "Bivalence and the power of shared objects limit which agreements can be implemented."
+      },
+      {
+        "number": 13,
+        "title": "Implementing atomic objects",
+        "summary": "A sequence of smaller steps must appear to clients as an atomic operation."
+      }
+    ]
+  },
+  {
+    "part": "IIB · Message passing",
+    "chapters": [
+      {
+        "number": 14,
+        "title": "Processes linked by channels",
+        "summary": "Specify reliability, ordering and delivery fairness separately."
+      },
+      {
+        "number": 15,
+        "title": "Algorithms without a common clock",
+        "summary": "Causal ordering and messages still in transit affect progress."
+      },
+      {
+        "number": 16,
+        "title": "Simulating rounds",
+        "summary": "A synchronizer builds logical rounds on top of asynchronous communication."
+      },
+      {
+        "number": 17,
+        "title": "Relating memory and message passing",
+        "summary": "A simulation has to explain which observable behaviors the implementation preserves."
+      },
+      {
+        "number": 18,
+        "title": "Ordering events",
+        "summary": "Logical time records causal constraints on events."
+      },
+      {
+        "number": 19,
+        "title": "Observing a global state",
+        "summary": "Termination and consistent cuts require accounting for messages in transit."
+      },
+      {
+        "number": 20,
+        "title": "Allocating resources over a network",
+        "summary": "Queues, tokens and priorities give different ways to prove exclusion."
+      },
+      {
+        "number": 21,
+        "title": "Agreement with network process failures",
+        "summary": "Termination assumptions, randomization and failure information change what consensus can guarantee."
+      },
+      {
+        "number": 22,
+        "title": "Building a data link",
+        "summary": "Retransmission and acknowledgments support ordered delivery. Reusing a bounded tag raises a separate question."
+      }
+    ]
+  },
+  {
+    "part": "III · Partial synchrony",
+    "chapters": [
+      {
+        "number": 23,
+        "title": "Adding timing information",
+        "summary": "Timed executions assign bounds to tasks and to communication delays."
+      },
+      {
+        "number": 24,
+        "title": "Exclusion using timing bounds",
+        "summary": "Time intervals can compensate for weaker shared primitives. Boundary cases matter for safety."
+      },
+      {
+        "number": 25,
+        "title": "Agreement using timing bounds",
+        "summary": "Timeouts turn timing assumptions into information that can support agreement."
+      }
+    ]
+  }
+]

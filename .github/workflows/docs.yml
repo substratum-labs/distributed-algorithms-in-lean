@@ -1,0 +1,172 @@
+name: Verify book
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+      - run: lake build
+      - run: lake env lean checks/HS.lean
+      - run: lake env lean checks/HSLiveness.lean
+      - run: lake env lean checks/HSOperational.lean
+      - run: lake env lean checks/IOA.lean
+      - run: lake env lean checks/IOAComposition.lean
+      - run: lake env lean checks/IOAProbabilisticExecution.lean
+      - run: lake env lean checks/IOAIndistinguishability.lean
+      - run: lake env lean checks/IOATaskDeadlines.lean
+      - run: lake env lean checks/IOAInvariants.lean
+      - run: lake env lean checks/IOADecisionLiveness.lean
+      - run: lake env lean checks/IOASimulation.lean
+      - run: lake env lean checks/IOASerialFIFO.lean
+      - run: lake env lean checks/IOASafetyPreservation.lean
+      - run: lake env lean checks/IOAHandshakePreservation.lean
+      - run: lake env lean checks/IOAProcessChannelSafety.lean
+      - run: lake env lean checks/IOATracePropertyComposition.lean
+      - run: lake env lean checks/IOATracePropertyDecomposition.lean
+      - run: lake env lean checks/IOATraceProperty.lean
+      - run: lake env lean checks/IOAFairOutputTraces.lean
+      - run: lake env lean checks/IOAFairExtension.lean
+      - run: lake env lean checks/IOAFairPasting.lean
+      - run: lake env lean checks/IOAFairProjection.lean
+      - run: lake env lean checks/IOAExecutionHiding.lean
+      - run: lake env lean checks/IOAPasting.lean
+      - run: lake env lean checks/IOACountableClocks.lean
+      - run: lake env lean checks/IOAProjection.lean
+      - run: lake env lean checks/Intro.lean
+      - run: lake env lean checks/Ring.lean
+      - run: lake env lean checks/Synchronous.lean
+      - run: lake env lean checks/BFS.lean
+      - run: lake env lean checks/TreeBroadcast.lean
+      - run: lake env lean checks/Omission.lean
+      - run: lake env lean checks/StoppingConsensus.lean
+      - run: lake env lean checks/EarlyStopping.lean
+      - run: python3 checks/early_stopping_reference.py
+      - run: lake env lean checks/ByzantineEarly.lean
+      - run: python3 checks/byzantine_early_reference.py
+      - run: lake env lean checks/StoppingRounds.lean
+      - run: python3 checks/stopping_rounds_reference.py
+      - run: lake env lean checks/StoppingReplay.lean
+      - run: python3 checks/stopping_replay_reference.py
+      - run: lake env lean checks/StoppingPrefix.lean
+      - run: python3 checks/stopping_prefix_reference.py
+      - run: lake env lean checks/GraphStopping.lean
+      - run: python3 checks/graph_stopping_reference.py
+      - run: lake env lean checks/SimultaneousStopping.lean
+      - run: python3 checks/simultaneous_stopping_reference.py
+      - run: lake env lean checks/AuthenticatedBroadcast.lean
+      - run: lake env lean checks/ByzantineTree.lean
+      - run: lake env lean checks/ByzantineConcordance.lean
+      - run: lake env lean checks/ByzantineDifferential.lean
+      - run: lake env lean checks/ByzantineLower.lean
+      - run: lake env lean checks/ByzantinePopulation.lean
+      - run: lake env lean checks/ByzantineConnectivity.lean
+      - run: lake env lean checks/PathTransmission.lean
+      - run: lake env lean checks/VertexConnectivity.lean
+      - run: lake env lean checks/MultiplexedTransmission.lean
+      - run: lake env lean checks/NetworkSimulation.lean
+      - run: lake env lean checks/WindowTraffic.lean
+      - run: python3 checks/traffic_reference.py
+      - run: lake env lean checks/EncodedTraffic.lean
+      - run: python3 checks/encoded_traffic_reference.py
+      - run: lake env lean checks/CompactTraffic.lean
+      - run: python3 checks/compact_traffic_reference.py
+      - run: lake env lean checks/NetworkConsensus.lean
+      - run: lake env lean checks/WeakByzantine.lean
+      - run: python3 checks/weak_reference.py
+      - run: lake env lean checks/WeakThree.lean
+      - run: python3 checks/weak_three_reference.py
+      - run: lake env lean checks/WeakPopulation.lean
+      - run: python3 checks/weak_population_reference.py
+      - run: lake env lean checks/WeakGraph.lean
+      - run: python3 checks/weak_graph_reference.py
+      - run: python3 checks/consensus_reference.py
+      - run: python3 checks/consensus_reference.py --physical
+      - run: python3 checks/compiler_reference.py
+      - run: python3 checks/multiplex_reference.py
+      - run: python3 checks/vertex_reference.py
+      - run: python3 checks/path_reference.py
+      - run: python3 checks/connectivity_reference.py
+      - run: python3 checks/population_reference.py
+      - run: lake env lean checks/PolyByz.lean
+      - run: lake env lean checks/PolyByzBundles.lean
+      - run: lake env lean checks/PolyByzEvaluation.lean
+      - run: python3 checks/poly_reference.py --full
+      - run: lake env lean checks/ConsistentBroadcast.lean
+      - run: python3 checks/consistent_differential.py
+      - run: lake env lean checks/QuorumReduction.lean
+      - run: python3 checks/quorum_differential.py
+      - run: lake env lean checks/TurpinCoan.lean
+      - run: python3 checks/turpin_differential.py
+      - run: lake env lean checks/StoppingTree.lean
+      - run: lake env lean checks/StoppingTreeLabels.lean
+      - run: lake env lean checks/OptEIGStop.lean
+      - run: lake env lean checks/SourceSignedEIG.lean
+      - run: python3 checks/stopping_exercise_reference.py
+      - run: lake env lean checks/SparseStopping.lean
+      - run: lake env lean checks/OptFloodSet.lean
+      - run: lake env lean checks/Coordination.lean
+      - run: lake env lean checks/NetworkCoordination.lean
+      - run: lake env lean checks/RandomCoordination.lean
+      - run: lake env lean checks/NetworkRandomCoordination.lean
+      - run: lake env lean checks/RandomCoordinationLower.lean
+      - run: lake env lean checks/TwoPhaseCommit.lean
+      - run: python3 checks/two_phase_commit_reference.py
+      - run: lake env lean checks/ThreePhaseCommit.lean
+      - run: python3 checks/three_phase_commit_reference.py
+      - run: lake env lean checks/CommitLowerBounds.lean
+      - run: lake env lean checks/CommitLowerBoundsTrace.lean
+      - run: python3 checks/commit_lower_bounds_reference.py
+      - run: lake env lean checks/FloodMin.lean
+      - run: python3 checks/floodmin_reference.py
+      - run: lake env lean checks/SetAgreementRounds.lean
+      - run: python3 checks/set_agreement_rounds_reference.py
+      - run: lake env lean checks/SetAgreementDecisions.lean
+      - run: python3 checks/set_agreement_decisions_reference.py
+      - run: lake env lean checks/CrashComplexFillings.lean
+      - run: python3 checks/crash_complex_reference.py
+      - run: lake env lean checks/CrashImageGluing.lean
+      - run: python3 checks/crash_image_gluing_reference.py
+      - run: lake env lean checks/IteratedCrashOverlap.lean
+      - run: python3 checks/iterated_crash_overlap_reference.py
+      - run: lake env lean checks/OrderedCrashAttachments.lean
+      - run: python3 checks/ordered_crash_attachments_reference.py
+      - run: lake env lean checks/IteratedCrashFillings.lean
+      - run: python3 checks/iterated_crash_fillings_reference.py
+      - run: lake env lean checks/InputCarrierFillings.lean
+      - run: python3 checks/input_carrier_fillings_reference.py
+      - run: lake env lean checks/SetAgreementLowerBound.lean
+      - run: python3 checks/set_agreement_lower_bound_reference.py
+      - run: lake env lean checks/ByzApproxAgreement.lean
+      - run: python3 checks/byz_approx_agreement_reference.py
+      - run: lake env lean checks/ConvergeApproxAgreement.lean
+      - run: python3 checks/converge_approx_agreement_reference.py
+      - run: lake env lean checks/SharedMemoryLocalReplay.lean
+      - run: lake env lean checks/ClosedUserAgreement.lean
+      - run: lake env lean checks/SplitRegisterAgreement.lean
+      - run: lake env lean checks/ReadModifyWriteAgreement.lean
+      - run: lake env lean checks/RestrictedReadModifyWrite.lean
+      - run: lake env lean checks/LegalRegisterTraces.lean
+      - run: lake env lean checks/VariableTypeComposition.lean
+      - run: lake env lean checks/SharedMemoryComplexity.lean
+      - run: lake env lean checks/SharedMemoryStoppingFailures.lean
+      - run: lake env lean checks/SharedMemoryProbabilistic.lean
+      - run: lake env lean checks/MutualExclusionEnabledness.lean
+      - run: lake env lean checks/DijkstraMutualExclusion.lean
+      - run: lake env lean checks/DijkstraTiming.lean
+      - run: lake env lean checks/BoundedBypass.lean
+      - run: lake env lean checks/IndividualTimeBounds.lean
+      - run: lake env lean checks/ResourceAllocation.lean
+      - run: lake env lean checks/SymmetricDining.lean
+      - run: lake env lean checks/RightLeftDP.lean
+      - run: lake env lean checks/Coloring.lean
+      - run: lake env lean checks/LehmannRabin.lean
+      - run: lake env lean checks/StoppingRMWAgreement.lean
+      - run: lake env lean checks/ReadWriteWaitFree.lean
+      - run: python3 docs/reader/test_atlas.py
+      - run: python3 docs/reader/build.py --check

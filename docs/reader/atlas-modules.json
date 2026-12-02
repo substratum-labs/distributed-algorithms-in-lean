@@ -1,0 +1,1082 @@
+{
+  "DistributedAlgorithms.Ring": {
+    "chapter": 3,
+    "label": "Ring geometry"
+  },
+  "DistributedAlgorithms.Anonymous": {
+    "chapter": 3,
+    "label": "Symmetry"
+  },
+  "DistributedAlgorithms.LCR": {
+    "chapter": 3,
+    "label": "Election"
+  },
+  "DistributedAlgorithms.LCRComplexity": {
+    "chapter": 3,
+    "label": "Message costs"
+  },
+  "DistributedAlgorithms.Synchronous": {
+    "chapter": 2,
+    "label": "Synchronous propagation"
+  },
+  "DistributedAlgorithms.Omission": {
+    "chapter": 2,
+    "label": "Receive omissions and temporal walks"
+  },
+  "DistributedAlgorithms.Intro": {
+    "chapter": 1,
+    "label": "Introduction: observations"
+  },
+  "DistributedAlgorithms.IOA": {
+    "chapter": 8,
+    "label": "Finite I/O automata composition"
+  },
+  "DistributedAlgorithms.HS": {
+    "chapter": 3,
+    "label": "Bidirectional ring election"
+  },
+  "DistributedAlgorithms.HSLiveness": {
+    "chapter": 3,
+    "label": "Maximum probe transport"
+  },
+  "DistributedAlgorithms.HSElection": {
+    "chapter": 3,
+    "label": "Liveness of bidirectional election"
+  },
+  "DistributedAlgorithms.IOA.Composition": {
+    "chapter": 8,
+    "label": "Finite schedule pasting"
+  },
+  "DistributedAlgorithms.IOA.Hide": {
+    "chapter": 8,
+    "label": "Hiding and finite traces"
+  },
+  "DistributedAlgorithms.IOA.FiniteTrace": {
+    "chapter": 8,
+    "label": "Finite trace projection and pasting"
+  },
+  "DistributedAlgorithms.BFS": {
+    "chapter": 4,
+    "label": "Single-shot search and reachability"
+  },
+  "DistributedAlgorithms.BFSParents": {
+    "chapter": 4,
+    "label": "Shortest-path parent tree"
+  },
+  "DistributedAlgorithms.BFSTraffic": {
+    "chapter": 4,
+    "label": "BFS message counts"
+  },
+  "DistributedAlgorithms.TreeBroadcast": {
+    "chapter": 4,
+    "label": "Tree broadcast: child registration"
+  },
+  "DistributedAlgorithms.RegisteredTree": {
+    "chapter": 4,
+    "label": "Registered BFS tree"
+  },
+  "DistributedAlgorithms.TreePayload": {
+    "chapter": 4,
+    "label": "Tree payload dissemination"
+  },
+  "DistributedAlgorithms.Coordination": {
+    "chapter": 5,
+    "label": "Two-process coordination impossibility"
+  },
+  "DistributedAlgorithms.NetworkCoordination": {
+    "chapter": 5,
+    "label": "Finite-network coordination impossibility"
+  },
+  "DistributedAlgorithms.RandomCoordination": {
+    "chapter": 5,
+    "label": "Two-process threshold protocol"
+  },
+  "DistributedAlgorithms.RandomCoordinationBounds": {
+    "chapter": 5,
+    "label": "Exact threshold probabilities"
+  },
+  "DistributedAlgorithms.NetworkRandomCoordination": {
+    "chapter": 5,
+    "label": "Complete-network threshold protocol"
+  },
+  "DistributedAlgorithms.NetworkRandomLevels": {
+    "chapter": 5,
+    "label": "Evidence heights and levels"
+  },
+  "DistributedAlgorithms.NetworkRandomKnowledge": {
+    "chapter": 5,
+    "label": "Input and key provenance"
+  },
+  "DistributedAlgorithms.NetworkRandomProbability": {
+    "chapter": 5,
+    "label": "Network disagreement probability"
+  },
+  "DistributedAlgorithms.RandomCoordinationLower": {
+    "chapter": 5,
+    "label": "Protocol-independent finite-coin lower bounds"
+  },
+  "DistributedAlgorithms.CoordinationOptimality": {
+    "chapter": 5,
+    "label": "Probability lower bounds and optimality"
+  },
+  "DistributedAlgorithms.StoppingConsensus": {
+    "chapter": 6,
+    "label": "Stopping and set flooding"
+  },
+  "DistributedAlgorithms.StoppingBounds": {
+    "chapter": 6,
+    "label": "Crash budget and emitted messages"
+  },
+  "DistributedAlgorithms.StoppingAgreement": {
+    "chapter": 6,
+    "label": "Agreement among survivors"
+  },
+  "DistributedAlgorithms.SparseStopping": {
+    "chapter": 6,
+    "label": "Single-value retransmission"
+  },
+  "DistributedAlgorithms.SparseCorrespondence": {
+    "chapter": 6,
+    "label": "Decision correspondence"
+  },
+  "DistributedAlgorithms.SparseTraffic": {
+    "chapter": 6,
+    "label": "Sparse message counts"
+  },
+  "DistributedAlgorithms.StoppingFirstRoute": {
+    "chapter": 6,
+    "label": "Full-set first-arrival routes"
+  },
+  "DistributedAlgorithms.StoppingTree": {
+    "chapter": 6,
+    "label": "Information trees and bundles"
+  },
+  "DistributedAlgorithms.StoppingTreeLookup": {
+    "chapter": 6,
+    "label": "Layer updates and retention"
+  },
+  "DistributedAlgorithms.StoppingTreeAgreement": {
+    "chapter": 6,
+    "label": "Report histories and decisions"
+  },
+  "DistributedAlgorithms.StoppingTreeTraffic": {
+    "chapter": 6,
+    "label": "Wire messages and report entries"
+  },
+  "DistributedAlgorithms.AuthenticatedBroadcast": {
+    "chapter": 6,
+    "label": "Signed chains and receipts"
+  },
+  "DistributedAlgorithms.AuthenticatedAgreement": {
+    "chapter": 6,
+    "label": "Authenticated broadcast agreement"
+  },
+  "DistributedAlgorithms.AuthenticatedConsensus": {
+    "chapter": 6,
+    "label": "Multi-input authenticated consensus"
+  },
+  "DistributedAlgorithms.ByzantineTree": {
+    "chapter": 6,
+    "label": "Unsigned information trees"
+  },
+  "DistributedAlgorithms.ByzantineAgreement": {
+    "chapter": 6,
+    "label": "Tree resolution and agreement"
+  },
+  "DistributedAlgorithms.TurpinCoan": {
+    "chapter": 6,
+    "label": "Turpin–Coan paper reduction"
+  },
+  "DistributedAlgorithms.TurpinCoanTiming": {
+    "chapter": 6,
+    "label": "Reduction timing and traffic"
+  },
+  "DistributedAlgorithms.QuorumReduction": {
+    "chapter": 6,
+    "label": "Textbook candidate and plurality reduction"
+  },
+  "DistributedAlgorithms.TwoRoundViews": {
+    "chapter": 6,
+    "label": "Two-round views"
+  },
+  "DistributedAlgorithms.ByzantineCover": {
+    "chapter": 6,
+    "label": "Arbitrary subtree covers"
+  },
+  "DistributedAlgorithms.ByzantineWhole": {
+    "chapter": 6,
+    "label": "Whole packets and late defaults"
+  },
+  "DistributedAlgorithms.ConsistentBroadcast": {
+    "chapter": 6,
+    "label": "Consistent broadcast"
+  },
+  "DistributedAlgorithms.ConsistentTraffic": {
+    "chapter": 6,
+    "label": "Consistent broadcast wire counts"
+  },
+  "DistributedAlgorithms.DelayedBroadcast": {
+    "chapter": 6,
+    "label": "Arbitrarily late first acceptance"
+  },
+  "DistributedAlgorithms.PolyByz": {
+    "chapter": 6,
+    "label": "PolyByz stages and agreement"
+  },
+  "DistributedAlgorithms.PolyByzTraffic": {
+    "chapter": 6,
+    "label": "PolyByz physical traffic"
+  },
+  "DistributedAlgorithms.PolyByzAccounting": {
+    "chapter": 6,
+    "label": "PolyByz tag and call counts"
+  },
+  "DistributedAlgorithms.PolyByzRepetition": {
+    "chapter": 6,
+    "label": "PolyByz repeated faulty tags"
+  },
+  "DistributedAlgorithms.PolyByzBundles": {
+    "chapter": 6,
+    "label": "PolyByz lossless envelopes"
+  },
+  "DistributedAlgorithms.PolyByzEvaluation": {
+    "chapter": 6,
+    "label": "PolyByz verified evaluator"
+  },
+  "DistributedAlgorithms.ByzantineLower": {
+    "chapter": 6,
+    "label": "Three-process indistinguishability"
+  },
+  "DistributedAlgorithms.ByzantinePopulation": {
+    "chapter": 6,
+    "label": "General Byzantine population lower bound"
+  },
+  "DistributedAlgorithms.ByzantineConnectivity": {
+    "chapter": 6,
+    "label": "Necessary Byzantine connectivity"
+  },
+  "DistributedAlgorithms.PathTransmission": {
+    "chapter": 6,
+    "label": "Reliable disjoint-path transmission"
+  },
+  "DistributedAlgorithms.VertexConnectivity": {
+    "chapter": 6,
+    "label": "Connectivity and Menger route certificates"
+  },
+  "DistributedAlgorithms.MultiplexedTransmission": {
+    "chapter": 6,
+    "label": "Local multiplexed transmission"
+  },
+  "DistributedAlgorithms.NetworkSimulation": {
+    "chapter": 6,
+    "label": "Protocol compilation and simulation"
+  },
+  "DistributedAlgorithms.NetworkConsensus": {
+    "chapter": 6,
+    "label": "Graph consensus"
+  },
+  "DistributedAlgorithms.WeakByzantine": {
+    "chapter": 6,
+    "label": "Weak validity"
+  },
+  "DistributedAlgorithms.WeakThree": {
+    "chapter": 6,
+    "label": "Three-process weak agreement"
+  },
+  "DistributedAlgorithms.WeakPopulation": {
+    "chapter": 6,
+    "label": "Population threshold for weak agreement"
+  },
+  "DistributedAlgorithms.WeakGraph": {
+    "chapter": 6,
+    "label": "Graph cuts and weak agreement"
+  },
+  "DistributedAlgorithms.StoppingRounds": {
+    "chapter": 6,
+    "label": "Rounds for stopping agreement"
+  },
+  "DistributedAlgorithms.WindowTraffic": {
+    "chapter": 6,
+    "label": "Physical traffic across windows"
+  },
+  "DistributedAlgorithms.EncodedTraffic": {
+    "chapter": 6,
+    "label": "Encoded transmission costs"
+  },
+  "DistributedAlgorithms.CompactTraffic": {
+    "chapter": 6,
+    "label": "Compact report framing"
+  },
+  "DistributedAlgorithms.EarlyStopping": {
+    "chapter": 6,
+    "label": "Deciding early with stopping failures"
+  },
+  "DistributedAlgorithms.ByzantineEarly": {
+    "chapter": 6,
+    "label": "Early decision with Byzantine faults"
+  },
+  "DistributedAlgorithms.StoppingReplay": {
+    "chapter": 6,
+    "label": "Stopping executions of Byzantine protocols"
+  },
+  "DistributedAlgorithms.StoppingPrefix": {
+    "chapter": 6,
+    "label": "Decisions before a crash"
+  },
+  "DistributedAlgorithms.GraphStopping": {
+    "chapter": 6,
+    "label": "Stopping decisions on a fixed graph"
+  },
+  "DistributedAlgorithms.SimultaneousStopping": {
+    "chapter": 6,
+    "label": "Simultaneous first decisions"
+  },
+  "DistributedAlgorithms.OptFloodSet": {
+    "chapter": 6,
+    "label": "Values learned in OptFloodSet"
+  },
+  "DistributedAlgorithms.StoppingTreeLabels": {
+    "chapter": 6,
+    "label": "Labels and prefixes in EIGStop"
+  },
+  "DistributedAlgorithms.OptEIGStop": {
+    "chapter": 6,
+    "label": "Labelled broadcasts in OptEIGStop"
+  },
+  "DistributedAlgorithms.SourceSignedEIGModel": {
+    "chapter": 6,
+    "label": "Source credentials and signed tree transitions"
+  },
+  "DistributedAlgorithms.SourceSignedEIGDelivery": {
+    "chapter": 6,
+    "label": "Verifying a signed tree path"
+  },
+  "DistributedAlgorithms.SourceSignedEIG": {
+    "chapter": 6,
+    "label": "Agreement from source-signed inputs"
+  },
+  "DistributedAlgorithms.SourceSignedEIGExamples": {
+    "chapter": 6,
+    "label": "Executable signed-tree examples"
+  },
+  "DistributedAlgorithms.TwoPhaseCommit": {
+    "chapter": 7,
+    "label": "Two-phase commit under stopping failures"
+  },
+  "DistributedAlgorithms.ThreePhaseCommit": {
+    "chapter": 7,
+    "label": "Three-phase commit under stopping failures"
+  },
+  "DistributedAlgorithms.CommitTemporal": {
+    "chapter": 7,
+    "label": "Counting packets on temporal paths"
+  },
+  "DistributedAlgorithms.CommitLowerBounds": {
+    "chapter": 7,
+    "label": "Atomic commitment lower bounds"
+  },
+  "DistributedAlgorithms.FloodMin": {
+    "chapter": 7,
+    "label": "FloodMin and k-agreement"
+  },
+  "DistributedAlgorithms.SetAgreementRounds": {
+    "chapter": 7,
+    "label": "Crash-round views for set agreement"
+  },
+  "DistributedAlgorithms.SetAgreementDecisions": {
+    "chapter": 7,
+    "label": "First decisions on a carried chain"
+  },
+  "DistributedAlgorithms.CrashComplexCodes": {
+    "chapter": 7,
+    "label": "Encoding a complete round"
+  },
+  "DistributedAlgorithms.CrashComplexOrder": {
+    "chapter": 7,
+    "label": "Ordering crash outcomes"
+  },
+  "DistributedAlgorithms.CrashComplexChains": {
+    "chapter": 7,
+    "label": "Augmented chains modulo two"
+  },
+  "DistributedAlgorithms.CrashComplexAttachment": {
+    "chapter": 7,
+    "label": "Attaching a simplex"
+  },
+  "DistributedAlgorithms.CrashComplexFillings": {
+    "chapter": 7,
+    "label": "Filling in a round image"
+  },
+  "DistributedAlgorithms.CrashImageGluing": {
+    "chapter": 7,
+    "label": "Gluing crash-round images"
+  },
+  "DistributedAlgorithms.IteratedCrashOverlap": {
+    "chapter": 7,
+    "label": "Intersections across crash rounds"
+  },
+  "DistributedAlgorithms.OrderedCrashAttachments": {
+    "chapter": 7,
+    "label": "Ordered attachment of crash outcomes"
+  },
+  "DistributedAlgorithms.IteratedCrashFillings": {
+    "chapter": 7,
+    "label": "Filling cycles across successive crash rounds"
+  },
+  "DistributedAlgorithms.InputCarrierFillings": {
+    "chapter": 7,
+    "label": "Cycle filling over input assignments"
+  },
+  "DistributedAlgorithms.SetAgreementPaletteChains": {
+    "chapter": 7,
+    "label": "Compatible chains on input faces"
+  },
+  "DistributedAlgorithms.SetAgreementPathReplay": {
+    "chapter": 7,
+    "label": "Timed executions for whole crash paths"
+  },
+  "DistributedAlgorithms.SetAgreementLowerBound": {
+    "chapter": 7,
+    "label": "Worst-case rounds for k-set agreement"
+  },
+  "DistributedAlgorithms.ByzApproxAgreement": {
+    "chapter": 7,
+    "label": "Byzantine approximate agreement by parallel consensus"
+  },
+  "DistributedAlgorithms.ConvergeApproxAgreementIteration": {
+    "chapter": 7,
+    "label": "Approximate agreement by iteration"
+  },
+  "DistributedAlgorithms.ConvergeApproxAgreementBounds": {
+    "chapter": 7,
+    "label": "Approximate agreement by iteration"
+  },
+  "DistributedAlgorithms.ConvergeApproxAgreementWire": {
+    "chapter": 7,
+    "label": "Approximate agreement by iteration"
+  },
+  "DistributedAlgorithms.ConvergeApproxAgreement": {
+    "chapter": 7,
+    "label": "Approximate agreement by iteration"
+  },
+  "DistributedAlgorithms.ConvergeApproxAgreementRanks": {
+    "chapter": 7,
+    "label": "Approximate agreement by iteration"
+  },
+  "DistributedAlgorithms.IOA.Word": {
+    "chapter": 8,
+    "label": "Finite and infinite words"
+  },
+  "DistributedAlgorithms.IOA.ExecutionPath": {
+    "chapter": 8,
+    "label": "Stateful execution paths"
+  },
+  "DistributedAlgorithms.IOA.FamilyProduct": {
+    "chapter": 8,
+    "label": "Compatible indexed products"
+  },
+  "DistributedAlgorithms.IOA.Projection": {
+    "chapter": 8,
+    "label": "Execution and trace projection"
+  },
+  "DistributedAlgorithms.IOA.SparseWord": {
+    "chapter": 8,
+    "label": "Packing scheduled events"
+  },
+  "DistributedAlgorithms.IOA.PastingSchedule": {
+    "chapter": 8,
+    "label": "Interleaving local actions"
+  },
+  "DistributedAlgorithms.IOA.Pasting": {
+    "chapter": 8,
+    "label": "Execution and trace pasting"
+  },
+  "DistributedAlgorithms.IOA.ExecutionHiding": {
+    "chapter": 8,
+    "label": "Hiding output actions"
+  },
+  "DistributedAlgorithms.IOA.TaskPartition": {
+    "chapter": 8,
+    "label": "Task partitions and enabled actions"
+  },
+  "DistributedAlgorithms.IOA.FairProjection": {
+    "chapter": 8,
+    "label": "Fair execution and trace projection"
+  },
+  "DistributedAlgorithms.IOA.FairPasting": {
+    "chapter": 8,
+    "label": "Fair execution and trace pasting"
+  },
+  "DistributedAlgorithms.IOA.FairExtensionSchedule": {
+    "chapter": 8,
+    "label": "Scheduling a fair continuation"
+  },
+  "DistributedAlgorithms.IOA.FairExtensionPrefix": {
+    "chapter": 8,
+    "label": "Finite cuts and joins"
+  },
+  "DistributedAlgorithms.IOA.FairExtension": {
+    "chapter": 8,
+    "label": "Fair extension of finite prefixes"
+  },
+  "DistributedAlgorithms.IOA.TracePropertyPrefix": {
+    "chapter": 8,
+    "label": "Prefixes and their limits"
+  },
+  "DistributedAlgorithms.IOA.TraceProperty": {
+    "chapter": 8,
+    "label": "Trace properties on an external signature"
+  },
+  "DistributedAlgorithms.IOA.TracePropertyDecomposition": {
+    "chapter": 8,
+    "label": "Safety and liveness decomposition"
+  },
+  "DistributedAlgorithms.IOA.TracePropertyComposition": {
+    "chapter": 8,
+    "label": "Composition of trace properties"
+  },
+  "DistributedAlgorithms.IOA.SafetyPreservation": {
+    "chapter": 8,
+    "label": "Preservation of safety properties"
+  },
+  "DistributedAlgorithms.IOA.Simulation": {
+    "chapter": 8,
+    "label": "Forward simulation of I/O automata"
+  },
+  "DistributedAlgorithms.IOA.SimulationCorrespondence": {
+    "chapter": 8,
+    "label": "Execution boundaries and matching traces"
+  },
+  "DistributedAlgorithms.IOA.Invariants": {
+    "chapter": 8,
+    "label": "Reachable-state invariants and trace validity"
+  },
+  "DistributedAlgorithms.IOA.TaskDeadlines": {
+    "chapter": 8,
+    "label": "Clocks for fair executions"
+  },
+  "DistributedAlgorithms.IOA.DecisionNetwork": {
+    "chapter": 8,
+    "label": "Processes and FIFO channels"
+  },
+  "DistributedAlgorithms.IOA.TimeToDecide": {
+    "chapter": 8,
+    "label": "Time until every process decides"
+  },
+  "DistributedAlgorithms.IOA.Indistinguishability": {
+    "chapter": 8,
+    "label": "Local execution indistinguishability"
+  },
+  "DistributedAlgorithms.IOA.ProbabilisticExecution": {
+    "chapter": 8,
+    "label": "Randomized executions"
+  },
+  "DistributedAlgorithms.IOA.SerialFIFO": {
+    "chapter": 8,
+    "label": "Two FIFO channels in series"
+  },
+  "DistributedAlgorithms.IOA.DecisionLiveness": {
+    "chapter": 8,
+    "label": "Decisions after an input"
+  },
+  "DistributedAlgorithms.IOA.FairOutputTraces": {
+    "chapter": 8,
+    "label": "Fair output traces"
+  },
+  "DistributedAlgorithms.IOA.HandshakePreservation": {
+    "chapter": 8,
+    "label": "Alternating handshake"
+  },
+  "DistributedAlgorithms.IOA.ProcessChannelSafety": {
+    "chapter": 8,
+    "label": "Process and channel safety"
+  },
+  "DistributedAlgorithms.IOA.FIFOExecutions": {
+    "chapter": 8,
+    "label": "Executions of a single FIFO"
+  },
+  "DistributedAlgorithms.IOA.TwoProcessAddition": {
+    "chapter": 8,
+    "label": "Two processes deciding sums"
+  },
+  "DistributedAlgorithms.IOA.ClockRequestFairness": {
+    "chapter": 8,
+    "label": "Clock requests and fairness"
+  },
+  "DistributedAlgorithms.IOA.FairNetworkProgress": {
+    "chapter": 8,
+    "label": "Fair progress on process and channel alphabets"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicFirstAgreement": {
+    "chapter": 9,
+    "label": "Agreement by first atomic access"
+  },
+  "DistributedAlgorithms.SharedMemory.ClosedUserAgreement": {
+    "chapter": 9,
+    "label": "Users closing the agreement system"
+  },
+  "DistributedAlgorithms.SharedMemory.LocalReplay": {
+    "chapter": 9,
+    "label": "Shared-memory step locality and replay"
+  },
+  "DistributedAlgorithms.SharedMemory.SplitRegisterAgreement": {
+    "chapter": 9,
+    "label": "Typed variables and split register access"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadModifyWriteAgreement": {
+    "chapter": 9,
+    "label": "Agreement by read-modify-write"
+  },
+  "DistributedAlgorithms.SharedMemory.RestrictedReadModifyWrite": {
+    "chapter": 9,
+    "label": "Restricted read-modify-write operations"
+  },
+  "DistributedAlgorithms.SharedMemory.LegalRegisterTraces": {
+    "chapter": 9,
+    "label": "Legal register traces"
+  },
+  "DistributedAlgorithms.SharedMemory.VariableTypeComposition": {
+    "chapter": 9,
+    "label": "Composition of variable types"
+  },
+  "DistributedAlgorithms.SharedMemory.Complexity": {
+    "chapter": 9,
+    "label": "Measuring shared-memory time and space"
+  },
+  "DistributedAlgorithms.SharedMemory.StoppingFailures": {
+    "chapter": 9,
+    "label": "Stopping failures"
+  },
+  "DistributedAlgorithms.SharedMemory.Probabilistic": {
+    "chapter": 9,
+    "label": "Probabilistic shared memory"
+  },
+  "DistributedAlgorithms.MutualExclusion.Model": {
+    "chapter": 10,
+    "label": "Processes and cyclic users"
+  },
+  "DistributedAlgorithms.MutualExclusion.ReturningUsers": {
+    "chapter": 10,
+    "label": "Replaying a prefix with returning users"
+  },
+  "DistributedAlgorithms.MutualExclusion.Drain": {
+    "chapter": 10,
+    "label": "Global progress with finitely many requests"
+  },
+  "DistributedAlgorithms.MutualExclusion.Enabledness": {
+    "chapter": 10,
+    "label": "Enabled actions in trying and exit"
+  },
+  "DistributedAlgorithms.MutualExclusion.RetainingUser": {
+    "chapter": 10,
+    "label": "A holder at a fair terminal state"
+  },
+  "DistributedAlgorithms.MutualExclusion.ObservedUsers": {
+    "chapter": 10,
+    "label": "Reading regions from port histories"
+  },
+  "DistributedAlgorithms.MutualExclusion.Dijkstra": {
+    "chapter": 10,
+    "label": "Atomic steps and scan safety"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraMachine": {
+    "chapter": 10,
+    "label": "The shared registers"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraFair": {
+    "chapter": 10,
+    "label": "Fair process steps"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraProgress": {
+    "chapter": 10,
+    "label": "Global progress"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraTheorem": {
+    "chapter": 10,
+    "label": "DijkstraME correctness"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraSingleton": {
+    "chapter": 10,
+    "label": "Single-process scans"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraLiteralSingleton": {
+    "chapter": 10,
+    "label": "The terminal singleton execution"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraRounds": {
+    "chapter": 10,
+    "label": "Counting deadline intervals"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraWindow": {
+    "chapter": 10,
+    "label": "Six phases before a grant"
+  },
+  "DistributedAlgorithms.MutualExclusion.DijkstraTiming": {
+    "chapter": 10,
+    "label": "Time to a critical entry"
+  },
+  "DistributedAlgorithms.MutualExclusion.BoundedBypass": {
+    "chapter": 10,
+    "label": "Bounded bypass and lockout freedom"
+  },
+  "DistributedAlgorithms.MutualExclusion.IndividualTimeBounds": {
+    "chapter": 10,
+    "label": "Individual time bounds"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonMachine": {
+    "chapter": 10,
+    "label": "Peterson2P register steps"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonFair": {
+    "chapter": 10,
+    "label": "Peterson2P invariants and fairness"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonProgress": {
+    "chapter": 10,
+    "label": "Peterson2P global progress and individual exit"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonTheorem": {
+    "chapter": 10,
+    "label": "Peterson2P bypass and lockout freedom"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonTiming": {
+    "chapter": 10,
+    "label": "Peterson2P trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNP": {
+    "chapter": 10,
+    "label": "PetersonNP mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPInvariant": {
+    "chapter": 10,
+    "label": "PetersonNP mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPLevels": {
+    "chapter": 10,
+    "label": "PetersonNP mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPMachine": {
+    "chapter": 10,
+    "label": "PetersonNP mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPSteps": {
+    "chapter": 10,
+    "label": "PetersonNP mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPTiming": {
+    "chapter": 10,
+    "label": "PetersonNP trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.PetersonNPTheorem": {
+    "chapter": 10,
+    "label": "PetersonNP lockout freedom"
+  },
+  "DistributedAlgorithms.MutualExclusion.Tournament": {
+    "chapter": 10,
+    "label": "Tournament mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentInvariant": {
+    "chapter": 10,
+    "label": "Tournament mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentLevels": {
+    "chapter": 10,
+    "label": "Tournament mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentMachine": {
+    "chapter": 10,
+    "label": "Tournament mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentSteps": {
+    "chapter": 10,
+    "label": "Tournament mutual exclusion"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentTimingSteps": {
+    "chapter": 10,
+    "label": "Tournament trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentTimingSides": {
+    "chapter": 10,
+    "label": "Tournament trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentTimingPorts": {
+    "chapter": 10,
+    "label": "Tournament trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentTiming": {
+    "chapter": 10,
+    "label": "Tournament trying time"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentTheorem": {
+    "chapter": 10,
+    "label": "Tournament lockout freedom"
+  },
+  "DistributedAlgorithms.MutualExclusion.TournamentBypass": {
+    "chapter": 10,
+    "label": "Tournament unbounded bypass"
+  },
+  "DistributedAlgorithms.MutualExclusion.Burns": {
+    "chapter": 10,
+    "label": "BurnsME with single-writer registers"
+  },
+  "DistributedAlgorithms.MutualExclusion.Bakery": {
+    "chapter": 10,
+    "label": "Bakery with atomic single-writer registers"
+  },
+  "DistributedAlgorithms.MutualExclusion.BakerySafe": {
+    "chapter": 10,
+    "label": "Bakery with safe registers"
+  },
+  "DistributedAlgorithms.MutualExclusion.BakerySafeProgress": {
+    "chapter": 10,
+    "label": "Bakery with safe registers"
+  },
+  "DistributedAlgorithms.MutualExclusion.RegisterCount": {
+    "chapter": 10,
+    "label": "Single-writer register-count lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.TrivialME": {
+    "chapter": 10,
+    "label": "Theorem 10.38 · TrivialME"
+  },
+  "DistributedAlgorithms.MutualExclusion.QueueME": {
+    "chapter": 10,
+    "label": "Theorem 10.39 · QueueME"
+  },
+  "DistributedAlgorithms.MutualExclusion.TicketME": {
+    "chapter": 10,
+    "label": "Theorem 10.40 · TicketME"
+  },
+  "DistributedAlgorithms.MutualExclusion.TicketME.Inf": {
+    "chapter": 10,
+    "label": "Theorem 10.40 · TicketME"
+  },
+  "DistributedAlgorithms.MutualExclusion.TicketME.Sim": {
+    "chapter": 10,
+    "label": "Theorem 10.40 · TicketME"
+  },
+  "DistributedAlgorithms.MutualExclusion.ValueLowerBound": {
+    "chapter": 10,
+    "label": "Theorem 10.41 · One-cell value lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Bypass": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.BypassSteps": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Effects": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Invariant": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Machine": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Phase": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Progress": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.ProgressFrames": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.ProgressMoves": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.ProgressRank": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.Quiet": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.BufferMainME.RegistrationDelta": {
+    "chapter": 10,
+    "label": "Theorem 10.42 · BufferMainME"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME.Entry": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME.ExecutiveInvariant": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME.Machine": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME.MainService": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.MutualExclusion.ExecutiveME.SweepExit": {
+    "chapter": 10,
+    "label": "Theorem 10.43 · Executive"
+  },
+  "DistributedAlgorithms.IOA.ExecutionBlocks": {
+    "chapter": 10,
+    "label": "Theorem 10.44 · One-cell lockout freedom lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.LockoutValueRecurrence": {
+    "chapter": 10,
+    "label": "Theorem 10.44 · One-cell lockout freedom lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.LockoutValueCuts": {
+    "chapter": 10,
+    "label": "Theorem 10.44 · One-cell lockout freedom lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.LockoutValueSplice": {
+    "chapter": 10,
+    "label": "Theorem 10.44 · One-cell lockout freedom lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.LockoutValueLowerBound": {
+    "chapter": 10,
+    "label": "Theorem 10.44 · One-cell lockout freedom lower bound"
+  },
+  "DistributedAlgorithms.ResourceAllocation.Model": {
+    "chapter": 11,
+    "label": "Resource-allocation specification"
+  },
+  "DistributedAlgorithms.ResourceAllocation.SymmetricDining": {
+    "chapter": 11,
+    "label": "Symmetric dining impossibility"
+  },
+  "DistributedAlgorithms.ResourceAllocation.WrongDP": {
+    "chapter": 11,
+    "label": "Symmetric dining impossibility"
+  },
+  "DistributedAlgorithms.ResourceAllocation.RightLeftDP": {
+    "chapter": 11,
+    "label": "Right-left dining philosophers"
+  },
+  "DistributedAlgorithms.ResourceAllocation.RightLeftDPTiming": {
+    "chapter": 11,
+    "label": "Right-left dining philosophers"
+  },
+  "DistributedAlgorithms.ResourceAllocation.Coloring": {
+    "chapter": 11,
+    "label": "Resource allocation by coloring"
+  },
+  "DistributedAlgorithms.ResourceAllocation.ColoringTiming": {
+    "chapter": 11,
+    "label": "Resource allocation by coloring"
+  },
+  "DistributedAlgorithms.ResourceAllocation.LehmannRabin": {
+    "chapter": 11,
+    "label": "Randomized dining philosophers"
+  },
+  "DistributedAlgorithms.ResourceAllocation.LehmannRabinExecution": {
+    "chapter": 11,
+    "label": "Randomized dining philosophers"
+  },
+  "DistributedAlgorithms.ResourceAllocation.LehmannRabinTiming": {
+    "chapter": 11,
+    "label": "Randomized dining timing"
+  },
+  "DistributedAlgorithms.ResourceAllocation.LehmannRabinProbability": {
+    "chapter": 11,
+    "label": "Almost-sure dining progress"
+  },
+  "DistributedAlgorithms.SharedMemory.StoppingRMWAgreement": {
+    "chapter": 12,
+    "label": "Crash-stop RMW agreement"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteWaitFree": {
+    "chapter": 12,
+    "label": "Wait-free read/write impossibility"
+  },
+  "DistributedAlgorithms.SharedMemory.StoppingSchedule": {
+    "chapter": 12,
+    "label": "Realizing schedules with stops"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteSingleFailure": {
+    "chapter": 12,
+    "label": "Single-failure read/write impossibility"
+  },
+  "DistributedAlgorithms.SharedMemory.CompareAndSwapAgreement": {
+    "chapter": 12,
+    "label": "Wait-free compare-and-swap agreement"
+  },
+  "DistributedAlgorithms.SharedMemory.RestrictedRMWWaitFree": {
+    "chapter": 12,
+    "label": "Restricted atomic operations and the wait-free lower bound"
+  },
+  "DistributedAlgorithms.SharedMemory.SetAgreement": {
+    "chapter": 12,
+    "label": "Decision mappings and set agreement"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteSetAgreementImpossibility": {
+    "chapter": 12,
+    "label": "Theorem 12.13 · The read/write lower bound"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteSetAgreement": {
+    "chapter": 12,
+    "label": "Realizing ordinary and fair schedules"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteSnapshotReplay": {
+    "chapter": 12,
+    "label": "Replay of atomic registers"
+  },
+  "DistributedAlgorithms.SharedMemory.BGSnapshotReduction": {
+    "chapter": 12,
+    "label": "The reduction to k+1 simulators"
+  },
+  "DistributedAlgorithms.SharedMemory.BGSnapshotReplay": {
+    "chapter": 12,
+    "label": "Legal virtual snapshot execution"
+  },
+  "DistributedAlgorithms.SharedMemory.BGSnapshotProgress": {
+    "chapter": 12,
+    "label": "The simulation crash bound"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotSetAgreement": {
+    "chapter": 12,
+    "label": "The lower bound with k+1 processes"
+  },
+  "DistributedAlgorithms.SharedMemory.ApproximateAgreementTrace": {
+    "chapter": 12,
+    "label": "Theorem 12.14 · Wait-free approximate agreement"
+  },
+  "DistributedAlgorithms.SharedMemory.ApproximateAgreementHistory": {
+    "chapter": 12,
+    "label": "Approximate agreement intervals"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteApproximateAgreement": {
+    "chapter": 12,
+    "label": "The phased read/write program"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteApproximateAgreementHistory": {
+    "chapter": 12,
+    "label": "Single-cell operations and histories"
+  },
+  "DistributedAlgorithms.SharedMemory.ApproximateAgreementSpec": {
+    "chapter": 12,
+    "label": "Approximate agreement specification"
+  },
+  "DistributedAlgorithms.SharedMemory.ReadWriteDecisionMapping": {
+    "chapter": 12,
+    "label": "Decision mapping connectivity"
+  }
+}

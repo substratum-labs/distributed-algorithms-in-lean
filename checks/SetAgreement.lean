@@ -1,0 +1,13 @@
+import DistributedAlgorithms.SharedMemory.SetAgreement
+
+open DistributedAlgorithms.SharedMemory.SetAgreement
+
+#check DecisionMapping
+#check agreementMapping
+#check agreement_correspondence_automaton
+#check theorem_12_12
+#check regression_two_decisions_and_stopped_owner
+
+#print axioms agreement_correspondence_automaton
+#print axioms theorem_12_12
+#print axioms regression_two_decisions_and_stopped_owner

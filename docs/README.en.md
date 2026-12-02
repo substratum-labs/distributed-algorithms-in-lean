@@ -1,0 +1,82 @@
+# Distributed Algorithms in Lean
+
+[Copyright and sources](RIGHTS.md)
+
+An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.
+
+<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+
+[Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)
+
+## Book outline
+
+### Introduction
+
+- 1. [What distributed algorithms specify](chapter-01.en.md) — Models determine what an execution can do and which observations count as a solution.
+
+### I · Synchronous networks
+
+- 2. [A network running in rounds](chapter-02.en.md) — Separate sending, delivery and state updates, then define the cost of a round.
+- 3. [Electing a leader on a ring](chapter-03.en.md) — Local symmetry limits what can be elected. Identifiers change both the outcome and its communication cost.
+- 4. [Beyond the ring](chapter-04.en.md) — Flooding and local updates build global graph structures.
+- 5. [When messages can be lost](chapter-05.en.md) — A sender cannot tell whether its last message arrived.
+- 6. [Agreement despite faulty processes](chapter-06.en.md) — The fault model, topology, population and number of rounds constrain agreement.
+- 7. [Variants of agreement](chapter-07.en.md) — Weaker decision requirements change solvability. Atomic commitment adds constraints on votes.
+
+### II · Asynchronous systems
+
+- 8. [An asynchronous execution model](chapter-08.en.md) — I/O automata connect internal steps, observable traces and specifications.
+
+### IIA · Shared memory
+
+- 9. [Processes sharing memory](chapter-09.en.md) — Atomic access and the state visible to each process determine which executions it can distinguish.
+- 10. [Taking turns in shared memory](chapter-10.en.md) — Lemma 10.1 derives an enabled action of each trying or exiting process from mutual exclusion’s global progress conditions. Dijkstra’s register algorithm gives global progress under process fairness. The printed peer scan has a singleton boundary.
+- 11. [Competition for resources](chapter-11.en.md) — Contention, symmetry and random choices influence who can acquire resources.
+- 12. [Agreement in shared memory](chapter-12.en.md) — Bivalence and the power of shared objects limit which agreements can be implemented.
+- 13. [Implementing atomic objects](chapter-13.en.md) — A sequence of smaller steps must appear to clients as an atomic operation.
+
+### IIB · Message passing
+
+- 14. [Processes linked by channels](chapter-14.en.md) — Specify reliability, ordering and delivery fairness separately.
+- 15. [Algorithms without a common clock](chapter-15.en.md) — Causal ordering and messages still in transit affect progress.
+- 16. [Simulating rounds](chapter-16.en.md) — A synchronizer builds logical rounds on top of asynchronous communication.
+- 17. [Relating memory and message passing](chapter-17.en.md) — A simulation has to explain which observable behaviors the implementation preserves.
+- 18. [Ordering events](chapter-18.en.md) — Logical time records causal constraints on events.
+- 19. [Observing a global state](chapter-19.en.md) — Termination and consistent cuts require accounting for messages in transit.
+- 20. [Allocating resources over a network](chapter-20.en.md) — Queues, tokens and priorities give different ways to prove exclusion.
+- 21. [Agreement with network process failures](chapter-21.en.md) — Termination assumptions, randomization and failure information change what consensus can guarantee.
+- 22. [Building a data link](chapter-22.en.md) — Retransmission and acknowledgments support ordered delivery. Reusing a bounded tag raises a separate question.
+
+### III · Partial synchrony
+
+- 23. [Adding timing information](chapter-23.en.md) — Timed executions assign bounds to tasks and to communication delays.
+- 24. [Exclusion using timing bounds](chapter-24.en.md) — Time intervals can compensate for weaker shared primitives. Boundary cases matter for safety.
+- 25. [Agreement using timing bounds](chapter-25.en.md) — Timeouts turn timing assumptions into information that can support agreement.
+
+<a id="graph"></a>
+
+## Proof dependencies
+
+Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.
+
+```mermaid
+flowchart LR
+  messages_le_triangular --> budget_balance
+  messages_le_triangular --> sends_le_remaining
+  sends_le_remaining --> maximum_exists
+  sends_le_remaining --> mem_possibleSenders
+  sends_le_remaining --> silent_after_maximum
+  sends_le_remaining --> advance_zero
+  sends_le_remaining --> reaches_before_lap
+  silent_after_maximum --> packet_path
+  silent_after_maximum --> advance_add
+  silent_after_maximum --> advance_onto
+```
+
+<a id="interactive"></a>
+
+## Open the interactive reader
+
+Download [index.en.html](index.en.html) and open it in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The image above opens the same atlas as a standalone SVG.
+
+[Build instructions](reader/README.en.md)
