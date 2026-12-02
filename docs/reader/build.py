@@ -51,8 +51,10 @@ def chapter_file(number):
     return f"chapter-{number:02}.en.md"
 
 
-def thumbnail():
-    return '<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>'
+def thumbnail(chapter=None):
+    route = "#stars" if chapter is None else f"#stars/chapter/{chapter}"
+    return (f'<a href="index.en.html{route}"><img src="stars.svg" '
+            'alt="Open the interactive proof atlas offline" width="180"></a>')
 
 
 def markdown_links(text):
@@ -73,7 +75,7 @@ def chapter_markdown(data, chapter):
     if nodes or questions:
         navigation += " · [Lean code license (Apache-2.0)](../LICENSE)"
     parts = [f"# Chapter {number} · {chapter['title']}",
-             navigation, chapter["summary"], thumbnail(),
+             navigation, chapter["summary"], thumbnail(number),
              f"This chapter contributes {len(nodes)} declarations to the shared atlas. "
              "[Interactive reader](README.en.md#interactive)"]
     sections = data["sections"].get(str(number), [])
@@ -129,7 +131,7 @@ def homepage(data):
               "Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.",
               "```mermaid\n" + "\n".join(mermaid) + "\n```", '<a id="interactive"></a>',
               "## Open the interactive reader",
-              "Download [index.en.html](index.en.html) and open it in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The image above opens the same atlas as a standalone SVG.",
+              "Download and extract the repository’s source ZIP, then open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The thumbnails in the downloaded guides link to the same interactive reader.",
               "[Build instructions](reader/README.en.md)"]
     return "\n\n".join(parts) + "\n"
 
