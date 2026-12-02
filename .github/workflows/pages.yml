@@ -1,0 +1,48 @@
+name: Publish the proof atlas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/pages.yml
+      - docs/index.en.html
+      - docs/stars.svg
+      - LICENSE
+      - 'LICENSES/**'
+  workflow_dispatch:
+
+concurrency:
+  group: atlas-pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Stage the interactive reader and licenses
+        run: |
+          mkdir -p _site/docs
+          cp docs/index.en.html docs/stars.svg _site/docs/
+          cp LICENSE _site/
+          cp -R LICENSES _site/
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <title>Distributed Algorithms in Lean · Proof atlas</title>
+          <meta http-equiv="refresh" content="0; url=docs/index.en.html#stars">
+          <a href="docs/index.en.html#stars">Open the interactive proof atlas</a>
+          </html>
+          HTML
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+      - name: Deploy the proof atlas
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
