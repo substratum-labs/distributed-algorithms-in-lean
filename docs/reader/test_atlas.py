@@ -1077,7 +1077,7 @@ class AtlasGrowthTest(unittest.TestCase):
         key = "ioa-process-channel-safety"
         theorem = "DistributedAlgorithms.IOA.ProcessChannelSafety.trace_safety"
         check = "checks/IOAProcessChannelSafety.lean"
-        github = "https://github.com/substratum-labs/distributed-algorithms-lean-release/blob/main/"
+        github = "https://github.com/substratum-labs/distributed-algorithms-in-lean/blob/main/"
         section, = (s for s in load("sections.json")["8"]
                     if f"#read/{key}]]" in s["text"])
         links = LINK.findall(section["text"])
@@ -2545,17 +2545,18 @@ class AtlasGrowthTest(unittest.TestCase):
     def test_markdown_thumbnails_share_the_atlas(self):
         from build import DOCS, ROOT, load
 
-        pages = [ROOT / "README.md", DOCS / "README.en.md"]
-        pages += [DOCS / f"chapter-{c['number']:02}.en.md"
+        pages = [(ROOT / "README.md", "stars"), (DOCS / "README.en.md", "stars")]
+        pages += [(DOCS / f"chapter-{c['number']:02}.en.md", f"stars/chapter/{c['number']}")
                   for part in load("contents.json") for c in part["chapters"]]
-        atlas = DOCS / "stars.svg"
-        for page in pages:
+        for page, route in pages:
             with self.subTest(page=page.name):
                 thumbnail = re.search(r'<a href="([^"]+)"><img src="([^"]+)"', page.read_text())
                 self.assertIsNotNone(thumbnail)
-                for path in thumbnail.groups():
-                    self.assertEqual((page.parent / path).resolve(), atlas)
-
+                href, image = thumbnail.groups()
+                path, _, fragment = href.partition("#")
+                self.assertEqual((page.parent / path).resolve(), DOCS / "index.en.html")
+                self.assertEqual(fragment, route)
+                self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
 
 
 if __name__ == "__main__":

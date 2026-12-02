@@ -4,7 +4,7 @@
 
 The fault model, topology, population and number of rounds constrain agreement.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/6"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 610 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

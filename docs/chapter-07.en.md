@@ -4,7 +4,7 @@
 
 Weaker decision requirements change solvability. Atomic commitment adds constraints on votes.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/7"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 344 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

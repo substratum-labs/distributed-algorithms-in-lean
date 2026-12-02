@@ -4,7 +4,7 @@
 
 Models determine what an execution can do and which observations count as a solution.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/1"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 6 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

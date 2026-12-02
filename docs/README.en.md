@@ -4,7 +4,7 @@
 
 An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 [Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)
 
@@ -77,6 +77,6 @@ flowchart LR
 
 ## Open the interactive reader
 
-Download [index.en.html](index.en.html) and open it in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The image above opens the same atlas as a standalone SVG.
+Download and extract the repository’s source ZIP, then open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The thumbnails in the downloaded guides link to the same interactive reader.
 
 [Build instructions](reader/README.en.md)

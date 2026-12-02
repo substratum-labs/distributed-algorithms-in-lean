@@ -4,7 +4,7 @@
 
 A sender cannot tell whether its last message arrived.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/5"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 87 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

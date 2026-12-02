@@ -4,7 +4,7 @@
 
 Lemma 10.1 derives an enabled action of each trying or exiting process from mutual exclusion’s global progress conditions. Dijkstra’s register algorithm gives global progress under process fairness. The printed peer scan has a singleton boundary.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/10"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 239 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

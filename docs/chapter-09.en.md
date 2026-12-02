@@ -4,7 +4,7 @@
 
 Atomic access and the state visible to each process determine which executions it can distinguish.
 
-<a href="stars.svg"><img src="stars.svg" alt="Open the book-wide proof atlas" width="180"></a>
+<a href="index.en.html#stars/chapter/9"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
 
 This chapter contributes 230 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
