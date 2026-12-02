@@ -4,6 +4,6 @@
 
 Termination assumptions, randomization and failure information change what consensus can guarantee.
 
-<a href="index.en.html#stars/chapter/21"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 0 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 0 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)

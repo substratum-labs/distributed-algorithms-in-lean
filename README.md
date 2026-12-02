@@ -7,9 +7,9 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 **[Browse the book](docs/README.en.md)** · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Track coverage](docs/STATUS.md)
 
 <p align="center">
-  <a href="docs/index.en.html#stars"><img src="docs/stars.svg" width="410" alt="Radial proof atlas with one colored sector per chapter and a highlighted shortest dependency path"></a>
+  <a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="docs/stars.svg" width="410" alt="Download the interactive proof atlas, shown with chapter sectors and a highlighted proof path"></a>
   <br>
-  <sub>Each sector is a chapter. Each point is a Lean declaration. Each line is a direct reference.</sub>
+  <sub>Click to download the interactive atlas. Each sector is a chapter and each point a Lean declaration.</sub>
 </p>
 
 <a id="start-reading"></a>
@@ -21,7 +21,7 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 | Follow the textbook | [Browse the 25-chapter outline](docs/README.en.md) |
 | Learn through one example | [Read why a ring can or cannot elect a leader](docs/chapter-03.en.md) |
 | Inspect a verified chapter | [Explore agreement in shared memory](docs/chapter-12.en.md) |
-| Trace proof dependencies | [Open the interactive atlas offline](docs/index.en.html#stars) or [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) |
+| Trace proof dependencies | [Download the interactive atlas](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) and [open it offline](docs/README.en.md#interactive) |
 
 <a id="example-leader-election-in-a-ring"></a>
 

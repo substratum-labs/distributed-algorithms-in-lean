@@ -4,7 +4,7 @@
 
 An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.
 
-<a href="index.en.html#stars"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
 [Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)
 
@@ -77,6 +77,6 @@ flowchart LR
 
 ## Open the interactive reader
 
-Download and extract the repository’s source ZIP, then open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The thumbnails in the downloaded guides link to the same interactive reader.
+[Download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip), extract it, and open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. Chapter thumbnails inside the HTML reader open the atlas at that chapter.
 
 [Build instructions](reader/README.en.md)

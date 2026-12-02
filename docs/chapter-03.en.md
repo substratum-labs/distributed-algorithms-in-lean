@@ -4,9 +4,9 @@
 
 Local symmetry limits what can be elected. Identifiers change both the outcome and its communication cost.
 
-<a href="index.en.html#stars/chapter/3"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 61 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 61 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [3.4 · Hirschberg–Sinclair](#section-3-1)
 

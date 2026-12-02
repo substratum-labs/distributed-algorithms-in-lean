@@ -4,9 +4,9 @@
 
 Flooding and local updates build global graph structures.
 
-<a href="index.en.html#stars/chapter/4"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 35 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 35 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [4.2.1–4.2.2 · Single-shot breadth-first search](#section-4-1) · [4.2.3 · Reusing a BFS tree for broadcast](#section-4-2)
 

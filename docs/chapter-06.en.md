@@ -4,9 +4,9 @@
 
 The fault model, topology, population and number of rounds constrain agreement.
 
-<a href="index.en.html#stars/chapter/6"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 610 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 610 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [6.1 · Stopping failures](#section-6-1) · [6.2.1 · Full-set flooding consensus](#section-6-2) · [6.2.2 · Reducing communication](#section-6-3) · [6.2.3 · Exponential information gathering under stopping faults](#section-6-4) · [6.2.4 · Byzantine agreement with authentication](#section-6-5) · [6.3.1 · Three executions and two indistinguishable views](#section-6-6) · [6.3.2 · Agreement with unsigned information trees](#section-6-7) · [6.3.3 · Companion: the original paper’s two-round reduction](#section-6-8) · [6.3.3 · Textbook candidate and plurality reduction](#section-6-9) · [6.3.4 · ConsistentBroadcast (Theorem 6.24)](#section-6-10) · [6.3.4 · PolyByz (Theorem 6.25)](#section-6-11) · [6.4 · Population lower bound for unauthenticated agreement](#section-6-12) · [6.5 · Necessary vertex connectivity](#section-6-13) · [6.5 · Reliable transmission from disjoint-path certificates](#section-6-14) · [6.5 · Connectivity and Menger certificates](#section-6-15) · [6.5 · Local multiplexed transmission](#section-6-16) · [6.5 · Compiling repeated rounds and transferring correctness](#section-6-17) · [6.5 · Concrete EIG and graph solvability](#section-6-18) · [6.6 · Weak validity with two processes](#section-6-19) · [6.6 · Why one fault defeats three processes](#section-6-20) · [6.6 · How many processes does weak agreement need?](#section-6-21) · [6.6 · Can a small vertex cut defeat weak agreement?](#section-6-22) · [6.7 · Why can the last crash cost a round?](#section-6-23) · [6.8 · Sources and proof history](#section-6-24) · [6.9 · Exercise concordance](#section-6-25) · [6.9 · Following the hidden input](#section-6-26) · [Chapter 6 reading map · §§6.1–6.9](#section-6-27)
 

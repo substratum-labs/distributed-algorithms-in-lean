@@ -12,6 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent
 ROOT = DOCS.parent
+DOWNLOAD_URL = "https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"
 
 
 def load(filename):
@@ -51,14 +52,19 @@ def chapter_file(number):
     return f"chapter-{number:02}.en.md"
 
 
-def thumbnail(chapter=None):
-    route = "#stars" if chapter is None else f"#stars/chapter/{chapter}"
-    return (f'<a href="index.en.html{route}"><img src="stars.svg" '
-            'alt="Open the interactive proof atlas offline" width="180"></a>')
+def thumbnail():
+    return (f'<a href="{DOWNLOAD_URL}"><img src="stars.svg" '
+            'alt="Download the interactive proof atlas" width="180"></a>')
 
 
 def markdown_links(text):
-    return re.sub(r"\[\[([^|]+)\|([^|]+)\|([^]]+)\]\]", lambda m: f"[{m[1]}]({m[2]})", text)
+    def render(match):
+        label, url = match[1], match[2]
+        if url.startswith("index.en.html#stars"):
+            return f"[{label} (offline ZIP)]({DOWNLOAD_URL})"
+        return f"[{label}]({url})"
+
+    return re.sub(r"\[\[([^|]+)\|([^|]+)\|([^]]+)\]\]", render, text)
 
 
 def markdown_table(table):
@@ -75,9 +81,9 @@ def chapter_markdown(data, chapter):
     if nodes or questions:
         navigation += " · [Lean code license (Apache-2.0)](../LICENSE)"
     parts = [f"# Chapter {number} · {chapter['title']}",
-             navigation, chapter["summary"], thumbnail(number),
+             navigation, chapter["summary"], thumbnail(),
              f"This chapter contributes {len(nodes)} declarations to the shared atlas. "
-             "[Interactive reader](README.en.md#interactive)"]
+             "[Open the downloaded reader](README.en.md#interactive)"]
     sections = data["sections"].get(str(number), [])
     if sections:
         parts.append(" · ".join(f"[{section['title']}](#section-{number}-{i})" for i, section in enumerate(sections, 1)))
@@ -131,7 +137,7 @@ def homepage(data):
               "Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.",
               "```mermaid\n" + "\n".join(mermaid) + "\n```", '<a id="interactive"></a>',
               "## Open the interactive reader",
-              "Download and extract the repository’s source ZIP, then open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The thumbnails in the downloaded guides link to the same interactive reader.",
+              f"[Download the source ZIP]({DOWNLOAD_URL}), extract it, and open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. Chapter thumbnails inside the HTML reader open the atlas at that chapter.",
               "[Build instructions](reader/README.en.md)"]
     return "\n\n".join(parts) + "\n"
 

@@ -2542,21 +2542,22 @@ class AtlasGrowthTest(unittest.TestCase):
             {first_module: "hidden", second_module: "hidden"},
         )
 
-    def test_markdown_thumbnails_share_the_atlas(self):
+    def test_markdown_thumbnails_download_the_atlas(self):
         from build import DOCS, ROOT, load
 
-        pages = [(ROOT / "README.md", "stars"), (DOCS / "README.en.md", "stars")]
-        pages += [(DOCS / f"chapter-{c['number']:02}.en.md", f"stars/chapter/{c['number']}")
+        download = "https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"
+        pages = [ROOT / "README.md", DOCS / "README.en.md"]
+        pages += [DOCS / f"chapter-{c['number']:02}.en.md"
                   for part in load("contents.json") for c in part["chapters"]]
-        for page, route in pages:
+        for page in pages:
             with self.subTest(page=page.name):
-                thumbnail = re.search(r'<a href="([^"]+)"><img src="([^"]+)"', page.read_text())
+                text = page.read_text()
+                thumbnail = re.search(r'<a href="([^"]+)"><img src="([^"]+)"', text)
                 self.assertIsNotNone(thumbnail)
                 href, image = thumbnail.groups()
-                path, _, fragment = href.partition("#")
-                self.assertEqual((page.parent / path).resolve(), DOCS / "index.en.html")
-                self.assertEqual(fragment, route)
+                self.assertEqual(href, download)
                 self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
+                self.assertNotRegex(text, r'(?:href="|\]\()[^"\s]*index\.en\.html')
 
 
 if __name__ == "__main__":

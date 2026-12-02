@@ -10,7 +10,7 @@ python3 docs/reader/build.py --check
 lake env lean checks/Ring.lean
 ```
 
-Open [the interactive reader](../index.en.html) offline. GitHub also renders the [book outline](../README.en.md) and [chapter guide](../chapter-03.en.md). Commit changes to the reader inputs and generated pages together.
+[Download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip), extract it, and open `docs/index.en.html` in your browser. GitHub also renders the [book outline](../README.en.md) and [chapter guide](../chapter-03.en.md). Commit changes to the reader inputs and generated pages together.
 
 The contents inventory defines chapter order, and the question inventory selects a sequence of Lean declarations for each reading path. The build checks that each reading path points to a valid chapter and documented Lean declarations.
 

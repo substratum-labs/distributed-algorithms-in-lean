@@ -4,9 +4,9 @@
 
 Weaker decision requirements change solvability. Atomic commitment adds constraints on votes.
 
-<a href="index.en.html#stars/chapter/7"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 344 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 344 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [7.3.1 · Atomic commitment](#section-7-1) · [7.3.2 · TwoPhaseCommit](#section-7-2) · [7.3.3 · ThreePhaseCommit](#section-7-3) · [Chapter 7 · Atomic commitment checklist](#section-7-4) · [7.3.1 and 7.3.4 · Atomic commitment lower bounds](#section-7-5) · [7.1.1 · What does k-agreement require?](#section-7-6) · [7.1.2 · FloodMin on a complete network](#section-7-7) · [7.1.3 · Which views can coexist after one crash round?](#section-7-8) · [7.1.3 · Why must some survivor still be undecided on a carried chain?](#section-7-9) · [7.1.3 · Filling a cycle of views after one crash round](#section-7-10) · [7.1.3 · When crash-round images share a face](#section-7-11) · [7.1.3 · Which observations can survive several rounds?](#section-7-12) · [Attaching the outcomes of a crash round](#section-7-13) · [Filling cycles across successive crash rounds](#section-7-14) · [How input choices change the observation complex](#section-7-15) · [The round lower bound for k-set agreement](#section-7-16) · [7.2 · Approximate agreement by parallel consensus](#section-7-17) · [7.2 · Iteration with local stopping](#section-7-18) · [§7.4 · Sources and results](#section-7-19) · [§7.5 · Exercise evidence](#section-7-20) · [Chapter 7 · Section-to-proof map](#section-7-21)
 

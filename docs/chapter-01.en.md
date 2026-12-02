@@ -4,9 +4,9 @@
 
 Models determine what an execution can do and which observations count as a solution.
 
-<a href="index.en.html#stars/chapter/1"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 6 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 6 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [1.1 The Subject Matter](#section-1-1) · [1.2 Our Viewpoint](#section-1-2) · [1.3 Overview of Chapters 2–25](#section-1-3) · [1.4 Bibliographic Notes](#section-1-4) · [1.5 Notation](#section-1-5)
 

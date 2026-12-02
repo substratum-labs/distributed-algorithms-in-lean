@@ -24,4 +24,4 @@ The chapter guides record the assumptions of each theorem, its Lean source, and 
 
 Use the [pinned Lean toolchain](../lean-toolchain), [dependency manifest](../lake-manifest.json), and [checks](../checks/). The [Lean verification workflow](../.github/workflows/docs.yml) records executable checks, and the [reader build guide](reader/README.en.md) explains how to regenerate and check the book.
 
-[English chapter outline](README.en.md) · [Interactive proof atlas (offline)](index.en.html#stars) · [Copyright and sources](RIGHTS.md)
+[English chapter outline](README.en.md) · [Download the interactive proof atlas](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) · [Copyright and sources](RIGHTS.md)

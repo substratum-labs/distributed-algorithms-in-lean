@@ -4,9 +4,9 @@
 
 A sender cannot tell whether its last message arrived.
 
-<a href="index.en.html#stars/chapter/5"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip"><img src="stars.svg" alt="Download the interactive proof atlas" width="180"></a>
 
-This chapter contributes 87 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 87 declarations to the shared atlas. [Open the downloaded reader](README.en.md#interactive)
 
 [5.1 · Two-process coordination](#section-5-1) · [5.1 · Arbitrary finite networks](#section-5-2) · [5.2 · A finite private threshold for two processes](#section-5-3) · [5.2 · A private threshold on a complete network](#section-5-4) · [5.2.3 · A finite-coin disagreement lower bound](#section-5-5)
 
