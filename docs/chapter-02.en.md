@@ -4,7 +4,7 @@
 
 Separate sending, delivery and state updates, then define the cost of a round.
 
-<a href="index.en.html#stars/chapter/2"><img src="stars.svg" alt="Open the interactive proof atlas offline" width="180"></a>
+<a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/2"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 28 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 

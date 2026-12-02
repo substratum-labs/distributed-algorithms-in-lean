@@ -12,6 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent
 ROOT = DOCS.parent
+READER_URL = "https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html"
 
 
 def load(filename):
@@ -53,12 +54,18 @@ def chapter_file(number):
 
 def thumbnail(chapter=None):
     route = "#stars" if chapter is None else f"#stars/chapter/{chapter}"
-    return (f'<a href="index.en.html{route}"><img src="stars.svg" '
-            'alt="Open the interactive proof atlas offline" width="180"></a>')
+    return (f'<a href="{READER_URL}{route}"><img src="stars.svg" '
+            'alt="Open the interactive proof atlas" width="180"></a>')
 
 
 def markdown_links(text):
-    return re.sub(r"\[\[([^|]+)\|([^|]+)\|([^]]+)\]\]", lambda m: f"[{m[1]}]({m[2]})", text)
+    def render(match):
+        label, url = match[1], match[2]
+        if url.startswith("index.en.html#stars"):
+            url = READER_URL + url.removeprefix("index.en.html")
+        return f"[{label}]({url})"
+
+    return re.sub(r"\[\[([^|]+)\|([^|]+)\|([^]]+)\]\]", render, text)
 
 
 def markdown_table(table):
@@ -131,7 +138,7 @@ def homepage(data):
               "Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.",
               "```mermaid\n" + "\n".join(mermaid) + "\n```", '<a id="interactive"></a>',
               "## Open the interactive reader",
-              "Download and extract the repository’s source ZIP, then open `docs/index.en.html` in a browser. Select **Star atlas** to browse chapters, then choose a Lean module. The thumbnails in the downloaded guides link to the same interactive reader.",
+              f"Open the [interactive proof atlas]({READER_URL}#stars) to browse chapters and Lean modules. For offline reading, download the source ZIP and open `docs/index.en.html` in a browser.",
               "[Build instructions](reader/README.en.md)"]
     return "\n\n".join(parts) + "\n"
 

@@ -2553,9 +2553,7 @@ class AtlasGrowthTest(unittest.TestCase):
                 thumbnail = re.search(r'<a href="([^"]+)"><img src="([^"]+)"', page.read_text())
                 self.assertIsNotNone(thumbnail)
                 href, image = thumbnail.groups()
-                path, _, fragment = href.partition("#")
-                self.assertEqual((page.parent / path).resolve(), DOCS / "index.en.html")
-                self.assertEqual(fragment, route)
+                self.assertEqual(href, "https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#" + route)
                 self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
 
 
