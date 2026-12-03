@@ -8046,5 +8046,433 @@
   "DistributedAlgorithms.SharedMemory.ReadWriteDecisionMapping.theorem_12_15": {
     "title": "Theorem 12.15 · Decision mapping connectivity",
     "note": "One-failure read/write solvability implies an attainable submapping with adjacent-input witnesses and connected decision fibers."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.Linearization": {
+    "title": "Finite-history linearization",
+    "note": "Choose a legal sequential replay that includes every completed operation and respects real-time precedence. A pending operation can be completed or left out."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.IntervalWitness": {
+    "title": "Linearization points within call intervals",
+    "note": "Assign a nondecreasing point to each operation in a legal sequential replay. Each point lies within the operation’s invocation and response interval, with an open end available to pending calls."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.interval_sound": {
+    "title": "Interval witnesses imply linearization",
+    "note": "A nondecreasing point assignment prevents an operation from preceding another whose response occurred before its invocation."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.interval_complete": {
+    "title": "A linearization yields interval witnesses",
+    "note": "Place each selected operation at the running maximum of the cuts immediately after invocations in the chosen sequence so far. Real-time precedence ensures this stays within each call’s interval."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.intervalWitness_take": {
+    "title": "Atomicity is closed under finite prefixes",
+    "note": "Restrict a witness to the cuts retained in the prefix. A response beyond the end of the prefix becomes pending while its placed effect and return value are preserved."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.infiniteIntervalWitness_of_prefixes": {
+    "title": "Atomicity of infinite histories from finite prefixes",
+    "note": "Find a coherent sequence of witnesses for the finite prefixes and recover the execution at its ordered cuts. With a deterministic sequential specification, invocation identities and cut positions determine the effects and responses."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.finite_safety": {
+    "title": "Actual effect steps witness finite atomicity",
+    "note": "The cut of each performed call is the number of call and response events observed so far. Replay through these cuts recovers the final shared value."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.infinite_safety": {
+    "title": "Atomicity of an infinite execution history",
+    "note": "The finite prefix safety result yields a stream-wide witness when the execution produces the given infinite invocation and response stream."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.wait_free_completion": {
+    "title": "Completion at a port that never stops",
+    "note": "Weak task fairness forces a pending port to perform, then return the value produced by its own effect."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.finite_realize_of_linearization": {
+    "title": "Realization of a finite linearization",
+    "note": "A legal finite linearization of invocation and response events can be implemented by inserting the effect steps."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.realize_atomic_trace": {
+    "title": "Fair realization of a stop-aware atomic trace",
+    "note": "The construction realizes the explicit cut witness and the completion contract. Dummy steps give stopped ports task turns."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.realize_linearizable_stream": {
+    "title": "Fair realization of a complete failure-free stream",
+    "note": "Finite-prefix linearizations give a global witness. The canonical automaton realizes the complete stream under weak task fairness."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.atomicTraceWitness_of_finite_prefixes": {
+    "title": "A coherent witness from finite stop-aware prefixes",
+    "note": "At each depth only finitely many ordered placements are possible. Restriction preserves the replay through each response cut and the rule that effects precede stops."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.realize_stop_aware_prefixes": {
+    "title": "Fair realization from finite stop-aware prefixes",
+    "note": "Finite-prefix witnesses supply the single global witness, and completion at each non-stopping port supplies the progress premise for the fair realization."
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalObject.fair_realize_finite_stopped_trace": {
+    "title": "Fair extension of a finite trace with stops",
+    "note": "When all ports that have not stopped are done, retain the external trace exactly and schedule every stopped port through internal dummy steps."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicComposition.globalReplayTo_iff_local": {
+    "title": "Product replay",
+    "note": "A tagged operation changes one coordinate. Product replay is equivalent to legal replay of every projection between the corresponding initial and final coordinates."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicComposition.linearization_of_local": {
+    "title": "Merge local linearizations",
+    "note": "Place each object’s chosen order at cuts inside its calls. A stable merge preserves local order at tied cuts and respects real time across objects."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicComposition.infinite_linearization_of_local": {
+    "title": "One witness for the product stream",
+    "note": "For a finite family of deterministic objects, local linearizations for each prefix give one witness for the entire tagged stream."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicComposition.fair_product_completes": {
+    "title": "Fair completion",
+    "note": "The compatible product projects to a fair local trace. A matching response strictly later in that projection is strictly later in the product trace. The signature must contain the eligible invocation, and the local contract must guarantee its completion."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.finite_substitution": {
+    "title": "Finite substitution",
+    "note": "Move selected calls within their blocking windows. Combine client replay at invocation cuts with variable replay at serialization cuts."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.substitution_from_cell_witnesses": {
+    "title": "Replay from object witnesses",
+    "note": "Recover original client continuations from actual replies. Each variable’s supplied stop-aware stream witness gives its sequential replay and tie order."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.ready_serialized_rank": {
+    "title": "Ready boundaries",
+    "note": "At a ready boundary all earlier selected calls for the port have serialized, so the original client reaches the same local state on both clocks."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.fair_substitution_of_ready_reconstruction": {
+    "title": "Fair substitution",
+    "note": "A compatible fair implementation reconstructs a fair original execution under the stated interface and scheduler conditions. A finite implementation reaches a constant terminal clock after all selected accesses."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.contractWord_preserves_external": {
+    "title": "The observed word",
+    "note": "Contraction preserves the interleaving of user and stop events over the full implementation trace. The projected observation can end."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.client_replay_at_immediate_cuts": {
+    "title": "Recover the client replay",
+    "note": "A completed access uses the actual response and the client’s actual next state. A selected pending access uses a legal continuation for the selected result."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.ExecutionCertificate": {
+    "title": "Execution certificate",
+    "note": "Mark individual transitions, bound their history cuts by the call intervals, and relate each transition to the abstract state."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.atomic_of_executionCertificate": {
+    "title": "Serialization points imply atomicity",
+    "note": "Erase silent transitions and replay the marked steps. Cut order and the invocation and response bounds enforce real-time precedence."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory.infiniteAtomic_of_executionCertificates": {
+    "title": "Atomicity from certificates for all prefixes",
+    "note": "Apply the finite certificate to each prefix and use determinism and finite branching to recover one coherent stream witness."
+  },
+  "DistributedAlgorithms.SharedMemory.LockedRMW.projected_visible_trace": {
+    "title": "Preserve the visible history",
+    "note": "The projection preserves every invocation and response, its port, and its payload. Call IDs in the proof history are assigned by invocation order."
+  },
+  "DistributedAlgorithms.SharedMemory.LockedRMW.finite_atomic": {
+    "title": "Atomicity of finite read/modify/write executions",
+    "note": "Only the actual register writes perform canonical operations. The protected read matches the pre-write state, and an unreturned write remains in the witness."
+  },
+  "DistributedAlgorithms.SharedMemory.LockedRMW.infinite_atomic": {
+    "title": "Atomicity of the infinite history",
+    "note": "The finite safety results produce a coherent witness when the concrete execution emits infinitely many visible events."
+  },
+  "DistributedAlgorithms.SharedMemory.LockedRMW.peterson_failure_free_reply": {
+    "title": "Failure-free completion with Peterson’s mutex",
+    "note": "Weak fairness advances each holder through read, write and release. The fair Peterson path supplies individual entry and exit progress."
+  },
+  "DistributedAlgorithms.SharedMemory.RMWOneStopClient.no_one_stop_read_write_offer_of_fair_traces": {
+    "title": "One-stop impossibility with atomic read/write registers",
+    "note": "The one-shot offer specialization yields a binary agreement client from the old-value replies. The Chapter 12 lower bound applies in the deterministic total-step register model."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.scanClean_certifies_cut": {
+    "title": "A cut for a stable double collect",
+    "note": "Equal tags across two passes locate the returned register vector at their intervening cut."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.borrowed_donor_after_invocation": {
+    "title": "The borrowed view belongs inside this scan",
+    "note": "The observed sequence of four tags places the donor’s embedded scan after the borrower started."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.finite_linearizable": {
+    "title": "Linearize every initialized finite execution",
+    "note": "Construct a legal snapshot history from actual writes and returned scan values. Every observed reply appears and a published update can still be pending."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.visible_prefix": {
+    "title": "Keep call identities stable in longer prefixes",
+    "note": "A later physical step cannot change the invocation matched to an earlier response."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.infinite_linearizable": {
+    "title": "Linearize the actual infinite observable history",
+    "note": "Every initialized infinite execution emits events arbitrarily late and its packed stream admits one coherent linearization witness."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.operation_instruction_enabled": {
+    "title": "Every pending operation has a next step",
+    "note": "The current collect, publication, or response stage enables an own instruction in every reachable state."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.reply_within_operation_budget": {
+    "title": "A reply within a bounded number of own steps",
+    "note": "The scanner budget includes local decisions. The complete budget adds one step for a scan response or two steps for publication and acknowledgement."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.completed_operation_access_bound": {
+    "title": "Bound the actual register accesses",
+    "note": "The bound counts total register accesses through the matching reply. A completed scan uses at most (2m + 2)m accesses and a completed update at most (2m + 2)m + 1, including the publication write."
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.wait_free": {
+    "title": "Wait-freedom under weak fairness",
+    "note": "Weak fairness supplies own steps while the port stays busy. The first subsequent reply is the matching reply for the invocation."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Step.project_pairWindow": {
+    "title": "The physical handshake reduces to one Boolean pair",
+    "note": "Each writer publication is counted once for the selected pair. The scanner’s probe read and write may be interleaved with other operations."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.borrow_decision_has_sources": {
+    "title": "Borrow after two distinct publications",
+    "note": "The mark records a publication from an earlier failed attempt. A second attempt detects another, and its sample identifies the precise published record."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.external_reply_at_cut": {
+    "title": "Place the actual scan reply within its call",
+    "note": "Recursive borrowing resolves to a physical cut between the matching invocation and reply."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.finite_linearizable": {
+    "title": "Linearize the bounded protocol’s finite history",
+    "note": "All actual responses are selected and ordered. At a cut shared with a publication, scans read the register vector before that write."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.InfiniteTrace.infinite_linearizable": {
+    "title": "Linearize the observable stream",
+    "note": "Remaining work decreases on a silent suffix, which guarantees arbitrarily late events and permits a single witness for the infinite stream."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.finite_configurations": {
+    "title": "The concrete configuration space is finite",
+    "note": "For fixed populations and a finite value type, the protocol uses finitely many configurations. Physical time and history indices only occur in the proof."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.completed_operation_budget": {
+    "title": "Count the actual instructions and accesses",
+    "note": "Setting local cost to one counts own instructions. Setting it to zero counts just register accesses, including the probe reads and writes."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.operation_instruction_enabled": {
+    "title": "Every pending operation can take an own step",
+    "note": "The scan uses its next handshake, collect or decision instruction. An update also samples probes and publishes."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.InfiniteTrace.wait_free": {
+    "title": "Weak fairness gives the matching reply",
+    "note": "A port that stays pending must receive its next own instruction. The operation budget forces its matching reply."
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.PairWindow.Run.clean_pair_no_publication": {
+    "title": "A clean pair contains no publication",
+    "note": "A matching probe allows at most one intervening publication. Its toggle would flip, so unchanged toggles rule out that last case."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.transition": {
+    "title": "Sequential read/write register",
+    "note": "A write stores its input and acknowledges it. A read returns the current value and leaves it in place."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.Timing.ofCompleted": {
+    "title": "Derive finite predecessor sets",
+    "note": "A predecessor’s invocation lies at or before the current reply. Its distinct invocation position belongs to a finite set of event indices."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.Timing.extension_extends": {
+    "title": "Extend the precedence order",
+    "note": "The sort key orders operations by chosen cut, predecessor count and invocation position. If two related calls share a cut, the predecessor count increases."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.stateAfter_eq_latest": {
+    "title": "Recover the latest preceding write",
+    "note": "If the ordered prefix has exactly the preceding writes, replay leaves the most recent write’s value or the initial value."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.replay_downset": {
+    "title": "Replay a predecessor-closed list",
+    "note": "Write comparability identifies exactly the writes that precede each read in the source order. The last-write rule then justifies each read response."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.atomic_register_criterion_witness": {
+    "title": "Place a finite history’s completed calls",
+    "note": "The derived order permutes the chosen calls and gives each actual operation a cut within its interval."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.atomic_register_criterion_iff": {
+    "title": "Characterize complete finite histories",
+    "note": "In a complete finite history, a valid linearization also supplies a source order by list position."
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.completed_stream_linearizable_of_precedence": {
+    "title": "Linearize a completed infinite register stream",
+    "note": "Every invocation has a matching reply in the stream. A finite prefix may still contain calls awaiting those replies. The prefix replay and deterministic history limit yield one infinite witness."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Move": {
+    "title": "Read and write one cell at a time",
+    "note": "Each operation reads its row one register at a time and then propagates one chosen record through its column."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.cell_monotone": {
+    "title": "Tags never decrease in a cell",
+    "note": "Every store uses a record at least as recent as the old column record. The old record appears in the owner’s diagonal sample."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.completed_accesses": {
+    "title": "Count exactly two register passes",
+    "note": "A completed call makes one full row pass and one full column pass, for exactly 2(m + p) primitive accesses."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.wellFormed": {
+    "title": "Match calls and replies",
+    "note": "The local phase and serial counter yield a well-formed event history, including finite runs with pending calls."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.LoggedRun.mint_audit": {
+    "title": "Every write tag is fresh",
+    "note": "A new write at a port has a larger counter than that port’s previous writes. Tags from different writers differ in their port component."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.LoggedRun.mint_from_invocation": {
+    "title": "Tie a record to its write invocation",
+    "note": "The actual write invocation supplied the exact payload in the created record. Copies retain that record."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Positions.reply_origin": {
+    "title": "Recover the record of an actual reply",
+    "note": "The reply’s diagonal record is either the initial record or one minted by an actual write. An acknowledgement retains the record minted for its own call."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Positions.tag_real_time": {
+    "title": "Order responses before later calls",
+    "note": "A complete column propagation precedes the reply, and a later invocation samples that column. A later write strictly increases the maximum tag it saw."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.completed_linearizable": {
+    "title": "Linearize completed finite calls",
+    "note": "The tag order places each write before reads at the same tag, and the general precedence theorem yields actual cuts."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.finite_linearizable": {
+    "title": "Linearize a prefix with pending calls",
+    "note": "Finish the pending calls in a finite extension, then restrict its interval witness to the original prefix."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.InfiniteRun.wait_free": {
+    "title": "A continuously pending port eventually replies",
+    "note": "Weak fairness for the invoking port suffices. Each of its own steps consumes one instruction from a finite budget, even if other ports stop."
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.InfiniteRun.infinite_linearizable": {
+    "title": "Linearize the infinite observable execution",
+    "note": "Silent steps consume finite work without starting calls. Every finite observable prefix has a witness, yielding a single witness for the packed stream."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Step": {
+    "title": "Read, publish and reread one cell at a time",
+    "note": "Each writer reads the peer tag before publishing to its own register. Each reader samples both tags and then reads the chosen register again."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Tags.adjacent_of_invariant": {
+    "title": "Integer register tags stay adjacent",
+    "note": "The published tags have opposite parity and differ by one, including when a writer publishes an earlier sample."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Step.lift": {
+    "title": "Simulate each Boolean step with integer tags",
+    "note": "The second-lowest bit of an integer tag gives the Boolean tag. The lift preserves the actor, primitive access and external payloads."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.lift_initialized": {
+    "title": "Lift the whole observable execution",
+    "note": "The simulated integer execution has exactly the original action label at every position."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Positions.cell_origin": {
+    "title": "Recover the exact publication of a stored value",
+    "note": "Generation zero still holds the initial value. Every other cell record comes from an actual publication with the same generation."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Run.reread_version_ge_invocation": {
+    "title": "Bound a read’s returned version",
+    "note": "The final reread sees a version at least as large as each version present when the read was invoked."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Run.publish_version_gt_invocation": {
+    "title": "Order writes that reuse a tag",
+    "note": "A publication exceeds the versions present at invocation. A publication count breaks ties between equal stamps from the same writer."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Run.boolean_finite_linearizable": {
+    "title": "Linearize the actual Boolean history",
+    "note": "The integer lift supplies a register witness for the original finite history, including calls that are pending at its boundary."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.boolean_infinite_linearizable": {
+    "title": "Linearize the infinite Boolean history",
+    "note": "Individually proved finite prefixes give a single coherent witness for the actual packed event stream."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.wait_free": {
+    "title": "A pending caller gets its matching reply",
+    "note": "Each own step spends one instruction. Weak fairness for the calling port suffices even when other ports stop."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Run.completed_accesses": {
+    "title": "Count two accesses for a write and three for a read",
+    "note": "The count comes from the executed primitive steps. External events are excluded."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.finite_configurations": {
+    "title": "Two shared cells and finite configurations",
+    "note": "For a finite value domain, Boolean register tags and local control give finitely many configurations. The counters naming history events do not affect the program."
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Run.wellFormed": {
+    "title": "Pair the original calls and replies",
+    "note": "A port advances its history cursor once for each invocation and once for its matching reply. Other steps leave the cursor alone."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step": {
+    "title": "Separate sampling, publication, and reply",
+    "note": "A writer samples the whole map before updating its own slot. A reader returns the value from its saved snapshot. The step relation keeps both primitive accesses separate."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.snapshotStep_preserves_reachableInv": {
+    "title": "Keep buffered and published tags comparable after sampling",
+    "note": "A writer that does not own the maximum advances the earliest sufficiently populated prefix. The invariant excludes cycles among compatible choices of one label per writer."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.publishStep_preserves_reachableInv": {
+    "title": "Keep the invariant when publishing a buffered tag",
+    "note": "The winner can stay in place or change when a higher writer ties or exceeds the previous maximum. Every case preserves the prefix-count and mixed-order requirements."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.lift_initialized": {
+    "title": "Match the entire bounded execution with rational tags",
+    "note": "The corresponding rational execution preserves every action, its port, and all visible values. Tags in one execution stand for the ordering comparisons used by the other."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step.encode": {
+    "title": "Rank the finite rational timestamp set",
+    "note": "The finite rank encoding keeps a snapshot’s winning writer and all payloads. Publication counts distinguish a writer’s repeated use of a tag."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.bounded_finite_linearizable": {
+    "title": "Linearize a bounded finite execution",
+    "note": "The bounded and unbounded trace simulations preserve the visible history. This finite result includes calls pending when the prefix ends."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.InfiniteRun.bounded_infinite_linearizable": {
+    "title": "Linearize the entire bounded observable stream",
+    "note": "Every finite visible prefix is safe. Finite local instruction credits prevent an infinite sequence of hidden actions with no visible event."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.bounded_pending_enabled": {
+    "title": "Find the pending caller’s next instruction",
+    "note": "The reachable-state invariant supplies a rightmost maximum, and the writer’s local phase agrees with its pending buffer bit."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.InfiniteRun.wait_free": {
+    "title": "Complete a call under fairness at its own port",
+    "note": "While the call is pending, each instruction at its port spends one unit of credit. Other ports may stop."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.completed_accesses": {
+    "title": "Count one primitive for a read and two for a write",
+    "note": "Count one snapshot for both calls and one owned-slot update for a write. These counts are at the atomic snapshot interface."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.finite_configuration": {
+    "title": "Bound the operational configuration space",
+    "note": "A finite value domain and fixed finite port sets give a finite configuration space. History serials are omitted from this space and do not affect physical moves."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step.backend_update": {
+    "title": "Publish the buffered label and the original value",
+    "note": "The lower request updates only the owning writer’s slot. Its payload combines the already prepared label and the in-flight write value."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.backend_replay": {
+    "title": "Project the executed primitives to the snapshot specification",
+    "note": "The projection keeps exactly the primitive actions in their execution order. A scan returns the entire stored map, and an update changes one owned slot."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.State.prepared": {
+    "title": "Keep every prepared version ahead of its owner’s published slot",
+    "note": "A writer records its prospective value and timestamp before its separate publication. The relevant slot can change only at that owner’s publication."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.Run.drain_ports": {
+    "title": "Finish the pending calls in a finite prefix",
+    "note": "The extension runs pending instructions at each port until it is idle, without adding new invocations."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.CallSpan.between_run": {
+    "title": "Recover the physical steps within a completed call",
+    "note": "The proof identifies the exact subword between a call and its response."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.Run.finite_linearizable": {
+    "title": "Linearize the numeric instance",
+    "note": "Pending calls can finish in an extension. Restricting the resulting witness gives a witness for the original visible prefix."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.chooseLabel": {
+    "title": "Choose a bounded timestamp from the sampled map",
+    "note": "Keep the current label if its owner is the winner. Otherwise advance the first full prefix and reset the remaining coordinates."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.LabelRefinement.fresh_buffer": {
+    "title": "Find a rational representative for the new buffered label",
+    "note": "Compatible comparisons determine a finite interval. An equal buffered label reuses its rational representative; otherwise a rational is selected within the interval."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.bounded_backend_finite_linearizable": {
+    "title": "Compose with the bounded snapshot implementation",
+    "note": "Serialize the lower snapshot calls using their verified placements and replay the local register clients. The matching contract keeps the actual primitive requests and responses."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.backend_scan_cost": {
+    "title": "Bound a read’s lower register accesses",
+    "note": "The snapshot implementation charges at most 4n(n+1) register accesses to the caller’s completed scan."
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.backend_write_cost": {
+    "title": "Bound a write’s lower register accesses",
+    "note": "A write uses both a completed preparing scan and a completed slot update. The two lower charges sum to at most 8n(n+1) + 2n + r + 1 accesses for n writers and r readers."
   }
 }

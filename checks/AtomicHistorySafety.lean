@@ -1,0 +1,5 @@
+import DistributedAlgorithms.SharedMemory.AtomicHistorySafety
+
+#check DistributedAlgorithms.SharedMemory.AtomicHistory.PrefixControl.response_exposed
+#print axioms DistributedAlgorithms.SharedMemory.AtomicHistory.intervalWitness_take
+#print axioms DistributedAlgorithms.SharedMemory.AtomicHistory.infiniteIntervalWitness_of_prefixes

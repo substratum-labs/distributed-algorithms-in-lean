@@ -1,0 +1,10 @@
+import DistributedAlgorithms.SharedMemory.PetersonRMW
+import DistributedAlgorithms.SharedMemory.RMWOneStopClient
+
+open DistributedAlgorithms.SharedMemory
+
+#print axioms LockedRMW.projected_visible_trace
+#print axioms LockedRMW.finite_atomic
+#print axioms LockedRMW.infinite_atomic
+#print axioms LockedRMW.peterson_failure_free_reply
+#print axioms RMWOneStopClient.no_one_stop_read_write_offer_of_fair_traces

@@ -4992,5 +4992,126 @@
     ],
     "title": "How many values does one shared cell need to prevent lockout?",
     "intro": "Freeze one holder and collect a recurring cell value for each waiting process. A repeated value lets the earlier group resume in a later configuration. Interleave finite blocks for the other waiters whenever the cell reaches their saved values. The blocks preserve the shared value at their endpoints, and the waiters still take steps. If the cell has too few values, this constructs a fair execution in which holders return but a waiter never receives a grant."
+  },
+  {
+    "id": "unbounded-tag-snapshot",
+    "chapter": 13,
+    "section": "§13.3.1–2 · Atomic snapshots",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.scanClean_certifies_cut",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.borrowed_donor_after_invocation",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.visible_prefix",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.infinite_linearizable",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.operation_instruction_enabled",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.reply_within_operation_budget",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.Trace.completed_operation_access_bound",
+      "DistributedAlgorithms.SharedMemory.FourTagSnapshot.InfiniteTrace.wait_free"
+    ],
+    "title": "How does a scan finish while other processes keep writing?",
+    "intro": "A stable pair of collects determines a snapshot. Repeated changes can expose a snapshot already assembled inside the calling scan’s interval. Follow how the proof places these scans in the visible history and counts the work each operation can spend."
+  },
+  {
+    "id": "bounded-handshake-snapshot",
+    "chapter": 13,
+    "section": "§13.3.3 · Bounded atomic snapshots",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Step.project_pairWindow",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.borrow_decision_has_sources",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.external_reply_at_cut",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.InfiniteTrace.infinite_linearizable",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.finite_configurations",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.completed_operation_budget",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.Trace.operation_instruction_enabled",
+      "DistributedAlgorithms.SharedMemory.BoundedSnapshot.InfiniteTrace.wait_free"
+    ],
+    "title": "How can a scanner detect writes after tag values repeat?",
+    "intro": "Follow the probe and toggle bits through a double collect. Then see how repeated detected movement permits a borrowed snapshot and how marking new writers bounds the number of attempts."
+  },
+  {
+    "id": "atomic-register-precedence",
+    "chapter": 13,
+    "section": "§13.4.1–2 · Atomic registers and the precedence criterion",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.transition",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.Timing.ofCompleted",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.Timing.extension_extends",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.stateAfter_eq_latest",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.replay_downset",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.atomic_register_criterion_witness",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.atomic_register_criterion_iff",
+      "DistributedAlgorithms.SharedMemory.RegisterPrecedence.completed_stream_linearizable_of_precedence"
+    ],
+    "title": "When does a partial order prove a register is atomic?",
+    "intro": "Follow how physical invocation and reply positions bound predecessors, give every operation a cut, and let the proof recover the value returned by every read."
+  },
+  {
+    "id": "matrix-atomic-register",
+    "chapter": 13,
+    "section": "§13.4.3 · Atomic registers from a matrix of single-reader cells",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Move",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.cell_monotone",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.completed_accesses",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.wellFormed",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.LoggedRun.mint_audit",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.LoggedRun.mint_from_invocation",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Positions.reply_origin",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Positions.tag_real_time",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.completed_linearizable",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Run.finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.InfiniteRun.wait_free",
+      "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.InfiniteRun.infinite_linearizable"
+    ],
+    "title": "Why does an atomic read write its result back?",
+    "intro": "Follow a tag through individual matrix cells and see how complete propagation constrains later reads and writes."
+  },
+  {
+    "id": "bloom-two-writer-register",
+    "chapter": 13,
+    "section": "§13.4.4 · Bloom’s bounded two-writer register",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.Bloom.Step",
+      "DistributedAlgorithms.SharedMemory.Bloom.Tags.adjacent_of_invariant",
+      "DistributedAlgorithms.SharedMemory.Bloom.Step.lift",
+      "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.lift_initialized",
+      "DistributedAlgorithms.SharedMemory.Bloom.Run.wellFormed",
+      "DistributedAlgorithms.SharedMemory.Bloom.Positions.cell_origin",
+      "DistributedAlgorithms.SharedMemory.Bloom.Run.reread_version_ge_invocation",
+      "DistributedAlgorithms.SharedMemory.Bloom.Run.publish_version_gt_invocation",
+      "DistributedAlgorithms.SharedMemory.Bloom.Run.boolean_finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.boolean_infinite_linearizable",
+      "DistributedAlgorithms.SharedMemory.Bloom.InfiniteRun.wait_free",
+      "DistributedAlgorithms.SharedMemory.Bloom.Run.completed_accesses",
+      "DistributedAlgorithms.SharedMemory.Bloom.finite_configurations"
+    ],
+    "title": "How can two writers share an atomic register using Boolean tags?",
+    "intro": "Follow the Boolean actions into the integer proof, then see how actual publications determine the returned values."
+  },
+  {
+    "id": "snapshot-based-register",
+    "chapter": 13,
+    "section": "§13.4.5 · Building a register from snapshots",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.snapshotStep_preserves_reachableInv",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels.publishStep_preserves_reachableInv",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.lift_initialized",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step.encode",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.bounded_finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.InfiniteRun.bounded_infinite_linearizable",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.bounded_pending_enabled",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.InfiniteRun.wait_free",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.completed_accesses",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.finite_configuration",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Step.backend_update",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.backend_replay",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.bounded_backend_finite_linearizable",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.backend_scan_cost",
+      "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.backend_write_cost"
+    ],
+    "title": "How can an atomic register reuse timestamp labels?",
+    "intro": "Follow a completed write from its snapshot to its single owned-slot update, then see how the proof handles label reuse and linearizes the visible history."
   }
 ]
