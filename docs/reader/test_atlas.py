@@ -15,6 +15,15 @@ SECTION_MAP = 27 - 1
 LINK = re.compile(r"\[\[([^|]+)\|([^|]+)\|([^\]]+)\]\]")
 
 
+PUBLISHED_READER = "https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html"
+
+
+def published_markdown_target(href):
+    if href.startswith("index.en.html#stars"):
+        return PUBLISHED_READER + href.removeprefix("index.en.html")
+    return href
+
+
 @cache
 def extracted_declarations():
     from build import declarations
@@ -266,7 +275,7 @@ class AtlasGrowthTest(unittest.TestCase):
         self.assertEqual(question["steps"][-1], theorem)
         nodes = book["nodes"]
         for _, href, route in links:
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
                 self.assertEqual(href, f"../{node['path']}#L{node['line']}")
@@ -371,7 +380,7 @@ class AtlasGrowthTest(unittest.TestCase):
         routes = []
         for section in sections:
             for _, href, route in LINK.findall(section["text"]):
-                self.assertIn(f"({href})", page)
+                self.assertIn(f"({published_markdown_target(href)})", page)
                 if route.startswith("#source/"):
                     node = book["nodes"][route.removeprefix("#source/")]
                     self.assertEqual(href, f"../{node['path']}#L{node['line']}")
@@ -441,7 +450,7 @@ class AtlasGrowthTest(unittest.TestCase):
         fields.extend(row[-1] for row in guide["table"]["rows"] + rows)
         routes = []
         for _, href, route in LINK.findall(" ".join(fields)):
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = book["nodes"][route.removeprefix("#source/")]
@@ -508,7 +517,7 @@ class AtlasGrowthTest(unittest.TestCase):
         routes = []
         for _, href, route in links:
             routes.append(route)
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if route.startswith("#source/"):
                 name = route.removeprefix("#source/")
                 node = book["nodes"][name]
@@ -558,7 +567,7 @@ class AtlasGrowthTest(unittest.TestCase):
         routes = []
         for _, href, route in links:
             routes.append(route)
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if route.startswith("#source/"):
                 name = route.removeprefix("#source/")
                 node = book["nodes"][name]
@@ -629,7 +638,7 @@ class AtlasGrowthTest(unittest.TestCase):
             links.extend(LINK.findall(sources))
         routes = []
         for _, href, route in links:
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
@@ -674,7 +683,7 @@ class AtlasGrowthTest(unittest.TestCase):
         nodes = book["nodes"]
         routes = []
         for _, href, route in LINK.findall(section):
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
@@ -721,7 +730,7 @@ class AtlasGrowthTest(unittest.TestCase):
         nodes = book["nodes"]
         routes = []
         for _, href, route in LINK.findall(section):
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
@@ -769,7 +778,7 @@ class AtlasGrowthTest(unittest.TestCase):
         nodes = book["nodes"]
         routes = []
         for _, href, route in LINK.findall(section):
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
@@ -827,7 +836,7 @@ class AtlasGrowthTest(unittest.TestCase):
             self.assertIn(locator, section)
         routes = []
         for _, href, route in LINK.findall(section):
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             routes.append(route)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
@@ -889,7 +898,7 @@ class AtlasGrowthTest(unittest.TestCase):
         self.assertIn(f"#stars/chapter/9/{fragment}", routes)
         self.assertIn(f"#read/{key}", routes)
         for _, href, route in links:
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if route.startswith("#source/"):
                 node = nodes[route.removeprefix("#source/")]
                 self.assertEqual(href, f"../{node['path']}#L{node['line']}")
@@ -939,7 +948,7 @@ class AtlasGrowthTest(unittest.TestCase):
         links = LINK.findall(section["text"])
         self.assertIn(f"#stars/chapter/9/{module}.fair_satisfies", [target for _, _, target in links])
         for _, href, target in links:
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if target.startswith("#source/"):
                 node = nodes[target.removeprefix("#source/")]
                 self.assertEqual(href, f"../{node['path']}#L{node['line']}")
@@ -984,7 +993,7 @@ class AtlasGrowthTest(unittest.TestCase):
         self.assertIn(f"#stars/chapter/9/{module}.fair_satisfies",
                       [target for _, _, target in links])
         for _, href, target in links:
-            self.assertIn(f"({href})", page)
+            self.assertIn(f"({published_markdown_target(href)})", page)
             if target.startswith("#source/"):
                 node = nodes[target.removeprefix("#source/")]
                 self.assertEqual(href, f"../{node['path']}#L{node['line']}")
@@ -2553,7 +2562,7 @@ class AtlasGrowthTest(unittest.TestCase):
                 thumbnail = re.search(r'<a href="([^"]+)"><img src="([^"]+)"', page.read_text())
                 self.assertIsNotNone(thumbnail)
                 href, image = thumbnail.groups()
-                self.assertEqual(href, "https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#" + route)
+                self.assertEqual(href, PUBLISHED_READER + "#" + route)
                 self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
 
 
