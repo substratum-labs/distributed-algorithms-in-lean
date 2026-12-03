@@ -168,5 +168,11 @@ jobs:
       - run: lake env lean checks/LehmannRabin.lean
       - run: lake env lean checks/StoppingRMWAgreement.lean
       - run: lake env lean checks/ReadWriteWaitFree.lean
+      - run: lake env lean checks/AtomicHistory.lean
+      - run: lake env lean checks/AtomicHistorySafety.lean
+      - run: lake env lean checks/ObjectComposition.lean
+      - run: lake env lean checks/AtomicSubstitution.lean
+      - run: lake env lean checks/CanonicalAtomicObject.lean
+      - run: lake env lean checks/StopAwareAtomicTrace.lean
       - run: python3 docs/reader/test_atlas.py
       - run: python3 docs/reader/build.py --check

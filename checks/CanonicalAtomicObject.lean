@@ -1,0 +1,9 @@
+import DistributedAlgorithms.SharedMemory.CanonicalAtomicObject
+
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.finite_safety
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.infinite_safety
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.wait_free_completion
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.finite_realize_of_linearization
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.realize_atomic_trace
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.realize_linearizable_stream
+#print axioms DistributedAlgorithms.SharedMemory.CanonicalObject.RegisterTest.test_safety

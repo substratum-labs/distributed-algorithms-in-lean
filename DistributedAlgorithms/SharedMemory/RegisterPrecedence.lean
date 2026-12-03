@@ -1,0 +1,2 @@
+import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
+import DistributedAlgorithms.SharedMemory.RegisterPrecedence.StreamPrecedence

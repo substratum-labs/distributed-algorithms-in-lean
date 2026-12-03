@@ -1078,5 +1078,185 @@
   "DistributedAlgorithms.SharedMemory.ReadWriteDecisionMapping": {
     "chapter": 12,
     "label": "Decision mapping connectivity"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistory": {
+    "chapter": 13,
+    "label": "Finite histories and linearization"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicHistorySafety": {
+    "chapter": 13,
+    "label": "Atomicity of finite prefixes and infinite histories"
+  },
+  "DistributedAlgorithms.SharedMemory.CanonicalAtomicObject": {
+    "chapter": 13,
+    "label": "The canonical atomic object"
+  },
+  "DistributedAlgorithms.SharedMemory.ObjectComposition": {
+    "chapter": 13,
+    "label": "Composition of atomic objects"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.Finite": {
+    "chapter": 13,
+    "label": "Finite substitution and cut relocation"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.Stream": {
+    "chapter": 13,
+    "label": "Substitution on finite and infinite words"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.Client": {
+    "chapter": 13,
+    "label": "Blocking clients and continuation replay"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.Objects": {
+    "chapter": 13,
+    "label": "Substitute the object witnesses"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.Fairness": {
+    "chapter": 13,
+    "label": "Fair substitution of atomic objects"
+  },
+  "DistributedAlgorithms.SharedMemory.ExecutionCertificate": {
+    "chapter": 13,
+    "label": "Serialization points in executions"
+  },
+  "DistributedAlgorithms.SharedMemory.LockedRMW": {
+    "chapter": 13,
+    "label": "Protected read/modify/write"
+  },
+  "DistributedAlgorithms.SharedMemory.PetersonRMW": {
+    "chapter": 13,
+    "label": "Read/modify/write with Peterson’s lock"
+  },
+  "DistributedAlgorithms.SharedMemory.RMWOneStopClient": {
+    "chapter": 13,
+    "label": "Read/modify/write under one stopping failure"
+  },
+  "DistributedAlgorithms.SharedMemory.FourTagSnapshot": {
+    "chapter": 13,
+    "label": "Atomic snapshots with unbounded tags"
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot": {
+    "chapter": 13,
+    "label": "Bounded atomic snapshots"
+  },
+  "DistributedAlgorithms.SharedMemory.BoundedSnapshot.PairWindow": {
+    "chapter": 13,
+    "label": "Boolean handshake windows"
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.PrecedenceCuts": {
+    "chapter": 13,
+    "label": "Physical cuts and order extension"
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.RegisterReplay": {
+    "chapter": 13,
+    "label": "Register specification and read values"
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.DownsetReplay": {
+    "chapter": 13,
+    "label": "Sequential replay of predecessor-closed lists"
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence": {
+    "chapter": 13,
+    "label": "Finite register histories"
+  },
+  "DistributedAlgorithms.SharedMemory.RegisterPrecedence.StreamPrecedence": {
+    "chapter": 13,
+    "label": "Infinite register histories"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Model": {
+    "chapter": 13,
+    "label": "Matrix register protocol"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.History": {
+    "chapter": 13,
+    "label": "Observable matrix register histories"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Provenance": {
+    "chapter": 13,
+    "label": "Origins of matrix register records"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Timing": {
+    "chapter": 13,
+    "label": "Real-time order of matrix register tags"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Correctness": {
+    "chapter": 13,
+    "label": "Finite atomicity of matrix registers"
+  },
+  "DistributedAlgorithms.SharedMemory.VitanyiAwerbuch.Infinite": {
+    "chapter": 13,
+    "label": "Infinite executions and wait-freedom"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Protocol": {
+    "chapter": 13,
+    "label": "Boolean and integer Bloom protocols"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Simulation": {
+    "chapter": 13,
+    "label": "Lift Boolean traces to integer tags"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Progress": {
+    "chapter": 13,
+    "label": "Wait-freedom, costs and finite configurations"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.History": {
+    "chapter": 13,
+    "label": "Match Bloom invocation and reply events"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Versions": {
+    "chapter": 13,
+    "label": "Versions and actual publication records"
+  },
+  "DistributedAlgorithms.SharedMemory.Bloom.Atomicity": {
+    "chapter": 13,
+    "label": "Finite and infinite Bloom linearization"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.CoreModel": {
+    "chapter": 13,
+    "label": "Numeric snapshot register model"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.CoreProgress": {
+    "chapter": 13,
+    "label": "Numeric snapshot register progress"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.CoreHistory": {
+    "chapter": 13,
+    "label": "Match physical snapshot and publication events"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.CoreSafety": {
+    "chapter": 13,
+    "label": "Linearize the numeric snapshot register"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedLabels": {
+    "chapter": 13,
+    "label": "Finite cyclic timestamp labels"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.BoundedInvariants": {
+    "chapter": 13,
+    "label": "Reachable timestamp invariants"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.RationalRefinement": {
+    "chapter": 13,
+    "label": "Order correspondence for bounded tags"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.ValueModel": {
+    "chapter": 13,
+    "label": "Value-carrying snapshot register"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.Safety": {
+    "chapter": 13,
+    "label": "Linearize finite bounded histories"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.Correctness": {
+    "chapter": 13,
+    "label": "Infinite safety, progress, and resources"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.PrimitiveInterface": {
+    "chapter": 13,
+    "label": "Atomic snapshot primitive interface"
+  },
+  "DistributedAlgorithms.SharedMemory.SnapshotRegister.PrimitiveClient": {
+    "chapter": 13,
+    "label": "Compose the register and snapshot clients"
   }
 }
