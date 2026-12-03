@@ -5113,5 +5113,85 @@
     ],
     "title": "How can an atomic register reuse timestamp labels?",
     "intro": "Follow a completed write from its snapshot to its single owned-slot update, then see how the proof handles label reuse and linearizes the visible history."
+  },
+  {
+    "id": "asynchronous-point-to-point",
+    "chapter": 14,
+    "section": "§14.1 · Composing a send/receive network",
+    "steps": [
+      "DistributedAlgorithms.IOA.PointToPoint.compatible",
+      "DistributedAlgorithms.IOA.LabeledFIFO.portPath_execution",
+      "DistributedAlgorithms.IOA.PointToPoint.link_fair",
+      "DistributedAlgorithms.IOA.LabeledFIFO.portPath_fairExecution",
+      "DistributedAlgorithms.IOA.PointToPoint.link_queue_balance",
+      "DistributedAlgorithms.IOA.PointToPoint.network_receive_has_earlier_send",
+      "DistributedAlgorithms.IOA.PointToPoint.network_send_eventually_received",
+      "DistributedAlgorithms.IOA.PointToPoint.service_observable",
+      "DistributedAlgorithms.IOA.PointToPoint.stop_visible",
+      "DistributedAlgorithms.IOA.PointToPoint.sendCount_at_send"
+    ],
+    "title": "How does fairness of the network deliver a message on one link?",
+    "intro": "Select the events of one edge without losing their global positions. The local channel proof gives a matching delivery, and projection identifies where that event occurs in the original interleaving."
+  },
+  {
+    "id": "fifo-occurrence-delivery",
+    "chapter": 14,
+    "section": "§14.1.4 · Reliable FIFO channels",
+    "steps": [
+      "DistributedAlgorithms.IOA.ReliableFIFO.queue_balance",
+      "DistributedAlgorithms.IOA.ReliableFIFO.receive_has_earlier_send",
+      "DistributedAlgorithms.IOA.ReliableFIFO.send_rank_strict",
+      "DistributedAlgorithms.IOA.ReliableFIFO.receive_rank_strict",
+      "DistributedAlgorithms.IOA.ReliableFIFO.receiveTask_enabled_iff",
+      "DistributedAlgorithms.IOA.ReliableFIFO.queued_eventually_received",
+      "DistributedAlgorithms.IOA.ReliableFIFO.send_eventually_received"
+    ],
+    "title": "Which send caused this receive?",
+    "intro": "Use the queue invariant to pair sends and receives by position, including when two sends have identical payloads. Then follow the receive task to prove that every sent occurrence eventually reaches its matching position."
+  },
+  {
+    "id": "fifo-fairness-delay",
+    "chapter": 14,
+    "section": "§14.1.5 · Communication and elapsed time",
+    "steps": [
+      "DistributedAlgorithms.IOA.FIFODelay.delayed",
+      "DistributedAlgorithms.IOA.FIFODelay.delayed_stateAt",
+      "DistributedAlgorithms.IOA.FIFODelay.delayed_execution",
+      "DistributedAlgorithms.IOA.FIFODelay.delayed_fair",
+      "DistributedAlgorithms.IOA.FIFODelay.fair_delay_unbounded"
+    ],
+    "title": "Does fair delivery give a deadline?",
+    "intro": "Send a finite batch before draining the queue. The run is fair even when the first message has to wait through an arbitrarily large number of send events."
+  },
+  {
+    "id": "broadcast-pairwise-order",
+    "chapter": 14,
+    "section": "§14.2 · Broadcast",
+    "title": "Can two receivers see opposite broadcast orders?",
+    "intro": "One send reaches a queue for every receiver, but distinct queues can drain in different interleavings. Inspect a fair execution and its two receiver views.",
+    "steps": [
+      "DistributedAlgorithms.IOA.Multicast.broadcast_delivered",
+      "DistributedAlgorithms.IOA.Multicast.Examples.reversedOrders_execution",
+      "DistributedAlgorithms.IOA.Multicast.Examples.reversedOrders_fair",
+      "DistributedAlgorithms.IOA.Multicast.Examples.different_cross_source_orders"
+    ]
+  },
+  {
+    "id": "multicast-occurrence",
+    "chapter": 14,
+    "section": "§14.3 · Multicast",
+    "title": "Which receivers owe a delivery for a multicast?",
+    "intro": "Inspect the addressed queues, trace each receive to its unique send occurrence, and check why one submission can have several deliveries.",
+    "steps": [
+      "DistributedAlgorithms.IOA.Multicast.compatible",
+      "DistributedAlgorithms.IOA.Multicast.submission_queue_step",
+      "DistributedAlgorithms.IOA.LabeledFIFO.projected_receive_cause",
+      "DistributedAlgorithms.IOA.Multicast.receipt_has_submission",
+      "DistributedAlgorithms.IOA.LabeledFIFO.projected_send_delivery",
+      "DistributedAlgorithms.IOA.Multicast.multicast_delivered",
+      "DistributedAlgorithms.IOA.Multicast.per_pair_fifo",
+      "DistributedAlgorithms.IOA.Multicast.submission_count_step",
+      "DistributedAlgorithms.IOA.Multicast.submission_fanout"
+    ]
   }
 ]

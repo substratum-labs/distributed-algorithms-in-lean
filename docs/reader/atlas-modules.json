@@ -1258,5 +1258,33 @@
   "DistributedAlgorithms.SharedMemory.SnapshotRegister.PrimitiveClient": {
     "chapter": 13,
     "label": "Compose the register and snapshot clients"
+  },
+  "DistributedAlgorithms.IOA.FIFODelay": {
+    "chapter": 14,
+    "label": "FIFO delivery and delay"
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO": {
+    "chapter": 14,
+    "label": "Reliable FIFO channel"
+  },
+  "DistributedAlgorithms.IOA.PointToPoint": {
+    "chapter": 14,
+    "label": "Asynchronous send and receive systems"
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO": {
+    "chapter": 14,
+    "label": "FIFO action labeling"
+  },
+  "DistributedAlgorithms.IOA.Multicast": {
+    "chapter": 14,
+    "label": "Broadcast and multicast"
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFOProjection": {
+    "chapter": 14,
+    "label": "Lift link ordinals to global events"
+  },
+  "DistributedAlgorithms.IOA.MulticastExamples": {
+    "chapter": 14,
+    "label": "Two receivers and opposite orders"
   }
 }

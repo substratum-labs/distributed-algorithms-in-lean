@@ -28,6 +28,10 @@ import DistributedAlgorithms.IOA.TwoProcessAddition
 import DistributedAlgorithms.IOA.Simulation
 import DistributedAlgorithms.IOA.SerialFIFO
 import DistributedAlgorithms.IOA.FIFOExecutions
+import DistributedAlgorithms.IOA.FIFODelay
+import DistributedAlgorithms.IOA.ReliableFIFO
+import DistributedAlgorithms.IOA.PointToPoint
+import DistributedAlgorithms.IOA.MulticastExamples
 import DistributedAlgorithms.IOA.ClockRequestFairness
 import DistributedAlgorithms.IOA.FairNetworkProgress
 import DistributedAlgorithms.IOA.Invariants
