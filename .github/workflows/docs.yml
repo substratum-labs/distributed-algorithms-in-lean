@@ -174,5 +174,9 @@ jobs:
       - run: lake env lean checks/AtomicSubstitution.lean
       - run: lake env lean checks/CanonicalAtomicObject.lean
       - run: lake env lean checks/StopAwareAtomicTrace.lean
+      - run: lake env lean checks/IOAReliableFIFO.lean
+      - run: lake env lean checks/IOAPointToPoint.lean
+      - run: lake env lean checks/IOAMulticast.lean
+      - run: lake env lean checks/IOAFIFODelay.lean
       - run: python3 docs/reader/test_atlas.py
       - run: python3 docs/reader/build.py --check

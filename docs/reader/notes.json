@@ -8474,5 +8474,153 @@
   "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.backend_write_cost": {
     "title": "Bound a write’s lower register accesses",
     "note": "A write uses both a completed preparing scan and a completed slot update. The two lower charges sum to at most 8n(n+1) + 2n + r + 1 accesses for n writers and r readers."
+  },
+  "DistributedAlgorithms.IOA.FIFODelay.delayed": {
+    "title": "Send a finite batch before receiving",
+    "note": "Enqueue the same payload at each of the first c events, then remove its copies one at a time."
+  },
+  "DistributedAlgorithms.IOA.FIFODelay.delayed_stateAt": {
+    "title": "Compute the exact queue length",
+    "note": "At boundary i the queue contains min(i, 2c − i) copies, with subtraction truncated at zero."
+  },
+  "DistributedAlgorithms.IOA.FIFODelay.delayed_execution": {
+    "title": "Check every send and receive step",
+    "note": "The increasing part appends a message. The decreasing part removes the current head. At the end the execution has no further events."
+  },
+  "DistributedAlgorithms.IOA.FIFODelay.delayed_fair": {
+    "title": "Verify that the delayed run is fair",
+    "note": "After the drain, the queue stays empty and the receive task stays disabled."
+  },
+  "DistributedAlgorithms.IOA.FIFODelay.fair_delay_unbounded": {
+    "title": "Refute a uniform event-count bound",
+    "note": "For every proposed bound, there is a fair execution whose first send is at index zero and whose first receive is strictly beyond the bound."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.queue_balance": {
+    "title": "Account for messages at every boundary",
+    "note": "Received payloads followed by queued payloads equal the sent history. Induction follows the actual channel steps and uses an empty initial queue."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.receive_has_earlier_send": {
+    "title": "Find the earlier send for a receive",
+    "note": "The matching send has the same payload and ordinal position. The ordinal is counted before the corresponding event."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.send_rank_strict": {
+    "title": "Distinguish send occurrences",
+    "note": "A real send increases the send rank on all later boundaries."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.receive_rank_strict": {
+    "title": "Distinguish receive occurrences",
+    "note": "A real receive increases the receive rank on all later boundaries."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.receiveTask_enabled_iff": {
+    "title": "Recognize when delivery is enabled",
+    "note": "The receive task is enabled exactly when the queue has a head."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.queued_eventually_received": {
+    "title": "Advance a queued occurrence to delivery",
+    "note": "Induct on the number of messages ahead of the occurrence. Fairness supplies the next receive, and sends can append only behind it."
+  },
+  "DistributedAlgorithms.IOA.ReliableFIFO.send_eventually_received": {
+    "title": "Deliver every sent occurrence at its rank",
+    "note": "A send appends its own occurrence. Queue balance identifies the new position's receive rank with the send rank."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.compatible": {
+    "title": "Compose the endpoints and links",
+    "note": "Every label has at most one controller and one listener. An internal label has no listener, and receivers of controlled labels accept them as inputs."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.service_observable": {
+    "title": "Hide the communication events",
+    "note": "The service word removes sends and receives from the observable network word. Hiding retains the underlying steps."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.stop_visible": {
+    "title": "Keep process stopping visible",
+    "note": "A stop is an input of the named process and remains visible on the service interface."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.link_fair": {
+    "title": "Project fairness to a particular link",
+    "note": "Keep only the events of this edge. The family projection theorem ensures that the projected execution is fair for its delivery task."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.link_queue_balance": {
+    "title": "Account for a queue on the global clock",
+    "note": "The link state at a global boundary is the state of the projected path at its retained-event count."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.network_receive_has_earlier_send": {
+    "title": "Trace a delivery to its actual send",
+    "note": "The link proof identifies a send with the same payload and ordinal. Its source index precedes the receive in the global path."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.network_send_eventually_received": {
+    "title": "Return the delivery to the global execution",
+    "note": "Project a fair execution to the edge, find the matching receive, and lift its original event index back to the network path."
+  },
+  "DistributedAlgorithms.IOA.PointToPoint.sendCount_at_send": {
+    "title": "Count one transmission per send",
+    "note": "Each send adds one to the global prefix count, even when several messages have identical payloads."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.portPath_execution": {
+    "title": "Interpret link actions as FIFO events",
+    "note": "Decoding preserves the execution's indices and queue states and translates each legal action to its single-link step."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.portPath_fairExecution": {
+    "title": "Transport the delivery task",
+    "note": "Every payload has a label for its receive action, so a labeled receive is enabled exactly when the queue is nonempty."
+  },
+  "DistributedAlgorithms.IOA.Multicast.compatible": {
+    "title": "Compose the sender, recipients, and queues",
+    "note": "A submission has one controlling process and a finite set of listening links. Each receive is controlled by one link and accepted at the addressed endpoint."
+  },
+  "DistributedAlgorithms.IOA.Multicast.submission_queue_step": {
+    "title": "Queue one copy at every target",
+    "note": "A single submission appends to each addressed queue for that source. Every other queue is unchanged."
+  },
+  "DistributedAlgorithms.IOA.Multicast.submission_count_step": {
+    "title": "Count one submission event",
+    "note": "A submission counts once regardless of how many queues it updates."
+  },
+  "DistributedAlgorithms.IOA.Multicast.submission_fanout": {
+    "title": "Measure the exact fanout",
+    "note": "For a finite population, the number of queues whose lengths change in that step, counted over all sender–receiver pairs, equals the size of the recipient set."
+  },
+  "DistributedAlgorithms.IOA.Multicast.receipt_has_submission": {
+    "title": "Find the addressed submission",
+    "note": "The matching send is earlier, names this receiver, and has the same payload and ordinal. The ordinal makes the cause unique."
+  },
+  "DistributedAlgorithms.IOA.Multicast.multicast_delivered": {
+    "title": "Deliver once to each selected receiver",
+    "note": "Weak task fairness gives a later receive with the send's ordinal on every selected source–destination link."
+  },
+  "DistributedAlgorithms.IOA.Multicast.per_pair_fifo": {
+    "title": "Preserve order on one pair",
+    "note": "The ordinals of two matching receptions force the same order as their submissions for a fixed sender and receiver."
+  },
+  "DistributedAlgorithms.IOA.Multicast.broadcast_delivered": {
+    "title": "Deliver a broadcast to every node",
+    "note": "Set the recipients to the whole finite population, then apply the per-recipient multicast theorem."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.projected_receive_cause": {
+    "title": "Lift a receive's cause to the original path",
+    "note": "Use the preserved local index of each selected event to recover the original send and its global position."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.projected_send_delivery": {
+    "title": "Lift a fair delivery to the original path",
+    "note": "A later receive in the decoded link path has a later source index in the global execution."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.projected_send_rank_strict": {
+    "title": "Distinguish projected send occurrences",
+    "note": "When two global events are ordered, the earlier retained send increases its link ordinal before the later event."
+  },
+  "DistributedAlgorithms.IOA.LabeledFIFO.projected_receive_rank_strict": {
+    "title": "Distinguish projected receive occurrences",
+    "note": "When two global events are ordered, the earlier retained receive increases its link ordinal before the later event."
+  },
+  "DistributedAlgorithms.IOA.Multicast.Examples.reversedOrders_execution": {
+    "title": "Execute both broadcasts and all four deliveries",
+    "note": "Two nodes each broadcast once, creating four pending deliveries. Each receiver sees its own sender first."
+  },
+  "DistributedAlgorithms.IOA.Multicast.Examples.reversedOrders_fair": {
+    "title": "Drain every link in a fair run",
+    "note": "Both endpoint tasks and all four delivery tasks are disabled in the final state."
+  },
+  "DistributedAlgorithms.IOA.Multicast.Examples.different_cross_source_orders": {
+    "title": "Witness different cross-source orders",
+    "note": "Node false receives first from false, and node true first from true. Each source–destination pair still satisfies FIFO."
   }
 }
