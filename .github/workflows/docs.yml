@@ -177,6 +177,16 @@ jobs:
       - run: lake env lean checks/IOAReliableFIFO.lean
       - run: lake env lean checks/IOAPointToPoint.lean
       - run: lake env lean checks/IOAMulticast.lean
+      - run: lake env lean checks/IOAAsyncLCR.lean
+      - run: lake env lean checks/IOAAsyncHS.lean
+      - run: lake env lean checks/IOAAsyncPeterson.lean
+      - run: lake env lean checks/IOABurnsLineReplay.lean
+      - run: lake env lean checks/IOABurnsLowerBound.lean
       - run: lake env lean checks/IOAFIFODelay.lean
+      - run: lake env lean checks/IOAAsyncHSTime.lean
+      - run: lake env lean checks/IOAAsyncBroadcastAckSharedFIFO.lean
+      - run: lake env lean checks/IOAAsyncBellmanFordNotify.lean
+      - run: lake env lean checks/IOAAsyncHybridBFSEpochs.lean
+      - run: lake env lean checks/IOAAsyncGHS.lean
       - run: python3 docs/reader/test_atlas.py
       - run: python3 docs/reader/build.py --check

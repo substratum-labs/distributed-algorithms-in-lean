@@ -95,7 +95,7 @@
       {
         "number": 15,
         "title": "Algorithms without a common clock",
-        "summary": "Causal ordering and messages still in transit affect progress."
+        "summary": "Asynchronous ring leader election (LCR, Hirschberg–Sinclair, Peterson, and Burns's Ω(n log n) lower bound), general-network election, spanning trees and broadcast-ack, shortest paths (Bellman–Ford, layered BFS, and multi-epoch hybrid BFS with edge-independent parallel critical-path timing), and the Gallager–Humblet–Spira minimum spanning tree algorithm with O(N log N + |E|) packets and operational elapsed-time bounds."
       },
       {
         "number": 16,

@@ -1286,5 +1286,741 @@
   "DistributedAlgorithms.IOA.MulticastExamples": {
     "chapter": 14,
     "label": "Two receivers and opposite orders"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRModel": {
+    "chapter": 15,
+    "label": "Asynchronous LCR transitions"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRSafety": {
+    "chapter": 15,
+    "label": "Safety of asynchronous LCR"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRLiveness": {
+    "chapter": 15,
+    "label": "Fair termination of asynchronous LCR"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRMessages": {
+    "chapter": 15,
+    "label": "Message accounting for asynchronous LCR"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRHistory": {
+    "chapter": 15,
+    "label": "Asynchronous LCR queue histories"
+  },
+  "DistributedAlgorithms.IOA.AsyncLCRTime": {
+    "chapter": 15,
+    "label": "Linear deadline for asynchronous LCR"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSModel": {
+    "chapter": 15,
+    "label": "Asynchronous Hirschberg–Sinclair"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSSafety": {
+    "chapter": 15,
+    "label": "Hirschberg–Sinclair announcement safety"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSLiveness": {
+    "chapter": 15,
+    "label": "Fair Hirschberg–Sinclair election"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSReplyEvidence": {
+    "chapter": 15,
+    "label": "Hirschberg–Sinclair reply evidence and phase packing"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSMessages": {
+    "chapter": 15,
+    "label": "Hirschberg–Sinclair message bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonModel": {
+    "chapter": 15,
+    "label": "Peterson's unidirectional FIFO protocol"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonHistory": {
+    "chapter": 15,
+    "label": "Peterson's actual FIFO histories"
+  },
+  "DistributedAlgorithms.PetersonPhase": {
+    "chapter": 15,
+    "label": "Peterson's cyclic phase contraction"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonPhases": {
+    "chapter": 15,
+    "label": "Peterson's phase certificates and message bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonProgress": {
+    "chapter": 15,
+    "label": "Bounded Peterson activity and quiescence"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonElection": {
+    "chapter": 15,
+    "label": "Peterson's unique fair election"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonTimeGeometry": {
+    "chapter": 15,
+    "label": "Lifted active positions"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonTimedServices": {
+    "chapter": 15,
+    "label": "Timed FIFO and process occurrences"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonTimedRanks": {
+    "chapter": 15,
+    "label": "Phase-relative occurrence ranks"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonTimingGraph": {
+    "chapter": 15,
+    "label": "Peterson’s prerequisite paths"
+  },
+  "DistributedAlgorithms.IOA.AsyncPetersonTime": {
+    "chapter": 15,
+    "label": "Peterson’s linear elapsed-time bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxReference": {
+    "chapter": 15,
+    "label": "FloodMax round reference"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxModel": {
+    "chapter": 15,
+    "label": "Tagged FIFO FloodMax"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxHistory": {
+    "chapter": 15,
+    "label": "FloodMax FIFO occurrence conformance"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxCount": {
+    "chapter": 15,
+    "label": "FloodMax actual send count"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxProgress": {
+    "chapter": 15,
+    "label": "FloodMax finite event accounting"
+  },
+  "DistributedAlgorithms.IOA.AsyncFloodMaxElection": {
+    "chapter": 15,
+    "label": "Asynchronous FloodMax correctness"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeModel": {
+    "chapter": 15,
+    "label": "First-arrival tree endpoint"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeSafety": {
+    "chapter": 15,
+    "label": "Causal parent paths"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeReach": {
+    "chapter": 15,
+    "label": "Fair search propagation"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeReport": {
+    "chapter": 15,
+    "label": "Actual parent reports"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeCount": {
+    "chapter": 15,
+    "label": "First-arrival search count"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeTime": {
+    "chapter": 15,
+    "label": "First-arrival report deadlines"
+  },
+  "DistributedAlgorithms.IOA.AsyncSpanningTreeExample": {
+    "chapter": 15,
+    "label": "A schedulable non-BFS tree"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckModel": {
+    "chapter": 15,
+    "label": "Broadcast and acknowledgment model"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckSafety": {
+    "chapter": 15,
+    "label": "Broadcast and answer provenance"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckAggregate": {
+    "chapter": 15,
+    "label": "Maximum contribution evidence"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckCoverage": {
+    "chapter": 15,
+    "label": "Coverage at root completion"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckBudget": {
+    "chapter": 15,
+    "label": "Broadcast traffic and quiescence"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckOccurrences": {
+    "chapter": 15,
+    "label": "Actual search and answer occurrences"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckProgress": {
+    "chapter": 15,
+    "label": "Fair broadcast and aggregation completion"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckPortBound": {
+    "chapter": 15,
+    "label": "Broadcast FIFO occupancy"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckChannelTime": {
+    "chapter": 15,
+    "label": "Timed broadcast channel service"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckDiscoveryTime": {
+    "chapter": 15,
+    "label": "Timed search and discovery"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckAnswerTime": {
+    "chapter": 15,
+    "label": "Timed answers and root output"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckRoundsTime": {
+    "chapter": 15,
+    "label": "Linear broadcast and convergecast deadline"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckElection": {
+    "chapter": 15,
+    "label": "Election over tagged broadcast instances"
+  },
+  "DistributedAlgorithms.IOA.BurnsRingModel": {
+    "chapter": 15,
+    "label": "Uniform endpoints and open lines"
+  },
+  "DistributedAlgorithms.IOA.BurnsLineReplay": {
+    "chapter": 15,
+    "label": "Open-line replay and additive send costs"
+  },
+  "DistributedAlgorithms.IOA.BurnsInitiator": {
+    "chapter": 15,
+    "label": "Singleton initiation and fair extension"
+  },
+  "DistributedAlgorithms.IOA.BurnsSeamReplay": {
+    "chapter": 15,
+    "label": "Seam isolation and saturated sends"
+  },
+  "DistributedAlgorithms.IOA.BurnsRegionTransport": {
+    "chapter": 15,
+    "label": "Seam projection and cyclic transport"
+  },
+  "DistributedAlgorithms.IOA.BurnsSilentOutput": {
+    "chapter": 15,
+    "label": "Silent continuation and leader candidates"
+  },
+  "DistributedAlgorithms.IOA.BurnsCyclicBaseline": {
+    "chapter": 15,
+    "label": "Cyclic replay of original lines"
+  },
+  "DistributedAlgorithms.IOA.BurnsSeamAssembly": {
+    "chapter": 15,
+    "label": "Disjoint seam assembly"
+  },
+  "DistributedAlgorithms.IOA.BurnsJoinedRings": {
+    "chapter": 15,
+    "label": "Election in recombined rings"
+  },
+  "DistributedAlgorithms.IOA.BurnsThreeLineJoin": {
+    "chapter": 15,
+    "label": "Three-line growth"
+  },
+  "DistributedAlgorithms.IOA.BurnsLowerBound": {
+    "chapter": 15,
+    "label": "Asynchronous ring message lower bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordModel": {
+    "chapter": 15,
+    "label": "Weighted FIFO relaxation"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordHistory": {
+    "chapter": 15,
+    "label": "Monotonic estimates and local transitions"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordSimple": {
+    "chapter": 15,
+    "label": "Simple rooted path witnesses"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordStability": {
+    "chapter": 15,
+    "label": "Finite values and stable distances"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDelivery": {
+    "chapter": 15,
+    "label": "Fair advertisement delivery"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordOptimality": {
+    "chapter": 15,
+    "label": "Stable shortest distances"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordBFS": {
+    "chapter": 15,
+    "label": "Minimum hop count"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordParents": {
+    "chapter": 15,
+    "label": "Cost-tight shortest parent routes"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordConcreteSteps": {
+    "chapter": 15,
+    "label": "Concrete FIFO transitions"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordTransfer": {
+    "chapter": 15,
+    "label": "Forward a pending advertisement"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordFork": {
+    "chapter": 15,
+    "label": "Run one diamond layer"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDiamondModel": {
+    "chapter": 15,
+    "label": "The weighted diamond chain"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDiamondValues": {
+    "chapter": 15,
+    "label": "Decreasing distance candidates"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDiamondSchedule": {
+    "chapter": 15,
+    "label": "Assemble the exponential finite prefix"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDiamondFair": {
+    "chapter": 15,
+    "label": "Extend the send witness fairly"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordQuiescence": {
+    "chapter": 15,
+    "label": "Finite executions and quiescence"
+  },
+  "DistributedAlgorithms.IOA.FinitePrioritySchedule": {
+    "chapter": 15,
+    "label": "Finish a preferred finite schedule"
+  },
+  "DistributedAlgorithms.IOA.FinitePriorityClock": {
+    "chapter": 15,
+    "label": "Charge time to one delivery class"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDiamondClock": {
+    "chapter": 15,
+    "label": "Exponential elapsed-time lower bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordTimedTransit": {
+    "chapter": 15,
+    "label": "FIFO head-service deadlines"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordTimedWalk": {
+    "chapter": 15,
+    "label": "Shortest-distance deadlines along a route"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordTimeUpper": {
+    "chapter": 15,
+    "label": "End-to-end weighted and unit-weight time"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordSimpleGraphBudget": {
+    "chapter": 15,
+    "label": "Simple-graph candidate count"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetector": {
+    "chapter": 15,
+    "label": "Work, acknowledgment, and report transitions"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorSafety": {
+    "chapter": 15,
+    "label": "Local report and global work quiescence"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorOwnership": {
+    "chapter": 15,
+    "label": "Initial credit and endpoint ownership"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorCreditSteps": {
+    "chapter": 15,
+    "label": "Credit conservation on actual transitions"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorAccounting": {
+    "chapter": 15,
+    "label": "Exact credit on every stop-free prefix"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorTree": {
+    "chapter": 15,
+    "label": "Acyclic engagement and report safety"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorProjection": {
+    "chapter": 15,
+    "label": "Projection onto the original relaxation"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorReport": {
+    "chapter": 15,
+    "label": "Exact distances at the completion action"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorLatch": {
+    "chapter": 15,
+    "label": "The one-shot root report latch"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorEventBudget": {
+    "chapter": 15,
+    "label": "Finite control-event overhead"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordDetectorLiveness": {
+    "chapter": 15,
+    "label": "Fair completion reporting"
+  },
+  "DistributedAlgorithms.IOA.LayeredBFSReference": {
+    "chapter": 15,
+    "label": "The next minimum-hop layer"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSModel": {
+    "chapter": 15,
+    "label": "Layered BFS endpoint and FIFO model"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSHistory": {
+    "chapter": 15,
+    "label": "Search provenance and parent depth"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSBarrier": {
+    "chapter": 15,
+    "label": "Local phase waits"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSReplies": {
+    "chapter": 15,
+    "label": "FIFO reply provenance"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseClock": {
+    "chapter": 15,
+    "label": "Phase stamps and active intervals"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFrontier": {
+    "chapter": 15,
+    "label": "Neighbor discovery at frontier completion"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSChildren": {
+    "chapter": 15,
+    "label": "Persistent child registration"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSActivation": {
+    "chapter": 15,
+    "label": "Actual phase activation"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSTreeBarrier": {
+    "chapter": 15,
+    "label": "Completion over the registered tree"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseOrigin": {
+    "chapter": 15,
+    "label": "Root phase provenance and depth bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseExact": {
+    "chapter": 15,
+    "label": "Exact distances at a phase boundary"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSProbeBudget": {
+    "chapter": 15,
+    "label": "One probe of each kind per port and phase"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSRegistration": {
+    "chapter": 15,
+    "label": "Matching positive answers and parent registration"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseInvariant": {
+    "chapter": 15,
+    "label": "Preserving exact depths and registration"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSAllLayers": {
+    "chapter": 15,
+    "label": "Safety at every root completion"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSDiscoveryFlag": {
+    "chapter": 15,
+    "label": "Detecting the last nonempty layer"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSRootProgress": {
+    "chapter": 15,
+    "label": "Fair root begin"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSDelivery": {
+    "chapter": 15,
+    "label": "Fair delivery of queued frames"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSWaitProgress": {
+    "chapter": 15,
+    "label": "Fair completion after clearing waits"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFairFrontier": {
+    "chapter": 15,
+    "label": "Fair completion of frontier nodes"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFairInterior": {
+    "chapter": 15,
+    "label": "Fair completion of interior nodes"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFinishOrigin": {
+    "chapter": 15,
+    "label": "Causal origin of terminal notifications"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSAdmission": {
+    "chapter": 15,
+    "label": "Admission of the unique phase announcement"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFairPhase": {
+    "chapter": 15,
+    "label": "Fair completion of every root phase"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSRootTermination": {
+    "chapter": 15,
+    "label": "Finite-graph termination"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFinishBroadcast": {
+    "chapter": 15,
+    "label": "Delivering the final decision"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSOutput": {
+    "chapter": 15,
+    "label": "End-to-end exact distances and one parent report"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSSearchCost": {
+    "chapter": 15,
+    "label": "One search per directed port"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSAnswerCost": {
+    "chapter": 15,
+    "label": "Charging answers to unique search deliveries"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseLimit": {
+    "chapter": 15,
+    "label": "The terminal phase and root eccentricity"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSExplorationCost": {
+    "chapter": 15,
+    "label": "The edge-linear exploration budget"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFinalTree": {
+    "chapter": 15,
+    "label": "The set of final parent ports"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSControlSupport": {
+    "chapter": 15,
+    "label": "Tree support for control frames"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSReturnCost": {
+    "chapter": 15,
+    "label": "One return per port and phase"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFinishCost": {
+    "chapter": 15,
+    "label": "One finish notification per port"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSMessageBound": {
+    "chapter": 15,
+    "label": "The full layered BFS message bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSLocalClock": {
+    "chapter": 15,
+    "label": "Time a waiting send and its matching delivery"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSCommandClock": {
+    "chapter": 15,
+    "label": "Bound enabled local phase commands"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSFrontierClock": {
+    "chapter": 15,
+    "label": "Time search and reply at a frontier"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSInteriorClock": {
+    "chapter": 15,
+    "label": "Collect all child completions by a cutoff"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSPhaseClockBound": {
+    "chapter": 15,
+    "label": "Bound a full phased round"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSTerminationClock": {
+    "chapter": 15,
+    "label": "Sum round deadlines to root termination"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSOutputClock": {
+    "chapter": 15,
+    "label": "Time terminal notifications and parent reports"
+  },
+  "DistributedAlgorithms.IOA.AsyncLayeredBFSQueueClock": {
+    "chapter": 15,
+    "label": "Derive the uniform service interval"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSBlock": {
+    "chapter": 15,
+    "label": "Bounded asynchronous relaxation"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWork": {
+    "chapter": 15,
+    "label": "Physical FIFO search within one block"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkSteps": {
+    "chapter": 15,
+    "label": "Endpoint and FIFO step facts"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkSafety": {
+    "chapter": 15,
+    "label": "Walk witnesses for actual frames"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkBudget": {
+    "chapter": 15,
+    "label": "Exploration message and event bounds"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkQuiet": {
+    "chapter": 15,
+    "label": "Drain the search queues under fairness"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkComplete": {
+    "chapter": 15,
+    "label": "Recover the exact extended ball"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSWorkParents": {
+    "chapter": 15,
+    "label": "Validate the actual stored parent ports"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSDelayedSeed": {
+    "chapter": 15,
+    "label": "Delayed activation of an old frontier"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControl": {
+    "chapter": 15,
+    "label": "Wake, search, acknowledgment and report actions"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlCredits": {
+    "chapter": 15,
+    "label": "Credit invariant and the root report guard"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlProjection": {
+    "chapter": 15,
+    "label": "Projection of local search actions"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlFrontier": {
+    "chapter": 15,
+    "label": "Old frontier invariant along a controlled execution"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlSteps": {
+    "chapter": 15,
+    "label": "Endpoint transitions for the actual work"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlCreditSteps": {
+    "chapter": 15,
+    "label": "Conservation of credit at each FIFO event"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlOwnership": {
+    "chapter": 15,
+    "label": "Inactivity and engagement ownership"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlAccounting": {
+    "chapter": 15,
+    "label": "Exact credit at every execution boundary"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlTree": {
+    "chapter": 15,
+    "label": "Rooted engagement and drained work at report"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlWake": {
+    "chapter": 15,
+    "label": "Wake delivery across the old parent tree"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlErasure": {
+    "chapter": 15,
+    "label": "Preserve the underlying search while erasing control"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlReport": {
+    "chapter": 15,
+    "label": "Exact BFS depths and parents at the actual report"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlQuiet": {
+    "chapter": 15,
+    "label": "Disabled tasks imply an actual completion"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlSearchCost": {
+    "chapter": 15,
+    "label": "Preserve search counts through projection"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlWakeCost": {
+    "chapter": 15,
+    "label": "Bound wake sends on each port"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlTraffic": {
+    "chapter": 15,
+    "label": "Charge acknowledgment traffic to work"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlExhaustion": {
+    "chapter": 15,
+    "label": "Prove finite actual communication"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSControlLiveness": {
+    "chapter": 15,
+    "label": "Prove the controller eventually reports"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSRegistration": {
+    "chapter": 15,
+    "label": "Local child flags on reverse FIFO ports"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSRegistrationSafety": {
+    "chapter": 15,
+    "label": "Reciprocity after queued notices drain"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSRegistrationDrain": {
+    "chapter": 15,
+    "label": "Finite FIFO drain after choices stop"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSSuccessorSnapshot": {
+    "chapter": 15,
+    "label": "Exact labels and reciprocal next parents"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSBlockProgress": {
+    "chapter": 15,
+    "label": "Completion of the reachable component"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSParentUpdates": {
+    "chapter": 15,
+    "label": "Observe actual parent corrections"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSRegistrationBridge": {
+    "chapter": 15,
+    "label": "Replay and drain the real parent changes"
+  },
+  "DistributedAlgorithms.IOA.AsyncHSFullTime": {
+    "chapter": 15,
+    "label": "Linear elapsed time for Hirschberg–Sinclair"
+  },
+  "DistributedAlgorithms.IOA.AsyncBroadcastAckSharedFIFO": {
+    "chapter": 15,
+    "label": "Shared-FIFO election without diameter knowledge"
+  },
+  "DistributedAlgorithms.IOA.AsyncBellmanFordNotifyLiveness": {
+    "chapter": 15,
+    "label": "Global shortest-distance notification"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSEpochTerminalOutput": {
+    "chapter": 15,
+    "label": "Multi-epoch hybrid BFS correctness"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSEpochGlobalCost": {
+    "chapter": 15,
+    "label": "Whole-run hybrid BFS send bounds"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSTerminalParallelTime": {
+    "chapter": 15,
+    "label": "Parallel terminal dissemination time"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSEpochPortBounds": {
+    "chapter": 15,
+    "label": "Per-port hybrid BFS traffic and FIFO caps"
+  },
+  "DistributedAlgorithms.IOA.AsyncHybridBFSEpochParallelTime": {
+    "chapter": 15,
+    "label": "Parallel per-epoch critical-path timing"
+  },
+  "DistributedAlgorithms.IOA.AsyncGHSWaveBoundaryGlobal": {
+    "chapter": 15,
+    "label": "Global GHS wave-boundary and MST safety"
+  },
+  "DistributedAlgorithms.IOA.AsyncGHSNoQuietFrontierGlobal": {
+    "chapter": 15,
+    "label": "GHS fair MST convergence and core-leader election"
+  },
+  "DistributedAlgorithms.IOA.AsyncGHSFullMessageBoundGlobal": {
+    "chapter": 15,
+    "label": "GHS O(N log N + |E|) physical packet bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncGHSTimedLevelStepGlobal": {
+    "chapter": 15,
+    "label": "GHS operational elapsed-time bound"
   }
 }

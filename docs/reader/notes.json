@@ -8622,5 +8622,1797 @@
   "DistributedAlgorithms.IOA.Multicast.Examples.different_cross_source_orders": {
     "title": "Witness different cross-source orders",
     "note": "Node false receives first from false, and node true first from true. Each source–destination pair still satisfies FIFO."
+  },
+  "DistributedAlgorithms.AsyncLCR.incoming": {
+    "title": "Process a received identifier",
+    "note": "A larger identifier joins the outgoing FIFO at an active node. A searching receiver that sees its own identifier becomes chosen."
+  },
+  "DistributedAlgorithms.AsyncLCR.TagPath": {
+    "title": "Track the clockwise route of an identifier",
+    "note": "At an outgoing queue or channel source, the carried identifier has advanced less than one lap. All nodes strictly between its origin and the current offset, including the node at a positive current offset, have smaller identifiers."
+  },
+  "DistributedAlgorithms.AsyncLCR.tag_advance": {
+    "title": "Extend the route through a smaller identifier",
+    "note": "A strict comparison authorizes forwarding and also excludes returning to the identifier’s own origin at this step."
+  },
+  "DistributedAlgorithms.AsyncLCR.returning_is_maximum": {
+    "title": "A returning identifier must be maximal",
+    "note": "Distinct identifiers identify the origin with the receiver. The final hop closes a lap, and every other site had a smaller identifier."
+  },
+  "DistributedAlgorithms.AsyncLCR.announces_maximum": {
+    "title": "Only a maximum can announce",
+    "note": "The invariant holds at each actual transition boundary. Any announcement requires the process to be chosen."
+  },
+  "DistributedAlgorithms.AsyncLCR.announce_once": {
+    "title": "A process announces at most once",
+    "note": "Once reported, a node stays reported or becomes stopped. Neither state enables another announcement."
+  },
+  "DistributedAlgorithms.AsyncLCR.pending_eventually_sent": {
+    "title": "Send a particular waiting occurrence",
+    "note": "Under weak fairness, successive head sends exhaust the finite predecessors of a waiting queue occurrence. New appends go behind it."
+  },
+  "DistributedAlgorithms.AsyncLCR.maximum_eventually_announces": {
+    "title": "The maximum eventually announces",
+    "note": "In a failure-free fair path, each link delivers the maximum and every other node forwards it. A chosen maximum eventually takes its own announcement step."
+  },
+  "DistributedAlgorithms.AsyncLCR.total_rank_budget": {
+    "title": "Count the initial send budget",
+    "note": "An identifier gets one unit for its own first send and one for each smaller identifier. Summing over a strict total order of n identifiers gives n(n+1)/2."
+  },
+  "DistributedAlgorithms.AsyncLCR.send_consumes_one": {
+    "title": "Spend one unit when a queue head is sent",
+    "note": "The message shifts from the node's outgoing queue to its directed link. Its remaining credit drops by exactly one."
+  },
+  "DistributedAlgorithms.AsyncLCR.forwarding_preserves_fuel": {
+    "title": "Keep the credit when a delivery forwards",
+    "note": "The identifier advances one position and keeps the same credit when it is appended to the next node's outgoing queue."
+  },
+  "DistributedAlgorithms.AsyncLCR.potential": {
+    "title": "Sum credits over all waiting messages",
+    "note": "The total includes both the outgoing queues at nodes and messages waiting in the network links."
+  },
+  "DistributedAlgorithms.AsyncLCR.sends_add_potential_le": {
+    "title": "Account for sends on an actual prefix",
+    "note": "A send moves one unit from the remaining credit to the send count. Receiving either preserves or reduces the credit; the other actions leave the queues' credit unchanged."
+  },
+  "DistributedAlgorithms.AsyncLCR.sends_le_triangular": {
+    "title": "Bound every finite prefix by the triangular number",
+    "note": "Even with stops or an unfair schedule, the count of actual sends is at most n(n+1)/2 for distinct identifiers."
+  },
+  "DistributedAlgorithms.AsyncLCR.eventually_no_sends": {
+    "title": "Exclude infinitely many sends",
+    "note": "A bounded natural-number send count reaches a largest value. Any later send would increase it."
+  },
+  "DistributedAlgorithms.AsyncLCR.outgoing_history_balance": {
+    "title": "Account for a node's queue",
+    "note": "The sent identifiers followed by the pending queue equal the local identifier followed by every forwarded receipt."
+  },
+  "DistributedAlgorithms.AsyncLCR.link_history_balance": {
+    "title": "Account for a link's queue",
+    "note": "The received identifiers followed by those in transit equal the identifiers sent on the link."
+  },
+  "DistributedAlgorithms.AsyncLCR.sends_ordered": {
+    "title": "Order sends by clockwise distance",
+    "note": "On each edge, later sends carry identifiers that have already traveled farther from their origins."
+  },
+  "DistributedAlgorithms.AsyncLCR.receives_ordered": {
+    "title": "Preserve the order at delivery",
+    "note": "Link FIFO makes the receive history a prefix of the send history."
+  },
+  "DistributedAlgorithms.AsyncLCR.ready_after_entry": {
+    "title": "Find when service can start",
+    "note": "The queue is nonempty at the later of the target's arrival and the previous removal."
+  },
+  "DistributedAlgorithms.AsyncLCR.event_deadlines": {
+    "title": "Bound sends and deliveries by offset",
+    "note": "At zero-based offset h, each actual send completes by h(l+d)+l, and each delivery completes by (h+1)(l+d)."
+  },
+  "DistributedAlgorithms.AsyncLCR.maximum_announces_by": {
+    "title": "Bound the maximum's announcement",
+    "note": "A fair, stop-free run on an admissible clock delivers the returning maximum by n(l+d), then the maximum announces within one local deadline l."
+  },
+  "DistributedAlgorithms.AsyncHS.incoming": {
+    "title": "Process a single probe or reply",
+    "note": "A receipt applies the comparison rule and appends any outgoing packet to its direction's queue."
+  },
+  "DistributedAlgorithms.AsyncHS.localStep": {
+    "title": "Schedule each port and phase independently",
+    "note": "Each port sends its own queue head. Phase advancement waits for both replies, and announcing has a separate one-shot flag."
+  },
+  "DistributedAlgorithms.AsyncHS.ProbeAt": {
+    "title": "Record the part of the route already traversed",
+    "note": "A queued outbound probe identifies its origin, its direction, its remaining budget, and the smaller identifiers it has already passed."
+  },
+  "DistributedAlgorithms.AsyncHS.network_invariant": {
+    "title": "Preserve the probe route at every event",
+    "note": "The same route evidence follows the packet through both local and network FIFO queues."
+  },
+  "DistributedAlgorithms.AsyncHS.announces_maximum": {
+    "title": "Only a maximum identifier can announce",
+    "note": "A returning outbound probe must have made a full lap. Its route evidence compares its identifier with every other process."
+  },
+  "DistributedAlgorithms.AsyncHS.unique_announcement": {
+    "title": "Exclude a second announcement",
+    "note": "Pairwise distinct identifiers force any two announcers to be the same process. The reported flag then forces the same event position."
+  },
+  "DistributedAlgorithms.AsyncHS.pending_eventually_delivered": {
+    "title": "Deliver a queued occurrence",
+    "note": "Each send on the same port removes one head. New packets append behind the tracked occurrence, and link fairness supplies an actual later delivery."
+  },
+  "DistributedAlgorithms.AsyncHS.maximum_short_probe_replies": {
+    "title": "Return a short probe's reply",
+    "note": "The maximum's probe reaches the prescribed radius and switches to a reverse-direction reply, which returns regardless of the intervening nodes' phases."
+  },
+  "DistributedAlgorithms.AsyncHS.maximum_long_probe_elects": {
+    "title": "Elect when the probe completes a lap",
+    "note": "A radius at least the ring size lets the maximum receive its own outbound probe. A return at exactly the radius is still an election."
+  },
+  "DistributedAlgorithms.AsyncHS.phase_step": {
+    "title": "Keep acknowledgements or launch a new phase",
+    "note": "Acknowledgements stay set in the same phase. A phase transition increments once and enqueues both new probes."
+  },
+  "DistributedAlgorithms.AsyncHS.short_phase_progress": {
+    "title": "Advance or elect after a short phase",
+    "note": "The two replies occur in the same phase if advancement has yet to occur. Both acknowledgements then persist, making the phase transition continuously enabled until advancement or election."
+  },
+  "DistributedAlgorithms.AsyncHS.maximum_eventually_announces": {
+    "title": "Obtain the actual announcement",
+    "note": "There is a phase with sufficient radius. After election, an already reported state witnesses an earlier announcement, and a still-unreported process must announce by task fairness."
+  },
+  "DistributedAlgorithms.AsyncHS.elects_unique_maximum": {
+    "title": "Elect and announce the maximum exactly once",
+    "note": "In an initialized fair execution without stops and with distinct identifiers, the maximum process performs an announcement that is unique in the trace."
+  },
+  "DistributedAlgorithms.AsyncHS.reply_invariant": {
+    "title": "Certify the outward range from a reply",
+    "note": "A positive reply records that the probe passed smaller identifiers throughout its radius. It can originate only at a radius shorter than a full lap."
+  },
+  "DistributedAlgorithms.AsyncHS.advance_has_qualification": {
+    "title": "Read comparison evidence at a phase advance",
+    "note": "The two acknowledgements certify the preceding radius in both directions from the advancing process."
+  },
+  "DistributedAlgorithms.AsyncHS.successors_card_bound": {
+    "title": "Pack launchers' comparison ranges",
+    "note": "Rightward arcs of length 2^k+1 for different phase-k+1 launchers are disjoint. Otherwise the two launchers' opposite-direction comparisons contradict each other."
+  },
+  "DistributedAlgorithms.AsyncHS.launchBudget_le": {
+    "title": "Bound the total launch allowance",
+    "note": "Each initial process gets four hop credits. Each later phase adds at most 8n credits across all actual launchers."
+  },
+  "DistributedAlgorithms.AsyncHS.sending_spends_one": {
+    "title": "Charge one unit at each send",
+    "note": "The link credit of a packet is one less than its waiting credit. Reception and forwarding never add extra credit."
+  },
+  "DistributedAlgorithms.AsyncHS.sends_add_potential_le": {
+    "title": "Account for every actual send",
+    "note": "The send count plus remaining credit on all queues is bounded by the actual launches in the finite prefix."
+  },
+  "DistributedAlgorithms.AsyncHS.sends_le_logarithmic": {
+    "title": "Bound the actual sends in every prefix",
+    "note": "At most 4n + 8n ceil(log₂ n) sends occur in a prefix. The theorem applies without a fairness premise and allows stops."
+  },
+  "DistributedAlgorithms.AsyncPeterson.perform": {
+    "title": "Read the two candidates in order",
+    "note": "An active process forwards its first FIFO read, then compares that value with its current candidate and its second read."
+  },
+  "DistributedAlgorithms.AsyncPeterson.local_replay": {
+    "title": "Give the local evaluator future input",
+    "note": "A local control action has the same result when the evaluator already holds the missing suffix of the input."
+  },
+  "DistributedAlgorithms.AsyncPeterson.link_history_balance": {
+    "title": "Match actual FIFO sends and deliveries",
+    "note": "On each link the delivery history followed by the queued packets equals the original send history."
+  },
+  "DistributedAlgorithms.AsyncPeterson.stream_conformance": {
+    "title": "Match the actual path at every boundary",
+    "note": "A closed stream family determines a corresponding evaluator frame for each process after its own actual control actions."
+  },
+  "DistributedAlgorithms.AsyncPeterson.announcer_reference_selected": {
+    "title": "Locate the reference selection",
+    "note": "An actual announcer has passed a matching first read in its reference evaluator."
+  },
+  "DistributedAlgorithms.AsyncPeterson.send_count_le_stream_lengths": {
+    "title": "Count sends from certificate lengths",
+    "note": "Each actual send occurs on exactly one edge. The total count is bounded by the sum of the corresponding certified stream lengths."
+  },
+  "DistributedAlgorithms.PetersonPhase.survivors_halve": {
+    "title": "Pair each survivor with a discard",
+    "note": "A surviving position's predecessor fails the same comparison. Distinct survivors have distinct discarded predecessors."
+  },
+  "DistributedAlgorithms.PetersonPhase.maximum_survives": {
+    "title": "Preserve the maximum candidate value",
+    "note": "In a phase with at least two distinct active candidates, the successor of the maximum's holder retains and adopts that maximum."
+  },
+  "DistributedAlgorithms.AsyncPeterson.evaluate_phase_block": {
+    "title": "Evaluate the paired messages of a phase",
+    "note": "The reference inputs at a process describe both passages through the ring. A relay copies both, and an active endpoint forwards the first and decides whether to adopt it."
+  },
+  "DistributedAlgorithms.AsyncPeterson.certificate_of_phase_chain": {
+    "title": "Construct a closed family of streams",
+    "note": "Local blocks can be concatenated using the future input suffix. If the chain ends with all nodes in relay mode and empty inboxes, the proposed streams bound every local evaluation."
+  },
+  "DistributedAlgorithms.AsyncPeterson.layoutOfActive": {
+    "title": "Build both passages through the active ring",
+    "note": "The first passage takes the nearest active predecessor's own value. In the second passage the active source forwards its first incoming value."
+  },
+  "DistributedAlgorithms.AsyncPeterson.physical_phase_halves": {
+    "title": "Halve the actual set of active positions",
+    "note": "The previous active position is injective on active nodes. Each survivor has a distinct discarded predecessor."
+  },
+  "DistributedAlgorithms.AsyncPeterson.phase_chain_exists": {
+    "title": "Construct the finite sequence of phases",
+    "note": "With multiple active nodes the maximum candidate survives and the set shrinks by at least half. The final single-active phase retires into the all-relay layout."
+  },
+  "DistributedAlgorithms.AsyncPeterson.sends_le_logarithmic": {
+    "title": "Bound actual Peterson sends",
+    "note": "In every initialized failure-free prefix with distinct initial identifiers, at most two sends per edge are needed per certified phase."
+  },
+  "DistributedAlgorithms.AsyncPeterson.eventually_no_events": {
+    "title": "Bound all actual network activity",
+    "note": "The certificate bounds sends, matching FIFO deliveries, and internal actions. The announcement latch bounds local outputs."
+  },
+  "DistributedAlgorithms.AsyncPeterson.eventually_quiescent": {
+    "title": "Derive a quiet cut from weak fairness",
+    "note": "After the final event the state is constant. An enabled task would remain enabled, contradicting weak fairness."
+  },
+  "DistributedAlgorithms.AsyncPeterson.quiescent_local_plan": {
+    "title": "Realize a local plan from delivered input",
+    "note": "If a plan were unfinished at a quiet cut, its next action would be a comparison. A comparison is enabled even with an empty inbox."
+  },
+  "DistributedAlgorithms.AsyncPeterson.quiescent_first_passage": {
+    "title": "Realize the first passage at a quiet cut",
+    "note": "The planned actions using previously delivered phases produce each active candidate. Relay segments then carry those candidates around the ring."
+  },
+  "DistributedAlgorithms.AsyncPeterson.quiescent_second_passage": {
+    "title": "Realize the second passage at a quiet cut",
+    "note": "An active process's first read forwards the first incoming candidate. Relay segments complete the second passage."
+  },
+  "DistributedAlgorithms.AsyncPeterson.quiescent_realizes_streams": {
+    "title": "Realize every certified message",
+    "note": "After both passages of a phase the next local comparison plan has all required inputs. Iteration gives the entire stream on every edge."
+  },
+  "DistributedAlgorithms.AsyncPeterson.PhaseChain.unique_maximum_match": {
+    "title": "Identify the sole matching candidate",
+    "note": "When more than one process is active, its previous active position is different. Distinctness prevents a match. The terminal holder has the original maximum."
+  },
+  "DistributedAlgorithms.AsyncPeterson.election_correct": {
+    "title": "Prove one actual announcement under weak fairness",
+    "note": "The same process is the only possible announcer on a legal stop-free schedule. Every fair stop-free schedule supplies its actual output."
+  },
+  "DistributedAlgorithms.AsyncPeterson.physical_marks_separated": {
+    "title": "Separate successive active sets",
+    "note": "Two adjacent active positions cannot both survive. The proof uses the strict comparison at each surviving process."
+  },
+  "DistributedAlgorithms.AsyncPeterson.timed_next_delivery_rank": {
+    "title": "Deliver the next actual FIFO occurrence",
+    "note": "Once the send occurred and preceding deliveries reached their rank, FIFO conservation guarantees a queue head."
+  },
+  "DistributedAlgorithms.AsyncPeterson.timed_next_control_rank": {
+    "title": "Complete the next local control action",
+    "note": "The delivered prefix and the preceding local control rank supply the next action’s readiness."
+  },
+  "DistributedAlgorithms.AsyncPeterson.ranked_phase_prerequisites": {
+    "title": "Match local controls and sends to FIFO ranks",
+    "note": "Every phase uses two incoming ranks. The local frame gives the precise production count after each read."
+  },
+  "DistributedAlgorithms.AsyncPeterson.TimingWalk.length_le": {
+    "title": "Bound every backwards prerequisite path",
+    "note": "The active-marker envelope bounds spatial travel. Each physical hop, preceding FIFO rank or lower local layer uses a finite part of the path budget."
+  },
+  "DistributedAlgorithms.AsyncPeterson.timing_deadline_of_service": {
+    "title": "Turn a path bound into a deadline",
+    "note": "Induction on the remaining path length charges one service bound for each stage of the prerequisite graph."
+  },
+  "DistributedAlgorithms.AsyncPeterson.election_within_linear_time": {
+    "title": "Bound the unique announcement in elapsed time",
+    "note": "With no stops and the stated local and channel task deadlines, the matching first read leads to the unique announcement by 29n(ℓ + d)."
+  },
+  "DistributedAlgorithms.AsyncPeterson.election_timeUntil_le": {
+    "title": "Bound the same occurrence under every admissible clock",
+    "note": "Uniqueness fixes the actual event position. The supremum over admissible clocks of the fair path satisfies the same deadline."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.roundValue_origin": {
+    "title": "Trace a round value to an initial identifier",
+    "note": "Each local value comes from a process within the current communication horizon."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.roundValue_elects_max_at_diameter": {
+    "title": "Identify the maximum at the common stopping round",
+    "note": "A common upper bound on diameter makes every initial identifier reachable in the reference. Distinct identifiers determine the unique leader."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.localStep": {
+    "title": "Separate FIFO service from local round advance",
+    "note": "Each send has a link-specific cursor. Each local advance needs the matching tag at the expected position on every incoming link."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.history_ok": {
+    "title": "Relate local lists and actual FIFO queues to the reference",
+    "note": "The received prefix followed by the in-transit queue is the reference prefix counted by the send cursor."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.report_iff_maximum": {
+    "title": "Check the role in an actual announcement",
+    "note": "When a node reports, its final estimate is the maximum original identifier."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.send_bound": {
+    "title": "Count actual sends at every cutoff",
+    "note": "The global send count is the sum of outgoing cursors, each bounded by the common round cap."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.eventually_quiescent": {
+    "title": "Derive quiescence from weak task fairness",
+    "note": "Every no-stop event increases an actual state count, with a finite upper bound. A fair execution cannot settle with an enabled task."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.quiet_completes_rounds": {
+    "title": "Prove that quiescence completes all rounds",
+    "note": "In a quiescent state, every available send has occurred, channel queues are empty, and a node with all inputs for its next round can advance."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.election_correct": {
+    "title": "Prove exactly one report per node",
+    "note": "Every node reports its own role in a fair stop-free run, and only the maximum-identifier node reports itself as leader."
+  },
+  "DistributedAlgorithms.AsyncFloodMax.fair_send_total": {
+    "title": "Prove the exact total send count under fairness",
+    "note": "All links reach their final send cursors in every fair stop-free execution."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.localStep": {
+    "title": "Inspect first-arrival search and parent reporting",
+    "note": "Nonroot processes take the first delivered search as their parent. Searches use all outgoing links except the reverse of that parent edge."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.new_parent_from_search": {
+    "title": "Identify the actual search establishing a parent",
+    "note": "A new parent identifies the link of the search just received by an undiscovered nonroot."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.parent_paths": {
+    "title": "Trace discovered processes to the root",
+    "note": "Each parent link leads to a sender that was already discovered. Parent pointers persist across events."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.parent_wellFounded": {
+    "title": "Rule out cycles in parent pointers",
+    "note": "The recorded parent relation is well founded at every execution prefix."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.connected_discovered": {
+    "title": "Discover every root-reachable process",
+    "note": "Each fair outgoing search crosses its link unless the target already has a route from the root."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.parent_report": {
+    "title": "Count one actual parent report per nonroot",
+    "note": "Every root-reachable nonroot reports on the fair stop-free path. Its reported parent remains fixed."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.send_bound": {
+    "title": "Bound actual searches by the directed link count",
+    "note": "Each actual send sets the one-shot flag of its own outgoing edge."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.discover_next_by": {
+    "title": "Bound discovery across one graph hop",
+    "note": "A send and a FIFO delivery suffice unless the destination is already discovered."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.reports_within_diameter": {
+    "title": "Bound all parent reports using the root hop bound",
+    "note": "A graph path bounds discovery time. One additional local deadline supplies the report."
+  },
+  "DistributedAlgorithms.AsyncSpanningTree.first_arrival_can_use_two_hops": {
+    "title": "Construct a non-BFS execution on a triangle",
+    "note": "The target discovers the root through the intermediate process even though it has a direct link from the root."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.localStep": {
+    "title": "Inspect the search and reply actions",
+    "note": "A first search stores the payload and fixes a parent. Other requests get negative answers. A child sends its positive answer when all its search ports have replied."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.payload_is_root_value": {
+    "title": "Trace the broadcast payload to the root",
+    "note": "Every received search carrying a payload is linked to an actual earlier send."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.stored_child_reply": {
+    "title": "Identify an actual child from its positive reply",
+    "note": "The sender computed the reported value at an earlier step and retains the corresponding parent edge."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.stored_nonchild_reply": {
+    "title": "Validate a negative reply",
+    "note": "A negative reply comes from an already joined recipient whose parent is a different port."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.aggregate_includes_child": {
+    "title": "Include a completed child’s contribution",
+    "note": "The aggregate covers each stored positive child value, which remains stable after the child replies."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.root_report_maximum": {
+    "title": "Verify coverage when the root reports",
+    "note": "At completion the root’s result is an original input and dominates all inputs on a connected graph."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.sends_le_linear": {
+    "title": "Count searches and answers",
+    "note": "On every legal prefix the actual send count is at most twice the directed link count plus the process count."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.eventually_quiescent": {
+    "title": "Derive a quiescent boundary",
+    "note": "The bounded work count charges sends, reports and actual FIFO receipts. Weak fairness rules out an enabled task at the settled boundary."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.answer_records_reply": {
+    "title": "Record an actual answer in the correct port slot",
+    "note": "A received answer refers to an earlier search and is recorded on the reverse of the arrival port."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.fair_root_completes": {
+    "title": "Complete the broadcast and convergecast under weak fairness",
+    "note": "Leaf-to-root induction closes the dependencies of positive answers. All nodes have received the payload when the root reports."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.queue_length_le_three": {
+    "title": "Bound the number of packets on a link",
+    "note": "Each of the three possible packet kinds is sent at most once on an individual directed link."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.queued_packet_by": {
+    "title": "Deliver a queued packet within three head-service deadlines",
+    "note": "FIFO order counts the known packet and any earlier queued packets. Later appends cannot delay it."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.search_discovers_by": {
+    "title": "Discover a neighbor by one send and at most three deliveries",
+    "note": "The reverse-parent neighbor already has the broadcast. Any other outgoing link supports an actual search."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.broadcast_known_by": {
+    "title": "Deliver the broadcast to every node in linear time",
+    "note": "Whenever a reachable node remains unjoined, a graph edge crosses from a joined process to an unjoined one."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.negative_sent_by": {
+    "title": "Serve a pending negative response",
+    "note": "Once the request installs a pending negative reply, its send task stays enabled until the reply is sent."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.negative_replies_by": {
+    "title": "Bound all nonchild replies",
+    "note": "Observe a common cutoff for the nonchild responses after all nodes have joined."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.subtree_ready_by": {
+    "title": "Bound the aggregation of each subtree",
+    "note": "Each child has fewer descendants than its parent. Induction charges one reply deadline per stage of aggregation."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.root_timeUntil_linear": {
+    "title": "Bound the actual root report under the worst admissible clock",
+    "note": "The report is unique, so its occurrence does not depend on the choice of admissible clock."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.elects_unique_maximum": {
+    "title": "Elect a unique maximum without knowing the diameter",
+    "note": "One broadcast instance per root runs over separately tagged logical FIFO streams. Only the root whose own identifier equals the returned maximum elects itself."
+  },
+  "DistributedAlgorithms.Burns.boundaryQuiet": {
+    "title": "Delay deliveries across the cut",
+    "note": "Only deliveries on interior edges may occur. Sends on all edges still enter FIFO queues and count toward the cost."
+  },
+  "DistributedAlgorithms.Burns.replay_step": {
+    "title": "Replay an individual step in a larger graph",
+    "note": "Every retained delivery has the embedded recipient. Every send updates the queue of the embedded source and port."
+  },
+  "DistributedAlgorithms.Burns.replay_execution": {
+    "title": "Replay a finite open-line execution",
+    "note": "Lift the step argument over an entire legal prefix, with components outside the image unchanged."
+  },
+  "DistributedAlgorithms.Burns.replay_disjoint_lines": {
+    "title": "Compose two independent copies",
+    "note": "After replaying one line, the components of the disjoint copy still have their initial states and queues."
+  },
+  "DistributedAlgorithms.Burns.close_two_lines": {
+    "title": "Join two open lines to form a ring",
+    "note": "The two histories remain legal at their new positions. The send count is the sum of the original counts."
+  },
+  "DistributedAlgorithms.Burns.LineCost": {
+    "title": "State an open-line cost using real FIFO steps",
+    "note": "The witness starts in an initialized configuration, delays outer-cut deliveries, and sends at least the specified number of messages."
+  },
+  "DistributedAlgorithms.Burns.join_line_costs": {
+    "title": "Add the guaranteed open-line costs",
+    "note": "The joined witness still delays outer-cut deliveries. Its send count is at least the sum of the two guaranteed costs."
+  },
+  "DistributedAlgorithms.Burns.one_or_other_initiates": {
+    "title": "At most one ID cannot initiate",
+    "note": "Two silent singleton winners would become distinct winners after replay and fair extension on the same ring."
+  },
+  "DistributedAlgorithms.Burns.fair_join_stop_free": {
+    "title": "Extend the exact prefix fairly",
+    "note": "The extension preserves preceding action occurrences and admits no external stop inputs."
+  },
+  "DistributedAlgorithms.Burns.clip_joined_half": {
+    "title": "Separate the seam from both far halves",
+    "note": "Fewer sends than half the original width leave an empty and unused cut in each adjacent line. The intervening region can run independently."
+  },
+  "DistributedAlgorithms.Burns.bounded_join_isolates_seam": {
+    "title": "Select and drain a bounded seam execution",
+    "note": "After the fixed baseline, choose a suffix with maximal send count and drain all interior links. The prefix remains below the assumed limit."
+  },
+  "DistributedAlgorithms.Burns.replay_region_under_embedding": {
+    "title": "Replay the same region in a different ring",
+    "note": "The replay preserves selected states and queues and the destination of each retained delivery. It leaves the background unchanged."
+  },
+  "DistributedAlgorithms.Burns.local_blocked_by_open_saturation": {
+    "title": "Rule out autonomous sends from a saturated state",
+    "note": "A hypothetical local sequence leading to a send could also run in the original open line with all delivery delayed."
+  },
+  "DistributedAlgorithms.Burns.unique_candidate_after_recombination": {
+    "title": "Identify a unique candidate under fairness",
+    "note": "A candidate either announced already or can announce after its own local actions. Two candidates would give two distinct announcements in a single fair extension."
+  },
+  "DistributedAlgorithms.Burns.cyclic_baseline": {
+    "title": "Replay the same original line histories",
+    "note": "The initialized ring reproduces all original states, send events, and announcements, with deliveries across the original cuts postponed."
+  },
+  "DistributedAlgorithms.Burns.assemble_silent_destination": {
+    "title": "Replay disjoint seams and empty their queues",
+    "note": "Every occupied baseline queue has an owner in a replayed region. The local send-blocking guarantee survives at updated and unchanged vertices."
+  },
+  "DistributedAlgorithms.Burns.close_bounded_seams": {
+    "title": "Close the ring with the chosen seam histories",
+    "note": "The joined prefix is initialized and stop-free. The final queues are empty and the nodes can make no autonomous send."
+  },
+  "DistributedAlgorithms.Burns.unique_elected_window": {
+    "title": "Find the sole winning seam window",
+    "note": "The winning candidate of a closed ring belongs to a unique window. Its candidacy depends on the ordered pair’s original histories and seam execution."
+  },
+  "DistributedAlgorithms.Burns.bounded_seams_impossible": {
+    "title": "Force a collision with three lines",
+    "note": "Three two-line elections require three winning orientations in total. The two orientations of the three-line ring admit only one each."
+  },
+  "DistributedAlgorithms.Burns.three_line_join": {
+    "title": "Increase the send cost by half a line",
+    "note": "From three ID-disjoint lines of width 2h with send cost at least c each, one ordered join has cost at least 2c+h."
+  },
+  "DistributedAlgorithms.Burns.one_of_two_ids_initiates": {
+    "title": "Apply the singleton argument to fair election",
+    "note": "The one-node and two-node schedules come from the same election specification which applies to every ring size."
+  },
+  "DistributedAlgorithms.Burns.infinite_initiating_ids": {
+    "title": "Find infinitely many starting IDs",
+    "note": "At most one natural-number ID can lack a first-send prefix. An injective sequence of working IDs seeds the line families."
+  },
+  "DistributedAlgorithms.Burns.double_family": {
+    "title": "Double the disjoint family",
+    "note": "Partition the infinite family into disjoint triples and take a successful ordered join from each triple."
+  },
+  "DistributedAlgorithms.Burns.dyadic_family": {
+    "title": "Build hard lines at every dyadic width",
+    "note": "By induction, an infinite family of disjoint lines witnesses the growing send threshold at every power-of-two width."
+  },
+  "DistributedAlgorithms.Burns.dyadic_line_lower_bound": {
+    "title": "Compute the dyadic send bound",
+    "note": "At width m = 2·2^r, the witnessed cost c satisfies 4c = m(r+2)."
+  },
+  "DistributedAlgorithms.Burns.pad_open_line": {
+    "title": "Place the witness in any larger ring",
+    "note": "Give the added positions fresh distinct IDs. Preserve all sends from the smaller prefix, including sends to the delayed cut."
+  },
+  "DistributedAlgorithms.Burns.burns_send_lower_bound": {
+    "title": "Witness the finite worst-case send count",
+    "note": "For every n ≥ 2, some distinct-ID ring prefix without stops makes at least n(⌊log₂ n⌋+1)/8 sends."
+  },
+  "DistributedAlgorithms.Burns.burns_fair_send_lower_bound": {
+    "title": "Witness the bound in a fair execution",
+    "note": "Extend the same initialized prefix fairly without external stops. Its finite cutoff has unchanged send multiplicities."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.relax": {
+    "title": "Inspect the relaxation rule",
+    "note": "Compare a received estimate plus the incoming weight with the stored value. Enqueue a strict improvement on each outgoing port except the immediate reverse."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.states_have_simple_costs": {
+    "title": "Witness estimates with simple paths",
+    "note": "An update cannot revisit a node already holding a value at most that path prefix cost. The ghost witness records why."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.finite_candidate_values": {
+    "title": "Bound the set of possible values",
+    "note": "Every accepted estimate is a sum along a vertex-simple path. Finite graph structure gives finitely many such sums even with real weights."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.eventually_stable_distances": {
+    "title": "Find a common stable boundary",
+    "note": "Each strict improvement removes the new value from the finite set of candidates strictly below the current estimate. The local ranks eventually attain their minima."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.pending_eventually_delivered": {
+    "title": "Follow an actual queued advertisement",
+    "note": "At a fixed port, weak fairness eventually sends each waiting packet and FIFO fairness supplies its real delivery."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.edge_relaxation": {
+    "title": "Derive the outgoing edge inequality",
+    "note": "For the excluded reverse port, the earlier sender already stored a value at most what it advertised. On other ports the estimate was queued and delivered."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.fair_converges_to_shortest": {
+    "title": "Prove convergence to shortest distances",
+    "note": "On the stable suffix the edge inequalities make each finite estimate at most every rooted walk cost. A rooted walk realizes the estimate. Unreachable nodes keep their unknown value."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.fair_converges_to_minimum_hops": {
+    "title": "Specialize to minimum hop count",
+    "note": "Setting every link weight to one makes walk cost exactly the hop count, giving the asynchronous breadth-first distance property."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.root_distance_zero": {
+    "title": "Keep the root at zero",
+    "note": "Every initialized execution starts the root at zero. Updates only decrease finite distances, and every weight is nonnegative."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.distance_persists": {
+    "title": "Keep a finite upper bound",
+    "note": "Once a node has a known estimate, all later values at that node are finite and no larger."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.distance_has_walk": {
+    "title": "Recover an exact-cost walk",
+    "note": "The vertex-simple witness for a stored estimate is also a directed walk with exactly that cost."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.stable_edge": {
+    "title": "Transfer the bound onto the stable suffix",
+    "note": "Carry the target value to a boundary that lies both on the stable suffix and after its delivery or prior observation."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.stable_le_walk": {
+    "title": "Propagate the stable inequalities along a walk",
+    "note": "Begin at the root estimate zero and use a stable edge inequality for each edge of the walk."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.parent_origin": {
+    "title": "Trace the stored parent to the installing receive",
+    "note": "The last value and its parent come from the same actual improving receive."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.improves_excludes_prior": {
+    "title": "Exclude an earlier acquisition of the same value",
+    "note": "A node that previously held the candidate or any lower value cannot strictly improve to that candidate."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.fair_parents_are_tight_and_acyclic": {
+    "title": "Order the final parent links",
+    "note": "For every final parent link, the source attained its final distance before the target did. That acquisition order handles zero-weight links."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.fair_shortest_parent_routes": {
+    "title": "Follow the stored route back to the root",
+    "note": "Each parent link is cost-tight. Descending along the acquisition order reaches the root."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.port_credit_step": {
+    "title": "Charge one unit to an actual send",
+    "note": "Per port, add its pending queue length to the number of candidate values below the current estimate. On an improvement the estimate rank pays for an appended advertisement."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.sends_le_candidate_budget": {
+    "title": "Count all weighted sends",
+    "note": "Summing the port potentials bounds the number of sends on any initialized prefix by the directed link count times the number of candidate estimates."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.unit_weight_sends_le": {
+    "title": "Bound sends for unit weights",
+    "note": "With unit weights all accepted distances are hop counts in the finite range from zero through one less than the node count."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.budget_step": {
+    "title": "Sum the port charges",
+    "note": "The global potential decreases by at least the send charge on each actual network transition."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.forward_once": {
+    "title": "Forward one waiting advertisement",
+    "note": "An actual send followed by its receive traverses the port and returns the transit FIFO to empty."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.send_pending_list": {
+    "title": "Fill the sink channel with actual sends",
+    "note": "Each send pops the next pending advertisement and puts it on the physical link."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.transfer_execution": {
+    "title": "Record both actions in the execution",
+    "note": "The legal fragment contains the send and its receive, in order."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.Fork.one_input": {
+    "title": "Send one input across both routes",
+    "note": "The direct receipt installs the more expensive value. Both detour links have zero cost, so the two-hop receipt then installs the cheaper value."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.Fork.whole_layer": {
+    "title": "Process the frontier queue",
+    "note": "Apply the six real actions to each waiting advertisement, in FIFO order. Output ports get the corresponding decreasing estimates."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.vertex_card": {
+    "title": "Count the actual graph vertices",
+    "note": "There are k+1 primary vertices, k relay vertices and a sink."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.expand_values": {
+    "title": "Expand a descending list",
+    "note": "A layer halves the gap between values and doubles the number of entries."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.one_layer_doubles": {
+    "title": "Check strictness and doubling",
+    "note": "Spacing twice the direct link weight makes every new candidate strictly cheaper than the preceding one."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.packets_next": {
+    "title": "Align the weights with the next frontier",
+    "note": "The concrete layer weight equals half the spacing of the preceding frontier’s values."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.next_boundary": {
+    "title": "Preserve untouched downstream nodes",
+    "note": "The layer traverses only its two frontier nodes and one relay. Newly reached frontier ports hold the doubled list."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.walk_layers": {
+    "title": "Run all k layers from initialization",
+    "note": "Start with the root’s initial zero and induct on the number of completed layers."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_fifo_prefix": {
+    "title": "Build the legal exponential-send prefix",
+    "note": "The final physical FIFO contains exactly 2^k packets sent by its source. There is no stop in the prefix."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_sends_in_fair_execution": {
+    "title": "Retain the lower bound in a fair execution",
+    "note": "Fair extension supplies a suffix with no input events and preserves the original prefix. The same cutoff witnesses the one-link and total send lower bounds."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.finite_stop_free_event_bound": {
+    "title": "Bound every stop-free finite schedule",
+    "note": "Actual channel balance charges each receive to an earlier send. A uniform send budget bounds the number of events."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.eventually_quiescent": {
+    "title": "Reach a quiescent state",
+    "note": "A stop-free run has finitely many events. Fairness leaves every task disabled at the last boundary."
+  },
+  "DistributedAlgorithms.IOA.preferred_continuation": {
+    "title": "Construct a finite priority suffix",
+    "note": "Serve any enabled class other than the designated delivery class first. The remaining event budget falls at every step."
+  },
+  "DistributedAlgorithms.IOA.Path.delayed_clock_admissible": {
+    "title": "Check every task cap",
+    "note": "Before an event that advances time, other tasks are disabled. An enabled delayed task waits for at most one increment."
+  },
+  "DistributedAlgorithms.IOA.Path.delayed_clock_finite": {
+    "title": "Compute the terminal timestamp",
+    "note": "Count the chosen delivery events in the actual suffix and multiply by their service deadline."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_elapsed_lower_bound": {
+    "title": "Witness exponential elapsed time",
+    "note": "Drain the accumulated sink FIFO with one delivery deadline of elapsed time per receipt, preserving fairness and every task cap."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.pending_sent_by": {
+    "title": "Time a queued local send",
+    "note": "Until the first send closes the task, its head remains pending and the stop-free sender stays active. Induct on the number of earlier entries."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.sendCountOn_add_pending_le": {
+    "title": "Bound one port independently",
+    "note": "For one directed port, its actual sends and its still-pending advertisements share the candidate budget."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.port_buffers_le": {
+    "title": "Bound both queues on a directed port",
+    "note": "The transit FIFO contains at most that port’s actual sends. Adding the pending advertisements stays within the same candidate budget."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.queued_delivery_by": {
+    "title": "Time a queued network delivery",
+    "note": "Head delivery remains enabled while the packet waits. Bound each preceding head by its own deadline."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.pending_delivered_within": {
+    "title": "Combine the send and delivery bounds",
+    "note": "The actual send occurs within C local deadlines. The matching value is in the transit FIFO at that boundary and arrives within C head-delivery deadlines."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.queued_neighbor_by": {
+    "title": "Use the received value as a distance bound",
+    "note": "The actual receiver already has an equal or smaller estimate, or accepts the newly arrived one."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.edge_relaxation_within": {
+    "title": "Time an outgoing relaxation",
+    "note": "An installed value is queued on the outgoing edges, except its reverse arrival edge. On that edge the earlier sender already had a sufficient estimate."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.simple_walk_cost_by": {
+    "title": "Follow the path one edge at a time",
+    "note": "Each edge of a simple weighted witness costs at most one transport interval."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.shortest_distances_by_hop_budget": {
+    "title": "Combine all local deadlines",
+    "note": "Use a simple-path witness for each optimal estimate and take the maximum finite cutoff. Monotonicity and optimality then preserve all distances."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.shortest_distances_within_candidate_budget": {
+    "title": "Bound weighted convergence time",
+    "note": "A finite candidate cover of size C gives a one-port interval of C(ℓ+d). Every simple witness has at most N−1 edges."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.simple_graph_candidate_budget": {
+    "title": "Count possible weighted costs",
+    "note": "When directed endpoints determine the port, the path cost is determined by a vertex word. Repeat the last vertex with zero added cost to obtain a word of fixed length N−1."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.simple_graph_distances_within": {
+    "title": "Apply the simple-graph count",
+    "note": "On a simple paired graph the candidate cover has cardinality at most N^(N−1)."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.unit_weight_candidate_cover": {
+    "title": "Count hop estimates",
+    "note": "With unit weights the candidate cover comprises the possible simple-path hop counts from 0 to N−1."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.bfs_distances_within_hop_bound": {
+    "title": "Bound BFS convergence by root hop distance",
+    "note": "A common root-to-node hop bound D gives shortest-distance convergence by D·N(ℓ+d), with no D parameter at the endpoints."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.shortest_distances_by": {
+    "title": "Use the universal simple path limit",
+    "note": "For any finite graph, a vertex-simple witness has at most one edge fewer than the node count."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.localStep": {
+    "title": "Inspect the actual endpoint transitions",
+    "note": "The detector separates its temporary acknowledgment parent from the shortest-path parent. Work and acknowledgment frames use the same physical FIFO."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.ready_root_no_work": {
+    "title": "Recover global work quiescence from the local guard",
+    "note": "If no root debt remains, the well-founded engagement relation and credit invariant exclude any other engaged process."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_inactivity": {
+    "title": "Keep pending work with an engaged process",
+    "note": "A nonroot without a held acknowledgment has neither pending work nor outstanding work debt."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.work_receive_credit": {
+    "title": "Account for an actual work receipt",
+    "note": "One work frame leaves the transit queue. Its credit moves to a held parent or a pending acknowledgment at the receiver."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_exact_credit": {
+    "title": "Maintain the exact port balance",
+    "note": "Each outstanding credit is represented by a work frame, the withheld parent acknowledgment, a waiting acknowledgment, or an acknowledgment on the reverse FIFO."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_parent_order": {
+    "title": "Keep engagement parents acyclic",
+    "note": "A receiver that attaches is inactive and has no child. Its sender owes it a credit, so it attaches as a new leaf under an engaged process."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_credits": {
+    "title": "Combine the detector invariants",
+    "note": "Collect the exact credit balance, owner properties and well-founded parent edges on the actual prefix."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_report_no_work": {
+    "title": "Show actual report safety",
+    "note": "An actual completion action requires an empty local work queue and zero outgoing debt at the root. The global work state is quiescent at that event."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.finite_execution_projects": {
+    "title": "Erase acknowledgments while preserving work",
+    "note": "Filtering acknowledgment frames preserves FIFO work order, and detector-only actions leave the underlying relaxation state unchanged."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_report_correct": {
+    "title": "Certify shortest distances at the actual report",
+    "note": "The projected prefix is a valid terminal weakly fair run of the original relaxation, so its exact stored distances agree with the shortest-distance specification."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.reported_iff_occurred": {
+    "title": "Read the root latch as an event witness",
+    "note": "The root report latch is set exactly when a previous actual completion action occurred."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.report_unique": {
+    "title": "Rule out a second report",
+    "note": "The report must see a clear latch. Its first occurrence sets the latch, and subsequent transitions preserve it."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.event_count_le_four_work_events_plus_one": {
+    "title": "Bound actual control overhead",
+    "note": "Charge pending acknowledgments, transit acknowledgments and held parents with weights two, one and three. Work receipts add credit and control events spend it."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.finite_detector_event_bound": {
+    "title": "Bound the length of every stop-free prefix",
+    "note": "Projection gives a finite upper bound on base work. The control reserve and the one initial report credit bound the whole path."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.eventually_no_detector_events": {
+    "title": "Find a finite terminal boundary",
+    "note": "Each present later event would extend the legal prefix beyond the uniform bound."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.detector_eventually_quiescent": {
+    "title": "Disable all tasks at the terminal state",
+    "note": "Weak fairness cannot leave an enabled task at a state that persists forever."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Detector.fair_reports_exactly_once": {
+    "title": "Prove fair completion exactly once",
+    "note": "At quiescence every queue is empty. A retained engagement leaf would be able to return its acknowledgment. Therefore the root has already reported."
+  },
+  "DistributedAlgorithms.LayeredBFS.advance_eq_ball": {
+    "title": "Expand the hop ball",
+    "note": "The radius-h ball plus the neighbors of the exact frontier gives the radius-(h+1) ball."
+  },
+  "DistributedAlgorithms.LayeredBFS.unchanged_ball_complete": {
+    "title": "Certify that the hop ball is closed",
+    "note": "If a complete expansion adds nothing, then every rooted walk stays within the discovered set."
+  },
+  "DistributedAlgorithms.LayeredBFS.startLayer": {
+    "title": "Start a local phase",
+    "note": "The frontier queues searches. Interior nodes queue phase announcements along registered child ports. Each process records its local reply obligations."
+  },
+  "DistributedAlgorithms.LayeredBFS.localStep": {
+    "title": "Inspect actual endpoint actions",
+    "note": "A process acts on local memory. The network adds one reliable FIFO per directed port."
+  },
+  "DistributedAlgorithms.LayeredBFS.tasks": {
+    "title": "Choose the weakly fair tasks",
+    "note": "Each outgoing port, each internal command, each output, and each FIFO delivery has its own task class."
+  },
+  "DistributedAlgorithms.LayeredBFS.actual_search_source_depth": {
+    "title": "Authenticate a received search tag",
+    "note": "The matching earlier send carried the source depth, and that recorded depth persists."
+  },
+  "DistributedAlgorithms.LayeredBFS.actual_parent_depth": {
+    "title": "Trace a stored parent",
+    "note": "The installed port leads from a node whose stored depth is exactly one less."
+  },
+  "DistributedAlgorithms.LayeredBFS.recorded_depth_has_walk": {
+    "title": "Witness each stored depth by a walk",
+    "note": "Actual search and send provenance give a rooted walk of the recorded length at every observation."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_between": {
+    "title": "Keep one active interval per phase",
+    "note": "Monotone phase stamps make reentry into the same active phase impossible after it closes."
+  },
+  "DistributedAlgorithms.LayeredBFS.start_layer_waiting": {
+    "title": "Identify the waits set at entry",
+    "note": "A frontier waits for answers from search ports. An interior process waits for returns from its child ports."
+  },
+  "DistributedAlgorithms.LayeredBFS.local_wait_cleared": {
+    "title": "Identify the action clearing a wait",
+    "note": "A cleared obligation requires the matching reply kind, layer tag, and reverse port."
+  },
+  "DistributedAlgorithms.LayeredBFS.complete_requires_reply_while_waiting": {
+    "title": "Find the actual accepted reply",
+    "note": "The event that cleared the wait occurred while the node still had that obligation."
+  },
+  "DistributedAlgorithms.LayeredBFS.complete_requires_replies": {
+    "title": "Find each earlier local reply",
+    "note": "Every wait installed for an active interval has a matching receive before local completion."
+  },
+  "DistributedAlgorithms.LayeredBFS.complete_requires_reply_origins": {
+    "title": "Trace each accepted reply back through its FIFO",
+    "note": "A receive matches an earlier send and an earlier local generation."
+  },
+  "DistributedAlgorithms.LayeredBFS.received_reply_origin": {
+    "title": "Identify reply generation",
+    "note": "An answer originates at a search delivery. A child return originates at a nonroot completion."
+  },
+  "DistributedAlgorithms.LayeredBFS.phase_barrier_reply_origins": {
+    "title": "Connect active endpoints to the local barrier",
+    "note": "The phase stamp supplies the entire active interval between endpoints."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_completed_searches": {
+    "title": "Connect frontier completion to search deliveries",
+    "note": "Each eligible search was received before the frontier process completes."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_neighbors_discovered": {
+    "title": "Discover all searched neighbors",
+    "note": "The recorded depth persists after the search delivery that installed it."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_all_neighbors_discovered": {
+    "title": "Include the omitted parent neighbor",
+    "note": "The skipped reverse parent port already reaches a discovered node."
+  },
+  "DistributedAlgorithms.LayeredBFS.registered_child_has_parent": {
+    "title": "Preserve the source of a registered child",
+    "note": "A positive answer corresponds to the incoming port installed by the discovery."
+  },
+  "DistributedAlgorithms.LayeredBFS.interior_children_completed": {
+    "title": "Collect child completions",
+    "note": "Each required child return identifies a real earlier completion in the same phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_has_activation": {
+    "title": "Locate a real phase entry",
+    "note": "An active state traces to a root begin or a fresh announcement from the stored parent."
+  },
+  "DistributedAlgorithms.LayeredBFS.a_known_child_completed": {
+    "title": "Carry completion across a registered edge",
+    "note": "An interior node cannot close before its already registered child."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_covers_known_tree": {
+    "title": "Cover the old tree by the root barrier",
+    "note": "Induction down registered edges forces every old frontier node to complete by the root."
+  },
+  "DistributedAlgorithms.LayeredBFS.recorded_in_known_tree": {
+    "title": "Locate a known vertex in the old tree",
+    "note": "Follow stored parents of strictly decreasing depth and use reciprocal registration."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_discovers_next_ball": {
+    "title": "Discover the entire next hop ball",
+    "note": "Root closure covers the old frontier, whose local completions discover all next neighbors."
+  },
+  "DistributedAlgorithms.LayeredBFS.probe_received_has_active_source": {
+    "title": "Trace announcements and searches to activation",
+    "note": "The actual matching send gives a local queue origin in its tagged phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_phase_started_at_root": {
+    "title": "Find the root begin behind any activation",
+    "note": "An announcement traces back to a strictly earlier activation at its source."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_stamp_dominates": {
+    "title": "Bound node phase by root phase",
+    "note": "Every recorded phase traces to an actual earlier root begin."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_entry_has_no_later_phase": {
+    "title": "Derive global freshness at root entry",
+    "note": "When the root advances to h no other stamp exceeds h."
+  },
+  "DistributedAlgorithms.LayeredBFS.recorded_depth_le_root_stamp": {
+    "title": "Bound discovered depth by the root stamp",
+    "note": "A discovery installs a depth one larger than the phase that generated the search."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_exact_next_layer": {
+    "title": "Prove the next exact distance layer",
+    "note": "Root completion gives both complete discovery and the bound needed to certify minimum hops."
+  },
+  "DistributedAlgorithms.LayeredBFS.exact_layer_carries_to_advance": {
+    "title": "Carry exact distances to the next phase",
+    "note": "Under the same root stamp cap every recorded vertex was already in the exact ball."
+  },
+  "DistributedAlgorithms.LayeredBFS.actual_probe_budget": {
+    "title": "Account for a tagged probe on a port",
+    "note": "Queued copies plus actual sends fit in the credit installed at phase entry."
+  },
+  "DistributedAlgorithms.LayeredBFS.probe_send_unique": {
+    "title": "Send a tagged probe at most once",
+    "note": "The phase credit is at most one per directed port and probe kind."
+  },
+  "DistributedAlgorithms.LayeredBFS.probe_receive_unique": {
+    "title": "Deliver a tagged probe at most once",
+    "note": "Each physical FIFO handoff preserves the occurrence rank, which separates deliveries."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_accepts_discovery": {
+    "title": "Match a new discovery to its accepted answer",
+    "note": "The unique search delivery on this port also generated the accepted positive reply."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_registers_discovery": {
+    "title": "Install the reciprocal child flag",
+    "note": "The accepted positive answer sets a persistent registration."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_registers_parents": {
+    "title": "Preserve reciprocal registration through root closure",
+    "note": "Both old parents and newly installed parent ports are registered by the closure."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_preserves_layer_invariant": {
+    "title": "Prove exact depths and registration together",
+    "note": "A completed phase preserves the combined invariant from its advance snapshot."
+  },
+  "DistributedAlgorithms.LayeredBFS.layer_invariant_carries_to_advance": {
+    "title": "Carry the combined invariant to the next advance",
+    "note": "Under the old phase cap all known depths and corresponding parent ports persist."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_advance_has_previous_completion": {
+    "title": "Find the previous root completion",
+    "note": "A positive advance tag was installed by closing the preceding phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.every_root_completion_exact": {
+    "title": "Verify the invariant at every root close",
+    "note": "Induction on actual closure indices uses either initialization or a predecessor closure."
+  },
+  "DistributedAlgorithms.LayeredBFS.every_root_advance_invariant": {
+    "title": "Verify each actual root-start snapshot",
+    "note": "A valid advance boundary inherits exact depths and reciprocal registration."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_found_has_discovery": {
+    "title": "Trace a positive flag to a discovery",
+    "note": "Each positive return leads to an earlier local flag, until a search discovers a vertex."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_flag_certifies_new_layer": {
+    "title": "Derive a nonempty next layer from a positive flag",
+    "note": "The witnessed discovery belongs to the next minimum-hop layer."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_discovery_flag_exact": {
+    "title": "Test whether the next layer is empty",
+    "note": "The root receives a discovery exactly when there is a vertex in the next layer."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_finish_certifies_shortest_hops": {
+    "title": "Certify all shortest hops at termination",
+    "note": "A clear flag at the actual terminal close makes the old hop ball closed under all rooted walks."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_advance_eventually_begins": {
+    "title": "Begin the next phase under weak fairness",
+    "note": "The root begin task stays enabled throughout the advance mode until that begin occurs."
+  },
+  "DistributedAlgorithms.LayeredBFS.pending_eventually_delivered": {
+    "title": "Deliver each queued frame under weak fairness",
+    "note": "Other actions preserve the queue prefix. Fair sends move the frame into a fair physical FIFO."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_stays_until_completion": {
+    "title": "Preserve progress while a phase waits",
+    "note": "The phase remains active and its cleared waits stay clear until an actual close."
+  },
+  "DistributedAlgorithms.LayeredBFS.delivered_reply_clears_wait": {
+    "title": "Discharge an active wait on delivery",
+    "note": "The matching reply clears its port obligation irrespective of the discovery bit."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_completion_of_clear_waits": {
+    "title": "Force completion once the waits clear",
+    "note": "A ready process retains readiness and its completion task is weakly fair."
+  },
+  "DistributedAlgorithms.LayeredBFS.delivered_search_queues_answer": {
+    "title": "Queue a reverse answer upon search delivery",
+    "note": "Both a new and a previously discovered target return a matching Boolean answer."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_eventually_completes": {
+    "title": "Finish a frontier phase under fairness",
+    "note": "Fair transport discharges its finite set of search obligations."
+  },
+  "DistributedAlgorithms.LayeredBFS.child_completion_queues_return": {
+    "title": "Queue a child return at local closure",
+    "note": "A nonroot completion enqueues its current discovery bit on the reverse parent port."
+  },
+  "DistributedAlgorithms.LayeredBFS.delivered_phase_enters": {
+    "title": "Check the announcement receive guard",
+    "note": "An idle live node with the matching parent, a suitable depth and a fresh layer enters the phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.interior_eventually_completes_of_children": {
+    "title": "Finish an interior phase from child completions",
+    "note": "Fair delivery supplies each required return. Cleared waits then force completion."
+  },
+  "DistributedAlgorithms.LayeredBFS.terminal_node_implies_root_terminal": {
+    "title": "Trace finishing back to the root",
+    "note": "An actual nonroot finish follows a FIFO notification sent by a node that was already terminal."
+  },
+  "DistributedAlgorithms.LayeredBFS.started_root_phase_admits_child": {
+    "title": "Admit the unique parent announcement",
+    "note": "Earlier phase completion, the stamp bound, and the one-delivery result force a live child to be ready for its fresh tag."
+  },
+  "DistributedAlgorithms.LayeredBFS.begun_root_phase_eventually_completes": {
+    "title": "Finish every begun root phase",
+    "note": "Induction on the remaining depth combines frontier transport with matching child returns."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_advance_eventually_completes": {
+    "title": "Progress from advance through completion",
+    "note": "Weak fairness supplies both the begin and the corresponding actual close."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_eventually_finishes": {
+    "title": "Force finite-graph termination",
+    "note": "Otherwise each successive positive phase witnesses a distinct nonempty minimum-hop layer."
+  },
+  "DistributedAlgorithms.LayeredBFS.fair_run_reaches_exact_root_finish": {
+    "title": "Reach an actual certified root finish",
+    "note": "Termination and the phase safety invariant give the exact distances at a real root finish."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_finish_reaches_every_reachable_node": {
+    "title": "Deliver the terminal decision to the tree",
+    "note": "Finish queues and fair FIFO sends carry the decision along the registered parent edges."
+  },
+  "DistributedAlgorithms.LayeredBFS.node_reported_iff_occurrence": {
+    "title": "Tie the report latch to a real event",
+    "note": "A set report latch means the node performed an earlier output event."
+  },
+  "DistributedAlgorithms.LayeredBFS.reachable_node_reports_once": {
+    "title": "Report the stored parent once",
+    "note": "A notified endpoint has a fair output task. The report latch prevents a second output."
+  },
+  "DistributedAlgorithms.LayeredBFS.response_witnesses_reachability": {
+    "title": "Exclude outputs at unreachable nodes",
+    "note": "A nonroot report has a recorded parent and a rooted walk that witnesses discovery."
+  },
+  "DistributedAlgorithms.LayeredBFS.fair_layered_bfs_correct": {
+    "title": "Prove fair layered BFS end to end",
+    "note": "The root reaches an actual finish with every minimum-hop distance exact. Each reachable process outputs its stored parent once after that finish, and any reporting process is reachable."
+  },
+  "DistributedAlgorithms.LayeredBFS.search_send_once_per_port": {
+    "title": "Send at most one search across all phases",
+    "note": "The source keeps its depth, which fixes the only possible search tag on every outgoing port."
+  },
+  "DistributedAlgorithms.LayeredBFS.search_receive_once_per_port": {
+    "title": "Deliver at most one search on a directed port",
+    "note": "Matching actual sends and receipt ranks rule out a duplicate delivery across phases."
+  },
+  "DistributedAlgorithms.LayeredBFS.search_send_count_le_one": {
+    "title": "Count actual search sends",
+    "note": "Two matching search labels on the same directed port cannot occupy different global indices."
+  },
+  "DistributedAlgorithms.LayeredBFS.search_receive_count_le_one": {
+    "title": "Count actual search deliveries",
+    "note": "Every counted occurrence is a delivery of a search tag on that directed port."
+  },
+  "DistributedAlgorithms.LayeredBFS.answer_credit_balance": {
+    "title": "Charge actual answers to search deliveries",
+    "note": "Queued answers and prior answer sends consume credit only from search deliveries on the reverse port."
+  },
+  "DistributedAlgorithms.LayeredBFS.answer_send_count_le_one": {
+    "title": "Count actual answer sends",
+    "note": "The paired port supplies at most one search receipt to fund an answer."
+  },
+  "DistributedAlgorithms.LayeredBFS.exploration_messages_le_two_per_port": {
+    "title": "Bound all search and answer messages",
+    "note": "Summing over the directed ports gives an edge-linear exploration term."
+  },
+  "DistributedAlgorithms.LayeredBFS.terminal_phase_is_eccentricity": {
+    "title": "Identify the last phase as root eccentricity",
+    "note": "The final empty expansion has no farther layer, and every positive predecessor phase witnessed a nonempty layer."
+  },
+  "DistributedAlgorithms.LayeredBFS.terminal_phase_caps_all_stamps": {
+    "title": "Cap every phase stamp by the last tag",
+    "note": "The root stamp dominates all node stamps and stays fixed after its terminal completion."
+  },
+  "DistributedAlgorithms.LayeredBFS.every_installed_parent_in_final_tree": {
+    "title": "Use the tree at the certified finish",
+    "note": "Earlier parents persist. A later recorded parent belongs to a vertex that was already known at finish."
+  },
+  "DistributedAlgorithms.LayeredBFS.tree_ports_le_nonroot_count": {
+    "title": "Count physical parent ports",
+    "note": "Target endpoints inject the final parent ports into the nonroot nodes, even with parallel ports."
+  },
+  "DistributedAlgorithms.LayeredBFS.downward_send_in_final_tree": {
+    "title": "Locate downward control on final tree edges",
+    "note": "Each phase announcement or finish notification originates on a registered child port."
+  },
+  "DistributedAlgorithms.LayeredBFS.upward_send_in_final_tree": {
+    "title": "Locate returns on the reverse tree ports",
+    "note": "The completion that generated a return had a stored parent on the paired port."
+  },
+  "DistributedAlgorithms.LayeredBFS.return_send_count_le_one": {
+    "title": "Allow one child return per layer and port",
+    "note": "The local queue and sends are charged to the sender’s at-most-one completion of that layer."
+  },
+  "DistributedAlgorithms.LayeredBFS.finish_send_count_le_one": {
+    "title": "Allow one terminal notification per port",
+    "note": "A node enters terminal mode once and can queue a terminal frame only at entry."
+  },
+  "DistributedAlgorithms.LayeredBFS.bounded_tag_partition": {
+    "title": "Partition actual sends by layer tag",
+    "note": "An actual tagged send within the bound contributes once to its corresponding phase bucket."
+  },
+  "DistributedAlgorithms.LayeredBFS.phase_count_bound": {
+    "title": "Count the phase announcements per port",
+    "note": "Each possible phase tag up to the terminal tag contributes at most one actual send."
+  },
+  "DistributedAlgorithms.LayeredBFS.return_count_bound": {
+    "title": "Count the child returns per port",
+    "note": "Every return tag has a recorded active-phase origin and contributes at most one send."
+  },
+  "DistributedAlgorithms.LayeredBFS.count_only_on_support": {
+    "title": "Sum actual sends over eligible ports",
+    "note": "Every send outside the specified support contributes zero to the prefix count."
+  },
+  "DistributedAlgorithms.LayeredBFS.layered_bfs_message_bound": {
+    "title": "Bound every prefix of actual network sends",
+    "note": "Add the edge-linear exploration count to per-phase traffic over the final tree and one final notification per tree port."
+  },
+  "DistributedAlgorithms.LayeredBFS.fair_layered_bfs_messages": {
+    "title": "Derive communication cost from the actual termination phase",
+    "note": "Weak fairness supplies a real root finish, whose tag equals the graph eccentricity. The bound holds for every prefix."
+  },
+  "DistributedAlgorithms.LayeredBFS.first_send_by": {
+    "title": "Locate the first send of a queued prefix",
+    "note": "Local deadline admissibility forces a real send and leaves the remaining original prefix at the head."
+  },
+  "DistributedAlgorithms.LayeredBFS.pending_sent_by": {
+    "title": "Bound the wait for a specific queued frame",
+    "note": "A frame at position k is sent after at most k+1 local send intervals."
+  },
+  "DistributedAlgorithms.LayeredBFS.WireDeliveryCap": {
+    "title": "Specify a per-frame wire cap",
+    "note": "A sent frame has a matching FIFO delivery within the specified wire interval."
+  },
+  "DistributedAlgorithms.LayeredBFS.pending_delivered_by_of_wire_cap": {
+    "title": "Time the matching delivery of a queued frame",
+    "note": "Add the wait for the frame’s local send to its wire interval."
+  },
+  "DistributedAlgorithms.LayeredBFS.clockCommandTask": {
+    "title": "Identify the local command on the event clock",
+    "note": "Begin and complete are distinct tasks with their own deadline obligations."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_begins_by": {
+    "title": "Bound the wait for the root’s begin command",
+    "note": "A persistent advance state enables the next phase until the command occurs."
+  },
+  "DistributedAlgorithms.LayeredBFS.active_completes_by": {
+    "title": "Bound the wait for an enabled completion",
+    "note": "With an empty waiting set, the real local complete command occurs by its deadline."
+  },
+  "DistributedAlgorithms.LayeredBFS.PendingDeliveryCap": {
+    "title": "Specify a deadline for every waiting occurrence",
+    "note": "The service interval starts at a boundary with the frame still in the local queue."
+  },
+  "DistributedAlgorithms.LayeredBFS.pending_cap_from_wire": {
+    "title": "Derive the waiting-frame deadline",
+    "note": "Multiply the uniform local queue bound by the send deadline and add the per-frame wire interval."
+  },
+  "DistributedAlgorithms.LayeredBFS.finite_boundary_max": {
+    "title": "Take a common boundary for finitely many cutoffs",
+    "note": "The execution clock remains within the same absolute time cap at the latest of the selected boundaries."
+  },
+  "DistributedAlgorithms.LayeredBFS.frontier_completes_by_of_pending_cap": {
+    "title": "Bound frontier search and reply time",
+    "note": "A two-delivery exchange clears each outgoing wait and a local completion closes the frontier."
+  },
+  "DistributedAlgorithms.LayeredBFS.interior_completes_by_of_child_completions": {
+    "title": "Collect all child returns by a common cutoff",
+    "note": "After the children complete, their queued returns take one service interval, followed by a local completion."
+  },
+  "DistributedAlgorithms.LayeredBFS.roundDuration": {
+    "title": "Define the critical-path budget for an active phase",
+    "note": "Each layer contributes two service intervals and one local completion interval."
+  },
+  "DistributedAlgorithms.LayeredBFS.roundDuration_succ": {
+    "title": "Add one layer to the phase budget",
+    "note": "The single-layer contribution accounts for one command propagation and one return."
+  },
+  "DistributedAlgorithms.LayeredBFS.begun_root_phase_completes_by": {
+    "title": "Prove the timed phase barrier",
+    "note": "Descend through phase announcements and collect returns along the actual registered tree."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_advance_completes_by": {
+    "title": "Include the root’s next begin command",
+    "note": "The full phase budget starts before the root enters the active phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.phaseSeriesBudget": {
+    "title": "Define the full series of phase deadlines",
+    "note": "The closed form includes each begin command and the active completion budget for each completed phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.phaseSeriesBudget_succ": {
+    "title": "Accumulate the closed-form budget",
+    "note": "Adding the next phase gives the same expression evaluated at the next phase count."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_completion_within_cumulative_budget": {
+    "title": "Time each actual root phase completion",
+    "note": "Earlier phase closures can be recovered from the execution and satisfy the inductive budgets."
+  },
+  "DistributedAlgorithms.LayeredBFS.layered_bfs_root_finish_time": {
+    "title": "Bound actual root termination time",
+    "note": "Weak fairness supplies termination, and the terminal tag is the root eccentricity."
+  },
+  "DistributedAlgorithms.LayeredBFS.root_finish_time_of_negligible_local_commands": {
+    "title": "Recover the ideal-local-time bound",
+    "note": "Fix both the event clock and delivery cap and allow arbitrarily small begin and completion caps on that clock."
+  },
+  "DistributedAlgorithms.LayeredBFS.terminal_notification_by_depth": {
+    "title": "Time terminal notification along the parent path",
+    "note": "Induction on exact depth gives one service interval per tree edge."
+  },
+  "DistributedAlgorithms.LayeredBFS.clockOutputTask": {
+    "title": "Identify the actual external output task",
+    "note": "A node with a terminal notification has a deadline for its external parent response."
+  },
+  "DistributedAlgorithms.LayeredBFS.notified_reports_by": {
+    "title": "Bound the wait for an actual parent report",
+    "note": "The response already occurred or the output remains enabled until its clock deadline."
+  },
+  "DistributedAlgorithms.LayeredBFS.layered_bfs_reports_within_time": {
+    "title": "Bound every reachable parent report",
+    "note": "Add the depth-specific notification delay and one local output interval to the root budget."
+  },
+  "DistributedAlgorithms.LayeredBFS.pending_prefix_forces_send_increase": {
+    "title": "Charge queued frames to distinct future sends",
+    "note": "Forward induction retains the surviving original queue prefix after each scheduled send."
+  },
+  "DistributedAlgorithms.LayeredBFS.local_queue_length_le_port_budget": {
+    "title": "Derive a uniform local FIFO length bound",
+    "note": "An actual port can send at most one search, answer and finish, and an announcement and return per possible phase."
+  },
+  "DistributedAlgorithms.LayeredBFS.layered_bfs_root_finish_time_of_wire": {
+    "title": "Derive the root deadline from the wire cap",
+    "note": "The execution’s proved local queue bound supplies a uniform waiting-frame interval."
+  },
+  "DistributedAlgorithms.LayeredBFS.layered_bfs_reports_within_time_of_wire": {
+    "title": "Derive all parent report deadlines from the wire cap",
+    "note": "Combine the queued-frame deadline, actual phase termination and per-depth terminal dissemination."
+  },
+  "DistributedAlgorithms.HybridBFS.Block.limit": {
+    "title": "Set the block’s upper radius",
+    "note": "Extend an old radius by the block width."
+  },
+  "DistributedAlgorithms.HybridBFS.seed": {
+    "title": "Seed the search from the old frontier",
+    "note": "A node at the old radius can advertise on each outgoing port with one hop still available."
+  },
+  "DistributedAlgorithms.HybridBFS.receive": {
+    "title": "Improve the tentative distance on receive",
+    "note": "The phase tag, the new depth interval and strict improvement govern each update and advertisement."
+  },
+  "DistributedAlgorithms.HybridBFS.receive_never_raises": {
+    "title": "Keep each known distance nonincreasing",
+    "note": "A receive keeps the old value or installs a strictly shorter route."
+  },
+  "DistributedAlgorithms.HybridBFS.eligible_receive_installs_no_more": {
+    "title": "Bound the receiver by the candidate",
+    "note": "Either it accepts the frame or it already holds a label at most the candidate."
+  },
+  "DistributedAlgorithms.HybridBFS.receive_preserves_walks": {
+    "title": "Extend the advertised rooted walk",
+    "note": "An accepted label has the sender’s witnessed length plus the actual incoming edge."
+  },
+  "DistributedAlgorithms.HybridBFS.settled_distance_unchanged": {
+    "title": "Preserve old distances and parents",
+    "note": "Any accepted candidate lies beyond the old radius."
+  },
+  "DistributedAlgorithms.HybridBFS.stale_search_ignored": {
+    "title": "Ignore a frame from another block",
+    "note": "The receiver checks the tag before changing state."
+  },
+  "DistributedAlgorithms.HybridBFS.accepted_search_spends_opportunity": {
+    "title": "Spend one distance improvement",
+    "note": "Each accepted candidate reduces the number of possible later improvements."
+  },
+  "DistributedAlgorithms.HybridBFS.receive_preserves_port_budget": {
+    "title": "Bound waiting frames plus possible improvements",
+    "note": "A receive that appends one target frame spends one unit of remaining opportunity."
+  },
+  "DistributedAlgorithms.HybridBFS.exact_at_block_boundary": {
+    "title": "Prove exactness from settled edge bounds",
+    "note": "Walk witnesses give one inequality and induction on short rooted walks gives the other."
+  },
+  "DistributedAlgorithms.HybridBFS.initial": {
+    "title": "Initialize one bounded FIFO search",
+    "note": "Freeze the old labels and seed only the old frontier."
+  },
+  "DistributedAlgorithms.HybridBFS.network": {
+    "title": "Use actual endpoint and FIFO transitions",
+    "note": "Each send consumes a local queue head and each receive consumes a physical channel head."
+  },
+  "DistributedAlgorithms.HybridBFS.initial_port_budget": {
+    "title": "Bound the initial budget by the block width",
+    "note": "Each old frontier port starts with at most one seed and each unknown node has at most the width in opportunities."
+  },
+  "DistributedAlgorithms.HybridBFS.nodes_running": {
+    "title": "Keep nodes running on a stop-free path",
+    "note": "Communication never changes the stopped flag."
+  },
+  "DistributedAlgorithms.HybridBFS.old_label_preserved": {
+    "title": "Retain old parents and distances throughout the search",
+    "note": "Local frame operations preserve the exact old ball."
+  },
+  "DistributedAlgorithms.HybridBFS.WorkSound": {
+    "title": "Relate local and channel frames to rooted walks",
+    "note": "Every packet witnesses its advertised label at the source of its port."
+  },
+  "DistributedAlgorithms.HybridBFS.work_sound_at": {
+    "title": "Prove walk witnesses along the actual execution",
+    "note": "Induct through the endpoint and FIFO parts of sends and receives."
+  },
+  "DistributedAlgorithms.HybridBFS.work_port_cost": {
+    "title": "Charge actual port events to the block width",
+    "note": "The two-way account includes remaining local opportunities, pending frames and frames on the wire."
+  },
+  "DistributedAlgorithms.HybridBFS.work_total_sends_eq_ports": {
+    "title": "Sum the physical sends by directed port",
+    "note": "Every actual send belongs to exactly one port."
+  },
+  "DistributedAlgorithms.HybridBFS.work_message_bound": {
+    "title": "Bound actual exploration sends by ports times width",
+    "note": "The cap holds for every finite prefix of a stop-free block."
+  },
+  "DistributedAlgorithms.HybridBFS.work_eventually_stops_moving": {
+    "title": "Find a finite boundary after all send and receive events",
+    "note": "Finite port count and a uniform per-port event bound exhaust every port."
+  },
+  "DistributedAlgorithms.HybridBFS.fair_work_drains": {
+    "title": "Use fairness to rule out a stalled nonempty queue",
+    "note": "The constant suffix cannot leave any local send or delivery task continuously enabled."
+  },
+  "DistributedAlgorithms.HybridBFS.Advertised": {
+    "title": "Track the current label until the target is reached",
+    "note": "Its frame is pending, in transit, or has already established the target inequality."
+  },
+  "DistributedAlgorithms.HybridBFS.work_advertised_at": {
+    "title": "Preserve each current label’s delivery obligation",
+    "note": "A source improvement queues a frame, and its actual receipt satisfies the edge bound."
+  },
+  "DistributedAlgorithms.HybridBFS.fair_block_exact": {
+    "title": "Derive the exact new distance ball at a drained boundary",
+    "note": "All received advertisements have converged to the minimum hop count through the new radius."
+  },
+  "DistributedAlgorithms.HybridBFS.work_new_parent_witness": {
+    "title": "Trace a newly chosen parent to an actual incoming frame",
+    "note": "The sender’s advertised walk has one hop fewer than the stored value."
+  },
+  "DistributedAlgorithms.HybridBFS.new_parent_is_shortest_at_exact_boundary": {
+    "title": "Use final exactness to verify the stored parent",
+    "note": "Any shorter route to the chosen parent would yield a shorter route to its child."
+  },
+  "DistributedAlgorithms.HybridBFS.fair_block_exact_with_parents": {
+    "title": "Verify exact distances and the new shortest parents together",
+    "note": "A fair block drains with exact distances through the new radius and actual shortest-path parent ports for each added node."
+  },
+  "DistributedAlgorithms.HybridBFS.drained_block_exact": {
+    "title": "Derive exactness from actual drained queues",
+    "note": "An initialized block with no pending work and no in-flight packets satisfies every required edge inequality."
+  },
+  "DistributedAlgorithms.HybridBFS.receive_budget_step": {
+    "title": "Preserve the port budget through a physical receive",
+    "note": "The destination’s relaxation maintains its local send budget while every other endpoint remains unchanged."
+  },
+  "DistributedAlgorithms.HybridBFS.DelayedSeed.activation_erases": {
+    "title": "Materialize the virtual frontier seed",
+    "note": "Starting an old frontier adds its actual seeds, leaving the projected local queue unchanged."
+  },
+  "DistributedAlgorithms.HybridBFS.DelayedSeed.search_receive_projects": {
+    "title": "Project local receptions before and after start",
+    "note": "A search cannot improve the exact depth of an unstarted frontier node."
+  },
+  "DistributedAlgorithms.HybridBFS.DelayedSeed.unstarted_initial_projects": {
+    "title": "Project the initialized frontier seed",
+    "note": "The initialized projection includes the seeds that a future wake will enqueue."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.control_activation_erases": {
+    "title": "Erase a local activation from the search state",
+    "note": "Physical frontier seeds replace the virtual seeds, and wake frames belong to control."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.control_ack_choice_erases": {
+    "title": "Erase the acknowledgment accounting choice",
+    "note": "Recording a temporary parent or scheduling an acknowledgment leaves search unchanged."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.control_wake_erases": {
+    "title": "Erase a physical wake reception",
+    "note": "A matching wake materializes the virtual search seed."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.initial_credit": {
+    "title": "Start with zero outstanding credit",
+    "note": "All four locations of work credit are empty at the initial boundary."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.ready_root_no_work": {
+    "title": "Derive drained work from the root guard and credit",
+    "note": "A nonroot with a withheld acknowledgment has a parent with positive debt, which is incompatible with the well-founded root guard argument."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_report_no_work_if_credit": {
+    "title": "Apply the local report guard to a real event",
+    "note": "The root must have started and satisfy the readiness condition at the report’s pre-state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.initial_projects": {
+    "title": "Project the initialized controlled network",
+    "note": "The projection inserts eager seeds and removes control traffic."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.local_search_receive_projects": {
+    "title": "Project an actual local search receive",
+    "note": "The bounded relaxation agrees with the eager work model on the projected state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.local_search_send_projects": {
+    "title": "Project an actual local search send",
+    "note": "An unstarted frontier has no physical search packet to send, so a retained send removes the same head in both models."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.step_preserves_frontier": {
+    "title": "Preserve the exact frontier and dormant queues",
+    "note": "An old frontier stores its existing depth; only a wake or root start can materialize its seed."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_frontier_invariant": {
+    "title": "Lift delayed-frontier safety to the actual path",
+    "note": "The eager search projection accounts for all unstarted frontier seeds throughout a legal execution."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.work_send_credit": {
+    "title": "Count a sent wake or search as outstanding work",
+    "note": "The same event increments the sender’s outstanding counter and the work count on its FIFO."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.ack_receive_credit": {
+    "title": "Discharge debt on a matching reverse-port receipt",
+    "note": "The received acknowledgment witnesses positive outstanding work."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.ack_send_credit": {
+    "title": "Move an acknowledgment from the local queue to the wire",
+    "note": "A send changes its representation without changing the work debt it accounts for."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.work_receive_credit": {
+    "title": "Move delivered work to a withheld or queued acknowledgment",
+    "note": "A running idle nonroot holds its first acknowledgment; other receivers queue it immediately."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.disengage_credit": {
+    "title": "Release the withheld acknowledgment",
+    "note": "Clearing the temporary parent moves its credit to the reverse-port acknowledgment queue."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_running": {
+    "title": "Keep endpoints running on a stop-free path",
+    "note": "Wake, search and acknowledgment processing do not stop an endpoint."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_inactivity": {
+    "title": "Give debt and pending work an engaged owner",
+    "note": "An inactive nonroot holds no pending wakes, searches or positive outgoing debt."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_parent_target": {
+    "title": "Identify the incoming engagement port",
+    "note": "A newly recorded engagement uses the port on which the work actually arrived."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_exact_credit": {
+    "title": "Account for every outstanding work item",
+    "note": "Induction covers all actual endpoint and FIFO actions, including the root’s start and report."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_engagement_wellFounded": {
+    "title": "Keep the engagement relation acyclic",
+    "note": "The receiver adds a parent only when it is unengaged and has no engagement children."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_credits": {
+    "title": "Combine accounting and engagement ownership",
+    "note": "The complete invariant holds at every boundary of a stop-free execution."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_report_no_work": {
+    "title": "Certify that all wake and search work has drained",
+    "note": "The real root report has no pending wakes or searches anywhere and no work left on a physical link."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_wake_starts": {
+    "title": "Start an old child on its registered incoming port",
+    "note": "A valid wake consumes the actual FIFO head and sets the child’s start latch."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.wake_obligation": {
+    "title": "Track each wake until its tree child starts",
+    "note": "A wake is waiting, in transit, or already reflected in the child’s start latch."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.report_old_tree_started": {
+    "title": "Prove the old tree started before the report",
+    "note": "No wake remains queued or in transit, and the root has started. Induct through its old parent tree."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.local_projects": {
+    "title": "Erase control-only endpoint steps",
+    "note": "A retained search step agrees with the eager endpoint automaton; start and acknowledgment events preserve its projected state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.endpoint_projection": {
+    "title": "Project the actual endpoint contribution",
+    "note": "The endpoint either participates in a preserved search action or preserves the projected state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.channel_projection": {
+    "title": "Filter control frames while preserving FIFO order",
+    "note": "The first retained physical search payload is the first payload visible to the search projection."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.step_projects": {
+    "title": "Project the entire physical FIFO step",
+    "note": "Combine endpoint and channel projections into a legal eager work transition or an unchanged projected state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_prefix_projects": {
+    "title": "Project the prefix preceding the report",
+    "note": "Induct over actual events to get a legal finite stop-free search execution."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.report_projects_to_drained": {
+    "title": "Remove virtual seeds and certify the projected queues empty",
+    "note": "Every known frontier node is awake and all physical work queues have drained."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_report_exact_with_parents": {
+    "title": "Certify the exact expanded ball and actual parents at the report",
+    "note": "Apply the eager block’s drained-state theorem to its projected prefix and read the physical state."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actor_step": {
+    "title": "Read an actual endpoint transition",
+    "note": "A physical event determines its acting node and the local transition at that coordinate."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.handled_wake_fields": {
+    "title": "Separate work handling from credit updates",
+    "note": "Waking the endpoint or relaxing a label preserves its engagement port and accounting counters before acknowledgment handling."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.activate_credit_fields": {
+    "title": "Keep accounting fixed during activation",
+    "note": "Starting the old tree queues wakes and searches without creating outstanding debt until a send occurs."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.report_latched_at_disabled": {
+    "title": "Force a release or report if work is unfinished",
+    "note": "An engaged leaf must be able to release in a disabled state, so all engagement debts have settled and the root must have reported."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.fair_quiet_has_report": {
+    "title": "Rule out an unfinished quiet suffix",
+    "note": "Every task must be disabled at a constant fair boundary, and the report latch witnesses a real event."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_prefix_projects_with_send_count": {
+    "title": "Keep the actual search count under erasure",
+    "note": "Retained search sends correspond one-to-one with sends in the legal projected prefix."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.controller_search_message_bound": {
+    "title": "Bound actual controller search messages",
+    "note": "The projected eager search gives at most width times directed ports search messages in any finite prefix."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_wake_cost": {
+    "title": "Charge at most one wake to a port",
+    "note": "Starting consumes its activation opportunity and sending clears the pending wake."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.channel_traffic_balance": {
+    "title": "Count actual frame occurrences by class",
+    "note": "Sends equal received plus in-flight occurrences on each independent physical FIFO."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.outstanding_traffic_balance": {
+    "title": "Relate work sends to returned acknowledgments",
+    "note": "The outstanding counter plus received acknowledgments equals the actual work sends on that port."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_ack_cost": {
+    "title": "Charge acknowledgments to actual work",
+    "note": "An acknowledgment sent on the reverse port corresponds to one work receipt."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.work_sends_charge_to_search_and_wake": {
+    "title": "Separate search and wake messages",
+    "note": "Each work send is a bounded search or one of the port’s wakes."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.communication_on_bound": {
+    "title": "Bound actual communication on each port",
+    "note": "Both transmitted and received work and acknowledgment counts are bounded in each prefix."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_communication_exhausts": {
+    "title": "Find a suffix with no link events",
+    "note": "Take a common cutoff over the finite set of directed ports."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_controller_exhausts": {
+    "title": "Exhaust the remaining local control commands",
+    "note": "After all link events, actual starts, releases and reports strictly decrease a finite state measure."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.fair_controller_reports": {
+    "title": "Prove a real root report in every fair execution",
+    "note": "Bound all activity and apply weak fairness to the resulting quiet suffix."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.fair_controller_exact_with_parents": {
+    "title": "Reach an actual report with correct distances and parents",
+    "note": "Combine eventual reporting and report safety in the actual controlled FIFO block."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.port_work_limit": {
+    "title": "Bound work sends on an individual port",
+    "note": "A port contributes at most one wake and its search sends are bounded by the global projected search budget."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.changeParent": {
+    "title": "Queue the withdrawal and the new registration",
+    "note": "Changing to a different incoming port queues one withdrawal and one attachment when the corresponding parents exist."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.receiveFlag": {
+    "title": "Update a locally stored child flag",
+    "note": "Apply the Boolean payload to the locally owned child bit on the reverse of the receiving port."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.registration_step": {
+    "title": "Preserve the predicted flag through an actual transition",
+    "note": "The sequence of receiver flag, in-transit notices and waiting notices predicts the current parent choice."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.registration_at": {
+    "title": "Maintain reciprocal predictions along the execution",
+    "note": "Every finite boundary preserves the connection between a predicted flag and the child’s selected parent."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.drained_registrations_are_reciprocal": {
+    "title": "Read reciprocal child flags after both queues drain",
+    "note": "When both notice queues are empty, the predicted flag is exactly the stored receiver flag."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.steady_port_work": {
+    "title": "Spend one physical event per remaining port operation",
+    "note": "Without new choices, a notice waiting locally needs one send and one delivery, and a notice on the wire needs one delivery."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.registration_traffic_bound_after_choices": {
+    "title": "Bound the remaining registration traffic",
+    "note": "Each later send or receive is charged to the remaining port budget at the last choice."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.fair_registration_drains": {
+    "title": "Drain the notice queues under weak fairness",
+    "note": "Once choices stop, finite traffic and weak fairness drain both queues on every port."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.report_builds_next_parents": {
+    "title": "Keep the old and new parent edges valid at the next radius",
+    "note": "Combine old shortest-path parents with the verified incoming ports of newly discovered nodes."
+  },
+  "DistributedAlgorithms.HybridBFS.next_snapshot_after_report_and_registration": {
+    "title": "Combine the reported labels with drained child flags",
+    "note": "The report gives the next labels and the drained registration supplies flags for the same parent map."
+  },
+  "DistributedAlgorithms.HybridBFS.no_growth_covers_component": {
+    "title": "Use an empty new layer to certify reachability",
+    "note": "Extending a walk beyond the old radius would expose a new minimum-hop layer."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.no_growth_report_covers_component": {
+    "title": "Read the full result from a positive-width report with no growth",
+    "note": "Apply the empty-layer argument to the exact distances certified by the report."
+  },
+  "DistributedAlgorithms.HybridBFS.Control.actual_parent_correction": {
+    "title": "Trace each corrected parent to its physical search receipt",
+    "note": "A change in parent identifies the receiver and incoming port of a real search event."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.actual_choice_step": {
+    "title": "Realize an actual local choice input",
+    "note": "A local input changes the acting endpoint and leaves every other endpoint and link unchanged."
+  },
+  "DistributedAlgorithms.HybridBFS.Registration.selected_parent": {
+    "title": "Install a valid desired parent at the child",
+    "note": "The local update installs a valid desired parent even when the notifications have not yet been delivered."
+  },
+  "DistributedAlgorithms.HybridBFS.registration_inputs_from_actual_prefix": {
+    "title": "Replay the actual parent changes as local choices",
+    "note": "Each real correction is replayed at its acting endpoint as a local registration choice."
+  },
+  "DistributedAlgorithms.HybridBFS.register_actual_prefix": {
+    "title": "Fairly drain the registration replay",
+    "note": "The replay extends without further choices and drains with reciprocal physical flags."
+  },
+  "DistributedAlgorithms.HybridBFS.fair_block_and_registration_supply_next_snapshot": {
+    "title": "Supply the next snapshot from two actual executions",
+    "note": "A fair controlled block and a fair registration replay yield the next exact labels, shortest parents and reciprocal flags."
+  },
+  "DistributedAlgorithms.AsyncHS.hs_maximum_announces_within_linear_time": {
+    "title": "Linear elapsed time for asynchronous Hirschberg–Sinclair",
+    "note": "Under explicit task-deadline caps on sends, announcements, phase advances, and hop deliveries, the maximum identifier announces within (5n)Δ + (⌈log₂ n⌉ + 1)ℓ."
+  },
+  "DistributedAlgorithms.AsyncBroadcastAck.shared_elects_unique_maximum": {
+    "title": "Shared-FIFO general-network leader election",
+    "note": "Refines tagged broadcast-ack election onto one shared physical FIFO channel and delivery task per directed edge, preserving unique maximum election under weak fairness."
+  },
+  "DistributedAlgorithms.AsyncBellmanFord.Notify.fair_all_reachable_announce_exact_distance": {
+    "title": "Global Bellman–Ford distance notification",
+    "note": "Extends root completion detection with post-detection notification flooding so every reachable node announces its exact shortest-path distance once."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_bfs_correct": {
+    "title": "End-to-end multi-epoch hybrid BFS correctness",
+    "note": "Every weakly fair, stop-free, positive-width execution reaches root finish and causes each reachable node to output its exact minimum-hop distance once."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_total_sends_hop_bound": {
+    "title": "Whole-run hybrid BFS message bound",
+    "note": "Bounds all physical sends across every finite prefix by (⌈H/w⌉ + 1) · 2(3|E|w + |E|) + |E|."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.terminal_all_reachable_output_within_parallel_bound": {
+    "title": "Parallel terminal dissemination deadline",
+    "note": "After root finish, every reachable node at hop distance at most H outputs its exact distance within H(ℓ + wireD) + ℓ."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.wire_delivery_cap_of_fifo_cap": {
+    "title": "Per-packet wire delay from concrete FIFO head caps",
+    "note": "Derives an explicit WireDeliveryCap of Q · d_wire from concrete FIFO head-delivery caps d_wire and global transit occupancy at most Q."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.wire_flush_cap_of_fifo_cap": {
+    "title": "FIFO wire-flush cap for duplicate payloads",
+    "note": "Derives WireFlushCap (peeling all pre-existing queued packets within Q · d_wire even with duplicate identical payloads) from concrete FIFO head-delivery caps d_wire."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.global_transit_length_le": {
+    "title": "Global per-port transit occupancy bound",
+    "note": "Proves that every directed FIFO channel holds at most 4w + 2 packets at every step of a weakly fair, stop-free, positive-width execution."
+  },
+  "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_bfs_parallel_elapsed_bound_of_fifo_cap": {
+    "title": "Edge-independent parallel hybrid BFS elapsed time",
+    "note": "Composes the four-phase per-epoch critical-path bound across ⌈H/w⌉ + 1 epochs with parallel terminal dissemination, deriving wireD = (4w + 2) · d_wire directly from concrete local task and FIFO head-delivery caps with zero dependence on |E|."
+  },
+  "DistributedAlgorithms.GHS.Protocol.branch_graph_le_mst_global": {
+    "title": "Unconditional GHS minimum spanning tree safety",
+    "note": "Closes the seven-component wave-boundary invariant globally to prove that the physical GHS branch graph stays a subgraph of the unique minimum spanning tree at every step."
+  },
+  "DistributedAlgorithms.GHS.Protocol.fair_execution_reaches_mst_and_core_leader_global": {
+    "title": "GHS fair MST convergence and unique core-leader election",
+    "note": "Every live woken weakly fair GHS execution on a finite connected graph with distinct edge weights reaches the exact minimum spanning tree and elects a unique core-edge leader."
+  },
+  "DistributedAlgorithms.GHS.Protocol.physical_packets_le_five_n_log_n_of_no_halt_global": {
+    "title": "Unconditional GHS physical packet bound",
+    "note": "Bounds all seven physical GHS packet classes on every finite prefix of a live non-halted fair execution by 5N⌊log₂ N⌋ + N + 2(N - 1) + 2|Port|."
+  },
+  "DistributedAlgorithms.GHS.Protocol.ghs_operational_level_step_global": {
+    "title": "Operational GHS level-advancement deadline",
+    "note": "Discharges level advancement operationally from concrete local send, handler, and FIFO delivery task caps without abstract level-step assumptions."
+  },
+  "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global": {
+    "title": "Unconditional GHS elapsed-time bound",
+    "note": "Proves exact MST agreement and unique core-edge leader election within (⌊log₂ N⌋ + 1) operational level-step durations directly from concrete IOA task caps."
   }
 }
