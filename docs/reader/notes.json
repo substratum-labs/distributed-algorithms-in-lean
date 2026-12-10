@@ -10414,5 +10414,161 @@
   "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global": {
     "title": "Unconditional GHS elapsed-time bound",
     "note": "Proves exact MST agreement and unique core-edge leader election within (⌊log₂ N⌋ + 1) operational level-step durations directly from concrete IOA task caps."
+  },
+  "DistributedAlgorithms.Synchronizers.SimulatesSynchronous": {
+    "title": "Synchronizer simulation specification",
+    "note": "Specifies when an asynchronous network execution simulates a synchronous protocol: every reached node round matches the synchronous run and every node eventually reaches every round."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_state_eq_synchronous": {
+    "title": "LocalSync unconditional prefix safety",
+    "note": "Proves that every node state at every step of any LocalSync execution equals the synchronous protocol state at its current round, without fairness or stop-freedom assumptions."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_round_gap_symm": {
+    "title": "LocalSync symmetric neighbor round gap",
+    "note": "Proves that adjacent nodes on any symmetric graph never differ by more than one simulated round in LocalSync."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_sends_eq_at_global_round": {
+    "title": "LocalSync exact global-round message count",
+    "note": "Proves that total LocalSync sends up to a global pre-send round R equal exactly R · |E|."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_transit_length_le_two": {
+    "title": "LocalSync FIFO channel occupancy bound",
+    "note": "Proves that every directed FIFO channel in LocalSync on a symmetric graph holds at most two in-flight packets at any reachable configuration."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_simulates_synchronous": {
+    "title": "LocalSync full simulation",
+    "note": "Combines prefix safety and weak-fairness liveness to establish that every live fair LocalSync execution simulates the underlying synchronous protocol."
+  },
+  "DistributedAlgorithms.Synchronizers.LocalSync.localSync_parallel_round_time_of_fifo_cap": {
+    "title": "LocalSync O(R(ℓ + d)) parallel time bound",
+    "note": "Discharges wire-delivery latency from concrete FIFO channel caps using the ≤ 2 queue bound, proving R rounds complete within time 0 + R · (2ℓ + 2·d_wire)."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.SafeControllerSound": {
+    "title": "Safe controller soundness contract",
+    "note": "Requires that a safe controller issues go(v, r) only after every in-neighbor of v has declared safe for round r."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.SafeControllerLive": {
+    "title": "Safe controller liveness contract",
+    "note": "Requires that once all nodes are safe for round r, the controller eventually authorizes every node to advance."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.SafeControllerTimed": {
+    "title": "Safe controller parallel latency contract",
+    "note": "Requires that once all nodes are safe for round r by time T, the controller authorizes every node within T + T_ctrl."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.safeSync_state_eq_synchronous": {
+    "title": "SafeSync unconditional prefix safety",
+    "note": "Proves that under any sound safe controller, every node state in SafeSync matches the synchronous protocol state at its current round without fairness assumptions."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.safeSync_total_sends_le_two_mul_messages": {
+    "title": "SafeSync 2× synchronous message bound",
+    "note": "Proves that combined application and acknowledgment sends in SafeSync up to round R are at most twice Synchronous.messages p input R, eliminating null traffic on silent edges."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.safeSync_simulates_synchronous": {
+    "title": "SafeSync full simulation",
+    "note": "Proves that any live fair SafeSync execution paired with a sound and live safe controller simulates the underlying synchronous protocol."
+  },
+  "DistributedAlgorithms.Synchronizers.SafeSync.safeSync_parallel_round_time_bound": {
+    "title": "SafeSync parallel round elapsed-time bound",
+    "note": "Proves that R simulated rounds complete within time 0 + R · (4ℓ + 2·wireD + T_ctrl) under any timed safe controller."
+  },
+  "DistributedAlgorithms.Synchronizers.Alpha.alpha_sound": {
+    "title": "Synchronizer Alpha soundness",
+    "note": "Proves that Synchronizer Alpha emits go(v, r) only after v and every in-neighbor of v have declared safe for round r."
+  },
+  "DistributedAlgorithms.Synchronizers.Alpha.alpha_sends_le_rounds_mul_edges": {
+    "title": "Synchronizer Alpha R · |E| message bound",
+    "note": "Bounds total Alpha synchronization messages up to round R by R · |E|."
+  },
+  "DistributedAlgorithms.Synchronizers.Alpha.alpha_live": {
+    "title": "Synchronizer Alpha weak-fairness liveness",
+    "note": "Proves that once all nodes are safe for round r, every live fair Alpha execution eventually emits go(v, r) at every node."
+  },
+  "DistributedAlgorithms.Synchronizers.Alpha.alpha_timed": {
+    "title": "Synchronizer Alpha 2ℓ + wireD latency",
+    "note": "Proves that Alpha authorizes round r at every node within 2ℓ + wireD after all nodes become safe."
+  },
+  "DistributedAlgorithms.Synchronizers.Beta.beta_sound": {
+    "title": "Synchronizer Beta global soundness",
+    "note": "Proves that Synchronizer Beta emits go(v, r) only after every node in the spanning tree has declared safe for round r."
+  },
+  "DistributedAlgorithms.Synchronizers.Beta.beta_sends_le_rounds_mul_two_tree_edges": {
+    "title": "Synchronizer Beta R · 2(n − 1) message bound",
+    "note": "Bounds total Beta convergecast and pulse-broadcast messages up to round R by R · 2(n − 1)."
+  },
+  "DistributedAlgorithms.Synchronizers.Beta.beta_live": {
+    "title": "Synchronizer Beta weak-fairness liveness",
+    "note": "Proves that once all nodes are safe for round r, every live fair Beta execution eventually emits go(v, r) at every node."
+  },
+  "DistributedAlgorithms.Synchronizers.Beta.beta_timed": {
+    "title": "Synchronizer Beta O(H(ℓ + wireD)) latency",
+    "note": "Proves that Beta authorizes round r at every node within (2H + 1)ℓ + 2H·wireD over a spanning tree of height H."
+  },
+  "DistributedAlgorithms.Synchronizers.GammaCluster.exists_cluster_decomp": {
+    "title": "Awerbuch cluster decomposition theorem",
+    "note": "Constructs for any k ≥ 2 a partition into clusters with intra-cluster spanning-tree height ≤ log_k n and at most (k − 1)n unordered adjacent cluster pairs."
+  },
+  "DistributedAlgorithms.Synchronizers.Gamma.gamma_sound": {
+    "title": "Synchronizer Gamma soundness",
+    "note": "Proves that Synchronizer Gamma emits go(v, r) only after both v and every in-neighbor of v are safe for round r."
+  },
+  "DistributedAlgorithms.Synchronizers.Gamma.gamma_sends_le_rounds_mul_kn": {
+    "title": "Synchronizer Gamma O(Rkn) message bound",
+    "note": "Bounds total Gamma synchronization messages up to round R by R · ((2k + 2) · n)."
+  },
+  "DistributedAlgorithms.Synchronizers.Gamma.gamma_live": {
+    "title": "Synchronizer Gamma weak-fairness liveness",
+    "note": "Proves that once all nodes are safe for round r, every live fair Gamma execution eventually emits go(v, r) at every node."
+  },
+  "DistributedAlgorithms.Synchronizers.Gamma.gamma_timed": {
+    "title": "Synchronizer Gamma O((log_k n)(ℓ + wireD)) latency",
+    "note": "Proves that Gamma authorizes round r at every node within (4·log_k n + 2)ℓ + (4·log_k n + 1)·wireD."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.floodMax_correct": {
+    "title": "Synchronous FloodMax correctness",
+    "note": "Proves that FloodMax disseminates the global maximum identifier to every node within D rounds on any graph of strong diameter ≤ D."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.async_floodMax_via_localSync": {
+    "title": "Asynchronous FloodMax via LocalSync",
+    "note": "Lifts FloodMax through LocalSync with O(D(ℓ + d_wire)) time and at most D · |E| messages."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.async_bfs_via_safeSync": {
+    "title": "Asynchronous BFS via SafeSync",
+    "note": "Lifts Chapter 4 BFS through SafeSync, establishing exact shortest-path parent discovery at distance d + 1 within (d + 1)(4ℓ + 2·wireD + T_ctrl) time."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.bellmanFord_global_shortest": {
+    "title": "Synchronous Bellman–Ford optimality",
+    "note": "Proves that after n − 1 rounds, every node distance is optimal over all weighted walks and every finite distance is witnessed by a realized walk."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.async_bellmanFord_poly_via_localSync": {
+    "title": "Polynomial-message async Bellman–Ford",
+    "note": "Eliminates exponential async Bellman–Ford message blowup by running n − 1 rounds under LocalSync with at most (n − 1)|E| messages and O(n(ℓ + d_wire)) time."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.async_tree_registration_via_safeSync": {
+    "title": "Asynchronous tree child registration",
+    "note": "Lifts Chapter 4 TreeBroadcast.registration through SafeSync in one safe round with at most twice the synchronous registration messages."
+  },
+  "DistributedAlgorithms.Synchronizers.Applications.async_treeBroadcast_via_safeSync": {
+    "title": "Asynchronous D-round tree broadcast",
+    "note": "Lifts a D-round spanning-tree broadcast protocol through SafeSync in time D · (4ℓ + 2·wireD + T_ctrl) and at most twice the synchronous tree messages."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.HasSessions": {
+    "title": "s-session trace specification",
+    "note": "Defines an s-session trace as a partition into s consecutive segments each containing at least one special event at every node."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.synchronous_s_session_upper_bound": {
+    "title": "Synchronous s-session upper bound",
+    "note": "Proves that s synchronous rounds achieve HasSessions s within elapsed time s · d."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.causal_reordering_preserves_fifo": {
+    "title": "Causal reordering preserves FIFO channels",
+    "note": "Proves that preserving local node order and send-before-receive automatically preserves FIFO delivery order on every directed channel."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.afl83_reordering_exists": {
+    "title": "AFL83 alternating-block causal reordering",
+    "note": "Constructs a valid causal reordering with fewer than s sessions whenever all events of a d-delay execution occur strictly before (s − 1) D d."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.afl83_s_session_lower_bound": {
+    "title": "AFL83 Ω((s − 1) D d) lower bound",
+    "note": "Proves Theorem 16.9: any d-delay execution whose causal reorderings all achieve s sessions must contain an event at timestamp at least (s − 1) D d."
   }
 }

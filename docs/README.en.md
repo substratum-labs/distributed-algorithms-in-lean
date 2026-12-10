@@ -39,7 +39,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 
 - 14. [Processes linked by channels](chapter-14.en.md) — Specify reliability, ordering and delivery fairness separately.
 - 15. [Algorithms without a common clock](chapter-15.en.md) — Asynchronous ring leader election (LCR, Hirschberg–Sinclair, Peterson, and Burns's Ω(n log n) lower bound), general-network election, spanning trees and broadcast-ack, shortest paths (Bellman–Ford, layered BFS, and multi-epoch hybrid BFS with edge-independent parallel critical-path timing), and the Gallager–Humblet–Spira minimum spanning tree algorithm with O(N log N + |E|) packets and operational elapsed-time bounds.
-- 16. [Simulating rounds](chapter-16.en.md) — A synchronizer builds logical rounds on top of asynchronous communication.
+- 16. [Simulating rounds](chapter-16.en.md) — Local synchronizer (O(|E|) messages/round, FIFO queue bound ≤ 2, O(R(ℓ + d)) time), Safe Synchronizer architecture (2 × synchronous messages, modular Safe Controller), Awerbuch’s Alpha, Beta, and Gamma synchronizers (with Cluster Decomposition Theorem), applications (FloodMax, BFS, polynomial-message asynchronous Bellman–Ford, tree registration and D-round tree broadcast), and the Arjomandi–Fischer–Lynch Ω((s − 1) D d) asynchronous s-session time lower bound.
 - 17. [Relating memory and message passing](chapter-17.en.md) — A simulation has to explain which observable behaviors the implementation preserves.
 - 18. [Ordering events](chapter-18.en.md) — Logical time records causal constraints on events.
 - 19. [Observing a global state](chapter-19.en.md) — Termination and consistent cuts require accounting for messages in transit.

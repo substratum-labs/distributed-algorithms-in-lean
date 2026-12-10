@@ -100,7 +100,7 @@
       {
         "number": 16,
         "title": "Simulating rounds",
-        "summary": "A synchronizer builds logical rounds on top of asynchronous communication."
+        "summary": "Local synchronizer (O(|E|) messages/round, FIFO queue bound ≤ 2, O(R(ℓ + d)) time), Safe Synchronizer architecture (2 × synchronous messages, modular Safe Controller), Awerbuch’s Alpha, Beta, and Gamma synchronizers (with Cluster Decomposition Theorem), applications (FloodMax, BFS, polynomial-message asynchronous Bellman–Ford, tree registration and D-round tree broadcast), and the Arjomandi–Fischer–Lynch Ω((s − 1) D d) asynchronous s-session time lower bound."
       },
       {
         "number": 17,
