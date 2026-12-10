@@ -1,0 +1,5 @@
+import DistributedAlgorithms.IOA.AsyncHSFullTime
+
+#print axioms DistributedAlgorithms.AsyncHS.hs_total_successor_launches_le_twice_n
+#print axioms DistributedAlgorithms.AsyncHS.hs_top_per_side_hops_le_five_n
+#print axioms DistributedAlgorithms.AsyncHS.hs_maximum_announces_within_linear_time

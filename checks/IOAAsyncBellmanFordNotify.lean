@@ -1,0 +1,4 @@
+import DistributedAlgorithms.IOA.AsyncBellmanFordNotifyLiveness
+
+#print axioms DistributedAlgorithms.AsyncBellmanFord.Notify.root_detects_eventually
+#print axioms DistributedAlgorithms.AsyncBellmanFord.Notify.fair_all_reachable_announce_exact_distance

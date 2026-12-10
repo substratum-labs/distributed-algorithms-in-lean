@@ -5193,5 +5193,627 @@
       "DistributedAlgorithms.IOA.Multicast.submission_count_step",
       "DistributedAlgorithms.IOA.Multicast.submission_fanout"
     ]
+  },
+  {
+    "id": "asynchronous-lcr-election",
+    "chapter": 15,
+    "section": "§15.1.1 · Asynchronous LCR",
+    "steps": [
+      "DistributedAlgorithms.AsyncLCR.incoming",
+      "DistributedAlgorithms.AsyncLCR.TagPath",
+      "DistributedAlgorithms.AsyncLCR.tag_advance",
+      "DistributedAlgorithms.AsyncLCR.returning_is_maximum",
+      "DistributedAlgorithms.AsyncLCR.announces_maximum",
+      "DistributedAlgorithms.AsyncLCR.announce_once",
+      "DistributedAlgorithms.AsyncLCR.pending_eventually_sent",
+      "DistributedAlgorithms.AsyncLCR.maximum_eventually_announces"
+    ],
+    "title": "How does a maximum identifier return without synchronized rounds?",
+    "intro": "Track each identifier through a node's pending queue and the next link. The route invariant proves safety, while weak fairness and finite queue positions prove eventual announcement."
+  },
+  {
+    "id": "async-lcr-message-bound",
+    "chapter": 15,
+    "section": "§15.1.1 · Counting asynchronous LCR sends",
+    "steps": [
+      "DistributedAlgorithms.AsyncLCR.total_rank_budget",
+      "DistributedAlgorithms.AsyncLCR.send_consumes_one",
+      "DistributedAlgorithms.AsyncLCR.forwarding_preserves_fuel",
+      "DistributedAlgorithms.AsyncLCR.potential",
+      "DistributedAlgorithms.AsyncLCR.sends_add_potential_le",
+      "DistributedAlgorithms.AsyncLCR.sends_le_triangular",
+      "DistributedAlgorithms.AsyncLCR.eventually_no_sends"
+    ],
+    "title": "How can we count messages without rounds?",
+    "intro": "Give each identifier a budget based on its rank. Follow the credit from a node's outgoing queue into a FIFO link and through a delivery, then sum over the whole network."
+  },
+  {
+    "id": "async-lcr-linear-time",
+    "chapter": 15,
+    "section": "§15.1.1 · Asynchronous timing",
+    "steps": [
+      "DistributedAlgorithms.AsyncLCR.outgoing_history_balance",
+      "DistributedAlgorithms.AsyncLCR.link_history_balance",
+      "DistributedAlgorithms.AsyncLCR.sends_ordered",
+      "DistributedAlgorithms.AsyncLCR.receives_ordered",
+      "DistributedAlgorithms.AsyncLCR.ready_after_entry",
+      "DistributedAlgorithms.AsyncLCR.event_deadlines",
+      "DistributedAlgorithms.AsyncLCR.maximum_announces_by"
+    ],
+    "title": "Why does election take linear time even when messages queue?",
+    "intro": "On each FIFO link, the earlier messages have traveled a shorter distance. Their service can overlap the previous hop of the message we are tracking."
+  },
+  {
+    "id": "async-hs-announcement-safety",
+    "chapter": 15,
+    "section": "§15.1.2 · Asynchronous Hirschberg–Sinclair",
+    "steps": [
+      "DistributedAlgorithms.AsyncHS.incoming",
+      "DistributedAlgorithms.AsyncHS.localStep",
+      "DistributedAlgorithms.AsyncHS.ProbeAt",
+      "DistributedAlgorithms.AsyncHS.network_invariant",
+      "DistributedAlgorithms.AsyncHS.announces_maximum",
+      "DistributedAlgorithms.AsyncHS.unique_announcement"
+    ],
+    "title": "Why does a returning outbound probe certify the largest identifier?",
+    "intro": "Follow a probe through independent left and right FIFO links. A full lap gives evidence that all other identifiers are smaller."
+  },
+  {
+    "id": "async-hs-fair-election",
+    "chapter": 15,
+    "section": "§15.1.2 · Fair asynchronous election",
+    "steps": [
+      "DistributedAlgorithms.AsyncHS.pending_eventually_delivered",
+      "DistributedAlgorithms.AsyncHS.maximum_short_probe_replies",
+      "DistributedAlgorithms.AsyncHS.maximum_long_probe_elects",
+      "DistributedAlgorithms.AsyncHS.phase_step",
+      "DistributedAlgorithms.AsyncHS.short_phase_progress",
+      "DistributedAlgorithms.AsyncHS.maximum_eventually_announces",
+      "DistributedAlgorithms.AsyncHS.elects_unique_maximum"
+    ],
+    "title": "What makes the largest identifier announce without synchronized phases?",
+    "intro": "Follow each of its probes on the actual FIFO links. Fairness advances a short phase once both replies are back, and an outbound probe that completes a lap triggers election."
+  },
+  {
+    "id": "async-hs-message-bound",
+    "chapter": 15,
+    "section": "§15.1.2 · Counting asynchronous sends",
+    "steps": [
+      "DistributedAlgorithms.AsyncHS.reply_invariant",
+      "DistributedAlgorithms.AsyncHS.advance_has_qualification",
+      "DistributedAlgorithms.AsyncHS.successors_card_bound",
+      "DistributedAlgorithms.AsyncHS.launchBudget_le",
+      "DistributedAlgorithms.AsyncHS.sending_spends_one",
+      "DistributedAlgorithms.AsyncHS.sends_add_potential_le",
+      "DistributedAlgorithms.AsyncHS.sends_le_logarithmic"
+    ],
+    "title": "Why do doubled radii still give only logarithmically many linear-cost phases?",
+    "intro": "Use the replies to bound how many nodes can start each phase. Then charge every actual hop to the credit created at a phase launch."
+  },
+  {
+    "id": "async-peterson-streams",
+    "chapter": 15,
+    "section": "§15.1.3 · Peterson's FIFO histories",
+    "steps": [
+      "DistributedAlgorithms.AsyncPeterson.perform",
+      "DistributedAlgorithms.AsyncPeterson.link_history_balance",
+      "DistributedAlgorithms.AsyncPeterson.local_replay",
+      "DistributedAlgorithms.AsyncPeterson.stream_conformance",
+      "DistributedAlgorithms.AsyncPeterson.announcer_reference_selected",
+      "DistributedAlgorithms.AsyncPeterson.send_count_le_stream_lengths"
+    ],
+    "title": "How can one check an actual execution against proposed FIFO streams?",
+    "intro": "Compare each process with a local evaluator after the same number of internal actions. The two versions agree on the comparison state and the ordering of every input and output."
+  },
+  {
+    "id": "peterson-phase-contraction",
+    "chapter": 15,
+    "section": "§15.1.3 · Contracting the active cycle",
+    "steps": [
+      "DistributedAlgorithms.PetersonPhase.survivors_halve",
+      "DistributedAlgorithms.PetersonPhase.maximum_survives"
+    ],
+    "title": "Why can an abstract phase retain at most half its active positions?",
+    "intro": "Each survivor adopts its predecessor's candidate and excludes that predecessor. The largest candidate moves to its successor and stays in the cycle."
+  },
+  {
+    "id": "async-peterson-message-bound",
+    "chapter": 15,
+    "section": "§15.1.3 · Building the phase streams",
+    "steps": [
+      "DistributedAlgorithms.AsyncPeterson.layoutOfActive",
+      "DistributedAlgorithms.AsyncPeterson.physical_phase_halves",
+      "DistributedAlgorithms.AsyncPeterson.phase_chain_exists",
+      "DistributedAlgorithms.AsyncPeterson.evaluate_phase_block",
+      "DistributedAlgorithms.AsyncPeterson.certificate_of_phase_chain",
+      "DistributedAlgorithms.AsyncPeterson.sends_le_logarithmic"
+    ],
+    "title": "Why are there only logarithmically many phases of messages?",
+    "intro": "Build the two passages for each phase from the active positions, then apply the finite stream certificate to any actual schedule."
+  },
+  {
+    "id": "async-peterson-fair-election",
+    "chapter": 15,
+    "section": "§15.1.3 · Fair election and the maximum candidate",
+    "steps": [
+      "DistributedAlgorithms.AsyncPeterson.eventually_no_events",
+      "DistributedAlgorithms.AsyncPeterson.eventually_quiescent",
+      "DistributedAlgorithms.AsyncPeterson.quiescent_local_plan",
+      "DistributedAlgorithms.AsyncPeterson.quiescent_first_passage",
+      "DistributedAlgorithms.AsyncPeterson.quiescent_second_passage",
+      "DistributedAlgorithms.AsyncPeterson.quiescent_realizes_streams",
+      "DistributedAlgorithms.AsyncPeterson.PhaseChain.unique_maximum_match",
+      "DistributedAlgorithms.AsyncPeterson.election_correct"
+    ],
+    "title": "Why must a fair Peterson execution announce the final candidate?",
+    "intro": "A quiet state must already contain both passages of every phase. The only matching first read is the terminal holder's read of the maximum candidate."
+  },
+  {
+    "id": "async-peterson-linear-time",
+    "chapter": 15,
+    "section": "§15.1.3 · Linear time under task deadlines",
+    "steps": [
+      "DistributedAlgorithms.AsyncPeterson.physical_marks_separated",
+      "DistributedAlgorithms.AsyncPeterson.timed_next_delivery_rank",
+      "DistributedAlgorithms.AsyncPeterson.timed_next_control_rank",
+      "DistributedAlgorithms.AsyncPeterson.ranked_phase_prerequisites",
+      "DistributedAlgorithms.AsyncPeterson.TimingWalk.length_le",
+      "DistributedAlgorithms.AsyncPeterson.timing_deadline_of_service",
+      "DistributedAlgorithms.AsyncPeterson.election_within_linear_time",
+      "DistributedAlgorithms.AsyncPeterson.election_timeUntil_le"
+    ],
+    "title": "Why does the elapsed time grow only linearly with ring size?",
+    "intro": "Bound the causal distance to a matching first read, then charge actual control, send and delivery occurrences."
+  },
+  {
+    "id": "async-burns-open-line-replay",
+    "chapter": 15,
+    "section": "§15.1.4 · Open lines and delayed boundary deliveries",
+    "steps": [
+      "DistributedAlgorithms.Burns.boundaryQuiet",
+      "DistributedAlgorithms.Burns.replay_step",
+      "DistributedAlgorithms.Burns.replay_execution",
+      "DistributedAlgorithms.Burns.replay_disjoint_lines",
+      "DistributedAlgorithms.Burns.close_two_lines",
+      "DistributedAlgorithms.Burns.LineCost",
+      "DistributedAlgorithms.Burns.join_line_costs"
+    ],
+    "title": "How much of two executions survives when their lines are joined?",
+    "intro": "Postpone deliveries over both former cuts. The replay preserves each local history and still counts every actual send."
+  },
+  {
+    "id": "burns-three-line-growth",
+    "chapter": 15,
+    "section": "§15.1.4 · The three-line growth lemma",
+    "steps": [
+      "DistributedAlgorithms.Burns.clip_joined_half",
+      "DistributedAlgorithms.Burns.bounded_join_isolates_seam",
+      "DistributedAlgorithms.Burns.replay_region_under_embedding",
+      "DistributedAlgorithms.Burns.cyclic_baseline",
+      "DistributedAlgorithms.Burns.assemble_silent_destination",
+      "DistributedAlgorithms.Burns.close_bounded_seams",
+      "DistributedAlgorithms.Burns.unique_candidate_after_recombination",
+      "DistributedAlgorithms.Burns.unique_elected_window",
+      "DistributedAlgorithms.Burns.bounded_seams_impossible",
+      "DistributedAlgorithms.Burns.three_line_join"
+    ],
+    "title": "Why does at least one join force additional sends?",
+    "intro": "Each two-line ring has one winning window. Replaying the same windows in two different three-line orders makes three winners impossible."
+  },
+  {
+    "id": "burns-fair-lower-bound",
+    "chapter": 15,
+    "section": "§15.1.4 · Worst-case messages under fairness",
+    "steps": [
+      "DistributedAlgorithms.Burns.one_or_other_initiates",
+      "DistributedAlgorithms.Burns.one_of_two_ids_initiates",
+      "DistributedAlgorithms.Burns.infinite_initiating_ids",
+      "DistributedAlgorithms.Burns.double_family",
+      "DistributedAlgorithms.Burns.dyadic_family",
+      "DistributedAlgorithms.Burns.dyadic_line_lower_bound",
+      "DistributedAlgorithms.Burns.pad_open_line",
+      "DistributedAlgorithms.Burns.burns_send_lower_bound",
+      "DistributedAlgorithms.Burns.fair_join_stop_free",
+      "DistributedAlgorithms.Burns.burns_fair_send_lower_bound"
+    ],
+    "title": "How does the three-line argument produce a worst-case fair execution?",
+    "intro": "Grow ID-disjoint dyadic lines, pad to the desired size, and preserve the same finite send cutoff in a fair execution."
+  },
+  {
+    "id": "async-floodmax",
+    "section": "§15.2 · General-network leader election",
+    "chapter": 15,
+    "steps": [
+      "DistributedAlgorithms.AsyncFloodMax.roundValue_origin",
+      "DistributedAlgorithms.AsyncFloodMax.roundValue_elects_max_at_diameter",
+      "DistributedAlgorithms.AsyncFloodMax.localStep",
+      "DistributedAlgorithms.AsyncFloodMax.history_ok",
+      "DistributedAlgorithms.AsyncFloodMax.report_iff_maximum",
+      "DistributedAlgorithms.AsyncFloodMax.send_bound",
+      "DistributedAlgorithms.AsyncFloodMax.eventually_quiescent",
+      "DistributedAlgorithms.AsyncFloodMax.quiet_completes_rounds",
+      "DistributedAlgorithms.AsyncFloodMax.election_correct",
+      "DistributedAlgorithms.AsyncFloodMax.fair_send_total"
+    ],
+    "title": "How does asynchronous FloodMax reproduce its logical rounds?",
+    "intro": "Trace the link occurrence ranks into the reference and use weak fairness to show that every process announces its role."
+  },
+  {
+    "id": "async-first-arrival-spanning-tree",
+    "chapter": 15,
+    "section": "§15.3 · First-arrival spanning trees",
+    "steps": [
+      "DistributedAlgorithms.AsyncSpanningTree.localStep",
+      "DistributedAlgorithms.AsyncSpanningTree.new_parent_from_search",
+      "DistributedAlgorithms.AsyncSpanningTree.parent_paths",
+      "DistributedAlgorithms.AsyncSpanningTree.parent_wellFounded",
+      "DistributedAlgorithms.AsyncSpanningTree.connected_discovered",
+      "DistributedAlgorithms.AsyncSpanningTree.parent_report",
+      "DistributedAlgorithms.AsyncSpanningTree.send_bound",
+      "DistributedAlgorithms.AsyncSpanningTree.discover_next_by",
+      "DistributedAlgorithms.AsyncSpanningTree.reports_within_diameter",
+      "DistributedAlgorithms.AsyncSpanningTree.first_arrival_can_use_two_hops"
+    ],
+    "title": "Why does a first-arrival search build a tree, and how soon are parents reported?",
+    "intro": "Trace each parent pointer to its earlier send. Bound discovery using the short routes of the original graph."
+  },
+  {
+    "id": "async-broadcast-ack",
+    "chapter": 15,
+    "section": "§15.3 · Broadcast and return aggregation",
+    "steps": [
+      "DistributedAlgorithms.AsyncBroadcastAck.localStep",
+      "DistributedAlgorithms.AsyncBroadcastAck.payload_is_root_value",
+      "DistributedAlgorithms.AsyncBroadcastAck.stored_child_reply",
+      "DistributedAlgorithms.AsyncBroadcastAck.stored_nonchild_reply",
+      "DistributedAlgorithms.AsyncBroadcastAck.aggregate_includes_child",
+      "DistributedAlgorithms.AsyncBroadcastAck.root_report_maximum",
+      "DistributedAlgorithms.AsyncBroadcastAck.sends_le_linear",
+      "DistributedAlgorithms.AsyncBroadcastAck.eventually_quiescent",
+      "DistributedAlgorithms.AsyncBroadcastAck.answer_records_reply",
+      "DistributedAlgorithms.AsyncBroadcastAck.fair_root_completes"
+    ],
+    "title": "How can the root know that everyone received the message and contributed?",
+    "intro": "Follow the actual FIFO search and answer events, then prove which contributions the root’s report covers."
+  },
+  {
+    "id": "async-broadcast-time",
+    "chapter": 15,
+    "section": "§15.3 · Linear broadcast and aggregation time",
+    "steps": [
+      "DistributedAlgorithms.AsyncBroadcastAck.queue_length_le_three",
+      "DistributedAlgorithms.AsyncBroadcastAck.queued_packet_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.search_discovers_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.broadcast_known_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.negative_sent_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.negative_replies_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.subtree_ready_by",
+      "DistributedAlgorithms.AsyncBroadcastAck.root_timeUntil_linear"
+    ],
+    "title": "How soon does the root finish after starting the broadcast?",
+    "intro": "Bound the FIFO wait, then follow discovery, nonchild replies and child replies to the actual root output."
+  },
+  {
+    "id": "async-broadcast-election",
+    "chapter": 15,
+    "section": "§15.3 · Election without diameter knowledge",
+    "steps": [
+      "DistributedAlgorithms.AsyncBroadcastAck.fair_root_completes",
+      "DistributedAlgorithms.AsyncBroadcastAck.elects_unique_maximum"
+    ],
+    "title": "Can a general network elect a leader without knowing its diameter?",
+    "intro": "Trace each root’s actual result through the fair product of independently tagged broadcasts."
+  },
+  {
+    "id": "async-bellman-ford",
+    "chapter": 15,
+    "section": "§15.4 · Asynchronous shortest paths",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.relax",
+      "DistributedAlgorithms.AsyncBellmanFord.states_have_simple_costs",
+      "DistributedAlgorithms.AsyncBellmanFord.finite_candidate_values",
+      "DistributedAlgorithms.AsyncBellmanFord.eventually_stable_distances",
+      "DistributedAlgorithms.AsyncBellmanFord.pending_eventually_delivered",
+      "DistributedAlgorithms.AsyncBellmanFord.edge_relaxation",
+      "DistributedAlgorithms.AsyncBellmanFord.fair_converges_to_shortest",
+      "DistributedAlgorithms.AsyncBellmanFord.fair_converges_to_minimum_hops"
+    ],
+    "title": "Why do asynchronous distance estimates converge to the shortest distances?",
+    "intro": "Follow a queued estimate to its route witness, then use fair delivery to establish every stable edge inequality."
+  },
+  {
+    "id": "async-shortest-parents",
+    "chapter": 15,
+    "section": "§15.4 · Shortest parent routes",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.parent_origin",
+      "DistributedAlgorithms.AsyncBellmanFord.improves_excludes_prior",
+      "DistributedAlgorithms.AsyncBellmanFord.fair_parents_are_tight_and_acyclic",
+      "DistributedAlgorithms.AsyncBellmanFord.fair_shortest_parent_routes"
+    ],
+    "title": "Why can zero-weight edges not leave a cycle of final parent pointers?",
+    "intro": "Trace the stored pointer to its installing receipt and order the first occurrences of the final values."
+  },
+  {
+    "id": "async-shortest-cost",
+    "chapter": 15,
+    "section": "§15.4 · Counting sends",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.port_credit_step",
+      "DistributedAlgorithms.AsyncBellmanFord.sends_le_candidate_budget",
+      "DistributedAlgorithms.AsyncBellmanFord.unit_weight_sends_le"
+    ],
+    "title": "How many actual messages can the relaxation send?",
+    "intro": "Charge each packet to a finite budget at its outgoing port."
+  },
+  {
+    "id": "async-weighted-exponential",
+    "chapter": 15,
+    "section": "§15.4 · Exponential weighted message cost",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.forward_once",
+      "DistributedAlgorithms.AsyncBellmanFord.send_pending_list",
+      "DistributedAlgorithms.AsyncBellmanFord.transfer_execution",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.Fork.one_input",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.Fork.whole_layer",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.vertex_card",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.expand_values",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.one_layer_doubles",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.packets_next",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.next_boundary",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.walk_layers",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_fifo_prefix",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_sends_in_fair_execution"
+    ],
+    "title": "How can one FIFO carry exponentially many weighted updates?",
+    "intro": "Deliver each old value along the more expensive route first, then improve it using the detour. Compose the real transitions and retain them in a fair run."
+  },
+  {
+    "id": "async-diamond-elapsed",
+    "chapter": 15,
+    "section": "§15.4 · Exponential elapsed time",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.finite_stop_free_event_bound",
+      "DistributedAlgorithms.AsyncBellmanFord.eventually_quiescent",
+      "DistributedAlgorithms.IOA.preferred_continuation",
+      "DistributedAlgorithms.IOA.Path.delayed_clock_admissible",
+      "DistributedAlgorithms.IOA.Path.delayed_clock_finite",
+      "DistributedAlgorithms.AsyncBellmanFord.Diamond.exponential_elapsed_lower_bound"
+    ],
+    "title": "Can the exponential queue also force exponential elapsed time?",
+    "intro": "Choose a legal priority suffix and assign the full delivery deadline only to the last FIFO’s receipts."
+  },
+  {
+    "id": "async-shortest-upper-time",
+    "chapter": 15,
+    "section": "§15.4 · Shortest-distance deadlines",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.pending_sent_by",
+      "DistributedAlgorithms.AsyncBellmanFord.sendCountOn_add_pending_le",
+      "DistributedAlgorithms.AsyncBellmanFord.port_buffers_le",
+      "DistributedAlgorithms.AsyncBellmanFord.queued_delivery_by",
+      "DistributedAlgorithms.AsyncBellmanFord.pending_delivered_within",
+      "DistributedAlgorithms.AsyncBellmanFord.queued_neighbor_by",
+      "DistributedAlgorithms.AsyncBellmanFord.edge_relaxation_within",
+      "DistributedAlgorithms.AsyncBellmanFord.simple_walk_cost_by",
+      "DistributedAlgorithms.AsyncBellmanFord.shortest_distances_by_hop_budget",
+      "DistributedAlgorithms.AsyncBellmanFord.shortest_distances_within_candidate_budget",
+      "DistributedAlgorithms.AsyncBellmanFord.simple_graph_candidate_budget",
+      "DistributedAlgorithms.AsyncBellmanFord.simple_graph_distances_within",
+      "DistributedAlgorithms.AsyncBellmanFord.unit_weight_candidate_cover",
+      "DistributedAlgorithms.AsyncBellmanFord.bfs_distances_within_hop_bound"
+    ],
+    "title": "How soon are all distances correct with explicit task caps?",
+    "intro": "Bound each directed port’s backlog, propagate the estimates along a shortest witness, and combine the finite deadlines."
+  },
+  {
+    "id": "async-bellman-ford-root-completion",
+    "chapter": 15,
+    "section": "§15.4 · Detecting completion",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.localStep",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.ready_root_no_work",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_inactivity",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.work_receive_credit",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_exact_credit",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_parent_order",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_credits",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_report_no_work",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.finite_execution_projects",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.actual_report_correct",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.reported_iff_occurred",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.report_unique",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.event_count_le_four_work_events_plus_one",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.finite_detector_event_bound",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.eventually_no_detector_events",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.detector_eventually_quiescent",
+      "DistributedAlgorithms.AsyncBellmanFord.Detector.fair_reports_exactly_once"
+    ],
+    "title": "How does the root know the shortest distances are final?",
+    "intro": "Track responsibility for each actual message. Prove the report is safe, then show that fairness forces that same report once."
+  },
+  {
+    "chapter": 15,
+    "steps": [
+      "DistributedAlgorithms.LayeredBFS.startLayer",
+      "DistributedAlgorithms.LayeredBFS.probe_receive_unique",
+      "DistributedAlgorithms.LayeredBFS.root_completion_covers_known_tree",
+      "DistributedAlgorithms.LayeredBFS.every_root_completion_exact",
+      "DistributedAlgorithms.LayeredBFS.pending_eventually_delivered",
+      "DistributedAlgorithms.LayeredBFS.frontier_eventually_completes",
+      "DistributedAlgorithms.LayeredBFS.started_root_phase_admits_child",
+      "DistributedAlgorithms.LayeredBFS.begun_root_phase_eventually_completes",
+      "DistributedAlgorithms.LayeredBFS.root_discovery_flag_exact",
+      "DistributedAlgorithms.LayeredBFS.root_eventually_finishes",
+      "DistributedAlgorithms.LayeredBFS.root_finish_reaches_every_reachable_node",
+      "DistributedAlgorithms.LayeredBFS.fair_layered_bfs_correct"
+    ],
+    "title": "Why does a phased search finish with the exact BFS tree?",
+    "intro": "Follow one frontier, then the actual returns, termination notification and parent reports.",
+    "id": "async-layered-bfs",
+    "section": "section-15-4-layered-bfs"
+  },
+  {
+    "id": "async-layered-bfs-messages",
+    "chapter": 15,
+    "section": "section-15-4-layered-bfs-messages",
+    "steps": [
+      "DistributedAlgorithms.LayeredBFS.search_send_once_per_port",
+      "DistributedAlgorithms.LayeredBFS.answer_credit_balance",
+      "DistributedAlgorithms.LayeredBFS.exploration_messages_le_two_per_port",
+      "DistributedAlgorithms.LayeredBFS.terminal_phase_is_eccentricity",
+      "DistributedAlgorithms.LayeredBFS.tree_ports_le_nonroot_count",
+      "DistributedAlgorithms.LayeredBFS.downward_send_in_final_tree",
+      "DistributedAlgorithms.LayeredBFS.upward_send_in_final_tree",
+      "DistributedAlgorithms.LayeredBFS.return_send_count_le_one",
+      "DistributedAlgorithms.LayeredBFS.finish_send_count_le_one",
+      "DistributedAlgorithms.LayeredBFS.layered_bfs_message_bound",
+      "DistributedAlgorithms.LayeredBFS.fair_layered_bfs_messages"
+    ],
+    "title": "Where does layered BFS save messages?",
+    "intro": "Count search traffic by physical port and the remaining sends by phase and final tree edge."
+  },
+  {
+    "id": "async-layered-bfs-time",
+    "chapter": 15,
+    "section": "section-15-4-layered-bfs-time",
+    "steps": [
+      "DistributedAlgorithms.LayeredBFS.pending_sent_by",
+      "DistributedAlgorithms.LayeredBFS.frontier_completes_by_of_pending_cap",
+      "DistributedAlgorithms.LayeredBFS.interior_completes_by_of_child_completions",
+      "DistributedAlgorithms.LayeredBFS.root_advance_completes_by",
+      "DistributedAlgorithms.LayeredBFS.root_completion_within_cumulative_budget",
+      "DistributedAlgorithms.LayeredBFS.layered_bfs_root_finish_time",
+      "DistributedAlgorithms.LayeredBFS.terminal_notification_by_depth",
+      "DistributedAlgorithms.LayeredBFS.local_queue_length_le_port_budget",
+      "DistributedAlgorithms.LayeredBFS.layered_bfs_reports_within_time_of_wire"
+    ],
+    "title": "How long do layered BFS and its parent reports take?",
+    "intro": "Bound each round, then add the deadlines for termination and notification on the BFS tree."
+  },
+  {
+    "id": "async-hybrid-bfs-block",
+    "chapter": 15,
+    "section": "section-15-4-hybrid-bfs-block",
+    "steps": [
+      "DistributedAlgorithms.HybridBFS.seed",
+      "DistributedAlgorithms.HybridBFS.receive",
+      "DistributedAlgorithms.HybridBFS.work_sound_at",
+      "DistributedAlgorithms.HybridBFS.work_port_cost",
+      "DistributedAlgorithms.HybridBFS.work_message_bound",
+      "DistributedAlgorithms.HybridBFS.fair_work_drains",
+      "DistributedAlgorithms.HybridBFS.work_advertised_at",
+      "DistributedAlgorithms.HybridBFS.fair_block_exact_with_parents"
+    ],
+    "title": "How can asynchronous search add more than one BFS layer at a time?",
+    "intro": "Bound the within-block search, then prove exact distances and parent ports after its messages drain."
+  },
+  {
+    "id": "async-hybrid-bfs-report",
+    "chapter": 15,
+    "section": "section-15-4-hybrid-bfs-report",
+    "steps": [
+      "DistributedAlgorithms.HybridBFS.Control.actual_exact_credit",
+      "DistributedAlgorithms.HybridBFS.Control.actual_engagement_wellFounded",
+      "DistributedAlgorithms.HybridBFS.Control.actual_report_no_work",
+      "DistributedAlgorithms.HybridBFS.Control.report_old_tree_started",
+      "DistributedAlgorithms.HybridBFS.Control.step_projects",
+      "DistributedAlgorithms.HybridBFS.Control.actual_prefix_projects",
+      "DistributedAlgorithms.HybridBFS.Control.report_projects_to_drained",
+      "DistributedAlgorithms.HybridBFS.Control.actual_report_exact_with_parents"
+    ],
+    "title": "How can the root certify a full hybrid BFS block?",
+    "intro": "Follow work credits and wake messages to the root report, then check its physical search state."
+  },
+  {
+    "id": "async-hybrid-bfs-liveness",
+    "chapter": 15,
+    "section": "section-15-4-hybrid-bfs-liveness",
+    "steps": [
+      "DistributedAlgorithms.HybridBFS.Control.controller_search_message_bound",
+      "DistributedAlgorithms.HybridBFS.Control.actual_wake_cost",
+      "DistributedAlgorithms.HybridBFS.Control.actual_ack_cost",
+      "DistributedAlgorithms.HybridBFS.Control.actual_communication_exhausts",
+      "DistributedAlgorithms.HybridBFS.Control.actual_controller_exhausts",
+      "DistributedAlgorithms.HybridBFS.Control.fair_quiet_has_report",
+      "DistributedAlgorithms.HybridBFS.Control.fair_controller_exact_with_parents"
+    ],
+    "title": "Why does a hybrid BFS block eventually report?",
+    "intro": "Count actual communication and rule out a constant suffix before the root report."
+  },
+  {
+    "id": "async-hybrid-bfs-registration",
+    "chapter": 15,
+    "section": "section-15-4-hybrid-bfs-registration",
+    "steps": [
+      "DistributedAlgorithms.HybridBFS.Control.actual_parent_correction",
+      "DistributedAlgorithms.HybridBFS.Registration.registration_step",
+      "DistributedAlgorithms.HybridBFS.Registration.fair_registration_drains",
+      "DistributedAlgorithms.HybridBFS.register_actual_prefix",
+      "DistributedAlgorithms.HybridBFS.fair_block_and_registration_supply_next_snapshot",
+      "DistributedAlgorithms.HybridBFS.Control.no_growth_report_covers_component"
+    ],
+    "title": "How does a completed hybrid block prepare the next tree?",
+    "intro": "Trace parent corrections through reverse FIFOs and check what an empty new layer certifies."
+  },
+  {
+    "id": "async-hs-linear-time",
+    "chapter": 15,
+    "section": "§15.1.2 · Asynchronous Hirschberg–Sinclair timing",
+    "title": "Why does Hirschberg–Sinclair still finish in linear time?",
+    "intro": "Summing geometric probe radii across doubled phases bounds the maximum identifier's total per-side hops by 5n, yielding a linear elapsed-time bound under explicit task deadlines.",
+    "steps": [
+      "DistributedAlgorithms.AsyncHS.hs_maximum_announces_within_linear_time"
+    ]
+  },
+  {
+    "id": "async-broadcast-shared-fifo",
+    "chapter": 15,
+    "section": "§15.2 · Shared-FIFO general-network election",
+    "title": "Can diameter-free election run on one shared FIFO per directed edge?",
+    "intro": "Tagging logical candidate streams onto a single physical FIFO channel per directed edge preserves weak fairness and unique maximum election.",
+    "steps": [
+      "DistributedAlgorithms.AsyncBroadcastAck.shared_elects_unique_maximum"
+    ]
+  },
+  {
+    "id": "async-bellman-ford-notify",
+    "chapter": 15,
+    "section": "§15.4 · Global shortest-distance notification",
+    "title": "How do non-root processes learn that Bellman–Ford has converged?",
+    "intro": "Once root completion detection triggers, flooding a one-shot notification message lets every reachable process announce its exact shortest-path distance.",
+    "steps": [
+      "DistributedAlgorithms.AsyncBellmanFord.Notify.fair_all_reachable_announce_exact_distance"
+    ]
+  },
+  {
+    "id": "async-hybrid-bfs-parallel-time",
+    "chapter": 15,
+    "section": "§15.4 · Multi-epoch hybrid BFS and parallel critical-path time",
+    "title": "How does multi-epoch hybrid BFS achieve an edge-independent parallel time bound?",
+    "intro": "Per-port traffic bounds (at most 2w + 1 work sends, 2w + 1 ack sends, and 4w + 2 queued packets per port) combine with FIFO wire-flush caps and four-phase critical-path folding to eliminate |E| from the elapsed-time bound.",
+    "steps": [
+      "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_bfs_correct",
+      "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_total_sends_hop_bound",
+      "DistributedAlgorithms.HybridBFS.Epochs.terminal_all_reachable_output_within_parallel_bound",
+      "DistributedAlgorithms.HybridBFS.Epochs.wire_delivery_cap_of_fifo_cap",
+      "DistributedAlgorithms.HybridBFS.Epochs.wire_flush_cap_of_fifo_cap",
+      "DistributedAlgorithms.HybridBFS.Epochs.global_transit_length_le",
+      "DistributedAlgorithms.HybridBFS.Epochs.fair_hybrid_bfs_parallel_elapsed_bound_of_fifo_cap"
+    ]
+  },
+  {
+    "id": "async-ghs-mst-and-bounds",
+    "chapter": 15,
+    "section": "§15.5 · Gallager–Humblet–Spira minimum spanning tree",
+    "title": "How does asynchronous GHS build the unique MST and elect a leader within O(N log N + |E|) messages and operational elapsed time?",
+    "intro": "A global seven-component wave-boundary invariant guarantees that every branch edge stays inside the unique MST. Weak fairness drives level alignment and minimum outgoing edge joins to full MST convergence and unique core-edge leader election, with unconditional 5N log₂ N + 2|E| physical packet bounds and operational elapsed-time bounds from concrete IOA task caps.",
+    "steps": [
+      "DistributedAlgorithms.GHS.Protocol.branch_graph_le_mst_global",
+      "DistributedAlgorithms.GHS.Protocol.fair_execution_reaches_mst_and_core_leader_global",
+      "DistributedAlgorithms.GHS.Protocol.physical_packets_le_five_n_log_n_of_no_halt_global",
+      "DistributedAlgorithms.GHS.Protocol.ghs_operational_level_step_global",
+      "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global"
+    ]
   }
 ]

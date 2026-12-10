@@ -1,0 +1,4 @@
+import DistributedAlgorithms.IOA.AsyncBroadcastAckSharedFIFO
+
+#print axioms DistributedAlgorithms.AsyncBroadcastAck.shared_fair_projects
+#print axioms DistributedAlgorithms.AsyncBroadcastAck.shared_elects_unique_maximum

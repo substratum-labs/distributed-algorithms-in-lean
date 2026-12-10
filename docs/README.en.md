@@ -38,7 +38,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 ### IIB · Message passing
 
 - 14. [Processes linked by channels](chapter-14.en.md) — Specify reliability, ordering and delivery fairness separately.
-- 15. [Algorithms without a common clock](chapter-15.en.md) — Causal ordering and messages still in transit affect progress.
+- 15. [Algorithms without a common clock](chapter-15.en.md) — Asynchronous ring leader election (LCR, Hirschberg–Sinclair, Peterson, and Burns's Ω(n log n) lower bound), general-network election, spanning trees and broadcast-ack, shortest paths (Bellman–Ford, layered BFS, and multi-epoch hybrid BFS with edge-independent parallel critical-path timing), and the Gallager–Humblet–Spira minimum spanning tree algorithm with O(N log N + |E|) packets and operational elapsed-time bounds.
 - 16. [Simulating rounds](chapter-16.en.md) — A synchronizer builds logical rounds on top of asynchronous communication.
 - 17. [Relating memory and message passing](chapter-17.en.md) — A simulation has to explain which observable behaviors the implementation preserves.
 - 18. [Ordering events](chapter-18.en.md) — Logical time records causal constraints on events.
