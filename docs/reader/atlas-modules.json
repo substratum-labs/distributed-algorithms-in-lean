@@ -2022,5 +2022,45 @@
   "DistributedAlgorithms.IOA.AsyncGHSTimedLevelStepGlobal": {
     "chapter": 15,
     "label": "GHS operational elapsed-time bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncSpec": {
+    "chapter": 16,
+    "label": "Synchronizer specification and LocalSync model"
+  },
+  "DistributedAlgorithms.IOA.AsyncLocalSyncCorrectness": {
+    "chapter": 16,
+    "label": "Local synchronizer safety, liveness, queue, and timing bounds"
+  },
+  "DistributedAlgorithms.IOA.AsyncSafeSyncModel": {
+    "chapter": 16,
+    "label": "Safe synchronizer front-end and controller interface"
+  },
+  "DistributedAlgorithms.IOA.AsyncSafeSyncCorrectness": {
+    "chapter": 16,
+    "label": "Safe synchronizer safety, 2× message bound, and parallel timing"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncAlpha": {
+    "chapter": 16,
+    "label": "Synchronizer Alpha (O(|E|) messages, O(ℓ + d) latency)"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncBeta": {
+    "chapter": 16,
+    "label": "Synchronizer Beta (O(n) messages, O(H(ℓ + d)) latency)"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncGammaCluster": {
+    "chapter": 16,
+    "label": "Awerbuch cluster decomposition theorem"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncGamma": {
+    "chapter": 16,
+    "label": "Synchronizer Gamma (O(kn) messages, O((log_k n)(ℓ + d)) latency)"
+  },
+  "DistributedAlgorithms.IOA.AsyncSyncApplications": {
+    "chapter": 16,
+    "label": "Synchronizer applications (FloodMax, BFS, polynomial Bellman–Ford, tree broadcast)"
+  },
+  "DistributedAlgorithms.IOA.AsyncSessionLowerBound": {
+    "chapter": 16,
+    "label": "Arjomandi–Fischer–Lynch s-session asynchronous time lower bound"
   }
 }
