@@ -105,7 +105,7 @@
       {
         "number": 17,
         "title": "Relating memory and message passing",
-        "summary": "A simulation has to explain which observable behaviors the implementation preserves."
+        "summary": "Network-to-shared-memory SWSR channel-log bisimulation, reliable home-node atomic register (unconditional linearizability, wait-free liveness, ≤ 2 messages/op, 3ℓ + 2d round-trip time), sharp n ≤ 2f majority partition impossibility (SWSR and MWMR), Attiya–Bar-Noy–Dolev SWMR and MWMR fault-tolerant atomic registers (end-to-end linearizability, O(n) messages, wait-free f < n/2 liveness, and n-independent O(ℓ + d) parallel timing), and asynchronous network FLP impossibility by simulation transfer."
       },
       {
         "number": 18,

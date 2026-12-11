@@ -2062,5 +2062,41 @@
   "DistributedAlgorithms.IOA.AsyncSessionLowerBound": {
     "chapter": 16,
     "label": "Arjomandi–Fischer–Lynch s-session asynchronous time lower bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncNetToSharedMem": {
+    "chapter": 17,
+    "label": "Network-to-shared-memory SWSR channel-log bisimulation"
+  },
+  "DistributedAlgorithms.IOA.AsyncHomeNodeRegister": {
+    "chapter": 17,
+    "label": "Reliable home-node atomic register automaton"
+  },
+  "DistributedAlgorithms.IOA.AsyncHomeNodeRegisterCorrectness": {
+    "chapter": 17,
+    "label": "Home-node linearizability, liveness, message, and 3ℓ + 2d timing bounds"
+  },
+  "DistributedAlgorithms.IOA.AsyncRegisterPartitionBound": {
+    "chapter": 17,
+    "label": "Majority partition impossibility (n ≤ 2f) for atomic registers"
+  },
+  "DistributedAlgorithms.IOA.AsyncABDSWMR": {
+    "chapter": 17,
+    "label": "ABD SWMR atomic register automaton, tag monotonicity, and 2n/4n sends"
+  },
+  "DistributedAlgorithms.IOA.AsyncABDSWMREndToEnd": {
+    "chapter": 17,
+    "label": "ABD SWMR end-to-end linearizability, wait-free f < n/2 liveness, and O(ℓ + d) timing"
+  },
+  "DistributedAlgorithms.IOA.AsyncABDMWMR": {
+    "chapter": 17,
+    "label": "ABD MWMR atomic register automaton, quorum propagation, and 4n sends"
+  },
+  "DistributedAlgorithms.IOA.AsyncABDMWMREndToEnd": {
+    "chapter": 17,
+    "label": "ABD MWMR end-to-end linearizability, wait-free f < n/2 liveness, and O(ℓ + d) timing"
+  },
+  "DistributedAlgorithms.IOA.AsyncFLPTransfer": {
+    "chapter": 17,
+    "label": "Asynchronous network FLP impossibility and linearizable safety transfer"
   }
 }
