@@ -10570,5 +10570,109 @@
   "DistributedAlgorithms.Synchronizers.SessionLowerBound.afl83_s_session_lower_bound": {
     "title": "AFL83 Ω((s − 1) D d) lower bound",
     "note": "Proves Theorem 16.9: any d-delay execution whose causal reorderings all achieve s sessions must contain an event at timestamp at least (s − 1) D d."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.NetToSM.sm_swsr_access_discipline": {
+    "title": "SWSR channel-log access discipline",
+    "note": "Proves that each simulated channel register (src, dst) is written exclusively by src and read exclusively by dst."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.NetToSM.net_sm_trace_equiv": {
+    "title": "Network / shared-memory trace equivalence",
+    "note": "Proves exact Word-level external trace equivalence between a point-to-point FIFO network and its SWSR channel-log shared-memory simulation, preserving invoke, respond, and stop events."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.HomeNode.homeNode_wire_length_le_one": {
+    "title": "Home-node single-packet channel bound",
+    "note": "Proves every directed FIFO channel in the reliable home-node register holds at most one in-flight packet at any reachable configuration."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.HomeNode.homeNode_sends_le_two_mul_invokes": {
+    "title": "Home-node ≤ 2 messages per operation",
+    "note": "Proves total network sends in any prefix of the reliable home-node register never exceed twice the number of operation invocations."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.HomeNode.homeNode_linearizable": {
+    "title": "Home-node unconditional linearizability",
+    "note": "Constructs an explicit linearization witness for every completed well-formed prefix of the reliable home-node register automaton."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.HomeNode.homeNode_eventually_responds": {
+    "title": "Home-node wait-free liveness",
+    "note": "Proves that under weak fairness, every active read or write operation in the reliable home-node register eventually responds."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.HomeNode.homeNode_round_trip_time": {
+    "title": "Home-node 3ℓ + 2d round-trip bound",
+    "note": "Proves every operation in the reliable home-node register completes within 3ℓ + 2d elapsed time with zero queuing delay."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.PartitionBound.strip_stops_on_silent": {
+    "title": "Silent stop-stripping indistinguishability",
+    "note": "Removes stop events on silent processes from a finite network execution without altering any surviving process state or external trace."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.PartitionBound.partition_glue": {
+    "title": "Split-brain partition gluing",
+    "note": "Glues two executions running on disjoint halves of a partitioned network into a single valid network execution with buffered cross-partition traffic."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.PartitionBound.swsr_partition_impossibility": {
+    "title": "SWSR n ≤ 2f partition impossibility",
+    "note": "Proves no asynchronous network protocol with n ≤ 2f can implement a single-writer single-reader atomic register tolerating f stopping failures."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.PartitionBound.majority_partition_impossibility": {
+    "title": "MWMR n ≤ 2f partition impossibility",
+    "note": "Proves Lynch Theorem 17.5: no asynchronous network protocol with n ≤ 2f can implement an atomic read/write register tolerating f stopping failures."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_sends_bound": {
+    "title": "ABD SWMR O(n) message bound",
+    "note": "Proves every SWMR ABD write sends at most 2n messages and every SWMR ABD read sends at most 4n messages."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_global_tagMap": {
+    "title": "ABD SWMR execution-wide tag-to-value map",
+    "note": "Constructs a single whole-path execValOfTag function agreeing with every replica, client phase, outbox, and wire message at every step."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_linearizable": {
+    "title": "ABD SWMR end-to-end linearizability",
+    "note": "Extracts an ABDTagCertificate directly from any completed well-formed prefix of ABDSWMR.network and yields an unconditional atomic register linearization."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_eventually_responds": {
+    "title": "ABD SWMR wait-free f < n/2 liveness",
+    "note": "Proves that under weak fairness and any surviving strict majority Alive (n < 2 · |Alive|), every active SWMR ABD operation at i ∈ Alive eventually responds."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_write_time_bound": {
+    "title": "ABD SWMR 2ℓ + 2d_wire + d_outbox write bound",
+    "note": "Proves every SWMR ABD write completes in parallel within 2ℓ + 2d_wire + d_outbox elapsed time, independent of n."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_read_time_bound": {
+    "title": "ABD SWMR 3ℓ + 4d_wire + 2d_outbox read bound",
+    "note": "Proves every SWMR ABD read completes in parallel within 3ℓ + 4d_wire + 2d_outbox elapsed time, independent of n."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.abd_mwmr_sends_bound": {
+    "title": "ABD MWMR 4n message bound",
+    "note": "Proves every MWMR ABD read or write sends at most 4n messages across its query and write/write-back phases."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.mintsMWMRTag_unique": {
+    "title": "MWMR lexicographic tag uniqueness",
+    "note": "Proves every lexicographic (seq, pid) tag minted by an MWMR ABD write is globally unique across the entire execution."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.abd_mwmr_ready_value_unique_and_propagates": {
+    "title": "MWMR value uniqueness and quorum propagation",
+    "note": "Proves every ready MWMR value matches the canonical tag-to-value map and propagates to a witness in every subsequent strict majority."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.abd_mwmr_linearizable": {
+    "title": "ABD MWMR end-to-end linearizability",
+    "note": "Extracts an MWMRTagCertificate directly from any completed well-formed prefix of ABDMWMR.network and yields an unconditional atomic register linearization."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.abd_mwmr_eventually_responds": {
+    "title": "ABD MWMR wait-free f < n/2 liveness",
+    "note": "Proves that under weak fairness and any surviving strict majority Alive (n < 2 · |Alive|), every active MWMR ABD read or write at i ∈ Alive eventually responds."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDMWMR.abd_mwmr_op_time_bound": {
+    "title": "ABD MWMR 3ℓ + 4d_wire + 2d_outbox op bound",
+    "note": "Proves every active MWMR ABD read or write completes in parallel within 3ℓ + 4d_wire + 2d_outbox elapsed time, independent of n."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.FLPTransfer.compileNetToSM_simulates_config": {
+    "title": "Lockstep network-to-shared-memory compiler simulation",
+    "note": "Proves that compiling a deterministic FIFO network consensus protocol into SWSR channel-log registers preserves configurations and decisions in lockstep."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.FLPTransfer.async_network_flp_impossibility": {
+    "title": "Asynchronous network FLP impossibility",
+    "note": "Derives the Fischer–Lynch–Paterson 1-failure asynchronous consensus impossibility directly from Chapter 12’s read/write shared-memory impossibility via channel-log compilation."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.FLPTransfer.sm_to_net_safety_transfer": {
+    "title": "Axiom-free linearizable safety transfer",
+    "note": "Lifts any sequential register safety predicate across an arbitrary linearizable network register execution with zero axioms."
   }
 }
