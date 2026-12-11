@@ -2098,5 +2098,25 @@
   "DistributedAlgorithms.IOA.AsyncFLPTransfer": {
     "chapter": 17,
     "label": "Asynchronous network FLP impossibility and linearizable safety transfer"
+  },
+  "DistributedAlgorithms.IOA.AsyncLamportClocks": {
+    "chapter": 18,
+    "label": "Happened-before, causal reordering (Lynch Thm 18.1), and Lamport logical clocks"
+  },
+  "DistributedAlgorithms.IOA.AsyncLamportRSM": {
+    "chapter": 18,
+    "label": "Lamport replicated state machine: total-order prefix agreement and weak-fairness liveness"
+  },
+  "DistributedAlgorithms.IOA.AsyncVectorClocks": {
+    "chapter": 18,
+    "label": "Vector clocks, exact Mattern–Fidge equivalence, and Charron-Bost dimension n lower bound"
+  },
+  "DistributedAlgorithms.IOA.AsyncLogicalTimeSim": {
+    "chapter": 18,
+    "label": "Welch / Neiger–Toueg clock-aligned real-time simulation and internal property transfer"
+  },
+  "DistributedAlgorithms.IOA.AsyncLamportMutex": {
+    "chapter": 18,
+    "label": "Lamport distributed mutual exclusion: safety, 3(n − 1) messages/entry, and lockout-freedom"
   }
 }
