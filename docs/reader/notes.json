@@ -10674,5 +10674,89 @@
   "DistributedAlgorithms.SharedMemoryVsNetworks.FLPTransfer.sm_to_net_safety_transfer": {
     "title": "Axiom-free linearizable safety transfer",
     "note": "Lifts any sequential register safety predicate across an arbitrary linearizable network register execution with zero axioms."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.hb_lt": {
+    "title": "Happened-before respects execution index order",
+    "note": "Proves that every happened-before pair HB G acts i j satisfies i.1 < j.1, establishing irreflexivity and acyclicity of causality."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.FinExec.fifo_matching_send": {
+    "title": "FIFO send–receive rank matching",
+    "note": "Matches every receive action on a reliable FIFO channel e to its unique earlier send with equal per-edge rank."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.causal_reordering_valid_execution": {
+    "title": "Causal reordering preserves execution validity (Lynch Thm 18.1)",
+    "note": "Proves that any HB-respecting permutation of a finite FIFO network execution yields a valid execution with identical initial/final states and identical per-node local histories."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.logical_time_sorting_valid_execution": {
+    "title": "Sorting by strict logical timestamps",
+    "note": "Specializes causal reordering to any strict HB-monotone timestamp function into a linear order."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.lamport_clock_projects_to_base": {
+    "title": "Lamport clock transformer projection",
+    "note": "Proves that erasing scalar timestamps from any execution of lamportEndpoints P yields a valid execution of the base network P."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.lamport_clock_respects_hb": {
+    "title": "Lamport clock condition",
+    "note": "Proves that HB G ex.acts i j implies eventTS ex i < eventTS ex j in every execution of lamportEndpoints P."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportClocks.lamport_total_order_reordering": {
+    "title": "Total-order Lamport timestamp reordering",
+    "note": "Sorts any Lamport-clocked execution by lexicographic (eventTS, owner) keys to obtain a causally equivalent execution with strictly increasing keys."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportRSM.lamport_rsm_prefix_agreement": {
+    "title": "Lamport RSM total-order prefix agreement",
+    "note": "Proves that at any two steps and any two replicas, one replica’s applied command log is a prefix of the other’s."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportRSM.lamport_rsm_state_consistent": {
+    "title": "Lamport RSM deterministic state consistency",
+    "note": "Derives that any two replicas with equal applied-log lengths hold identical deterministic state-machine states."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportRSM.lamport_rsm_eventually_applies": {
+    "title": "Lamport RSM weak-fairness eventual application",
+    "note": "Proves that under weak task fairness, every submitted command eventually appears in every replica’s applied log."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_safety": {
+    "title": "Lamport mutual exclusion safety",
+    "note": "Proves that no two distinct processes can simultaneously hold the critical section in any reachable state."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_messages_bound": {
+    "title": "Lamport mutual exclusion 3(n − 1) message bound",
+    "note": "Proves an exact wire-level message conservation invariant bounding total messages sent by 3(n − 1) per critical-section entry."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_eventually_enters": {
+    "title": "Lamport mutual exclusion lockout-freedom",
+    "note": "Proves under weak fairness that every process entering the trying region eventually enters the critical section."
+  },
+  "DistributedAlgorithms.LogicalTime.VectorClocks.vector_clock_projects_to_base": {
+    "title": "Vector clock transformer projection",
+    "note": "Proves that stripping vector timestamps from any execution of vectorEndpoints P recovers a valid execution of P."
+  },
+  "DistributedAlgorithms.LogicalTime.VectorClocks.vector_clock_lt_iff_hb": {
+    "title": "Exact Mattern–Fidge causality equivalence",
+    "note": "Proves the exact biconditional HB G ex.acts i j ↔ vcLt (eventVC ex i) (eventVC ex j) for every finite execution."
+  },
+  "DistributedAlgorithms.LogicalTime.VectorClocks.vector_clock_concurrent_iff_incomparable": {
+    "title": "Vector clock concurrency characterization",
+    "note": "Corollarizes Mattern–Fidge to show two distinct events are concurrent iff their vector timestamps are incomparable."
+  },
+  "DistributedAlgorithms.LogicalTime.VectorClocks.crown_dimension_lower_bound": {
+    "title": "Order-dimension lower bound for n-crowns",
+    "note": "Proves that no k < n coordinatewise vector assignment can represent a strict partial order containing an n-crown."
+  },
+  "DistributedAlgorithms.LogicalTime.VectorClocks.vector_clock_dimension_lower_bound": {
+    "title": "Charron-Bost dimension n lower bound",
+    "note": "Constructs an explicit 4-phase n-process FIFO execution (n ≥ 2) whose HB poset embeds an n-crown, proving n vector coordinates are necessary."
+  },
+  "DistributedAlgorithms.LogicalTime.LogicalTimeSim.lamport_logical_time_real_time_simulation": {
+    "title": "Welch / Neiger–Toueg clock-aligned real-time simulation",
+    "note": "Reorders any Lamport-clocked execution into a locally indistinguishable execution ex' with eventTS ex' k = eventTS ex (σ k) and a clock-aligned real-time assignment rt."
+  },
+  "DistributedAlgorithms.LogicalTime.LogicalTimeSim.real_time_local_indistinguishability": {
+    "title": "Local indistinguishability under real-time simulation",
+    "note": "Shows every per-node local history predicate holds in ex iff it holds in the clock-aligned real-time simulated execution ex'."
+  },
+  "DistributedAlgorithms.LogicalTime.LogicalTimeSim.logical_time_internal_property_transfer": {
+    "title": "Internal specification transfer from real-time executions",
+    "note": "Transfers any specification of initial/final configurations and per-node local histories from all clock-aligned real-time executions to all asynchronous executions."
   }
 }

@@ -110,7 +110,7 @@
       {
         "number": 18,
         "title": "Ordering events",
-        "summary": "Logical time records causal constraints on events."
+        "summary": "Happened-before partial order and causal reordering (Lynch Theorem 18.1), Lamport logical clock IOA transformer and total-order tie-breaking, Lamport replicated state machine (total-order prefix agreement, deterministic state consistency, weak-fairness eventual application), Lamport distributed mutual exclusion (safety, ≤ 3(n − 1) messages per entry, weak-fairness lockout-freedom), vector clocks with the exact Mattern–Fidge causality equivalence and Charron-Bost dimension n lower bound, and Welch / Neiger–Toueg clock-aligned real-time simulation and internal specification transfer."
       },
       {
         "number": 19,
