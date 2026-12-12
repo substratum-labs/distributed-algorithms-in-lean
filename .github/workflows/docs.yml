@@ -191,5 +191,6 @@ jobs:
       - run: lake env lean checks/IOAAsyncSynchronizers.lean
       - run: lake env lean checks/IOASharedMemoryVsNetworks.lean
       - run: lake env lean checks/IOALogicalTime.lean
+      - run: lake env lean checks/IOAGlobalSnapshots.lean
       - run: python3 docs/reader/test_atlas.py
       - run: python3 docs/reader/build.py --check
