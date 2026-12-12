@@ -115,7 +115,7 @@
       {
         "number": 19,
         "title": "Observing a global state",
-        "summary": "Termination and consistent cuts require accounting for messages in transit."
+        "summary": "Consistent cuts and non-deterministic cut-prefix causal reordering, the Chandy–Lamport global snapshot IOA transformer (base projection, pre-snap cut consistency, Lynch Theorem 19.1 recorded snapshot equality, and weak-fairness completion on strongly connected graphs), stable-property detection safety and completeness from any pre-snapshot initiation state instantiated for global quiescence and wait-for cycle deadlocks, Dijkstra–Scholten diffusing-computation termination detection (credit conservation, acyclic parent tree, safety, ackSends ≤ basicSends, weak-fairness liveness), and Safra (EWD998) ring-token termination detection (integer count conservation, P0 ∨ P1 ∨ P2 invariant, safety, and two-pass liveness)."
       },
       {
         "number": 20,

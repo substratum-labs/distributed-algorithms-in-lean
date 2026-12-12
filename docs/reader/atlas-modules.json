@@ -2118,5 +2118,17 @@
   "DistributedAlgorithms.IOA.AsyncLamportMutex": {
     "chapter": 18,
     "label": "Lamport distributed mutual exclusion: safety, 3(n − 1) messages/entry, and lockout-freedom"
+  },
+  "DistributedAlgorithms.IOA.AsyncChandyLamport": {
+    "chapter": 19,
+    "label": "Consistent cuts, causal reordering, and the Chandy–Lamport global snapshot algorithm"
+  },
+  "DistributedAlgorithms.IOA.AsyncStableProperties": {
+    "chapter": 19,
+    "label": "Stable properties, Chandy–Lamport detection from initiation, quiescence, and wait-for deadlock cycles"
+  },
+  "DistributedAlgorithms.IOA.AsyncTerminationDetection": {
+    "chapter": 19,
+    "label": "Dijkstra–Scholten diffusing-computation and Safra (EWD998) ring-token termination detection"
   }
 }
