@@ -2130,5 +2130,17 @@
   "DistributedAlgorithms.IOA.AsyncTerminationDetection": {
     "chapter": 19,
     "label": "Dijkstra–Scholten diffusing-computation and Safra (EWD998) ring-token termination detection"
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkMutex": {
+    "chapter": 20,
+    "label": "Le Lann (1977) ring-token and Ricart–Agrawala (1981) 2(n − 1) distributed mutual exclusion"
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkDining": {
+    "chapter": 20,
+    "label": "Chandy–Misra (1984) Hygienic Dining Philosophers over arbitrary finite conflict graphs"
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkDrinking": {
+    "chapter": 20,
+    "label": "Chandy–Misra (1984) Drinking Philosophers with dynamic bottle subsets and concurrency witness"
   }
 }

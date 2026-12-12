@@ -277,3 +277,6 @@ import DistributedAlgorithms.IOA.AsyncLamportMutex
 import DistributedAlgorithms.IOA.AsyncChandyLamport
 import DistributedAlgorithms.IOA.AsyncStableProperties
 import DistributedAlgorithms.IOA.AsyncTerminationDetection
+import DistributedAlgorithms.IOA.AsyncNetworkMutex
+import DistributedAlgorithms.IOA.AsyncNetworkDining
+import DistributedAlgorithms.IOA.AsyncNetworkDrinking

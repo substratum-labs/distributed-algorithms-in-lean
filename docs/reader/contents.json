@@ -120,7 +120,7 @@
       {
         "number": 20,
         "title": "Allocating resources over a network",
-        "summary": "Queues, tokens and priorities give different ways to prove exclusion."
+        "summary": "Le Lann (1977) ring-token mutual exclusion (token conservation, safety, weak-fairness lockout-freedom), Ricart–Agrawala (1981) 2(n − 1) distributed mutual exclusion (Lamport timestamps with process-ID tie-breaking, safety, exact ≤ 2(n − 1) messages per entry, weak-fairness lockout-freedom), Chandy–Misra (1984) Hygienic Dining Philosophers over arbitrary finite undirected conflict graphs (per-edge fork and request conservation, mutual exclusion safety, dynamic acyclic precedence tournament, weak-fairness starvation-freedom), and Chandy–Misra (1984) Drinking Philosophers with dynamic per-session bottle subsets (bottle conservation, per-bottle exclusion safety, explicit path4Graph adjacent-node concurrency witness, and weak-fairness starvation-freedom)."
       },
       {
         "number": 21,
