@@ -10758,5 +10758,89 @@
   "DistributedAlgorithms.LogicalTime.LogicalTimeSim.logical_time_internal_property_transfer": {
     "title": "Internal specification transfer from real-time executions",
     "note": "Transfers any specification of initial/final configurations and per-node local histories from all clock-aligned real-time executions to all asynchronous executions."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.fifo_cut_equation": {
+    "title": "FIFO channel cut equation",
+    "note": "Shows that at any prefix step k, messages sent on edge e equal messages received on e concatenated with the current wire contents."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.consistentCut_reordering_reachable": {
+    "title": "Consistent-cut causal reordering",
+    "note": "Reorders any finite execution of a non-deterministic point-to-point FIFO network so all events in a consistent cut C precede all events outside C, preserving initial/final states, per-node traces, local frontiers, and FIFO wire contents."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.chandyLamport_projects_to_base": {
+    "title": "Chandy–Lamport base projection",
+    "note": "Erasing marker messages and snapshot-init actions yields a valid execution of the underlying protocol with exact per-prefix configuration projection."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.chandyLamport_preSnap_is_consistentCut": {
+    "title": "Pre-snapshot events form a consistent cut",
+    "note": "Proves that the base events executed before their owner snaps are downward-closed under happened-before HB."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.chandyLamport_recorded_eq_cut_config": {
+    "title": "Chandy–Lamport snapshot theorem (Lynch Thm 19.1)",
+    "note": "When all nodes have snapped and all channels have delivered their markers, the recorded snapshot (snapState, chanLog) equals the reachable cut configuration of a causally equivalent base execution."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.chandyLamport_eventually_completes": {
+    "title": "Chandy–Lamport weak-fairness completion",
+    "note": "On any finite strongly connected directed graph, once any node initiates a snapshot, weak fairness of marker sends and FIFO delivery guarantees all nodes snap and all markers arrive."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.stableProperty_preserved_finExec": {
+    "title": "Finite-execution persistence of stable properties",
+    "note": "Lifts one-step transition preservation of a stable property Q along any suffix i ≤ j of a finite execution."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.chandyLamport_stable_property_detection": {
+    "title": "Chandy–Lamport stable-property detection (Lynch §19.3)",
+    "note": "Proves both safety (Q at recorded snapshot implies Q at completion) and completeness from any pre-snapshot initiation state tInit (Q at tInit implies Q at recorded snapshot) without assuming process determinism."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.quiescentConfig_is_stable": {
+    "title": "Stability of diffusing-computation quiescence",
+    "note": "Shows that all nodes passive and all FIFO channels empty is a stable property under DiffusingProcessSpec."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.chandyLamport_detects_quiescence": {
+    "title": "Chandy–Lamport quiescence detection",
+    "note": "Specializes two-sided stable-property detection (from any pre-snapshot initiation state tInit) to global quiescence."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.waitForCycleDeadlock_is_stable": {
+    "title": "Stability of wait-for cycle deadlock",
+    "note": "Shows that a nonempty directed cycle of blocked processes with empty return channels along the cycle is a stable property under WaitForSpec."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.StableProperties.chandyLamport_detects_waitForDeadlock": {
+    "title": "Chandy–Lamport wait-for deadlock detection",
+    "note": "Specializes two-sided stable-property detection (from any pre-snapshot initiation state tInit) to wait-for cycle deadlocks."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.ds_credit_conservation": {
+    "title": "Dijkstra–Scholten per-edge credit conservation",
+    "note": "Maintains outDeficit (source e) e = |basicWire e| + inDeficit (target e) e + |ackWire e| in every reachable configuration."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.ds_parent_tree_invariant": {
+    "title": "Dijkstra–Scholten acyclic spanning-tree invariant",
+    "note": "Proves that root has no parent, every active or non-zero-deficit non-root node has a valid parent edge, and parent pointers remain strictly acyclic."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.ds_termination_safety": {
+    "title": "Dijkstra–Scholten termination safety",
+    "note": "Whenever root detects termination (passive with zero outgoing deficit), every node is passive and every basic-message channel is empty."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.ds_message_complexity": {
+    "title": "Dijkstra–Scholten acknowledgement bound",
+    "note": "Proves ackSends ≤ basicSends in every reachable configuration."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.ds_termination_liveness": {
+    "title": "Dijkstra–Scholten weak-fairness liveness",
+    "note": "Once basic-quiescent, weak fairness of ack-sends, ack-receives, and root-detect drives the potential Φ = ∑ (2·inDeficit + |ackWire|) to zero and guarantees eventual detection."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.safra_count_conservation": {
+    "title": "Safra (EWD998) integer message-count conservation",
+    "note": "Maintains ∑ msgCount i = ∑ wires i over arbitrary asynchronous (including non-FIFO) basic-message delivery."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.safra_ewd998_invariant": {
+    "title": "Safra (EWD998) three-way probe invariant",
+    "note": "Preserves the Dijkstra–Feijen–van Gasteren / Safra disjunction P0 ∨ P1 ∨ P2 across basic sends, receives, passivizations, and token hops."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.safra_termination_safety": {
+    "title": "Safra (EWD998) termination safety",
+    "note": "When a white token returns to white passive node 0 with tokenCount + msgCount 0 = 0, every process is passive and zero basic messages are in flight."
+  },
+  "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.safra_termination_liveness": {
+    "title": "Safra (EWD998) two-pass termination liveness",
+    "note": "Once quiescent, any in-progress probe finishes, Pass 1 whitens all nodes, and Pass 2 detects termination."
   }
 }

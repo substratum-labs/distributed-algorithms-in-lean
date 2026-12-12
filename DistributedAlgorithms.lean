@@ -274,3 +274,6 @@ import DistributedAlgorithms.IOA.AsyncLamportRSM
 import DistributedAlgorithms.IOA.AsyncVectorClocks
 import DistributedAlgorithms.IOA.AsyncLogicalTimeSim
 import DistributedAlgorithms.IOA.AsyncLamportMutex
+import DistributedAlgorithms.IOA.AsyncChandyLamport
+import DistributedAlgorithms.IOA.AsyncStableProperties
+import DistributedAlgorithms.IOA.AsyncTerminationDetection
