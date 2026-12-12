@@ -10842,5 +10842,61 @@
   "DistributedAlgorithms.GlobalSnapshots.TerminationDetection.safra_termination_liveness": {
     "title": "Safra (EWD998) two-pass termination liveness",
     "note": "Once quiescent, any in-progress probe finishes, Pass 1 whitens all nodes, and Pass 2 detects termination."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ring_token_conservation": {
+    "title": "Le Lann ring-token conservation",
+    "note": "In every reachable configuration, the total number of tokens held at nodes plus tokens in transit on ring links equals 1."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ring_mutex_safety": {
+    "title": "Le Lann ring-token mutual exclusion safety",
+    "note": "At most one process is in the critical section in any reachable configuration."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ring_mutex_liveness": {
+    "title": "Le Lann ring-token lockout-freedom",
+    "note": "Under weak fairness of delivery, forwarding, entry, and exit, every trying process eventually enters the critical section by clockwise ring-distance induction."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_mutex_safety": {
+    "title": "Ricart–Agrawala mutual exclusion safety",
+    "note": "Strict total ordering on (reqTS, id) with priority exclusion prevents any two distinct processes from holding all n − 1 replies simultaneously."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_message_complexity": {
+    "title": "Ricart–Agrawala 2(n − 1) message complexity",
+    "note": "Proves reqSends = (n − 1) · numTries, replySends ≤ reqSends, and reqSends + replySends ≤ 2(n − 1) · numTries in every reachable configuration."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_mutex_liveness": {
+    "title": "Ricart–Agrawala lockout-freedom",
+    "note": "Once a trying process’s request is delivered to all peers, their Lamport clocks strictly exceed its timestamp, bounding the set of higher-priority contenders and guaranteeing eventual critical-section entry."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDining.cm_fork_conservation": {
+    "title": "Chandy–Misra fork and request conservation",
+    "note": "On every conflict edge {u, v}, both the fork token and the request token have exact total count 1 across endpoints and FIFO channels."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDining.cm_mutex_safety": {
+    "title": "Chandy–Misra dining mutual exclusion safety",
+    "note": "Every eating philosopher holds all incident forks, so no two adjacent philosophers in an arbitrary conflict graph G can eat simultaneously."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDining.cm_precedence_acyclic": {
+    "title": "Chandy–Misra acyclic precedence tournament",
+    "note": "The hygienic precedence orientation cmPrec G s starts acyclic and remains strictly acyclic across every step (eat turns a node into a pure source; exit turns it into a pure sink)."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDining.cm_liveness": {
+    "title": "Chandy–Misra dining starvation-freedom",
+    "note": "Under weak fairness, any minimal forever-hungry source in the acyclic precedence tournament eventually collects all incident forks cleanly and enters eating."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDrinking.dp_bottle_conservation": {
+    "title": "Chandy–Misra bottle and request conservation",
+    "note": "On every conflict edge {u, v}, both the bottle token and bottle-request token are conserved with total count 1."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDrinking.dp_mutex_safety": {
+    "title": "Chandy–Misra drinking mutual exclusion safety",
+    "note": "No two adjacent philosophers simultaneously drink while both needing their shared bottle {u, v}."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDrinking.dp_concurrency_advantage": {
+    "title": "Drinking vs. dining concurrency advantage witness",
+    "note": "Explicit 8-step reachable execution on the 4-node path graph 0 — 1 — 2 — 3 where adjacent philosophers 1 and 2 drink simultaneously on explicit disjoint non-empty needs ({0, 1} vs. {2, 3})."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkDrinking.dp_liveness": {
+    "title": "Chandy–Misra drinking starvation-freedom",
+    "note": "Under weak fairness, the underlying hygienic dining precedence guarantees that every thirsty philosopher eventually acquires its dynamic bottle subset and enters drinking."
   }
 }
