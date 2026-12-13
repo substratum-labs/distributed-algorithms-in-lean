@@ -1,3 +1,5 @@
+import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Finset.Range
 import DistributedAlgorithms.SharedMemory.AtomicSubstitution.Stream
 
 /-! Blocking client semantics and recovery of original client continuations. -/
@@ -2120,6 +2122,50 @@ theorem substitution_replays_actual_clients {X : Type} [DecidableEq X]
   let replay := existsReplay.choose_spec.2.choose
   rw [recorded_cut_permutation_preserves_port valid chosen sameCalls p, ← ports]
   exact replay
+
+omit [DecidableEq P] in
+/-- For a full padded word, selected windows close cofinally at each port.
+Infinitely many invocations give arbitrarily late ready cuts. When a port
+issues finitely many invocations, take a bound on those selected windows,
+including the last one if it has no reply. -/
+theorem selected_windows_cofinally_close
+    {Local : P → Type} {initial : (p : P) → Local p}
+    {visible : (p : P) → Local p → U → Local p → Prop}
+    {invokes : (p : P) → Local p → Inv → Prop}
+    {returns : (p : P) → Local p → Inv → Resp → Local p → Prop}
+    {entries : CallEntries P Acc} {w : Word (ImplEvent P U S Inv Resp H)}
+    (selected : WindowSelection entries w)
+    (runs : ∀ p, WordReplay (BlockingStep p (visible p) (invokes p) (returns p))
+      (.running (initial p)) w) (p : P) : UnboundedlyOften (PortClosedBelow entries p) := by
+  classical
+  by_cases recurring : UnboundedlyOften (fun i => ∃ req, w.get? i = some (.inv p req))
+  · intro boundary
+    obtain ⟨n, hn, next, invokeNext⟩ := recurring boundary
+    refine ⟨n, hn, ?_⟩
+    intro i before a k chosen owner
+    obtain ⟨req, beginCall⟩ := selected.invocation i a k chosen
+    obtain ⟨j, lo, hi, reply, response⟩ :=
+      earlier_invocation_returned (runs p) (owner ▸ beginCall) invokeNext before
+    have closed : a.boundary ≤ j := by
+      by_contra! still
+      exact selected.noEarlyExit i a k j (.resp p reply) chosen lo still response owner.symm
+    exact closed.trans_lt hi
+  · unfold UnboundedlyOften at recurring
+    push Not at recurring
+    obtain ⟨m, noCalls⟩ := recurring
+    let endpoint (i : Nat) : Nat := ((entries i).map (fun row => row.1.boundary)).getD 0
+    let bound := (Finset.range m).sup endpoint
+    intro boundary
+    refine ⟨max boundary (bound + 1), Nat.le_max_left .., ?_⟩
+    intro i before a k chosen owner
+    have early : i < m := by
+      by_contra! late
+      obtain ⟨req, beginCall⟩ := selected.invocation i a k chosen
+      exact noCalls i late req (owner ▸ beginCall)
+    have hBound := Finset.le_sup (f := endpoint) (Finset.mem_range.mpr early)
+    have same : endpoint i = a.boundary := by simp [endpoint, chosen]
+    rw [same] at hBound
+    exact (Nat.lt_succ_of_le hBound).trans_le (Nat.le_max_right ..)
 
 end TiedCutOrder
 

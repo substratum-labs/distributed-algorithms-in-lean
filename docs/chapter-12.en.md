@@ -803,7 +803,7 @@ theorem schedule_contract (P : Program n Addr Val Local V) (hk : 0 < k)
 
 With positive k, more than k processes and k+1 available values, the trace contract for k-agreement and k-failure termination is impossible.
 
-[Lean source](../DistributedAlgorithms/SharedMemory/ReadWriteSetAgreementImpossibility.lean#L16)
+[Lean source](../DistributedAlgorithms/SharedMemory/ReadWriteSetAgreementImpossibility.lean#L29)
 
 ```lean
 /-- For positive `k`, more than `k` processes and at least `k+1` input values,
@@ -815,12 +815,8 @@ theorem theorem_12_13 {n k : Nat} {Addr Val Local V : Type} [DecidableEq Addr] [
     (labels : Fin (k + 1) ↪ V) :
     ¬ ReadWriteSetAgreement.Solves P positive := by
   intro solution
-  have hn : 0 < n := Nat.zero_lt_of_lt population
-  have source := ReadWriteSetAgreement.schedule_contract P positive solution
-  have snapshot := ReadWriteToSnapshot.compiled_snapshotSolution P hn source
-  have reduced := BGSnapshotSimulation.bg_snapshot_reduction (ReadWriteToSnapshot.compileProgram P)
-    hn population (ReadWriteToSnapshot.compileProgram_op_ne_noop P) snapshot
-  exact SnapshotToWeaklySynchronous.snapshot_minimal_kAgreement_impossible _ labels reduced
+  exact scheduled_impossibility P positive population labels
+    (ReadWriteSetAgreement.schedule_contract P positive solution)
 ```
 
 #### lemma_12_7

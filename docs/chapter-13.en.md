@@ -2556,7 +2556,7 @@ theorem interval_sound
 
 A completed access uses the actual response and the client’s actual next state. A selected pending access uses a legal continuation for the selected result.
 
-[Lean source](../DistributedAlgorithms/SharedMemory/AtomicSubstitution/Client.lean#L1993)
+[Lean source](../DistributedAlgorithms/SharedMemory/AtomicSubstitution/Client.lean#L1995)
 
 ```lean
 /-- The reconstructed replay is on the port projection of the full
@@ -2618,7 +2618,7 @@ theorem contractWord_preserves_external {P U S Inv Resp H Acc : Type}
 
 A compatible fair implementation reconstructs a fair original execution under the stated interface and scheduler conditions. A finite implementation reaches a constant terminal clock after all selected accesses.
 
-[Lean source](../DistributedAlgorithms/SharedMemory/AtomicSubstitution/Fairness.lean#L598)
+[Lean source](../DistributedAlgorithms/SharedMemory/AtomicSubstitution/Fairness.lean#L668)
 
 ```lean
 /-- A fair actual wrapped execution admits a fair original shared-memory

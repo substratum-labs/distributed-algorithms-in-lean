@@ -2142,5 +2142,129 @@
   "DistributedAlgorithms.IOA.AsyncNetworkDrinking": {
     "chapter": 20,
     "label": "Chandy–Misra (1984) Drinking Philosophers with dynamic bottle subsets and concurrency witness"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashFLP": {
+    "chapter": 21,
+    "label": "Crash-prone asynchronous network and direct FLP nondecision execution"
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr": {
+    "chapter": 21,
+    "label": "Ben-Or crash consensus safety, round progress, and adaptive coin alignment"
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOrProbability": {
+    "chapter": 21,
+    "label": "Independent Bernoulli coins and the predictable-trial probability tail"
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOrTermination": {
+    "chapter": 21,
+    "label": "Ben-Or almost-sure termination under a strong scheduler"
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetector": {
+    "chapter": 21,
+    "label": "Completeness, accuracy, and stabilization of crash detector histories"
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus": {
+    "chapter": 21,
+    "label": "Rotating-coordinator consensus with an eventually strong failure detector (◇S)"
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreement": {
+    "chapter": 21,
+    "label": "Asynchronous minimum-announcement k-set agreement"
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreementLowerBound": {
+    "chapter": 21,
+    "label": "Fair FIFO network simulation and asynchronous k-set agreement impossibility"
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement": {
+    "chapter": 21,
+    "label": "Asynchronous Byzantine approximate agreement and local termination"
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreementRanks": {
+    "chapter": 21,
+    "label": "Authenticated rank overlap and mean contraction"
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreementNetwork": {
+    "chapter": 21,
+    "label": "Timestamped broadcasts and exact distinct-sender waiting sets"
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreementLowerBound": {
+    "chapter": 21,
+    "label": "Single-round lower bound for cautious approximation rules"
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability": {
+    "chapter": 21,
+    "label": "Decision-task computability"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximation": {
+    "chapter": 21,
+    "label": "Asynchronous crash-only approximate agreement"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationWait": {
+    "chapter": 21,
+    "label": "Quorum waits and retained crash broadcasts"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationRanks": {
+    "chapter": 21,
+    "label": "Median initialization and sampled crash-only ranks"
+   },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound": {
+    "chapter": 21,
+    "label": "Half-population impossibility for approximate agreement"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationReplay": {
+    "chapter": 21,
+    "label": "Replay isolated decisions within FIFO groups"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationSchedules": {
+    "chapter": 21,
+    "label": "Fair continuations after finite FIFO prefixes"
+  },
+  "DistributedAlgorithms.IOA.AsyncTaggedReliableBroadcast": {
+    "chapter": 21,
+    "label": "Tagged reliable broadcast over separate FIFO sends"
+  },
+  "DistributedAlgorithms.IOA.AsyncPerfectFailureDetector": {
+    "chapter": 21,
+    "label": "Stable-vector agreement with perfect failure detection"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashMajorityApproximation": {
+    "chapter": 21,
+    "label": "Crash-only approximate agreement with a strict majority"
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashMajorityApproximationRanks": {
+    "chapter": 21,
+    "label": "Midpoint contraction for overlapping crash quorums"
+  },
+  "DistributedAlgorithms.IOA.AsyncABDClientHistory": {
+    "chapter": 21,
+    "label": "Crash-tolerant ABD client histories"
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient": {
+    "chapter": 21,
+    "label": "Blocking turn-restricted FIFO clients"
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClientHistory": {
+    "chapter": 21,
+    "label": "Register histories on the client clock"
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClientCuts": {
+    "chapter": 21,
+    "label": "Atomic register cuts"
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClientReplay": {
+    "chapter": 21,
+    "label": "Replay of the compiled client and register bank"
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClientDecision": {
+    "chapter": 21,
+    "label": "Reverse decision-task simulation"
+  },
+  "DistributedAlgorithms.SharedMemory.SparseAmbientHistory": {
+    "chapter": 21,
+    "label": "Coherent serialization of sparse histories"
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.RetimedStops": {
+    "chapter": 21,
+    "label": "Retiming stops in blocking client replay"
   }
 }

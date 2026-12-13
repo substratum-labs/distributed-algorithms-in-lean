@@ -38,8 +38,8 @@ A deterministic synchronous ring with at least two processes and identical initi
 | Chapters | Status |
 | :--- | :--- |
 | 1–5 | Partial coverage |
-| **6–15** | **Core results verified and chapters accepted** |
-| 16–25 | Planned |
+| **6–21** | **Core results verified and chapters accepted** |
+| 22–25 | Planned |
 
 The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).
 
