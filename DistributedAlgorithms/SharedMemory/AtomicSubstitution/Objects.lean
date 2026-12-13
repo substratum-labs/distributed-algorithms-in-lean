@@ -545,8 +545,8 @@ private theorem cellAccessBlock_tag
     exact tagged x row.1
   next => cases member
 
-private theorem filter_cell_groups
-    (address : Acc → X) (group : X → List (Access Nat Acc))
+theorem filter_cell_groups {Port : Type}
+    (address : Acc → X) (group : X → List (Access Port Acc))
     (owned : ∀ x a, a ∈ group x → address a.op = x)
     (objects : List X) (unique : objects.Nodup) (x : X) :
     (objects.flatMap group).filter (fun a => decide (address a.op = x)) =

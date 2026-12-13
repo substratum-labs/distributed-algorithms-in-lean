@@ -10898,5 +10898,345 @@
   "DistributedAlgorithms.NetworkResourceAllocation.NetworkDrinking.dp_liveness": {
     "title": "Chandy–Misra drinking starvation-freedom",
     "note": "Under weak fairness, the underlying hygienic dining precedence guarantees that every thirsty philosopher eventually acquires its dynamic bottle subset and enters drinking."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.steps_commute": {
+    "title": "Steps by different actors commute",
+    "note": "Each step changes only its actor’s history. Appending sends preserves all older send positions, so each enabled receive sees the same input in either order."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.no_duplicate_delivery": {
+    "title": "Each occurrence is received at most once",
+    "note": "Replaying a receive for the same index at the recipient is illegal. Initialized histories record a receipt exactly when its named delivery has occurred."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.sent_to_correct_is_delivered": {
+    "title": "Delivery to a correct process",
+    "note": "Every message ever sent to a correct process is eventually received. The proof uses the receiver’s infinite activity and makes no progress assumption about the sender."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.admissible_omitting": {
+    "title": "A fair continuation omitting one actor",
+    "note": "A cofinal enumeration schedules every other actor and services each pending occurrence addressed to one of those actors."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.omission_progress_or_nondecision": {
+    "title": "When omitting one actor already prevents a decision",
+    "note": "If finite decision progress fails from a reachable state while one actor is omitted, the reaching prefix followed by a fair omission run is a nondeciding admissible execution."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.bivalent_initial": {
+    "title": "A bivalent input assignment",
+    "note": "A chain of binary input assignments changes one actor’s input at a time. An omission path gives the same decision on either side of each change between univalent assignments."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.same_actor_post_event_color": {
+    "title": "The critical case with the same actor",
+    "note": "Replay a deciding path that omits that actor after each candidate prefix. Extra sends by the actor leave old occurrence indices intact."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.bivalent_after_event": {
+    "title": "Servicing any enabled event preserves a bivalent option",
+    "note": "Among paths avoiding the target event, append it to compare possible decisions. Any first change of the resulting unique value contradicts commutation or omission replay."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.fair_bivalent_execution": {
+    "title": "An infinite run with process and message fairness",
+    "note": "Every request occurs cofinally, including empty receives and each named delivery. Every finite stage ends bivalent, and the permanence of decisions prevents a decision inside any stage."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.asynchronous_crash_flp": {
+    "title": "Direct FLP nondecision",
+    "note": "Every deterministic partially correct protocol for at least two processes has an admissible infinite execution with at most one stopping process and no decision anywhere."
+  },
+  "DistributedAlgorithms.IOA.CrashFLP.Protocol.nontrivial_of_unanimity": {
+    "title": "Unanimity and progress imply nontriviality",
+    "note": "Under progress, the two unanimous input assignments force the two possible decision values."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.uniform_agreement": {
+    "title": "Uniform agreement",
+    "note": "Two decisions can only carry the same value, even across rounds and when a decider later stops."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.uniform_validity": {
+    "title": "Uniform validity",
+    "note": "Every value decided by any process was some process’s input. Unanimity locks the very first round."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.correct_completes_every_round": {
+    "title": "Progress of both waits",
+    "note": "The correct senders supply a quorum in each phase. Eventual receipt and local progress let every correct process complete every round."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.lucky_epoch_locks": {
+    "title": "A favorable pair of rounds locks",
+    "note": "The second round resolves the case where a majority was still undetermined before the first coin. The chosen target may change for late first-round tosses."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.target_observed": {
+    "title": "The target uses the observed prefix",
+    "note": "Before a relevant toss, the first completion and any majority used to select the target can be determined without the current coin."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.trial_tail": {
+    "title": "Failure-count tail",
+    "note": "Predictable trials with at most B binary guesses have a tail bounded by (1 − 2⁻ᴮ)ᵏ. The proof averages a finite-prefix potential and then takes the union over all horizons."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.fairTape_fresh": {
+    "title": "Independent fair tape",
+    "note": "The Bernoulli product measure splits every finite-prefix cylinder into two equal halves."
+  },
+  "DistributedAlgorithms.IOA.AsyncBenOr.ben_or_consensus": {
+    "title": "Ben-Or crash consensus",
+    "note": "For n > 2f, all decisions are valid and agree on every tape, and every correct process decides with probability one."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetector.History.strongCompleteness_iff_common_cutoff": {
+    "title": "A common completeness cutoff",
+    "note": "A finite population has finitely many target-observer pairs, so one time bound works for them all."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetector.History.eventually_alive_iff_correct": {
+    "title": "A time after all crashes",
+    "note": "After the last crash, each live actor is correct. Crash-stop monotonicity and finiteness supply the cutoff."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetector.History.eventualStrongAccuracy_iff_correct_processes": {
+    "title": "Eventual strong accuracy",
+    "note": "After stabilization every correct observer stops suspecting every correct process."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetector.History.eventualWeakAccuracy_iff_correct_observers": {
+    "title": "Eventual weak accuracy",
+    "note": "After stabilization every correct observer stops suspecting one common correct process."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.quorum_inter_nonempty": {
+    "title": "Strict majorities intersect",
+    "note": "Two sets containing more than half the population share a process. Their members are distinct sender identities."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.Execution.locked_forces_proposals": {
+    "title": "A locked value persists",
+    "note": "The old ACK quorum intersects each later input quorum. A shared participant reports a stamp at least as high as the lock, so the maximal report carries the locked value."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.Execution.consensus_safety": {
+    "title": "Uniform consensus safety",
+    "note": "Even processes that crash later decide at most once and agree on a process’s initial input value. The proof does not need reliable delivery, detector accuracy, or detector completeness."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.Execution.all_correct_reach_round": {
+    "title": "Unblocked rounds before decision",
+    "note": "A correct coordinator can obtain the two majorities. If the coordinator crashes, completeness lets each correct participant leave the round."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.Execution.no_nack_in_accurate_round": {
+    "title": "No NACK after accuracy stabilizes",
+    "note": "A sufficiently late round with the protected coordinator cannot receive a NACK, including from a participant that will crash later."
+  },
+  "DistributedAlgorithms.IOA.AsyncFailureDetectorConsensus.Execution.consensus_correctness": {
+    "title": "Consensus with an eventually strong detector (◇S)",
+    "note": "Strong completeness, eventual weak accuracy, a strict majority of correct processes, channel and broadcast delivery, and local fairness give termination in addition to uniform safety."
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreement.decision_cardinality": {
+    "title": "At most f + 1 decision values",
+    "note": "A smaller decision must be an input absent from the quorum that chose the greatest decision. The excluded senders bound the number of smaller outputs."
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreement.min_announcement_solves": {
+    "title": "Asynchronous k-set agreement for fewer than k stops",
+    "note": "Distinct-sender reception and eventual delivery provide termination. The uniform output bound includes decisions by actors that subsequently stop."
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreementLowerBound.compileNetToRW_scheduledSolution": {
+    "title": "Transport FIFO decisions and termination to registers",
+    "note": "Sender logs and receiver cursors realize FIFO queues. Cyclic polls and the projection of finitely scheduled actors give a legal fair run with the same decisions."
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreementLowerBound.async_k_set_agreement_impossible_of_le": {
+    "title": "Asynchronous k-set agreement is impossible with at least k crashes",
+    "note": "The k-crash runs alone yield a contradiction for positive k < n and k + 1 distinct input labels."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.View.rank_shift": {
+    "title": "Rank shift across asynchronous waiting sets",
+    "note": "At most f missing names and f Byzantine names can be lost when comparing two authenticated views."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.waitingSet_packet": {
+    "title": "An actual packet at every selected rank",
+    "note": "A quorum of delivered names keeps missing slots out of the first n − f positions."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.Network.close_progress": {
+    "title": "Finite, distinct-sender round completion",
+    "note": "The receiver closes at a local step after all selected arrivals and its own transmission."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.initialEstimate_in_cross_view": {
+    "title": "Initialization fits every correct receiver’s initial view",
+    "note": "Trimming 2f entries at each end establishes the cross-view bound used to compute distinct local deadlines."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.approximate_sub_le": {
+    "title": "Sharp asynchronous single-round contraction",
+    "note": "The 2f spacing interleaves selected ranks, leaving one end-to-end width after the sum cancellation."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.Protocol.receive_provenance": {
+    "title": "A received value traces to its original broadcast",
+    "note": "Terminal reuse retains the original sender step and payload across future rounds."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.Protocol.earliest_width": {
+    "title": "The first terminal round reaches ε",
+    "note": "The earliest local deadline bounds all correct estimates before subsequent rounds preserve the hull."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreement.Protocol.solves_approximate_agreement": {
+    "title": "Asynchronous approximate agreement with Byzantine faults",
+    "note": "For n > 5f every correct actor returns a value in the correct real input hull, and the output diameter is at most ε."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreementLowerBound.cautious_single_round_lower_bound": {
+    "title": "No cautious update improves the worst-case contraction in one round",
+    "note": "An alternating chain of binary views produces a compatible pair separated by at least 1/c even when the receivers use different rules."
+  },
+  "DistributedAlgorithms.IOA.AsyncApproxAgreementLowerBound.multisetApproximate_cautious": {
+    "title": "The trimmed update is cautious on quorum-sized views",
+    "note": "Every value outside a candidate correct range consumes at least one unmatched occurrence. Trimming removes those outliers even when values coincide."
+  },
+  "DistributedAlgorithms.IOA.AsyncSetAgreementLowerBound.fair_fifo_projection": {
+    "title": "Project a fair FIFO execution",
+    "note": "The projection preserves the crash bound, delivers exact occurrences, and preserves actor-indexed decisions in both directions."
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability.compile_solves": {
+    "title": "Compile an arbitrary decision task",
+    "note": "One-crash FIFO task safety and termination imply the corresponding scheduled atomic read/write contract."
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability.connected_submapping_of_one_crash_solution": {
+    "title": "Derive the connected-submapping condition",
+    "note": "A single nonempty submapping satisfies both Hamming-1 fiber connectivity and the adjacent-input condition."
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability.BroadcastProtocol.broadcast_queues": {
+    "title": "Enqueue one copy per broadcast recipient",
+    "note": "Every atomic fan-out places a distinct occurrence in each destination FIFO."
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability.BroadcastProtocol.broadcast_eventually_delivered": {
+    "title": "Deliver each atomic fan-out occurrence",
+    "note": "Delivery fairness services the queued copy at its original FIFO ordinal."
+  },
+  "DistributedAlgorithms.IOA.AsyncDecisionComputability.connected_submapping_of_broadcast_solution": {
+    "title": "Apply the condition to atomic broadcast",
+    "note": "Simulate atomic fan-out by a finite batch on the same set of participants."
+  },
+  "DistributedAlgorithms.IOA.CrashApproximation.rank_shift": {
+    "title": "Order-statistic displacement with stopping failures",
+    "note": "Missing senders can shift a rank by f. A sender whose message arrives keeps the same value at every receiver."
+  },
+  "DistributedAlgorithms.IOA.CrashApproximation.lowerMedian_in_cross_view": {
+    "title": "A median lies inside any other initial quorum",
+    "note": "With n > 3f the lower median is at least f ranks from either endpoint."
+  },
+  "DistributedAlgorithms.IOA.CrashApproximation.Protocol.contraction": {
+    "title": "Crash-only contraction for an ordinary round",
+    "note": "For positive f, every f-th order statistic is sampled. Interleaving bounds the difference of the means by one diameter divided by the sample count."
+  },
+  "DistributedAlgorithms.IOA.CrashApproximation.Protocol.solves_approximate_agreement": {
+    "title": "Crash-only ε-agreement for n > 3f",
+    "note": "All recorded decisions satisfy validity, agreement and integrity. The failure budget and fair actor steps are used to prove termination."
+  },
+  "DistributedAlgorithms.IOA.CrashApproximation.Network.close_spec": {
+    "title": "A round waits for actual broadcasts",
+    "note": "The completing actor takes a step after its own broadcast and after every distinct sender in the selected quorum arrives."
+   },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound.no_approximate_agreement_at_half": {
+    "title": "Two solo decisions violate approximate agreement",
+    "note": "At n ≤ 2f, two groups can each survive initial crashes of all actors in the other group. Delay inter-group deliveries in a no-crash run until both solo decisions have replayed."
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound.replay_solo_decision": {
+    "title": "Replay a solo decision inside the group",
+    "note": "Match local states and intra-group queues. Outbound messages may accumulate without changing either replay."
+  },
+  "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound.extend_all": {
+    "title": "Complete a legal crash-free prefix fairly",
+    "note": "Cofinal process and channel requests schedule every live actor and deliver each queued occurrence at its exact FIFO position."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Step.project_port": {
+    "title": "Project onto the physical FIFO port",
+    "note": "A send appends one packet and a receive pops the head. Other actions leave this port unchanged."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.broadcast_unique": {
+    "title": "Tags name unique broadcasts",
+    "note": "The origin’s counter advances on each application request, even when the next request carries the same value."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.deliver_provenance": {
+    "title": "Delivery has a prior origin",
+    "note": "Relaying and FIFO reception only copy packets already introduced by an application broadcast."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.deliver_unique": {
+    "title": "Deliver a tag at most once at each recipient",
+    "note": "One origin owns the payload for each tag, and a delivered entry persists across later steps."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.eventually_receive": {
+    "title": "Serve a queued packet under weak channel fairness",
+    "note": "The next receive removes a head, while sends can only add packets behind the current one."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.deliver_of_correct_origin": {
+    "title": "A correct origin reaches each correct recipient",
+    "note": "Fair local service propagates the tagged packet to the recipient, which finishes its own relay and delivers."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.deliver_of_delivery": {
+    "title": "Application delivery survives a later crash",
+    "note": "The deliverer has already enqueued a copy for every recipient. Each correct recipient can complete the relay."
+  },
+  "DistributedAlgorithms.IOA.TaggedReliableBroadcast.Run.reliable_broadcast": {
+    "title": "Tagged reliable broadcast over FIFO sends",
+    "note": "The visible events satisfy integrity, correct-origin validity and uniform agreement."
+  },
+  "DistributedAlgorithms.IOA.AsyncPerfectFailureDetector.Execution.decide_known_upper_bound": {
+    "title": "Ratification bounds every later input vector",
+    "note": "Before each ratification witness, monotonicity bounds the actor's known inputs. After the witness, old broadcasts from known stopped senders are ignored, and all other broadcasts obey the same bound."
+  },
+  "DistributedAlgorithms.IOA.AsyncPerfectFailureDetector.Execution.wait_free_termination": {
+    "title": "Every correct port eventually decides",
+    "note": "Fair delivery makes stable information pairs converge among correct ports. Exact matches ratify the pair, and perfect reports account for crashed ports."
+  },
+  "DistributedAlgorithms.IOA.AsyncPerfectFailureDetector.Execution.theorem_21_8": {
+    "title": "Perfect failure detector consensus",
+    "note": "Every decision is valid and uniform, each port decides at most once, and every correct initialized port decides in a fair execution."
+  },
+  "DistributedAlgorithms.IOA.CrashMajorityApproximation.midpoint_sub_le": {
+    "title": "A common sender forces midpoint contraction",
+    "note": "The views retain distinct sender identities. A strict majority forces the minimum of either view below the maximum of the other. The two opposite extreme ranks then bound the midpoint difference by half the diameter."
+  },
+  "DistributedAlgorithms.IOA.CrashMajorityApproximation.Protocol.diameter": {
+    "title": "The encoded diameter halves in every round",
+    "note": "Only estimates with actual broadcasts enter the hull. The next midpoint uses a complete waiting set of such estimates. Empty rounds place no obligation on the bound."
+  },
+  "DistributedAlgorithms.IOA.CrashMajorityApproximation.Protocol.solves_approximate_agreement": {
+    "title": "Strict-majority crash approximate agreement",
+    "note": "Every observed output lies in the input range and any two outputs are within the tolerance, even when a decider later crashes. Each process decides at most once. Every surviving, cofinally scheduled process eventually decides when at most f processes crash."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_stop_free_history": {
+    "title": "Replay a client history with stops omitted",
+    "note": "Retain the same FIFO deliveries. Live endpoints agree with the original states, while the replay uses input-enabled reception at ports that had stopped. The register call and response log is identical."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_invocation_eventually_matched": {
+    "title": "Match a surviving invocation to its reply",
+    "note": "Take the first reply after the invocation, so its operation identifier has not yet changed."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_prefix_wellFormed": {
+    "title": "Register call and response discipline",
+    "note": "Calls and responses each use unique local operation identifiers, every reply has an earlier call, and consecutive calls on a port have an intervening reply."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_crash_prefix_interval": {
+    "title": "Linearize a finite ABD history with stopped ports",
+    "note": "Complete the stop-free replay without issuing further calls, then restrict its linearization. The resulting witness may retain a pending write exposed by a read."
+  },
+  "DistributedAlgorithms.SharedMemoryVsNetworks.ABDSWMR.abd_swmr_client_progress": {
+    "title": "Complete every surviving client call when n > 2f",
+    "note": "Deduct the bounded failure set from the population to get a strict surviving majority. Every invocation at an excluded-from-failure port obtains a response with the matching operation identifier."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.blockingReplay": {
+    "title": "Project an actual FIFO run onto a blocking client",
+    "note": "A client issues one register call during its system turn and suspends its continuation until the addressed register responds. User actions and further commands are unavailable while it waits."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.registerSerialization": {
+    "title": "Serialize each register on the client clock",
+    "note": "Coherent cuts extend finite interval witnesses. Completed calls retain their actual results, and an effective pending write can survive in a serialization."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.cutRows_replay": {
+    "title": "Replay the selected atomic accesses",
+    "note": "The sequential register state is threaded through each cut in the order supplied by the witness."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.originalReplay": {
+    "title": "Reconstruct an atomic shared-memory execution",
+    "note": "The combined client and register run is legal after hidden FIFO actions are erased. The witness also aligns the original and compiled client states at ready boundaries."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.originalStopped": {
+    "title": "Preserve exactly the stopped ports",
+    "note": "A stop may move past an already-issued access that takes effect later. The port has no further physical client events, and the same port stops in the atomic replay."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.Run.fairOriginalReplay": {
+    "title": "Transfer fairness under a strict surviving majority",
+    "note": "At a surviving port the same system task has arbitrarily late steps or is arbitrarily late disabled in the reconstructed atomic run. The argument uses concrete FIFO task fairness and matching ABD replies."
+  },
+  "DistributedAlgorithms.IOA.AsyncTurnClient.compile_solves": {
+    "title": "Carry an atomic decision task to FIFO message passing",
+    "note": "Safety transfers on every physical run. Fair runs with at most f stopped ports and n > 2f inherit the termination contract at each surviving port."
+  },
+  "DistributedAlgorithms.SharedMemory.SparseAmbientHistory.ambientInfiniteWitness_of_prefixes": {
+    "title": "Obtain coherent cuts from finite histories",
+    "note": "Compactness over finite invocation indices and cuts yields one serialization on the full physical clock, including silent transport steps and quiescent tails."
+  },
+  "DistributedAlgorithms.SharedMemory.AtomicSubstitution.retimeReplay": {
+    "title": "Move each stopped port's stop without changing its user observations",
+    "note": "Reinsert stops at dedicated clock slots after the marked cut. Each stopped port has already stopped issuing original actions, so the delay preserves every client replay."
   }
 }

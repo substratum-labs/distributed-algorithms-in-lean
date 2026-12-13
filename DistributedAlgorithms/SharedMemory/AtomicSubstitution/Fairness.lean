@@ -340,6 +340,76 @@ theorem substitution_with_ready_states
   rw [serial]
   exact agrees p n s running
 
+/-- For a full padded run, reconstruct the original clients even when a
+request never completes. At each ready boundary the original state agrees
+with the waiting wrapper's retained local state. -/
+theorem substitution_with_full_ready_states
+    {initial : (p : P) → Local p}
+    {visible : (p : P) → Local p → U → Local p → Prop}
+    {invokes : (p : P) → Local p → Inv → Prop}
+    {returns : (p : P) → Local p → Inv → Resp → Local p → Prop}
+    {entries : CallEntries P Acc} {w : Word (ImplEvent P U S Inv Resp H)}
+    (selected : WindowSelection entries w)
+    (runs : ∀ p, WordReplay (BlockingStep p (visible p) (invokes p) (returns p))
+      (.running (initial p)) w)
+    (request : Acc → Inv) (result : Acc → Resp)
+    (contracts : ∀ p, ClientObjectContract (runs p) entries request result)
+    (full : ∀ i, (w.get? i).isSome)
+    (address : Acc → X) (chosen : CutSchedule P Acc)
+    (sameCalls : ∀ k, (chosen k).Perm (recordedSchedule entries (recordedCut entries) k))
+    (cellStep : (x : X) → Cell x → SpecEvent P U S Acc → Cell x → Prop)
+    (initCell : (x : X) → Cell x)
+    (cells : ∀ x, WordReplay (cellStep x) (initCell x)
+      ((contractWord chosen w).filter fun e => participates address e (.inr x))) :
+    ∃ replay : WordReplay
+      (jointStep (participates address) (coordinateStep
+        (fun p => OriginalClientStep p (visible p) (fun s op t => returns p s (request op) (result op) t))
+        cellStep))
+      (rebuiltInitial initial initCell) (contractWord chosen w),
+      ((contractWord chosen w).filterMap SpecEvent.toExtern = w.filterMap ImplEvent.toExtern) ∧
+      ∀ p n s, ¬ Awaiting w (InvokesAt p) (RepliesAt p) n →
+        (runs p).state n = .running s →
+        replay.state (Word.blockOffset (abstractBlock w chosen) n) (.inl p) = .active s := by
+  classical
+  have valid := records_of_wrapper selected runs
+  choose plan coherent localReplay agrees using fun p =>
+    client_replay_at_immediate_cuts (runs p) valid request result (contracts p)
+  have ports (p : P) :
+      (contractWord chosen w).filter (fun a => decide (a.port = p)) =
+      (contractWord (recordedSchedule entries (fun a => a.invocation + 1)) w).filter
+        (fun a => decide (a.port = p)) := by
+    rw [recorded_cut_permutation_preserves_port valid chosen sameCalls p]
+    symm
+    exact recorded_port_relocation valid p (fun n => by
+      obtain ⟨m, le, closed⟩ := selected_windows_cofinally_close selected runs p n
+      exact ⟨m, le, closed, fun i _ => full i⟩)
+  let portRun (p : P) : WordReplay
+      (OriginalClientStep p (visible p) (fun s op t => returns p s (request op) (result op) t))
+      (.active (initial p))
+      ((contractWord chosen w).filter fun a => decide (a.port = p)) :=
+    ⟨(localReplay p).state, (localReplay p).start,
+      fun i a hit => (localReplay p).occurs i a (ports p ▸ hit),
+      fun i missing => (localReplay p).idle i (ports p ▸ missing)⟩
+  let componentStep := coordinateStep
+      (fun p => OriginalClientStep p (visible p) (fun s op t => returns p s (request op) (result op) t))
+      cellStep
+  let coordinateRuns :
+      ∀ i, WordReplay (componentStep i) (rebuiltInitial initial initCell i)
+        ((contractWord chosen w).filter fun a => participates address a i)
+    | .inl p => portRun p
+    | .inr x => cells x
+  let replay := coordinateWordReplay (participates address) componentStep
+    (rebuiltInitial initial initCell) (contractWord chosen w) coordinateRuns
+  refine ⟨replay, contractWord_preserves_external chosen w, ?_⟩
+  intro p n s ready running
+  change (localReplay p).state (serializedPortRank w chosen p n) = .active s
+  have serial : serializedPortRank w chosen p n =
+      Word.rank (fun k => (clientEmit w p (plan p) k).isSome) n := by
+    exact ready_serialized_rank valid p (plan p) (coherent p) chosen sameCalls n
+      (fun j _ => full j) (ready_closes_recorded_windows selected ready)
+  rw [serial]
+  exact agrees p n s running
+
 end ReadyAssembly
 
 section ProductScheduler

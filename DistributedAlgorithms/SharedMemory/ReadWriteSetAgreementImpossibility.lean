@@ -13,6 +13,19 @@ namespace DistributedAlgorithms.SharedMemory.ReadWriteSetAgreementImpossibility
 
 open ReadWriteWaitFree (Program)
 
+/-- The input-first schedule contract already suffices for the lower bound.
+This form allows a delay-preserving network simulation to transport just the
+scheduled decisions and stopping guarantees. -/
+theorem scheduled_impossibility {n k : Nat} {Addr Val Local V : Type} [DecidableEq Addr]
+    [Inhabited V] (P : Program n Addr Val Local V) (positive : 0 < k) (population : k < n)
+    (labels : Fin (k + 1) ↪ V) : ¬ ReadWriteSetAgreement.ScheduledSolution P positive := by
+  intro solution
+  have hn : 0 < n := Nat.zero_lt_of_lt population
+  have snapshot := ReadWriteToSnapshot.compiled_snapshotSolution P hn solution
+  have reduced := BGSnapshotSimulation.bg_snapshot_reduction (ReadWriteToSnapshot.compileProgram P)
+    hn population (ReadWriteToSnapshot.compileProgram_op_ne_noop P) snapshot
+  exact SnapshotToWeaklySynchronous.snapshot_minimal_kAgreement_impossible _ labels reduced
+
 /-- For positive `k`, more than `k` processes and at least `k+1` input values,
 atomic multi-writer, multi-reader read/write registers cannot solve `k`-agreement
 with `k` stopping failures. Safety is required on ordinary legal traces and
@@ -22,11 +35,7 @@ theorem theorem_12_13 {n k : Nat} {Addr Val Local V : Type} [DecidableEq Addr] [
     (labels : Fin (k + 1) ↪ V) :
     ¬ ReadWriteSetAgreement.Solves P positive := by
   intro solution
-  have hn : 0 < n := Nat.zero_lt_of_lt population
-  have source := ReadWriteSetAgreement.schedule_contract P positive solution
-  have snapshot := ReadWriteToSnapshot.compiled_snapshotSolution P hn source
-  have reduced := BGSnapshotSimulation.bg_snapshot_reduction (ReadWriteToSnapshot.compileProgram P)
-    hn population (ReadWriteToSnapshot.compileProgram_op_ne_noop P) snapshot
-  exact SnapshotToWeaklySynchronous.snapshot_minimal_kAgreement_impossible _ labels reduced
+  exact scheduled_impossibility P positive population labels
+    (ReadWriteSetAgreement.schedule_contract P positive solution)
 
 end DistributedAlgorithms.SharedMemory.ReadWriteSetAgreementImpossibility
