@@ -11114,7 +11114,7 @@
   "DistributedAlgorithms.IOA.CrashApproximation.Network.close_spec": {
     "title": "A round waits for actual broadcasts",
     "note": "The completing actor takes a step after its own broadcast and after every distinct sender in the selected quorum arrives."
-   },
+  },
   "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound.no_approximate_agreement_at_half": {
     "title": "Two solo decisions violate approximate agreement",
     "note": "At n ≤ 2f, two groups can each survive initial crashes of all actors in the other group. Delay inter-group deliveries in a no-crash run until both solo decisions have replayed."
@@ -11238,5 +11238,209 @@
   "DistributedAlgorithms.SharedMemory.AtomicSubstitution.retimeReplay": {
     "title": "Move each stopped port's stop without changing its user observations",
     "note": "Reinsert stops at dedicated clock slots after the marked cut. Each stopped port has already stopped issuing original actions, so the delay preserves every client replay."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Take": {
+    "title": "Receive a packet from any position",
+    "note": "A reception may consume its in-flight packet or leave it in place for a duplicate delivery."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FairLoss": {
+    "title": "Require progress from distinct physical sends",
+    "note": "Cofinal sends require deliveries of packets whose original send indices are cofinal."
+  },
+  "DistributedAlgorithms.IOA.DataLink.ReliableFIFO": {
+    "title": "Match submitted and delivered positions",
+    "note": "The output history is a prefix at every cut. Every submitted position eventually appears in the output history."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Stenning.Step": {
+    "title": "Execute one Stenning protocol action",
+    "note": "The sender retries its current unacknowledged sequence number. The receiver acknowledges the accepted prefix and exposes a separate application delivery."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Stenning.Run.queue_refinement": {
+    "title": "Project the run to the abstract queue",
+    "note": "Only application submission and delivery change the abstract pending queue."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Stenning.Run.ack_catches_up": {
+    "title": "Advance the sender after receiver acceptance",
+    "note": "If sender progress stalled, the accepted count would remain fixed, and a fresh acknowledgement would reach the sender and advance it."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Stenning.Run.eventually_deliver": {
+    "title": "Deliver each queued occurrence",
+    "note": "First establish acceptance using fresh physical sends, then apply weak fairness of application delivery to the buffered prefix."
+  },
+  "DistributedAlgorithms.IOA.DataLink.Stenning.Run.reliable_fifo": {
+    "title": "Implement reliable FIFO on every fair run",
+    "note": "The transition invariant establishes prefix safety, and fair endpoint and channel service establish eventual delivery."
+  },
+  "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Step": {
+    "title": "Exchange one-bit frames and acknowledgements",
+    "note": "A reception keeps an ordered suffix of its wire. The delivered head remains available for a duplicate receive."
+  },
+  "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Fair": {
+    "title": "Schedule endpoint work and serve distinct physical sends",
+    "note": "The pending sender and receiver tasks and the unconditional acknowledgement task have separate fairness requirements. Both channels deliver packets from arbitrarily late sends when sends continue."
+  },
+  "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Run.fifo_safety": {
+    "title": "Preserve the submitted prefix",
+    "note": "At every cut the application output history is a prefix of the input history."
+  },
+  "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Run.queue_refinement": {
+    "title": "Project an Alternating Bit execution to one FIFO queue",
+    "note": "The simulation matches submission and delivery at each cut and hides physical channel events."
+  },
+  "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Run.reliable_fifo": {
+    "title": "Deliver every submitted occurrence in order",
+    "note": "The fair unbounded-tag simulation preserves the original send index of every receive, so the occurrence-level liveness result applies."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.Step.realize_wires": {
+    "title": "Realize reception by keeping an old physical copy",
+    "note": "Each transmission appends a list occurrence. A receive uses a copy of a prior occurrence in the same direction."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.exists_saturated_prefix": {
+    "title": "Reach a maximum set of transmitted forward packets",
+    "note": "The finite forward alphabet bounds the size of every support. No continuation of a maximum prefix can introduce a new packet value."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.replay_receiver": {
+    "title": "Replay the receiver while the sender is frozen",
+    "note": "The receiver uses identical packets and local transitions, while the original submissions and sender state stay fixed."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.duplicating_reordering_impossible_on_fair_runs": {
+    "title": "Rule out a finite forward packet alphabet",
+    "note": "Live delivery gives a receiver schedule with one additional output. Replaying it without the additional input violates count safety even if safety is required only on fair runs."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.ConcreteRun.Fair": {
+    "title": "State losslessness and finite duplication per send",
+    "note": "A receive names an earlier send with the same packet value. Every send has a receive, and each send has a finite last receive index."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.lossless_finitely_duplicating_fair_extension": {
+    "title": "Continue any finite replay on fair lossless wires",
+    "note": "Keep all finite-prefix send occurrences, then consume wire heads under a diagonal schedule that also serves continuously enabled endpoint tasks."
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader.lossless_bounded_header_impossible": {
+    "title": "Rule out bounded headers even on lossless wires",
+    "note": "Concrete fair continuations realize both the live reference and the excess output. No bound on the reverse alphabet or local state is needed."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.QueryAdapter.Run.exists_fresh_witness": {
+    "title": "Find a reply that spent a fresh query",
+    "note": "Old queries cannot be counted twice. More replies for one value than the outstanding snapshot guarantee a query sent since the last delivery."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.QueryAdapter.Run.virtual_fairLoss": {
+    "title": "Derive virtual delivery fairness from physical fairness",
+    "note": "Fair query and response traffic forces repeated deliveries over a finite alphabet. A second delivery after any new virtual send must use an occurrence at least as recent."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.Composed.Run.queue_refinement": {
+    "title": "Refine the abstract FIFO on every legal run",
+    "note": "The two query adapters supply ordered virtual wires to Alternating Bit."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.Composed.Run.reliable_fifo": {
+    "title": "Deliver every submitted occurrence under port fairness",
+    "note": "Each physical direction carries two distinguished traffic classes. Fair loss in each class and endpoint fairness imply the virtual fairness required by Alternating Bit."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.MessageExtension": {
+    "title": "Measure a fresh one-message extension",
+    "note": "Count forward receptions from new sends. An older acknowledgement may still arrive on the return wire."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.Path.replay": {
+    "title": "Spend only pending packets to replay the receiver",
+    "note": "Replay preserves receiver state and outputs while the sender and the submission count stay fixed."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.exists_hard_complete": {
+    "title": "Find a complete cut that defeats the proposed cap",
+    "note": "At a maximum of the capped pending-packet sum, a low-cost fresh delivery would either permit a forged output or supply a new copy that increases the sum."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.textbook_no_uniform_recovery_on_fair_runs": {
+    "title": "Rule out a uniform best-case forward packet budget",
+    "note": "Fair extension after finite forward losses turns fair-run safety and progress into the prefix properties used by the lower bound."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.Step": {
+    "title": "Model FIFO steps and complete receiver reset",
+    "note": "Each physical send appends to its own queue. A physical reception consumes its head. Receiver reset leaves both wires and the sender intact."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.fair_suffix": {
+    "title": "Construct a fair suffix without user inputs",
+    "note": "The scheduler revisits every task index and chooses a legal transition whenever that task is enabled. It adds neither submissions nor resets."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.reset_after_emit": {
+    "title": "Erase the local effect of delivery",
+    "note": "The same receiver recovery state makes the configurations on the two sides of a delivery identical."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.no_reliable_fifo": {
+    "title": "Rule out exactly-once delivery across a receiver reset",
+    "note": "A common fair suffix must produce a delivery after the early reset. After the late reset it produces a second delivery for the same submission."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.Run.eventually_receive_forward": {
+    "title": "Deliver every queued forward occurrence",
+    "note": "The theorem counts earlier receptions on the physical wire, so an equal payload at another position has a separate delivery."
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink.Run.eventually_receive_back": {
+    "title": "Deliver every queued return occurrence",
+    "note": "The independent return wire has its own fair service task and the same position-indexed guarantee."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.Step": {
+    "title": "Model volatile recovery and lossy FIFO",
+    "note": "A reset restarts the endpoint and can discard its outgoing traffic. The incoming wire can retain an ordered subsequence for replay."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.Run.eventually_receive_queue": {
+    "title": "Service every pending FIFO occurrence",
+    "note": "A fair suffix with no further losses performs the pending receptions in queue order, even for repeated packet values."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.Reference.wire_accounting": {
+    "title": "Account for the entire reference packet tape",
+    "note": "The received packets followed by those still queued give exactly the sequence of sends on that wire."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.LocalPath.recover_replay": {
+    "title": "Recover and replay a single endpoint",
+    "note": "With the required incoming subsequence available, the endpoint repeats its local history and rebuilds its outbound tape."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.Reference.reachable_tape": {
+    "title": "Reconstruct a packet tape across recoveries",
+    "note": "An induction maintains a reachable witness for each endpoint's state and complete sequence of sent packets."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.Reference.replay_sender": {
+    "title": "Rebuild both reference endpoint states",
+    "note": "Replay a sender history after a final reset while leaving the reconstructed receiver state fixed."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.WeakService": {
+    "title": "State the weak crash-tolerant service",
+    "note": "Prefix delivery counts respect submissions. Liveness concerns a submission followed by no further recovery at either endpoint."
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay.no_weak_service": {
+    "title": "Rule out weak delivery with volatile recovery",
+    "note": "A late submission forces an output. From the already completed one-submission reference history, the same suffix produces an extra output."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.ChannelFair": {
+    "title": "Lose, reorder and finitely duplicate packets",
+    "note": "Infinitely many sends of the same packet value force repeated reception. All copies of any finite prefix of sends eventually drain."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.deliveryOrigin_ordered": {
+    "title": "Track actual submission occurrences",
+    "note": "The origin function traces a visible delivery to an earlier application submission with the same payload. Origins are strictly increasing even for repeated values."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.cleanup_served": {
+    "title": "Service the sender's cleanup queue",
+    "note": "An enqueued cleanup stays ahead of later arrivals. Weak fairness of the cleanup task eventually sends it."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.cleanup_uid_lt": {
+    "title": "Trace cleanup to an allocated identifier",
+    "note": "An identifier in a cleanup packet was already allocated by the receiver. Delayed copies cannot name a newly allocated session in advance."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.dislodge_data": {
+    "title": "Retire a parked data session",
+    "note": "If a sender keeps issuing the same data, a receiver either serves it or acknowledges the old identifier. An unrelated persistent ACK is eventually cleaned up."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.five_packet_service": {
+    "title": "Prove the five-packet service guarantee",
+    "note": "The same ordered origin function covers every visible delivery and every submission after the final recovery at either endpoint."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.continueAfterLoss": {
+    "title": "Continue fairly after losing the pending forward copies",
+    "note": "The schedule revisits each endpoint task and each packet value on both wires. It makes no new application submissions."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.Path.pasteSLL": {
+    "title": "Attach a fair run to a finite prefix",
+    "note": "The prefix preserves the original actions. Eventual scheduling and packet-wise loss limitation survive the finite shift."
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency.textbook_no_uniform_recovery_from_initial_on_sll_runs": {
+    "title": "Rule out a fixed best-case budget under strong loss limitation",
+    "note": "Fair executions from the initial state suffice. The continuation loses old forward copies and uses the same forward-reception measure as the finite replay argument."
   }
 }
