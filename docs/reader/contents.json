@@ -140,7 +140,7 @@
       {
         "number": 23,
         "title": "Adding timing information",
-        "summary": "Timed executions assign bounds to tasks and to communication delays."
+        "summary": "Task deadlines, clock translation and timed simulation connect executions to observable timing guarantees."
       },
       {
         "number": 24,

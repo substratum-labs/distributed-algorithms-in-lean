@@ -49,7 +49,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 
 ### III · Partial synchrony
 
-- 23. [Adding timing information](chapter-23.en.md) — Timed executions assign bounds to tasks and to communication delays.
+- 23. [Adding timing information](chapter-23.en.md) — Task deadlines, clock translation and timed simulation connect executions to observable timing guarantees.
 - 24. [Exclusion using timing bounds](chapter-24.en.md) — Time intervals can compensate for weaker shared primitives. Boundary cases matter for safety.
 - 25. [Agreement using timing bounds](chapter-25.en.md) — Timeouts turn timing assumptions into information that can support agreement.
 
