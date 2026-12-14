@@ -11678,5 +11678,93 @@
   "DistributedAlgorithms.IOA.GeneralTimedFamily.paste_admissible_execution_family": {
     "title": "Paste prescribed admissible timed executions",
     "note": "Link finite product paths across unit boundaries. The local cuts preserve the prescribed action occurrences and original wait endpoints."
+  },
+  "DistributedAlgorithms.SharedMemory.Fischer.mutual_exclusion": {
+    "title": "Strict timing gives exclusion",
+    "note": "A successful test is later than every outstanding write deadline. The register then stays owned through entry, the critical region, and until clear."
+  },
+  "DistributedAlgorithms.SharedMemory.Fischer.trying_progress": {
+    "title": "Bounded collective progress",
+    "note": "In a time-divergent run with a contender and no current critical occupant, some process enters within the proved bound. An old release is serviced by its own local deadline."
+  },
+  "DistributedAlgorithms.SharedMemory.Fischer.releasing_return_bound": {
+    "title": "Bounded exit",
+    "note": "The releasing process clears the register and returns to remainder within two maximum-duration protocol steps."
+  },
+  "DistributedAlgorithms.SharedMemory.Fischer.two_process_boundary_counterexample": {
+    "title": "Equality admits an overlap",
+    "note": "The model permits an own-ID test and a different process’s pending write at the same real time when the delay equals the deadline. The reachable trace has both processes in the critical region."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerTimedCheck.mutual_exclusion": {
+    "title": "Exclusion with a separate timer",
+    "note": "Each check uses the elapsed window [ka, kb] after its write. When b < ka, a successful check follows every pending write deadline."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerTimedCheck.exec_project": {
+    "title": "Project an admissible counted execution",
+    "note": "Replace counted no-ops by zero-duration time steps. Global timestamps, critical occupancy, and the ordered timed action prefixes are preserved."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerTimedCheck.exec_lift": {
+    "title": "Reconstruct an admissible counted execution",
+    "note": "Use the actual future check time to divide each write-to-check interval into k equal gaps. Interleave the hidden steps in timestamp order and preserve normalized states and exact timed action prefixes at corresponding boundaries."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerTimedCheck.two_process_boundary_counterexample": {
+    "title": "Transfer the equality counterexample",
+    "note": "At ka = b the counted execution projects to a legal timed-check run with two processes in the critical region."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.inner_mutual_exclusion": {
+    "title": "Exclusion in the inner protocol",
+    "note": "The two-register inner protocol has at most one critical occupant in every reachable state."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.fischerS_mutual_exclusion": {
+    "title": "Exclusion without timing bounds",
+    "note": "The three-register protocol preserves mutual exclusion without any timing or fairness hypothesis."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.exec_wellFormed_from_init": {
+    "title": "Order of observable actions",
+    "note": "The observable actions follow the request, entry, exit and return cycle for each process."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.twoProcess_deadlock_trap_witness": {
+    "title": "Contention can persist after timing faults",
+    "note": "Two processes can remain trying with y set in all continuations from a reachable state."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.Timed.trying_progress_bounded": {
+    "title": "Collective entry",
+    "note": "From a trying state with no critical occupant, some process eventually enters in a legal time-divergent execution."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.Timed.exit_progress": {
+    "title": "Exit progress",
+    "note": "Once a process leaves the critical region, it completes its exit and returns to the remainder region."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.Timed.inner_one_concurrent_progress": {
+    "title": "Inner progress",
+    "note": "The inner protocol progresses when at most one process at a time is outside the remainder region."
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS.Timed.twoProcess_sharp_boundary_counterexample": {
+    "title": "Timing counterexample",
+    "note": "When the two timing bounds meet, an execution can enter a trap that prevents further critical entry."
+  },
+  "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.slow_solo_witness": {
+    "title": "Schedule a process alone at the slowest rate",
+    "note": "An admissible solo execution uses the upper step bound as its gap. Applying collective progress gives the number of controlled actions up to the first grant."
+  },
+  "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.first_write_measured_splice": {
+    "title": "Fit a fast run inside the slow write gap",
+    "note": "The fast process enters before the slow process overwrites the register. If the grant and write share a timestamp, order the grant first. The remainder of the slow run restores its solo result while both processes are critical."
+  },
+  "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.no_progress_at_ratio_bound": {
+    "title": "Rule out the inclusive trying deadline",
+    "note": "If b is the upper step bound and a is the positive lower step bound, two processes with one read/write register cannot achieve a deadline of (b/a)·b while preserving mutual exclusion."
+  },
+  "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.prefix_extension_of_period": {
+    "title": "Stabilize after any finite prefix",
+    "note": "Choose a period inside the permitted interval. Visit each process once per period and check for a user release immediately after its visit. The suffix preserves the earlier actions and timestamps, including any timing violations."
+  },
+  "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.eventualDrainFinite": {
+    "title": "Return the current participants to remainder",
+    "note": "The suffix issues no fresh entry requests. Each grant, release or exit acknowledgment reduces the remaining work across the four user regions. If any work is left at a boundary of minimum weight, progress or a user release forces that weight to decrease again."
+  },
+  "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.theorem_24_7": {
+    "title": "Count the registers after an asynchronous splice",
+    "note": "Use the bounded continuations to justify the finite moves in the covering argument. Splice those moves during the asynchronous prefix, where safety still applies. The final cover assigns each process a distinct register."
   }
 }

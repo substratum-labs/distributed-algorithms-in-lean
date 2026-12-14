@@ -220,6 +220,7 @@ import DistributedAlgorithms.MutualExclusion.TournamentBypass
 import DistributedAlgorithms.MutualExclusion.Burns
 import DistributedAlgorithms.MutualExclusion.BakerySafeProgress
 import DistributedAlgorithms.MutualExclusion.RegisterCount
+import DistributedAlgorithms.MutualExclusion.EventualRegisterCount
 import DistributedAlgorithms.MutualExclusion.TrivialME
 import DistributedAlgorithms.MutualExclusion.QueueME
 import DistributedAlgorithms.MutualExclusion.TicketME
@@ -335,3 +336,9 @@ import DistributedAlgorithms.IOA.MMTGeneralTimed
 import DistributedAlgorithms.IOA.MMTGeneralTimedComposition
 import DistributedAlgorithms.IOA.MMTAdmissibleTrace
 import DistributedAlgorithms.IOA.MMTGeneralTimedInfinite
+import DistributedAlgorithms.SharedMemory.Fischer
+import DistributedAlgorithms.SharedMemory.FischerTimedCheck
+import DistributedAlgorithms.SharedMemory.FischerCountedLift
+import DistributedAlgorithms.SharedMemory.FischerS
+import DistributedAlgorithms.SharedMemory.FischerSProgress
+import DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound

@@ -2438,5 +2438,33 @@
   "DistributedAlgorithms.IOA.GeneralTimedFamilyPasting": {
     "chapter": 23,
     "label": "Finite-family timed pasting"
+  },
+  "DistributedAlgorithms.SharedMemory.Fischer": {
+    "chapter": 24,
+    "label": "Fischer timed mutual exclusion"
+  },
+  "DistributedAlgorithms.SharedMemory.FischerTimedCheck": {
+    "chapter": 24,
+    "label": "Fischer’s separate timed check"
+  },
+  "DistributedAlgorithms.SharedMemory.FischerCountedLift": {
+    "chapter": 24,
+    "label": "Fischer’s reverse schedule"
+  },
+  "DistributedAlgorithms.SharedMemory.FischerS": {
+    "chapter": 24,
+    "label": "FischerS timing-independent exclusion"
+  },
+  "DistributedAlgorithms.SharedMemory.FischerSProgress": {
+    "chapter": 24,
+    "label": "FischerS timed progress"
+  },
+  "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound": {
+    "chapter": 24,
+    "label": "Timed one-register lower bound"
+  },
+  "DistributedAlgorithms.MutualExclusion.EventualRegisterCount": {
+    "chapter": 24,
+    "label": "Eventual timing register lower bound"
   }
 }

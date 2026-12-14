@@ -1,12 +1,12 @@
 # Coverage and verification
 
-Eighteen of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
+Nineteen of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
 
 | Chapters | Scope on the main branch |
 | :--- | :--- |
 | 1–5 | Partial coverage. The guides identify the formalized results. |
-| 6–23 | Accepted core results under the assumptions stated in each chapter. |
-| 24–25 | Planned. |
+| 6–24 | Accepted core results under the assumptions stated in each chapter. |
+| 25 | Planned. |
 
 ## Accepted chapters
 
@@ -28,6 +28,7 @@ Eighteen of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have 
 - [Chapter 21 · Agreement with network process failures](chapter-21.en.md)
 - [Chapter 22 · Building a data link](chapter-22.en.md)
 - [Chapter 23 · Adding timing information](chapter-23.en.md)
+- [Chapter 24 · Exclusion using timing bounds](chapter-24.en.md)
 
 The chapter guides record the assumptions of each theorem, its Lean source, and the status of selected exercises and alternative proofs. Chapter 12 includes the verified one-failure decision submapping, with bibliography and exercise coverage in §§12.6–12.7.
 

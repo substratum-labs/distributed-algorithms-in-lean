@@ -5815,5 +5815,81 @@
       "DistributedAlgorithms.GHS.Protocol.ghs_operational_level_step_global",
       "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global"
     ]
+  },
+  {
+    "id": "fischer-timed-exclusion",
+    "chapter": 24,
+    "section": "§24.2 · Fischer’s single-register algorithm",
+    "title": "Why must the test wait strictly longer than a pending write?",
+    "intro": "The check must occur after every old write deadline, even when two atomic actions take place at the same real time.",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.Fischer.mutual_exclusion",
+      "DistributedAlgorithms.SharedMemory.Fischer.trying_progress",
+      "DistributedAlgorithms.SharedMemory.Fischer.releasing_return_bound",
+      "DistributedAlgorithms.SharedMemory.Fischer.two_process_boundary_counterexample"
+    ]
+  },
+  {
+    "id": "fischer-separate-check",
+    "chapter": 24,
+    "section": "§24.2 · Fischer’s single-register algorithm",
+    "title": "How does the counted delay relate to a separate timed check?",
+    "intro": "Both directions preserve the times and order of observable events. The reverse direction schedules the hidden counted steps using the time of each actual check.",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.FischerTimedCheck.exec_project",
+      "DistributedAlgorithms.SharedMemory.FischerTimedCheck.exec_lift",
+      "DistributedAlgorithms.SharedMemory.FischerTimedCheck.mutual_exclusion",
+      "DistributedAlgorithms.SharedMemory.FischerTimedCheck.two_process_boundary_counterexample"
+    ]
+  },
+  {
+    "id": "fischers-timing-failures",
+    "chapter": 24,
+    "section": "§24.3 · Resilience to timing failures",
+    "title": "What does FischerS preserve when timing bounds fail?",
+    "intro": "The inner gate protects the critical region under arbitrary interleaving.",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.FischerS.inner_mutual_exclusion",
+      "DistributedAlgorithms.SharedMemory.FischerS.fischerS_mutual_exclusion",
+      "DistributedAlgorithms.SharedMemory.FischerS.exec_wellFormed_from_init",
+      "DistributedAlgorithms.SharedMemory.FischerS.twoProcess_deadlock_trap_witness"
+    ]
+  },
+  {
+    "id": "fischers-timed-progress",
+    "chapter": 24,
+    "section": "§24.3 · Resilience to timing failures",
+    "title": "When does FischerS make progress?",
+    "intro": "The strict separation between the write deadline and the check delay rules out competing writes once a process passes the outer check.",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.FischerS.Timed.trying_progress_bounded",
+      "DistributedAlgorithms.SharedMemory.FischerS.Timed.exit_progress",
+      "DistributedAlgorithms.SharedMemory.FischerS.Timed.inner_one_concurrent_progress",
+      "DistributedAlgorithms.SharedMemory.FischerS.Timed.twoProcess_sharp_boundary_counterexample"
+    ]
+  },
+  {
+    "id": "timed-one-register-lower-bound",
+    "chapter": 24,
+    "section": "§24.4.1 · A time lower bound with one register",
+    "title": "How can a fast contender enter without the slow contender noticing?",
+    "intro": "The slow contender’s pending write erases the fast contender’s changes, even when entry and write share a timestamp.",
+    "steps": [
+      "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.slow_solo_witness",
+      "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.first_write_measured_splice",
+      "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.no_progress_at_ratio_bound"
+    ]
+  },
+  {
+    "id": "eventual-timing-register-lower-bound",
+    "chapter": 24,
+    "section": "§24.4.2 · A register lower bound under eventual timing",
+    "title": "Why does eventual timing still require one register per process?",
+    "intro": "A bounded suffix forces progress after an arbitrary reachable history. Before stabilization, covering writes erase the evidence of another process’s entry.",
+    "steps": [
+      "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.prefix_extension_of_period",
+      "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.eventualDrainFinite",
+      "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.theorem_24_7"
+    ]
   }
 ]
