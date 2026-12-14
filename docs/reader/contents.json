@@ -145,7 +145,7 @@
       {
         "number": 24,
         "title": "Exclusion using timing bounds",
-        "summary": "Time intervals can compensate for weaker shared primitives. Boundary cases matter for safety."
+        "summary": "Fischer’s single-register algorithm needs timing bounds for safety. FischerS preserves safety under arbitrary interleaving and uses timing bounds for trying progress. Two lower bounds quantify the cost of weaker timing or storage."
       },
       {
         "number": 25,

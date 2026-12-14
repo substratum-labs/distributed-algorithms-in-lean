@@ -50,7 +50,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 ### III · Partial synchrony
 
 - 23. [Adding timing information](chapter-23.en.md) — Task deadlines, clock translation and timed simulation connect executions to observable timing guarantees.
-- 24. [Exclusion using timing bounds](chapter-24.en.md) — Time intervals can compensate for weaker shared primitives. Boundary cases matter for safety.
+- 24. [Exclusion using timing bounds](chapter-24.en.md) — Fischer’s single-register algorithm needs timing bounds for safety. FischerS preserves safety under arbitrary interleaving and uses timing bounds for trying progress. Two lower bounds quantify the cost of weaker timing or storage.
 - 25. [Agreement using timing bounds](chapter-25.en.md) — Timeouts turn timing assumptions into information that can support agreement.
 
 <a id="graph"></a>

@@ -341,10 +341,10 @@ Lynch §10.8.3, pp. 302–309. With n ≥ 2 processes, basic mutual exclusion un
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
 | Erase the covered writes | Replay the pending writes from two configurations. Using the same outcomes restores agreement on every covered cell, while noncovered cells keep their old values. | [block_erases_covered_diff](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L980) |
-| Find a fresh register | A process outside the covering set can enter alone from an idle view. If it only writes covered cells, the block erases its writes and lets a peer enter while it still holds the resource. Stop before the first write outside the cover. | [exists_poised_outside_cover](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1043) |
+| Find a fresh register | A process outside the covering set can enter alone from an idle view. If it only writes covered cells, the block erases its writes and lets a peer enter while it still holds the resource. Stop before the first write outside the cover. | [exists_poised_outside_cover](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1140) |
 | Return to idle | Let active users finish without allowing new requests. Users already in the remainder region take no steps. | [drain_to_idle](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L743) |
-| Extend the cover | Repeat the cover and drain, and find two stages where the outside process would next write the same register. Insert its prefix at the earlier stage, erase its previous writes, and leave it poised through the later stage. | [covering_induction](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1189) |
-| Count the registers | Cover all n processes at once. Their distinct pending write targets give an injection into the set of registers. | [multi_writer_register_count](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1497) |
+| Extend the cover | Repeat the cover and drain, and find two stages where the outside process would next write the same register. Insert its prefix at the earlier stage, erase its previous writes, and leave it poised through the later stage. | [covering_induction](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1544) |
+| Count the registers | Cover all n processes at once. Their distinct pending write targets give an injection into the set of registers. | [multi_writer_register_count](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1570) |
 
 The proof uses blind writes. A pending write can replay the same payload and local transition even when the old register value differs.
 
@@ -4632,7 +4632,7 @@ theorem block_erases_covered_diff {A : Machine M} (rw : ReadWrite A)
 
 A process outside the covering set can enter alone from an idle view. If it only writes covered cells, the block erases its writes and lets a peer enter while it still holds the resource. Stop before the first write outside the cover.
 
-[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1043)
+[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1140)
 
 ```lean
 /-- In a cover state with an idle view for an outside process, that process
@@ -4651,57 +4651,9 @@ theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
       Execution (closed A (cyclic M)) q pref q' ∧
       (∀ a ∈ pref, a.1 = p) ∧
       (∀ y, ¬ c.covered y → q'.1.heap y = q.1.heap y) ∧
-      ¬ c.covered x := by
-  have hsame : SameView (cyclic M) p shadow q :=
-    ⟨(hagree.1 p hp).1, (hagree.1 p hp).2, hagree.2⟩
-  obtain ⟨as, tP, execP, hsoloP, _, hcritP⟩ := lemma_10_30 sol hreachH hidleH hsame
-  have hhas : ∃ a ∈ as, ∃ x, WritesVar rw a x ∧ ¬ c.covered x := by
-    by_contra hno
-    have hallCov : ∀ a ∈ as, ∀ x, WritesVar rw a x → c.covered x := by
-      intro a ha x hwx
-      by_contra hnc
-      exact hno ⟨a, ha, x, hwx, hnc⟩
-    have hheapP : ∀ y, ¬ c.covered y → tP.1.heap y = q.1.heap y :=
-      exec_heap_eq_outside rw execP hallCov
-    have hframeP : ∀ j, j ≠ p → tP.1.proc j = q.1.proc j ∧ tP.2 j = q.2 j := by
-      intro j hjp
-      exact exec_frame_other execP (fun a ha eq => hjp ((hsoloP a ha).symm.trans eq).symm)
-    have hlocalP : ∀ (i : Fin n), i.val < k →
-        tP.1.proc i = q.1.proc i ∧ tP.2 i = q.2 i := by
-      intro i hi
-      exact hframeP i (fun eq =>
-        Nat.ne_of_lt (Nat.lt_of_lt_of_le hi hp) (congrArg Fin.val eq))
-    obtain ⟨bsQ, bsT, qBlk, tBlk, execQBlk, _, execTBlk, _, hagreeBlk, qProcOut, tProcOut⟩ :=
-      block_erases_covered_diff rw hk c (P := (· ≠ p)) hlocalP
-        (fun j _ hjp => ⟨(hframeP j hjp).1.symm, (hframeP j hjp).2.symm⟩) hheapP
-    obtain ⟨z, prefQ, hinitQ, execPrefQ⟩ := hreachQ
-    have hreachQBlk : Reachable A (cyclic M) qBlk :=
-      ⟨z, prefQ ++ bsQ, hinitQ, execAppend execPrefQ execQBlk⟩
-    have hremQBlk : regionAt (cyclic M) qBlk p = .remainder :=
-      (congrArg (cyclic M).region ((qProcOut p hp).2.trans (hagree.1 p hp).2.symm)).trans
-        (hidleH p)
-    obtain ⟨j, bsPeer, uPeer, hjp, execPeer, hnoP, hcritJ⟩ :=
-      exists_peer_to_critical hn sol hreachQBlk hremQBlk
-    obtain ⟨v, execReplay, hagreeUV, hframeV⟩ :=
-      replay_exec_on hagreeBlk execPeer hnoP
-    have hreachV : Reachable A (cyclic M) v :=
-      ⟨z, prefQ ++ (as ++ (bsT ++ bsPeer)), hinitQ,
-        execAppend execPrefQ (execAppend execP (execAppend execTBlk execReplay))⟩
-    have hcritVp : regionAt (cyclic M) v p = .critical := by
-      have hp1 : v.2 p = tBlk.2 p := (hframeV p (fun h => h rfl)).2
-      have hp2 : tBlk.2 p = tP.2 p := (tProcOut p hp).2
-      exact (congrArg (cyclic M).region (hp1.trans hp2)).trans hcritP
-    have hcritVj : regionAt (cyclic M) v j = .critical := by
-      have hj : uPeer.2 j = v.2 j := (hagreeUV.1 j hjp).2
-      exact (congrArg (cyclic M).region hj.symm).trans hcritJ
-    exact hjp (sol.mutex (cyclic M) v hreachV p j hcritVp hcritVj).symm
-  obtain ⟨pref, q', next, i, x, op, execPref, hsub, hcovPref, hmemOp, hkind, hnx, hstep⟩ :=
-    split_first_uncovered_write rw execP hhas
-  have hip : i = p := hsoloP ⟨i, .access x op⟩ hmemOp
-  subst i
-  exact ⟨pref, q', x, ⟨op, hkind, next, hstep⟩, execPref,
-    fun a ha => hsoloP a (hsub a ha),
-    exec_heap_eq_outside rw execPref hcovPref, hnx⟩
+      ¬ c.covered x :=
+  exists_poised_outside_cover_of_steps (coveringSteps_of_solves hn sol) rw
+    hk hreachQ hreachH hidleH hagree c p hp
 ```
 
 #### drain_to_idle
@@ -4742,7 +4694,7 @@ theorem drain_to_idle {A : Machine M} (sol : Solves A) {s : Config (cyclic M)}
 
 Repeat the cover and drain, and find two stages where the outside process would next write the same register. Insert its prefix at the earlier stage, erase its previous writes, and leave it poised through the later stage.
 
-[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1189)
+[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1544)
 
 ```lean
 /-- From any reachable idle state, the first `k` processes can cover distinct
@@ -4753,312 +4705,15 @@ theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
     ∀ {s : Config (cyclic M)},
       Reachable A (cyclic M) s →
       Idle (cyclic M) s →
-      PairedCover A rw k s := by
-  intro k
-  induction k with
-  | zero =>
-    intro _ s _ hidle
-    refine ⟨[], [], s, s, .nil s, (fun _ h => by cases h),
-      .nil s, (fun _ h => by cases h), hidle, ⟨fun _ _ => ⟨rfl, rfl⟩, rfl⟩, ⟨?_⟩⟩
-    exact
-      { cell := fun _ hi => False.elim (Nat.not_lt_zero _ hi)
-        inj := fun hi _ _ => False.elim (Nat.not_lt_zero _ hi)
-        poised := fun _ hi => False.elim (Nat.not_lt_zero _ hi) }
-  | succ k ih =>
-    intro hkSucc s hreachS hidleS
-    have hkLt : k < n := hkSucc
-    have hkLe : k ≤ n := Nat.le_of_lt hkLt
-    let p : Fin n := ⟨k, hkLt⟩
-    have ihK : ∀ {u : Config (cyclic M)},
-        Reachable A (cyclic M) u → Idle (cyclic M) u → PairedCover A rw k u :=
-      fun hru hiu => ih hkLe hru hiu
-    have hmkStage : ∀ (u : Config (cyclic M)),
-        Reachable A (cyclic M) u → Idle (cyclic M) u →
-        ∃ st : Stage A rw k p, st.start = u := by
-      intro u hru hiu
-      obtain ⟨asQ, asH, q, shadow, execQ, actorsQ, execH, actorsH, idleH, agreeHQ, ⟨cov⟩⟩ :=
-        ihK hru hiu
-      obtain ⟨z, prefU, hinitU, execPrefU⟩ := hru
-      have hreachQ : Reachable A (cyclic M) q :=
-        ⟨z, prefU ++ asQ, hinitU, execAppend execPrefU execQ⟩
-      have hreachH : Reachable A (cyclic M) shadow :=
-        ⟨z, prefU ++ asH, hinitU, execAppend execPrefU execH⟩
-      obtain ⟨prefP, qPoised, cellP, pwP, execP, soloP, heapP, notCovP⟩ :=
-        exists_poised_outside_cover hn sol rw hkLe hreachQ hreachH idleH agreeHQ cov p
-          (Nat.le_refl k)
-      obtain ⟨asBlk, qBlk, execBlk, actorsBlk, blkProcCov, blkProcOut, blkHeapCov, blkHeapOut'⟩ :=
-        replay_prefix_block rw hkLe cov k (Nat.le_refl k) (u := q) (fun _ _ => ⟨rfl, rfl⟩)
-      have blkHeapOut : ∀ y, ¬ cov.covered y → qBlk.1.heap y = q.1.heap y :=
-        fun y hnc => blkHeapOut' y (fun i hi eq => hnc ⟨i, hi, eq⟩)
-      have hreachQBlk : Reachable A (cyclic M) qBlk :=
-        ⟨z, (prefU ++ asQ) ++ asBlk, hinitU,
-          execAppend (execAppend execPrefU execQ) execBlk⟩
-      obtain ⟨asDrain, nextStart, execDrain, nextIdle, actorsDrainRaw⟩ :=
-        drain_to_idle sol hreachQBlk
-      have actorsDrain : ∀ a ∈ asDrain, a.1.val < k := by
-        intro a ha
-        by_contra hge
-        have hle : k ≤ a.1.val := Nat.le_of_not_lt hge
-        have hrem : regionAt (cyclic M) qBlk a.1 = .remainder :=
-          (congrArg (cyclic M).region
-            ((blkProcOut a.1 hle).2.trans (agreeHQ.1 a.1 hle).2.symm)).trans
-            (idleH a.1)
-        exact actorsDrainRaw a ha hrem
-      have nextReach : Reachable A (cyclic M) nextStart :=
-        ⟨z, ((prefU ++ asQ) ++ asBlk) ++ asDrain, hinitU,
-          execAppend (execAppend (execAppend execPrefU execQ) execBlk) execDrain⟩
-      exact ⟨{
-        start := u
-        startReach := ⟨z, prefU, hinitU, execPrefU⟩
-        startIdle := hiu
-        asQ := asQ
-        q := q
-        execQ := execQ
-        actorsQ := actorsQ
-        asH := asH
-        shadow := shadow
-        execH := execH
-        actorsH := actorsH
-        idleH := idleH
-        agreeHQ := agreeHQ
-        cover := cov
-        prefP := prefP
-        qPoised := qPoised
-        execP := execP
-        soloP := soloP
-        heapP := heapP
-        cellP := cellP
-        notCovP := notCovP
-        poisedP := pwP
-        asBlk := asBlk
-        qBlk := qBlk
-        execBlk := execBlk
-        actorsBlk := actorsBlk
-        blkProcCov := blkProcCov
-        blkProcOut := blkProcOut
-        blkHeapCov := blkHeapCov
-        blkHeapOut := blkHeapOut
-        asDrain := asDrain
-        nextStart := nextStart
-        execDrain := execDrain
-        actorsDrain := actorsDrain
-        nextReach := nextReach
-        nextIdle := nextIdle
-      }, rfl⟩
-    let st0 : Stage A rw k p := Classical.choose (hmkStage s hreachS hidleS)
-    have hst0 : st0.start = s := Classical.choose_spec (hmkStage s hreachS hidleS)
-    let advance : Stage A rw k p → Stage A rw k p :=
-      fun st => Classical.choose (hmkStage st.nextStart st.nextReach st.nextIdle)
-    have hadv : ∀ st, (advance st).start = st.nextStart :=
-      fun st => Classical.choose_spec (hmkStage st.nextStart st.nextReach st.nextIdle)
-    let chain : Nat → Stage A rw k p := fun r => Nat.rec st0 (fun _ prev => advance prev) r
-    have hchainStart : ∀ r : Nat,
-        ∃ as, Execution (closed A (cyclic M)) s as (chain r).start ∧
-          ∀ a ∈ as, a.1.val < k := by
-      intro r
-      induction r with
-      | zero =>
-        refine ⟨[], ?_, fun _ h => by cases h⟩
-        change Execution (closed A (cyclic M)) s [] st0.start
-        rw [hst0]
-        exact .nil s
-      | succ r ihr =>
-        obtain ⟨as₀, exec₀, act₀⟩ := ihr
-        have hstep : Execution (closed A (cyclic M)) (chain r).start
-            (((chain r).asQ ++ (chain r).asBlk) ++ (chain r).asDrain)
-            (chain (r + 1)).start := by
-          have h := execAppend (execAppend (chain r).execQ (chain r).execBlk) (chain r).execDrain
-          have heq : (chain (r + 1)).start = (chain r).nextStart := hadv (chain r)
-          rw [heq]
-          exact h
-        refine ⟨as₀ ++ (((chain r).asQ ++ (chain r).asBlk) ++ (chain r).asDrain),
-          execAppend exec₀ hstep, ?_⟩
-        intro a ha
-        cases List.mem_append.mp ha with
-        | inl h => exact act₀ a h
-        | inr h =>
-          cases List.mem_append.mp h with
-          | inl h1 =>
-            cases List.mem_append.mp h1 with
-            | inl h2 => exact (chain r).actorsQ a h2
-            | inr h2 => exact (chain r).actorsBlk a h2
-          | inr h1 => exact (chain r).actorsDrain a h1
-    have hchainMid : ∀ (r d : Nat),
-        ∃ as, Execution (closed A (cyclic M)) (chain r).qBlk as (chain (r + 1 + d)).start ∧
-          ∀ a ∈ as, a.1.val < k := by
-      intro r d
-      induction d with
-      | zero =>
-        refine ⟨(chain r).asDrain, ?_, (chain r).actorsDrain⟩
-        have heq : (chain (r + 1 + 0)).start = (chain r).nextStart := hadv (chain r)
-        rw [heq]
-        exact (chain r).execDrain
-      | succ d ihd =>
-        obtain ⟨as₀, exec₀, act₀⟩ := ihd
-        let m := r + 1 + d
-        have hstep : Execution (closed A (cyclic M)) (chain m).start
-            (((chain m).asQ ++ (chain m).asBlk) ++ (chain m).asDrain)
-            (chain (r + 1 + (d + 1))).start := by
-          have h := execAppend (execAppend (chain m).execQ (chain m).execBlk) (chain m).execDrain
-          have heq : (chain (r + 1 + (d + 1))).start = (chain m).nextStart := hadv (chain m)
-          rw [heq]
-          exact h
-        refine ⟨as₀ ++ (((chain m).asQ ++ (chain m).asBlk) ++ (chain m).asDrain),
-          execAppend exec₀ hstep, ?_⟩
-        intro a ha
-        cases List.mem_append.mp ha with
-        | inl h => exact act₀ a h
-        | inr h =>
-          cases List.mem_append.mp h with
-          | inl h1 =>
-            cases List.mem_append.mp h1 with
-            | inl h2 => exact (chain m).actorsQ a h2
-            | inr h2 => exact (chain m).actorsBlk a h2
-          | inr h1 => exact (chain m).actorsDrain a h1
-    obtain ⟨aIdx, bIdx, hab, hcellEq⟩ :=
-      exists_lt_eq_of_card_lt (fun r : Fin (Fintype.card M.Var + 1) => (chain r.val).cellP)
-    let stA := chain aIdx.val
-    let stB := chain bIdx.val
-    have hcellEq' : stA.cellP = stB.cellP := hcellEq
-    obtain ⟨asToAStart, execToAStart, actToAStart⟩ := hchainStart aIdx.val
-    obtain ⟨asToBStart, execToBStart, actToBStart⟩ := hchainStart bIdx.val
-    have hbd : aIdx.val + 1 + (bIdx.val - (aIdx.val + 1)) = bIdx.val :=
-      Nat.add_sub_of_le hab
-    obtain ⟨asMidStart, execMidStart', actMidStart⟩ :=
-      hchainMid aIdx.val (bIdx.val - (aIdx.val + 1))
-    have execMidStart : Execution (closed A (cyclic M)) stA.qBlk asMidStart stB.start := by
-      rw [hbd] at execMidStart'
-      exact execMidStart'
-    have execMid : Execution (closed A (cyclic M)) stA.qBlk (asMidStart ++ stB.asQ) stB.q :=
-      execAppend execMidStart stB.execQ
-    have actMid : ∀ a ∈ asMidStart ++ stB.asQ, a.1.val < k := by
-      intro a ha
-      cases List.mem_append.mp ha with
-      | inl h => exact actMidStart a h
-      | inr h => exact stB.actorsQ a h
-    have hpoisedFrame : ∀ (j : Fin n), j ≠ p →
-        stA.qPoised.1.proc j = stA.q.1.proc j ∧ stA.qPoised.2 j = stA.q.2 j := by
-      intro j hjp
-      exact exec_frame_other stA.execP (fun a ha eq => hjp ((stA.soloP a ha).symm.trans eq).symm)
-    have hpoisedLocal : ∀ (i : Fin n), i.val < k →
-        stA.qPoised.1.proc i = stA.q.1.proc i ∧ stA.qPoised.2 i = stA.q.2 i := by
-      intro i hi
-      exact hpoisedFrame i (fun eq => Nat.ne_of_lt hi (congrArg Fin.val eq))
-    obtain ⟨asBlkU, uBlk, execBlkU, actBlkU, uProcCov, uProcOut, uHeapCov, uHeapOut'⟩ :=
-      replay_prefix_block rw hkLe stA.cover k (Nat.le_refl k) (u := stA.qPoised) hpoisedLocal
-    have hagreeBlk : AgreeOn (cyclic M) (· ≠ p) stA.qBlk uBlk := by
-      refine ⟨?_, ?_⟩
-      · intro j hjp
-        by_cases hjk : j.val < k
-        · have h1 := stA.blkProcCov j hjk
-          have h2 := uProcCov j hjk
-          exact ⟨h1.1.trans h2.1.symm, h1.2.trans h2.2.symm⟩
-        · have hge : k ≤ j.val := Nat.le_of_not_lt hjk
-          have h1 := stA.blkProcOut j hge
-          have h2 := uProcOut j hge
-          have h3 := hpoisedFrame j hjp
-          exact ⟨h1.1.trans (h3.1.symm.trans h2.1.symm),
-            h1.2.trans (h3.2.symm.trans h2.2.symm)⟩
-      · funext y
-        by_cases hcov : stA.cover.covered y
-        · obtain ⟨i, hi, rfl⟩ := hcov
-          exact (stA.blkHeapCov i hi).trans (uHeapCov i hi).symm
-        · have h1 := stA.blkHeapOut y hcov
-          have h2 := uHeapOut' y (fun i hi eq => hcov ⟨i, hi, eq⟩)
-          have h3 := stA.heapP y hcov
-          exact h1.trans (h3.symm.trans h2.symm)
-    have actMidNeP : ∀ a ∈ asMidStart ++ stB.asQ, a.1 ≠ p :=
-      fun a ha eq => Nat.ne_of_lt (actMid a ha) (congrArg Fin.val eq)
-    obtain ⟨qFinal, execMidU, hagreeFinal, hframePFinal⟩ :=
-      replay_exec_on hagreeBlk execMid actMidNeP
-    have hpFinal : qFinal.1.proc p = stA.qPoised.1.proc p ∧
-        qFinal.2 p = stA.qPoised.2 p := by
-      have h1 := hframePFinal p (fun h => h rfl)
-      have h2 := uProcOut p (Nat.le_refl k)
-      exact ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
-    let cellFinal : (i : Fin n) → i.val < k + 1 → M.Var :=
-      fun i _ => if h : i.val < k then stB.cover.cell i h else stB.cellP
-    have covFinal : PrefixCover A rw (k + 1) qFinal :=
-      { cell := cellFinal
-        inj := by
-          intro i j hi hj heq
-          dsimp only [cellFinal] at heq
-          by_cases hik : i.val < k <;> by_cases hjk : j.val < k
-          · rw [dite_eq_left hik, dite_eq_left hjk] at heq
-            exact stB.cover.inj hik hjk heq
-          · rw [dite_eq_left hik, dite_eq_right hjk] at heq
-            exact False.elim (stB.notCovP ⟨i, hik, heq⟩)
-          · rw [dite_eq_right hik, dite_eq_left hjk] at heq
-            exact False.elim (stB.notCovP ⟨j, hjk, heq.symm⟩)
-          · have hiEq : i.val = k :=
-              Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.le_of_not_lt hik)
-            have hjEq : j.val = k :=
-              Nat.le_antisymm (Nat.le_of_lt_succ hj) (Nat.le_of_not_lt hjk)
-            exact Fin.ext (hiEq.trans hjEq.symm)
-        poised := fun i hi => by
-          dsimp only [cellFinal]
-          by_cases hik : i.val < k
-          · rw [dite_eq_left hik]
-            have hne : i ≠ p := fun eq => Nat.ne_of_lt hik (congrArg Fin.val eq)
-            have hagr := hagreeFinal.1 i hne
-            exact (stB.cover.poised i hik).transport hagr.1.symm hagr.2.symm
-          · rw [dite_eq_right hik]
-            have hiEq : i = p :=
-              Fin.ext (Nat.le_antisymm (Nat.le_of_lt_succ hi) (Nat.le_of_not_lt hik))
-            rw [hiEq, ← hcellEq']
-            exact stA.poisedP.transport hpFinal.1 hpFinal.2 }
-    let asQFinal : List (Label M) :=
-      (((asToAStart ++ stA.asQ) ++ stA.prefP) ++ asBlkU) ++ (asMidStart ++ stB.asQ)
-    have execQFinal : Execution (closed A (cyclic M)) s asQFinal qFinal :=
-      execAppend
-        (execAppend
-          (execAppend
-            (execAppend execToAStart stA.execQ)
-            stA.execP)
-          execBlkU)
-        execMidU
-    have actQFinal : ∀ a ∈ asQFinal, a.1.val < k + 1 := by
-      intro a ha
-      cases List.mem_append.mp ha with
-      | inr h => exact Nat.lt_succ_of_lt (actMid a h)
-      | inl h1 =>
-        cases List.mem_append.mp h1 with
-        | inr h => exact Nat.lt_succ_of_lt (actBlkU a h)
-        | inl h2 =>
-          cases List.mem_append.mp h2 with
-          | inr h =>
-            rw [stA.soloP a h]
-            exact Nat.lt_succ_self k
-          | inl h3 =>
-            cases List.mem_append.mp h3 with
-            | inl h => exact Nat.lt_succ_of_lt (actToAStart a h)
-            | inr h => exact Nat.lt_succ_of_lt (stA.actorsQ a h)
-    let asHFinal : List (Label M) := asToBStart ++ stB.asH
-    have execHFinal : Execution (closed A (cyclic M)) s asHFinal stB.shadow :=
-      execAppend execToBStart stB.execH
-    have actHFinal : ∀ a ∈ asHFinal, a.1.val < k + 1 := by
-      intro a ha
-      cases List.mem_append.mp ha with
-      | inl h => exact Nat.lt_succ_of_lt (actToBStart a h)
-      | inr h => exact Nat.lt_succ_of_lt (stB.actorsH a h)
-    have hagreeShadowFinal : AgreeOn (cyclic M) (fun m => k + 1 ≤ m.val) stB.shadow qFinal := by
-      refine ⟨?_, stB.agreeHQ.2.trans hagreeFinal.2⟩
-      intro m hm
-      have hmk : k ≤ m.val := Nat.le_of_succ_le hm
-      have hmp : m ≠ p := fun eq =>
-        Nat.ne_of_lt (Nat.lt_of_lt_of_le (Nat.lt_succ_self k) hm) (congrArg Fin.val eq).symm
-      have h1 := stB.agreeHQ.1 m hmk
-      have h2 := hagreeFinal.1 m hmp
-      exact ⟨h1.1.trans h2.1, h1.2.trans h2.2⟩
-    exact ⟨asQFinal, asHFinal, qFinal, stB.shadow, execQFinal, actQFinal,
-      execHFinal, actHFinal, stB.idleH, hagreeShadowFinal, ⟨covFinal⟩⟩
+      PairedCover A rw k s :=
+  covering_induction_of_steps (coveringSteps_of_solves hn sol) rw
 ```
 
 #### multi_writer_register_count
 
 Cover all n processes at once. Their distinct pending write targets give an injection into the set of registers.
 
-[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1497)
+[Lean source](../DistributedAlgorithms/MutualExclusion/RegisterCount.lean#L1570)
 
 ```lean
 /-- Lynch §10.8 / Burns–Lynch (1993) multi-writer register lower bound:
@@ -5066,17 +4721,8 @@ any mutual exclusion algorithm for `n ≥ 2` processes using atomic multi-writer
 read/write registers requires at least `n` shared registers. -/
 theorem multi_writer_register_count [Fintype M.Var] (hn : 2 ≤ n)
     (A : Machine M) (sol : Solves A) (rw : ReadWrite A) :
-    n ≤ Fintype.card M.Var := by
-  obtain ⟨s₀, hs₀⟩ := (closed A (cyclic M)).initialized
-  have hreach₀ : Reachable A (cyclic M) s₀ := ⟨s₀, [], hs₀, .nil s₀⟩
-  have hidle₀ : Idle (cyclic M) s₀ := fun j => hs₀.2 j
-  obtain ⟨_, _, _, _, _, _, _, _, _, _, ⟨cov⟩⟩ :=
-    covering_induction hn sol rw n (Nat.le_refl n) hreach₀ hidle₀
-  let reg : Fin n → M.Var := fun i => cov.cell i i.isLt
-  have hinj : Function.Injective reg := fun i j hij => cov.inj i.isLt j.isLt hij
-  calc
-    n = Fintype.card (Fin n) := (Fintype.card_fin n).symm
-    _ ≤ Fintype.card M.Var := Fintype.card_le_of_injective reg hinj
+    n ≤ Fintype.card M.Var :=
+  multi_writer_register_count_of_steps A (coveringSteps_of_solves hn sol) rw
 ```
 
 <a id="trivial-me"></a>

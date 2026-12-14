@@ -1038,12 +1038,39 @@ theorem block_preserves_uncovered_diff {A : Machine M} (rw : ReadWrite A)
       qHeapOut y (fun i hi eq => hnc ⟨i, hi, eq⟩)]
   exact hdiff
 
+/-- Finite consequences of progress used by the paired covering argument.
+The spliced executions are untimed. Timing or fairness is needed only when
+obtaining these continuations of reachable states. -/
+structure CoveringSteps (A : Machine M) : Prop where
+  mutex : ∀ s, Reachable A (cyclic M) s → ∀ i j,
+    regionAt (cyclic M) s i = .critical → regionAt (cyclic M) s j = .critical → i = j
+  solo : ∀ {s : Config (cyclic M)}, Reachable A (cyclic M) s → Idle (cyclic M) s → ∀ i,
+    ∃ (as : List (Label M)) (t : Config (cyclic M)),
+      Execution (closed A (cyclic M)) s as t ∧ (∀ a ∈ as, a.1 = i) ∧
+      regionAt (cyclic M) t i = .critical
+  peer : ∀ {s : Config (cyclic M)} {i : Fin n}, Reachable A (cyclic M) s →
+    regionAt (cyclic M) s i = .remainder →
+    ∃ (j : Fin n) (as : List (Label M)) (t : Config (cyclic M)),
+      j ≠ i ∧ Execution (closed A (cyclic M)) s as t ∧ (∀ a ∈ as, a.1 ≠ i) ∧
+      regionAt (cyclic M) t j = .critical
+  drain : ∀ {s : Config (cyclic M)}, Reachable A (cyclic M) s →
+    ∃ (as : List (Label M)) (t : Config (cyclic M)),
+      Execution (closed A (cyclic M)) s as t ∧ Idle (cyclic M) t ∧
+      ∀ a ∈ as, regionAt (cyclic M) s a.1 ≠ .remainder
+
+private theorem coveringSteps_of_solves {A : Machine M} (hn : 2 ≤ n)
+    (sol : Solves A) : CoveringSteps A where
+  mutex := sol.mutex (cyclic M)
+  solo reach idle i := by
+    obtain ⟨as, t, exec, actors, _, critical⟩ := lemma_10_29 sol reach idle i
+    exact ⟨as, t, exec, actors, critical⟩
+  peer := exists_peer_to_critical hn sol
+  drain := drain_to_idle sol
+
 /-! #### Solo outside-cover write lemma -/
 
-/-- In a cover state with an idle view for an outside process, that process
-can reach its first poised write to an uncovered register. -/
-theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
-    (sol : Solves A) (rw : ReadWrite A)
+private theorem exists_poised_outside_cover_of_steps {A : Machine M}
+    (steps : CoveringSteps A) (rw : ReadWrite A)
     {k : Nat} (hk : k ≤ n) {q shadow : Config (cyclic M)}
     (hreachQ : Reachable A (cyclic M) q)
     (hreachH : Reachable A (cyclic M) shadow)
@@ -1059,7 +1086,9 @@ theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
       ¬ c.covered x := by
   have hsame : SameView (cyclic M) p shadow q :=
     ⟨(hagree.1 p hp).1, (hagree.1 p hp).2, hagree.2⟩
-  obtain ⟨as, tP, execP, hsoloP, _, hcritP⟩ := lemma_10_30 sol hreachH hidleH hsame
+  obtain ⟨as, _, soloExec, hsoloP, hcrit⟩ := steps.solo hreachH hidleH p
+  obtain ⟨tP, execP, finalView, _⟩ := replay_solo hsame soloExec hsoloP
+  have hcritP : regionAt (cyclic M) tP p = .critical := finalView.2.1.symm.trans hcrit
   have hhas : ∃ a ∈ as, ∃ x, WritesVar rw a x ∧ ¬ c.covered x := by
     by_contra hno
     have hallCov : ∀ a ∈ as, ∀ x, WritesVar rw a x → c.covered x := by
@@ -1086,7 +1115,7 @@ theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
       (congrArg (cyclic M).region ((qProcOut p hp).2.trans (hagree.1 p hp).2.symm)).trans
         (hidleH p)
     obtain ⟨j, bsPeer, uPeer, hjp, execPeer, hnoP, hcritJ⟩ :=
-      exists_peer_to_critical hn sol hreachQBlk hremQBlk
+      steps.peer hreachQBlk hremQBlk
     obtain ⟨v, execReplay, hagreeUV, hframeV⟩ :=
       replay_exec_on hagreeBlk execPeer hnoP
     have hreachV : Reachable A (cyclic M) v :=
@@ -1099,7 +1128,7 @@ theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
     have hcritVj : regionAt (cyclic M) v j = .critical := by
       have hj : uPeer.2 j = v.2 j := (hagreeUV.1 j hjp).2
       exact (congrArg (cyclic M).region hj.symm).trans hcritJ
-    exact hjp (sol.mutex (cyclic M) v hreachV p j hcritVp hcritVj).symm
+    exact hjp (steps.mutex v hreachV p j hcritVp hcritVj).symm
   obtain ⟨pref, q', next, i, x, op, execPref, hsub, hcovPref, hmemOp, hkind, hnx, hstep⟩ :=
     split_first_uncovered_write rw execP hhas
   have hip : i = p := hsoloP ⟨i, .access x op⟩ hmemOp
@@ -1107,6 +1136,26 @@ theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
   exact ⟨pref, q', x, ⟨op, hkind, next, hstep⟩, execPref,
     fun a ha => hsoloP a (hsub a ha),
     exec_heap_eq_outside rw execPref hcovPref, hnx⟩
+
+/-- In a cover state with an idle view for an outside process, that process
+can reach its first poised write to an uncovered register. -/
+theorem exists_poised_outside_cover {A : Machine M} (hn : 2 ≤ n)
+    (sol : Solves A) (rw : ReadWrite A)
+    {k : Nat} (hk : k ≤ n) {q shadow : Config (cyclic M)}
+    (hreachQ : Reachable A (cyclic M) q)
+    (hreachH : Reachable A (cyclic M) shadow)
+    (hidleH : Idle (cyclic M) shadow)
+    (hagree : AgreeOn (cyclic M) (fun m => k ≤ m.val) shadow q)
+    (c : PrefixCover A rw k q)
+    (p : Fin n) (hp : k ≤ p.val) :
+    ∃ (pref : List (Label M)) (q' : Config (cyclic M)) (x : M.Var)
+      (_pw : PoisedWrite A rw q' p x),
+      Execution (closed A (cyclic M)) q pref q' ∧
+      (∀ a ∈ pref, a.1 = p) ∧
+      (∀ y, ¬ c.covered y → q'.1.heap y = q.1.heap y) ∧
+      ¬ c.covered x :=
+  exists_poised_outside_cover_of_steps (coveringSteps_of_solves hn sol) rw
+    hk hreachQ hreachH hidleH hagree c p hp
 
 /-! #### Paired covering induction and multi-writer space bound -/
 
@@ -1186,10 +1235,8 @@ private structure Stage (A : Machine M) (rw : ReadWrite A) (k : Nat) (p : Fin n)
   nextReach : Reachable A (cyclic M) nextStart
   nextIdle : Idle (cyclic M) nextStart
 
-/-- From any reachable idle state, the first `k` processes can cover distinct
-registers while leaving outsiders with the view of a reachable idle state. -/
-theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
-    (sol : Solves A) (rw : ReadWrite A) :
+theorem covering_induction_of_steps [Fintype M.Var] {A : Machine M}
+    (steps : CoveringSteps A) (rw : ReadWrite A) :
     ∀ (k : Nat), k ≤ n →
     ∀ {s : Config (cyclic M)},
       Reachable A (cyclic M) s →
@@ -1225,7 +1272,7 @@ theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
       have hreachH : Reachable A (cyclic M) shadow :=
         ⟨z, prefU ++ asH, hinitU, execAppend execPrefU execH⟩
       obtain ⟨prefP, qPoised, cellP, pwP, execP, soloP, heapP, notCovP⟩ :=
-        exists_poised_outside_cover hn sol rw hkLe hreachQ hreachH idleH agreeHQ cov p
+        exists_poised_outside_cover_of_steps steps rw hkLe hreachQ hreachH idleH agreeHQ cov p
           (Nat.le_refl k)
       obtain ⟨asBlk, qBlk, execBlk, actorsBlk, blkProcCov, blkProcOut, blkHeapCov, blkHeapOut'⟩ :=
         replay_prefix_block rw hkLe cov k (Nat.le_refl k) (u := q) (fun _ _ => ⟨rfl, rfl⟩)
@@ -1235,7 +1282,7 @@ theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
         ⟨z, (prefU ++ asQ) ++ asBlk, hinitU,
           execAppend (execAppend execPrefU execQ) execBlk⟩
       obtain ⟨asDrain, nextStart, execDrain, nextIdle, actorsDrainRaw⟩ :=
-        drain_to_idle sol hreachQBlk
+        steps.drain hreachQBlk
       have actorsDrain : ∀ a ∈ asDrain, a.1.val < k := by
         intro a ha
         by_contra hge
@@ -1494,21 +1541,38 @@ theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
     exact ⟨asQFinal, asHFinal, qFinal, stB.shadow, execQFinal, actQFinal,
       execHFinal, actHFinal, stB.idleH, hagreeShadowFinal, ⟨covFinal⟩⟩
 
-/-- Lynch §10.8 / Burns–Lynch (1993) multi-writer register lower bound:
-any mutual exclusion algorithm for `n ≥ 2` processes using atomic multi-writer
-read/write registers requires at least `n` shared registers. -/
-theorem multi_writer_register_count [Fintype M.Var] (hn : 2 ≤ n)
-    (A : Machine M) (sol : Solves A) (rw : ReadWrite A) :
+/-- From any reachable idle state, the first `k` processes can cover distinct
+registers while leaving outsiders with the view of a reachable idle state. -/
+theorem covering_induction [Fintype M.Var] (hn : 2 ≤ n) {A : Machine M}
+    (sol : Solves A) (rw : ReadWrite A) :
+    ∀ (k : Nat), k ≤ n →
+    ∀ {s : Config (cyclic M)},
+      Reachable A (cyclic M) s →
+      Idle (cyclic M) s →
+      PairedCover A rw k s :=
+  covering_induction_of_steps (coveringSteps_of_solves hn sol) rw
+
+/-- The covering construction injects the processes into the registers. -/
+theorem multi_writer_register_count_of_steps [Fintype M.Var]
+    (A : Machine M) (steps : CoveringSteps A) (rw : ReadWrite A) :
     n ≤ Fintype.card M.Var := by
   obtain ⟨s₀, hs₀⟩ := (closed A (cyclic M)).initialized
   have hreach₀ : Reachable A (cyclic M) s₀ := ⟨s₀, [], hs₀, .nil s₀⟩
   have hidle₀ : Idle (cyclic M) s₀ := fun j => hs₀.2 j
   obtain ⟨_, _, _, _, _, _, _, _, _, _, ⟨cov⟩⟩ :=
-    covering_induction hn sol rw n (Nat.le_refl n) hreach₀ hidle₀
+    covering_induction_of_steps steps rw n (Nat.le_refl n) hreach₀ hidle₀
   let reg : Fin n → M.Var := fun i => cov.cell i i.isLt
   have hinj : Function.Injective reg := fun i j hij => cov.inj i.isLt j.isLt hij
   calc
     n = Fintype.card (Fin n) := (Fintype.card_fin n).symm
     _ ≤ Fintype.card M.Var := Fintype.card_le_of_injective reg hinj
+
+/-- Lynch §10.8 / Burns–Lynch (1993) multi-writer register lower bound:
+any mutual exclusion algorithm for `n ≥ 2` processes using atomic multi-writer
+read/write registers requires at least `n` shared registers. -/
+theorem multi_writer_register_count [Fintype M.Var] (hn : 2 ≤ n)
+    (A : Machine M) (sol : Solves A) (rw : ReadWrite A) :
+    n ≤ Fintype.card M.Var :=
+  multi_writer_register_count_of_steps A (coveringSteps_of_solves hn sol) rw
 
 end DistributedAlgorithms.MutualExclusion.RegisterCount
