@@ -2206,7 +2206,7 @@
   "DistributedAlgorithms.IOA.AsyncCrashApproximationRanks": {
     "chapter": 21,
     "label": "Median initialization and sampled crash-only ranks"
-   },
+  },
   "DistributedAlgorithms.IOA.AsyncCrashApproximationLowerBound": {
     "chapter": 21,
     "label": "Half-population impossibility for approximate agreement"
@@ -2266,5 +2266,65 @@
   "DistributedAlgorithms.SharedMemory.AtomicSubstitution.RetimedStops": {
     "chapter": 21,
     "label": "Retiming stops in blocking client replay"
+  },
+  "DistributedAlgorithms.IOA.DataLink": {
+    "chapter": 22,
+    "label": "Physical channels and abstract FIFO service"
+  },
+  "DistributedAlgorithms.IOA.Stenning": {
+    "chapter": 22,
+    "label": "Stenning’s reliable FIFO link"
+  },
+  "DistributedAlgorithms.IOA.AlternatingBit": {
+    "chapter": 22,
+    "label": "Alternating Bit over ordered lossy channels"
+  },
+  "DistributedAlgorithms.IOA.BoundedHeader": {
+    "chapter": 22,
+    "label": "Bounded packets with duplication and reordering"
+  },
+  "DistributedAlgorithms.IOA.BoundedHeaderConcrete": {
+    "chapter": 22,
+    "label": "Lossless duplicating reordering lower bound"
+  },
+  "DistributedAlgorithms.IOA.BoundedReorderingAdapter": {
+    "chapter": 22,
+    "label": "Ordered virtual reception with query credits"
+  },
+  "DistributedAlgorithms.IOA.BoundedReordering": {
+    "chapter": 22,
+    "label": "Bounded-packet FIFO without duplication"
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiency": {
+    "chapter": 22,
+    "label": "Best-case recovery lower bound"
+  },
+  "DistributedAlgorithms.IOA.ReorderingEfficiencySLL": {
+    "chapter": 22,
+    "label": "Fair continuation after finite forward loss"
+  },
+  "DistributedAlgorithms.IOA.CrashResetLink": {
+    "chapter": 22,
+    "label": "Complete receiver reset"
+  },
+  "DistributedAlgorithms.IOA.VolatileCrashReplay": {
+    "chapter": 22,
+    "label": "Exact packet replay after volatile recovery"
+  },
+  "DistributedAlgorithms.IOA.FivePacketHandshake": {
+    "chapter": 22,
+    "label": "Five-packet handshake and persistent identifiers"
+  },
+  "DistributedAlgorithms.IOA.FivePacketSafety": {
+    "chapter": 22,
+    "label": "Ordered delivery across recovery"
+  },
+  "DistributedAlgorithms.IOA.FivePacketFairness": {
+    "chapter": 22,
+    "label": "Fair service of handshake tasks"
+  },
+  "DistributedAlgorithms.IOA.FivePacketProgress": {
+    "chapter": 22,
+    "label": "FIFO progress after the last recovery"
   }
 }
