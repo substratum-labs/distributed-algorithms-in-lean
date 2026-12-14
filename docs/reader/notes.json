@@ -11442,5 +11442,241 @@
   "DistributedAlgorithms.IOA.ReorderingEfficiency.textbook_no_uniform_recovery_from_initial_on_sll_runs": {
     "title": "Rule out a fixed best-case budget under strong loss limitation",
     "note": "Fair executions from the initial state suffice. The continuation loses old forward copies and uses the same forward-reception measure as the finite replay argument."
+  },
+  "DistributedAlgorithms.IOA.MMT.Step": {
+    "title": "Check a timed step against task bounds",
+    "note": "A discrete action carries its occurrence time. Each task enabled in the source configuration must still be within its upper bound at that time."
+  },
+  "DistributedAlgorithms.IOA.MMT.InfiniteRun.eventually_fires_of_continuously_enabled": {
+    "title": "Derive progress for a continuously enabled task",
+    "note": "If the task never acts, its episode start remains fixed. Unbounded elapsed time eventually crosses the finite deadline."
+  },
+  "DistributedAlgorithms.IOA.MMT.step_iff": {
+    "title": "Check a step in a timed composition",
+    "note": "Each participant takes its own action. Any component outside the action’s signature waits until the same time and must still meet its deadline."
+  },
+  "DistributedAlgorithms.IOA.MMT.timedExecution_iff": {
+    "title": "Project and paste a timed schedule",
+    "note": "A product execution corresponds exactly to component executions aligned on the same schedule. A component’s local event sequence drops the actions outside its signature."
+  },
+  "DistributedAlgorithms.IOA.MMT.finiteAdmissible_iff": {
+    "title": "Check when a timed composition can stop",
+    "note": "Every component must reach a state with no enabled task subject to a finite upper bound."
+  },
+  "DistributedAlgorithms.IOA.MMT.timedTrace_hideOutputs": {
+    "title": "Hide outputs from the timed trace",
+    "note": "Filtering selected outputs preserves the time of each remaining observation."
+  },
+  "DistributedAlgorithms.IOA.MMTFIFO.infinite_head_deadline": {
+    "title": "The FIFO head is received within its bound",
+    "note": "On a time-divergent run, a pending head keeps the receive task enabled. Until the first receive, sends preserve the head and its deadline."
+  },
+  "DistributedAlgorithms.IOA.MMTFIFO.finiteAdmissible_head_deadline": {
+    "title": "A finite admissible FIFO run receives its pending head",
+    "note": "A run cannot end admissibly with a message queued. The first receive in the suffix must remove the original head within its current deadline."
+  },
+  "DistributedAlgorithms.IOA.MMT.Timeout.timeout_bounds_and_prefix": {
+    "title": "The timeout occurs within the receiver’s counting window",
+    "note": "Each decrement resets its task clock while the counter is positive. At zero, the timeout task starts its own interval."
+  },
+  "DistributedAlgorithms.IOA.MMT.Timeout.finiteAdmissible_progress_no_receive": {
+    "title": "The active receiver cannot stop admissibly",
+    "note": "While the receiver is active, either decrement or timeout has a finite deadline."
+  },
+  "DistributedAlgorithms.IOA.MMT.Timeout.infiniteRun_timeout_of_no_receive_before_deadline": {
+    "title": "A receipt after the deadline cannot prevent timeout",
+    "note": "Any receipt that interrupts the countdown must respect the current task deadline. If all receipts arrive later than the final deadline, the countdown and timeout have already run."
+  },
+  "DistributedAlgorithms.IOA.MMTRace.finiteRun_report_time_le_deadline": {
+    "title": "The report meets the two-task race deadline",
+    "note": "The main task lower bound limits how many increments the interrupt can find. The main task upper bound limits the remaining decrements and report."
+  },
+  "DistributedAlgorithms.IOA.MMTRace.finiteAdmissible_report_exact_once_bounded": {
+    "title": "An admissible finite race reports exactly once",
+    "note": "The main task has a finite deadline while the race is waiting to report. Reporting disables both tasks permanently."
+  },
+  "DistributedAlgorithms.IOA.MMTRace.no_admissible_infinite_run": {
+    "title": "The closed race cannot continue indefinitely",
+    "note": "An infinite admissible run would have to keep advancing time after the finite report deadline."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.finiteRun_alive_no_timeout": {
+    "title": "A live sender prevents timeout",
+    "note": "The send and receive deadlines force the first receipt before the earliest possible timeout."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.finiteAdmissible_timeout_iff_dead": {
+    "title": "Finite admissible heartbeat runs",
+    "note": "An initially dead sender leaves the FIFO empty while the receiver counts down to its unique timeout."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.infiniteRun_timeout_iff_dead": {
+    "title": "Infinite admissible heartbeat runs",
+    "note": "A dead sender leaves only the finite countdown, so an infinite admissible run starts alive and contains no timeout."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.observe_split_wait": {
+    "title": "Splitting a delay preserves observations",
+    "note": "Every discrete occurrence time and the end time stay the same when one delay is split."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.paste": {
+    "title": "Paste executions along a common schedule",
+    "note": "Each delay must appear in both component runs. A discrete action can be absent on one side, leaving that state unchanged."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedTrace.paste_timed_observation": {
+    "title": "Paste finite timed traces across different delay subdivisions",
+    "note": "Align the delays while preserving component endpoints, the exact visible occurrence order, and the common final time."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedTrace.hasFiniteTrace_product_iff": {
+    "title": "Characterize finite traces of a timed product",
+    "note": "A visible, time-ordered observation belongs to a compatible product exactly when both components realize its projected observation."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedAdmissible.Normalization.normalizeRun_trace": {
+    "title": "Cut an admissible execution at integer times",
+    "note": "The linked fragments reproduce the ordinary run’s visible occurrences in every interval. A cut inside a delay keeps a valid remaining delay to the original endpoint."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedAdmissible.Flattening.flattenLinked_unitTrace": {
+    "title": "Read a linked execution as one admissible run",
+    "note": "Concatenating the fragments preserves the ordered observations in every interval. Each fragment adds one unit of elapsed time."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedAdmissible.hasAdmissibleTrace_product_iff": {
+    "title": "Project and paste admissible timed traces",
+    "note": "A well-formed product observation is realizable exactly when both component projections have admissible executions. The shared trace keeps the order of actions at the same time."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.mmt_to_gta_finiteRun": {
+    "title": "Translate a finite MMT run",
+    "note": "Insert a positive wait when the next discrete action is later than the current time. Actions at equal times remain consecutive."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.gta_to_mmt_finiteRun": {
+    "title": "Recover a finite MMT run",
+    "note": "Read each discrete action at its elapsed time and preserve the legality of any wait after the last action."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.finiteAdmissible_iff_unbounded_sameEpisodeIdle": {
+    "title": "Characterize unbounded idling",
+    "note": "An enabled finite deadline places a limit on idling. Disabled tasks and enabled tasks with infinite deadlines place no such limit."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.finiteAdmissible_to_admissible_waitOnly_infiniteRun": {
+    "title": "Extend by a divergent wait-only tail",
+    "note": "Any positive wait sequence with unbounded partial sums extends the translated finite admissible run without adding discrete actions."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.admissible_waitOnly_tail_to_finiteAdmissible": {
+    "title": "Recover the prefix before a wait-only tail",
+    "note": "A time-divergent wait-only tail rules out a pending finite deadline, so its discrete prefix yields a finitely admissible MMT run."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.mmt_to_gta_infiniteRun": {
+    "title": "Translate an infinite MMT action stream",
+    "note": "Keep every discrete action in order. Insert waits only when time advances and preserve divergence of time."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.gta_to_mmt_infiniteRun": {
+    "title": "Recover an infinite MMT action stream",
+    "note": "Read every discrete action at its elapsed time. The increasing action indices skip any finite sequence of waits."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFIFO.send_delivered_unique": {
+    "title": "Receive each message by its enqueue-time deadline",
+    "note": "Follow the sent occurrence through the FIFO queue. Time can pass beyond its deadline only after that occurrence has been removed by a receive."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedZeno.no_admissible_run": {
+    "title": "Bound every run of the Zeno sender",
+    "note": "Each send updates the deadline to the midpoint between the current time and 1. Each wait stays at or before that deadline, so elapsed time is bounded even when the sender acts infinitely often."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.InductiveInvariant.infiniteRun": {
+    "title": "Preserve an invariant at every timed step",
+    "note": "Both discrete actions and positive delays preserve the predicate established in the initial state."
+  },
+  "DistributedAlgorithms.IOA.MMT.InductiveInvariant.infiniteRun": {
+    "title": "Preserve an invariant in MMT runs",
+    "note": "Induction uses the timed steps with their task episode bounds and start-time updates."
+  },
+  "DistributedAlgorithms.IOA.MMTRace.inductiveRaceReportBound": {
+    "title": "Bound the two-task race report by induction",
+    "note": "The quantitative invariant holds through the prefix before the report. The report transition then gives the deadline bound."
+  },
+  "DistributedAlgorithms.IOA.TimedSimulation.finiteTrace": {
+    "title": "Preserve finite timed observations",
+    "note": "Concatenating matching fragments preserves the order and timestamps of visible actions, as well as the final time."
+  },
+  "DistributedAlgorithms.IOA.TimedSimulation.admissibleTrace": {
+    "title": "Include admissible timed traces",
+    "note": "The matching fragments across unit intervals give a time-divergent run with the same ordered timed observations."
+  },
+  "DistributedAlgorithms.IOA.TimedTimeoutSimulation.source_admissibleTrace_subset_target": {
+    "title": "The countdown implements its timeout window",
+    "note": "Any admissible timed trace of the receive-free countdown is a timed trace of the specification with a single timeout window."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.finiteAdmissible_observedTrace_dead": {
+    "title": "A dead sender produces one visible timeout",
+    "note": "After hiding heartbeat traffic, an admissible finite run from a dead sender has exactly one visible output in the original closed timeout window."
+  },
+  "DistributedAlgorithms.IOA.MMTFIFOExpressiveness.fifo_mmt_finiteTrace_separation": {
+    "title": "Per-message FIFO timing requires more than finite MMT tasks",
+    "note": "A short send burst lets a matching MMT advance one send while retaining every clock at the cut. Its unchanged receive then misses the FIFO deadline."
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels.sharedMemory_step_bounds": {
+    "title": "Bound a shared-memory process step",
+    "note": "Both a memory access and a decision use their process’s enabled-episode clock."
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels.network_head_deadline": {
+    "title": "Deliver a pending FIFO head by its link deadline",
+    "note": "Non-delivery steps preserve the head, so the first event ending the episode delivers that packet."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.observe_hideOutputs": {
+    "title": "Hide outputs from a finite observation",
+    "note": "The visible subsequence loses the selected occurrences. Elapsed time and the remaining timestamps are preserved."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.hasAdmissibleTrace_hideOutputs_iff": {
+    "title": "Hide outputs from an admissible timed trace",
+    "note": "The hidden automaton realizes exactly the filtered traces of original time-divergent runs."
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed.finiteRun_split_iff": {
+    "title": "Compose before or after clock translation",
+    "note": "Split task clocks by owner and share current time to transport finite runs on the same event list."
+  },
+  "DistributedAlgorithms.IOA.MMTAdmissibleTrace.hasAdmissibleTrace_product_iff": {
+    "title": "Project and paste admissible MMT timed traces",
+    "note": "Split a realized product trace or build a product witness from compatible component observations. The witnesses cover finite stopping and infinite time divergence."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily.project_admissible_infiniteRun": {
+    "title": "Project finite-family timed executions and traces",
+    "note": "Project each component of a time-divergent product execution by retaining all delays and the discrete labels in its signature. Each retained occurrence keeps its timestamp."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily.hasFiniteTrace_family_iff": {
+    "title": "Paste finite timed traces",
+    "note": "Paste the projected finite traces at a common nonnegative end time, allowing different subdivisions of elapsed time."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily.hasAdmissibleTrace_family_iff": {
+    "title": "Paste admissible timed traces",
+    "note": "Paste well-formed unit-interval traces across a compatible finite family, preserving occurrence order and time divergence."
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedNetwork.stoppedTimedNetwork_stop_step": {
+    "title": "Stop a timed network endpoint",
+    "note": "The stop input flips the endpoint’s flag. The channel remains a separate timed component."
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedNetwork.stoppedTimedNetwork_no_locally_controlled_step": {
+    "title": "Exclude local actions after stopping",
+    "note": "A stopped process still accepts inputs but can no longer execute a locally controlled step."
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedNetwork.stoppedTimedNetwork_process_step_bounds": {
+    "title": "Bound a live network process task",
+    "note": "The process action occurs within the positive finite interval measured from its current enablement episode."
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedTransit.send_delivered_unique": {
+    "title": "Bound FIFO transit from the send",
+    "note": "Project onto the link to track the queued occurrence and transfer the link’s elapsed-time bound to the network run."
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedTransit.send_delivered_stopped_target": {
+    "title": "Deliver to a stopped endpoint",
+    "note": "The target stays stopped and accepts the receive without changing its local state."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedTrace.paste_timed_execution_path": {
+    "title": "Paste prescribed finite component executions",
+    "note": "Synchronize the common visible actions while retaining the local state boundaries and internal actions. Split waits where the two local schedules differ."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.PathRefines.observe_eq": {
+    "title": "Preserve observation when subdividing a path",
+    "note": "Dropping absent discrete actions and subdividing positive waits preserve the timestamps of visible actions and the final elapsed time."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily.paste_timed_execution_path_family": {
+    "title": "Paste a finite family of prescribed timed executions",
+    "note": "Split off one component and assemble the rest recursively. Each component keeps its ordered actions and original wait boundaries."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily.paste_admissible_execution_family": {
+    "title": "Paste prescribed admissible timed executions",
+    "note": "Link finite product paths across unit boundaries. The local cuts preserve the prescribed action occurrences and original wait endpoints."
   }
 }

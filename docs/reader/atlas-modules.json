@@ -2326,5 +2326,117 @@
   "DistributedAlgorithms.IOA.FivePacketProgress": {
     "chapter": 22,
     "label": "FIFO progress after the last recovery"
+  },
+  "DistributedAlgorithms.IOA.MMT": {
+    "chapter": 23,
+    "label": "MMT timed execution and admissibility"
+  },
+  "DistributedAlgorithms.IOA.MMTComposition": {
+    "chapter": 23,
+    "label": "MMT timed composition and execution correspondence"
+  },
+  "DistributedAlgorithms.IOA.MMTHiding": {
+    "chapter": 23,
+    "label": "MMT output hiding and timed traces"
+  },
+  "DistributedAlgorithms.IOA.MMTFIFO": {
+    "chapter": 23,
+    "label": "MMT timed FIFO head delivery"
+  },
+  "DistributedAlgorithms.IOA.MMTTimeout": {
+    "chapter": 23,
+    "label": "MMT one-shot timeout receiver"
+  },
+  "DistributedAlgorithms.IOA.MMTRace": {
+    "chapter": 23,
+    "label": "MMT two-task race"
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat": {
+    "chapter": 23,
+    "label": "MMT heartbeat timeout"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed": {
+    "chapter": 23,
+    "label": "General timed automata"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedExecution": {
+    "chapter": 23,
+    "label": "Finite timed execution paths"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedTrace": {
+    "chapter": 23,
+    "label": "Finite timed trace pasting"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedAdmissible": {
+    "chapter": 23,
+    "label": "Admissible timed trace composition"
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimed": {
+    "chapter": 23,
+    "label": "MMT clock translation"
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimedInfinite": {
+    "chapter": 23,
+    "label": "Infinite MMT clock correspondence"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFIFO": {
+    "chapter": 23,
+    "label": "General timed FIFO"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedZeno": {
+    "chapter": 23,
+    "label": "Zeno sender"
+  },
+  "DistributedAlgorithms.IOA.TimedInvariant": {
+    "chapter": 23,
+    "label": "Timed invariant induction"
+  },
+  "DistributedAlgorithms.IOA.TimedSimulation": {
+    "chapter": 23,
+    "label": "Timed forward simulation"
+  },
+  "DistributedAlgorithms.IOA.TimedTimeoutSimulation": {
+    "chapter": 23,
+    "label": "Countdown timeout simulation"
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeatTrace": {
+    "chapter": 23,
+    "label": "Observable heartbeat timeout"
+  },
+  "DistributedAlgorithms.IOA.MMTFIFOExpressiveness": {
+    "chapter": 23,
+    "label": "FIFO timing expressiveness"
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedTransit": {
+    "chapter": 23,
+    "label": "Per-message timed FIFO transit"
+  },
+  "DistributedAlgorithms.IOA.StoppedTimedNetwork": {
+    "chapter": 23,
+    "label": "Stopped timed network endpoints"
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels": {
+    "chapter": 23,
+    "label": "Shared-memory and network timing"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedHiding": {
+    "chapter": 23,
+    "label": "General timed output hiding"
+  },
+  "DistributedAlgorithms.IOA.MMTGeneralTimedComposition": {
+    "chapter": 23,
+    "label": "MMT clock composition"
+  },
+  "DistributedAlgorithms.IOA.MMTAdmissibleTrace": {
+    "chapter": 23,
+    "label": "Admissible MMT trace composition"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamily": {
+    "chapter": 23,
+    "label": "Finite-family timed automata projection"
+  },
+  "DistributedAlgorithms.IOA.GeneralTimedFamilyPasting": {
+    "chapter": 23,
+    "label": "Finite-family timed pasting"
   }
 }
