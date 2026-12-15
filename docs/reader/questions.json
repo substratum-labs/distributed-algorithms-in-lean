@@ -5891,5 +5891,42 @@
       "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.eventualDrainFinite",
       "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.theorem_24_7"
     ]
+  },
+  {
+    "id": "timed-consensus-bounds",
+    "chapter": 25,
+    "section": "§§25.2–25.5",
+    "title": "Where does timing uncertainty enter the decision deadline?",
+    "intro": "Follow the heartbeat timeout into the basic emulation, then compare the alternating-value deadline with the time lower bound.",
+    "steps": [
+      "DistributedAlgorithms.IOA.TimedHeartbeatDetector.Execution.crash_detection_deadline",
+      "DistributedAlgorithms.IOA.TimedRoundConsensusDeadline.correct_decides_by",
+      "DistributedAlgorithms.IOA.TimedAlternatingConsensusProgress.sharp_termination_and_deadline",
+      "DistributedAlgorithms.IOA.TimedConsensusUncertainty.no_strict_deadline"
+    ]
+  },
+  {
+    "id": "one-timing-bound",
+    "chapter": 25,
+    "section": "§§25.6.1–25.6.2",
+    "title": "Why is one timing bound insufficient?",
+    "intro": "Compare the two simulations that preserve process views under a single timing bound.",
+    "steps": [
+      "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.no_one_stop_consensus",
+      "DistributedAlgorithms.IOA.BoundedDelayFIFOConsensus.no_one_stop_bounded_fifo_consensus"
+    ]
+  },
+  {
+    "id": "eventual-timed-consensus",
+    "chapter": 25,
+    "section": "§25.6.3",
+    "title": "How do local clocks recover reliable rounds?",
+    "intro": "Follow bounded clock skew through the round simulator to the fixed-window and growing-window consensus results.",
+    "steps": [
+      "DistributedAlgorithms.IOA.EventualDistributedClock.eventual_skew_globalMax",
+      "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.eventual_round_delivery",
+      "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_fixed_width",
+      "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_growing"
+    ]
   }
 ]

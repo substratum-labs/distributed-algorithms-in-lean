@@ -11766,5 +11766,165 @@
   "DistributedAlgorithms.MutualExclusion.EventualRegisterCount.theorem_24_7": {
     "title": "Count the registers after an asynchronous splice",
     "note": "Use the bounded continuations to justify the finite moves in the covering argument. Splice those moves during the asynchronous prefix, where safety still applies. The final cover assigns each process a distinct register."
+  },
+  "DistributedAlgorithms.IOA.TimedHeartbeatDetector.Execution.timeout_window_and_elapsed": {
+    "title": "Measure an actual timeout window",
+    "note": "The counter is the number of own ticks since an initial or receipt reset. At least m such ticks force (m − 1)a elapsed units."
+  },
+  "DistributedAlgorithms.IOA.TimedHeartbeatDetector.Execution.strong_accuracy_all_observers": {
+    "title": "Rule out reports about live peers",
+    "note": "A bounded sender tick and a bounded FIFO transit supply a receipt strictly before the timeout. This also rules out a report left behind by an observer that later stops."
+  },
+  "DistributedAlgorithms.IOA.TimedHeartbeatDetector.Execution.crash_detection_deadline": {
+    "title": "Bound the delay after a crash",
+    "note": "After the last possible delivery of a pre-crash heartbeat, a surviving observer takes enough ticks to report. The deadline is measured from the actual crash cut."
+  },
+  "DistributedAlgorithms.IOA.TimedHeartbeatDetector.Execution.toHistory_perfect": {
+    "title": "Obtain a perfect failure detector",
+    "note": "The observer-local reports give strong accuracy and strong completeness in the failure-detector history used in Chapter 21."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundBarrier.reported_drains": {
+    "title": "Drain a peer’s packets before reporting it",
+    "note": "A safe report implies that every packet the peer sent to this observer arrived strictly before the report became visible in the event order."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundBarrier.advance_preserves_sent": {
+    "title": "Keep sent round messages at the barrier",
+    "note": "A peer discharges the waiting condition through a matching round receipt or a safe report. In the report case, any earlier packet for that round is already available."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundBarrier.advance_by": {
+    "title": "Bound the next eligible round tick",
+    "note": "When every peer has sent the round packet or crashed by the starting cut, a correct receiver has an eligible tick within the stated real-time bound."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensus.actual_state_eq_run": {
+    "title": "Match timed local state to a synchronous crash run",
+    "note": "The completed-round history defines a stopping schedule. The actual round inbox at each advance contains exactly the packet values in that synchronous schedule."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensus.uniform_agreement": {
+    "title": "Agree across decision cuts",
+    "note": "Two decisions have the same bit even when they occur at different cuts or a decider subsequently crashes."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensus.input_validity": {
+    "title": "Trace each decision to an input bit",
+    "note": "Every decided bit is an input of some process, including when the decision uses the binary default rule."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensus.correct_decides": {
+    "title": "Every correct process reaches its decision",
+    "note": "A process that keeps taking ticks eventually completes all required rounds and decides. Its decision remains visible."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensusDeadline.correct_decides_by": {
+    "title": "Bound the time of the actual decision",
+    "note": "Each round pays for broadcast, delivery and an advance tick. A round pays an additional timeout allowance only when it encounters a crash absent from the previously checked prefix."
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensusDeadline.exists_safe_threshold": {
+    "title": "Choose the timeout from the timing uncertainty",
+    "note": "Rounding the ratio of the receipt window to the minimum tick gap yields a safe integer threshold. The extra wait is at most (b/a)(d + 2b) + 4b."
+  },
+  "DistributedAlgorithms.IOA.TimedConsensusLowerBound.no_strict_deadline_before_f_plus_one_d": {
+    "title": "Rule out a strict decision deadline",
+    "note": "A schedule with fixed local step spacing and batched delivery admits a crash chain. At each edge, at least one surviving process has the same view in both executions."
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensus.uniform_agreement_decision": {
+    "title": "Prove uniform agreement for alternating values",
+    "note": "After a completed decision, the next phase cannot attempt an opposite decision. With no attempt to seed its message tag, the following phase cannot be relayed."
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensus.binary_validity": {
+    "title": "Trace each decided bit to an input",
+    "note": "Unanimous zero inputs keep every process in phase zero until stopping. Unanimous one inputs provide no source for tag one, so any decision occurs in phase one."
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensusProgress.exists_quietPhase_le": {
+    "title": "Decide by the first quiet phase",
+    "note": "A long run without a quiet phase requires distinct interrupted decision attempts. An uninterrupted relay would send its tag to every peer and is impossible in a quiet phase."
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensusProgress.sharp_termination_and_deadline": {
+    "title": "Bound elapsed time with one timeout",
+    "note": "Earlier phases make progress through real directed tags. A failed broadcast can lengthen one tag path, and the final quiet phase can wait for the heartbeat detector."
+  },
+  "DistributedAlgorithms.IOA.TimedConsensusUncertainty.no_strict_deadline": {
+    "title": "Time lower bound with uncertain step spacing",
+    "note": "A last bivalent prefix yields two adjacent fast continuations with distinct decision values. The remaining stopping failure and real-time compression contradict a deadline strictly before the sum of the long prefix and one timeout."
+  },
+  "DistributedAlgorithms.IOA.TimedConsensusUncertainty.synchronized_cut_replay": {
+    "title": "Replay a slow decision before a delivery is due",
+    "note": "The same survivor sees the same deliveries across two fast suffixes. Restored senders append messages on their original directed FIFO queues, and those new messages can remain queued strictly before the delivery horizon."
+  },
+  "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.SyncProtocol": {
+    "title": "Local steps on a common clock",
+    "note": "A process starts from its binary input, receives an ordered inbox at each local tick, and may send a finite list of messages or decide."
+  },
+  "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.SyncExecution": {
+    "title": "Reliable FIFO without a delivery deadline",
+    "note": "The delivered list on each wire must be a prefix of earlier sends. Each sent occurrence has a finite delivery tick, including when its receiver has already stopped."
+  },
+  "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.SyncExecution.occurrence_schedule": {
+    "title": "Match each send to its delivery",
+    "note": "The occurrence index identifies a unique delivery tick strictly after the sending tick and pins down its delivered payload."
+  },
+  "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.no_one_stop_consensus": {
+    "title": "One stopping failure rules out consensus",
+    "note": "A logical-clock simulation with cumulative per-wire logs transfers the fixed-cadence specification to asynchronous FLP, preserving uniform agreement, unanimity and termination for survivors."
+  },
+  "DistributedAlgorithms.IOA.BoundedDelayFIFOConsensus.BoundedFIFOExecution": {
+    "title": "Asynchronous steps and a real delivery deadline",
+    "note": "Each process has its own step times. Every sent occurrence has a physical delivery on its FIFO wire within the real deadline, including messages addressed to a process that has stopped."
+  },
+  "DistributedAlgorithms.IOA.BoundedDelayFIFOConsensus.retimeExecution": {
+    "title": "Assign a divergent clock to the FIFO trace",
+    "note": "Retiming preserves the original ordered arrivals, local step numbers and stop boundaries. Its strictly increasing clock diverges, and each occurrence reaches its destination within the chosen bound."
+  },
+  "DistributedAlgorithms.IOA.BoundedDelayFIFOConsensus.no_one_stop_bounded_fifo_consensus": {
+    "title": "Bounded delivery still permits a one-stop impossibility",
+    "note": "Theorem 25.24. For two or more processes and any positive FIFO delivery bound, a deterministic protocol that can observe its own step count still cannot guarantee binary consensus under one stopping failure."
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking.uniform_agreement": {
+    "title": "A decision's lock witnesses exclude the opposite value",
+    "note": "Uniform agreement covers the entire execution, including stages before stabilization and decisions by processes that later stop."
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking.unanimous_validity": {
+    "title": "Unanimous inputs determine every decision",
+    "note": "Before any opposite proposal, each reporter that could approve the opposite bit also approves the common input in the same message. The owner's tie-break preserves the unanimous value."
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking.termination": {
+    "title": "Every surviving owner eventually decides",
+    "note": "Lemma 25.26. A reliable gossip round removes opposing older locks from the surviving processes. With n > 2f, the next surviving owner can collect n − f approvals and f + 1 acknowledgments."
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking.decided_is_first_completion": {
+    "title": "The first completed attempt fixes the output",
+    "note": "Once the owner decides, its output persists while the protocol continues. A later crash does not erase the decision."
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking.eventual_delivery_consensus": {
+    "title": "Consensus with an unknown reliable-round cutoff",
+    "note": "The delivery cutoff can precede the last crash. Finiteness and permanent stopping supply a later cut with reliable rounds and exactly the surviving processes."
+  },
+  "DistributedAlgorithms.IOA.EventualDistributedClock.Execution.globalMax_survivor_support": {
+    "title": "A surviving process supports the global clock",
+    "note": "Any positive global maximum is at most one greater than some survivor's local clock. At the first cut that reaches a value, a quorum has to support the previous value. With n > 2f, that quorum contains a survivor."
+  },
+  "DistributedAlgorithms.IOA.EventualDistributedClock.eventual_skew_globalMax": {
+    "title": "Timely clock advertisements bound skew",
+    "note": "Once service and delivery have stabilized, one end-to-end advertisement window plus one clock unit bounds how far the global maximum can lead a survivor. The maximum includes clocks of processes that stopped."
+  },
+  "DistributedAlgorithms.IOA.EventualDistributedClock.eventual_clock": {
+    "title": "An eventual distributed clock",
+    "note": "Local clocks are monotone, the global maximum grows by at most one per cut, and after stabilization it advances by at least one per three advertisement windows. Every survivor's clock is unbounded."
+  },
+  "DistributedAlgorithms.IOA.EventualRealTimeCuts.RealTiming.toClockTiming": {
+    "title": "Real deadlines give service-cut bounds",
+    "note": "Different processes can take a step at the same real time. Positive spacing for each process bounds the number of service cuts in a bounded real interval, regardless of how many messages arrive between steps."
+  },
+  "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.simState_equiv_abstractRun": {
+    "title": "Tagged mailboxes reproduce round execution",
+    "note": "The simulator uses its own clock and buffers authenticated packets by round number and sender. A late packet cannot affect a round that has closed. The delivery mask records the actual sends that arrive before or at the receiver's closing service."
+  },
+  "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.eventual_round_delivery": {
+    "title": "Wide windows allow survivor traffic to arrive",
+    "note": "Once the clock skew and timing bounds hold, a sufficiently wide window gives every survivor enough time to enter the round, send, and process arrivals before any survivor closes it."
+  },
+  "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_fixed_width": {
+    "title": "Theorem 25.25 with known eventual timing bounds",
+    "note": "The width depends on the timing bounds. The processes do not need the stabilization time. Uniform agreement and binary validity hold through the unrestricted prefix, and every survivor eventually decides."
+  },
+  "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_growing": {
+    "title": "Consensus with unknown timing bounds",
+    "note": "Growing widths eventually exceed the required timing budget without configuring the actual bounds. The resulting simulator preserves the same agreement, validity and termination conditions."
   }
 }

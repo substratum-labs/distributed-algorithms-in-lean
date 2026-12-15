@@ -2466,5 +2466,61 @@
   "DistributedAlgorithms.MutualExclusion.EventualRegisterCount": {
     "chapter": 24,
     "label": "Eventual timing register lower bound"
+  },
+  "DistributedAlgorithms.IOA.TimedHeartbeatDetector": {
+    "chapter": 25,
+    "label": "Timed heartbeat failure detector"
+  },
+  "DistributedAlgorithms.IOA.TimedRoundBarrier": {
+    "chapter": 25,
+    "label": "Timed round receive-or-timeout rule"
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensus": {
+    "chapter": 25,
+    "label": "Timed round consensus"
+  },
+  "DistributedAlgorithms.IOA.TimedRoundConsensusDeadline": {
+    "chapter": 25,
+    "label": "Timed consensus decision deadline"
+  },
+  "DistributedAlgorithms.IOA.TimedConsensusLowerBound": {
+    "chapter": 25,
+    "label": "Basic timed consensus lower bound"
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensus": {
+    "chapter": 25,
+    "label": "Alternating-value timed consensus"
+  },
+  "DistributedAlgorithms.IOA.TimedAlternatingConsensusProgress": {
+    "chapter": 25,
+    "label": "Alternating-value consensus progress"
+  },
+  "DistributedAlgorithms.IOA.TimedConsensusUncertainty": {
+    "chapter": 25,
+    "label": "Timing uncertainty lower bound"
+  },
+  "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus": {
+    "chapter": 25,
+    "label": "Synchronous steps with asynchronous channels"
+  },
+  "DistributedAlgorithms.IOA.AsyncStepsBoundedConsensus": {
+    "chapter": 25,
+    "label": "Asynchronous steps with bounded channels"
+  },
+  "DistributedAlgorithms.IOA.EventualRoundLocking": {
+    "chapter": 25,
+    "label": "Rotating-owner locking"
+  },
+  "DistributedAlgorithms.IOA.EventualDistributedClock": {
+    "chapter": 25,
+    "label": "Distributed clock"
+  },
+  "DistributedAlgorithms.IOA.EventualRealTimeCuts": {
+    "chapter": 25,
+    "label": "Real-time service cuts"
+  },
+  "DistributedAlgorithms.IOA.EventualTimedRoundSimulation": {
+    "chapter": 25,
+    "label": "Timed consensus refinement"
   }
 }
