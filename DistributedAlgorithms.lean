@@ -2,10 +2,14 @@ import DistributedAlgorithms.Anonymous
 import DistributedAlgorithms.LCRComplexity
 
 import DistributedAlgorithms.Synchronous
+import DistributedAlgorithms.SynchronousIO
+import DistributedAlgorithms.SynchronousRandom
+import DistributedAlgorithms.SynchronousExecution
 import DistributedAlgorithms.BFSParents
 import DistributedAlgorithms.BFSTraffic
 import DistributedAlgorithms.TreePayload
 import DistributedAlgorithms.Omission
+import DistributedAlgorithms.SynchronousFaults
 
 import DistributedAlgorithms.Intro
 import DistributedAlgorithms.IOA

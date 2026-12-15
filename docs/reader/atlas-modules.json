@@ -19,6 +19,10 @@
     "chapter": 2,
     "label": "Synchronous propagation"
   },
+  "DistributedAlgorithms.SynchronousIO": {
+    "chapter": 2,
+    "label": "Synchronous round inputs and observations"
+  },
   "DistributedAlgorithms.Omission": {
     "chapter": 2,
     "label": "Receive omissions and temporal walks"
@@ -2522,5 +2526,17 @@
   "DistributedAlgorithms.IOA.EventualTimedRoundSimulation": {
     "chapter": 25,
     "label": "Timed consensus refinement"
+  },
+  "DistributedAlgorithms.SynchronousFaults": {
+    "chapter": 2,
+    "label": "Synchronous process and link faults"
+  },
+  "DistributedAlgorithms.SynchronousRandom": {
+    "chapter": 2,
+    "label": "Local random choices before sending"
+  },
+  "DistributedAlgorithms.SynchronousExecution": {
+    "chapter": 2,
+    "label": "Synchronous executions and local views"
   }
 }

@@ -1,16 +1,18 @@
 # Coverage and verification
 
-Twenty-one of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
+Twenty-two of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
 
 | Chapters | Scope on the main branch |
 | :--- | :--- |
 | 1 | Introduction accepted with verified Lean examples. |
-| 2–5 | Partial coverage. The guides identify the formalized results. |
+| 2 | Synchronous network model accepted with verified Lean results. |
+| 3–5 | Partial coverage. The guides identify the formalized results. |
 | 6–25 | Accepted core results under the assumptions stated in each chapter. |
 
 ## Accepted chapters
 
 - [Chapter 1 · What distributed algorithms specify](chapter-01.en.md)
+- [Chapter 2 · A network running in rounds](chapter-02.en.md)
 - [Chapter 6 · Consensus with process failures](chapter-06.en.md)
 - [Chapter 7 · More consensus problems](chapter-07.en.md)
 - [Chapter 8 · Asynchronous system model](chapter-08.en.md)

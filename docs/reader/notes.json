@@ -11926,5 +11926,129 @@
   "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_growing": {
     "title": "Consensus with unknown timing bounds",
     "note": "Growing widths eventually exceed the required timing budget without configuring the actual bounds. The resulting simulator preserves the same agreement, validity and termination conditions."
+  },
+  "DistributedAlgorithms.SynchronousIO.Protocol": {
+    "title": "Local round inputs and observations",
+    "note": "A process starts with its own initial input. In round t it consumes its local sample before sending, then updates from the resulting sender-indexed inbox. Boundary observations can be empty."
+  },
+  "DistributedAlgorithms.SynchronousIO.initialOnly_run": {
+    "title": "Initial inputs recover the original execution",
+    "note": "With the unit round input and identity preparation, runs agree at every boundary with the original reliable synchronous evaluator. Initial inputs determine the start states."
+  },
+  "DistributedAlgorithms.SynchronousIO.isLegalHistory_iff_eq_run": {
+    "title": "Legal histories are exactly the evaluated history",
+    "note": "The initial states and every local round step uniquely determine the whole indexed sequence of boundary configurations. The delivered messages of a round are determined by that round’s input samples and starting configuration."
+  },
+  "DistributedAlgorithms.SynchronousIO.run_eq_of_schedule_prefix": {
+    "title": "Future inputs leave previous states unchanged",
+    "note": "Agreement of the schedules on all rounds strictly before t suffices for equality of every process state at boundary t. Round t first affects boundary t + 1."
+  },
+  "DistributedAlgorithms.SynchronousIO.encode_run": {
+    "title": "The existing evaluator reproduces the round interface",
+    "note": "Each process stores its own stream and a clock that counts completed rounds. Its simulated state agrees with the direct state at every boundary. Sends and updates both sample the input at the old clock."
+  },
+  "DistributedAlgorithms.SynchronousIO.encode_outputPrefix": {
+    "title": "Finite observations agree",
+    "note": "Both representations give the same local list of optional boundary observations. The list starts at boundary 0 and excludes the upper bound. An empty observation retains its slot."
+  },
+  "DistributedAlgorithms.SynchronousIO.latchOutputs_step": {
+    "title": "The output register records the first proposed value",
+    "note": "The wrapper uses the initial observation at boundary zero. At each next boundary it keeps a previous value or records the current proposal. The wrapped state follows the original state transition."
+  },
+  "DistributedAlgorithms.SynchronousIO.latchOutputs_persists": {
+    "title": "Later proposals leave the first value readable",
+    "note": "Once the register contains a value, it returns that value at every later boundary. The controls distinguish the first proposal, a conflicting later proposal and a round without a proposal."
+  },
+  "DistributedAlgorithms.SynchronousFaults.Schedule": {
+    "title": "Separate masks and crash times",
+    "note": "Send omissions gate the sender’s chosen slots. A second mask represents link loss or receiver omissions at the inbox. In this one-phase delivery model those two causes have the same effect on the observable inbox. The crash round allows a selected subset of outgoing messages."
+  },
+  "DistributedAlgorithms.SynchronousFaults.Byzantine": {
+    "title": "Arbitrary choices for designated processes",
+    "note": "The designated set is fixed for an execution. Its processes may coordinate payloads across rounds and recipients and choose their next states. Their choices override sender-side crash and omission settings. The receive mask still applies."
+  },
+  "DistributedAlgorithms.SynchronousFaults.run_reliable": {
+    "title": "Open rounds recover the reliable evaluator",
+    "note": "With all ports open and no crashes or Byzantine processes, the two evaluators agree on the configuration at every round boundary."
+  },
+  "DistributedAlgorithms.SynchronousFaults.run_linkLoss": {
+    "title": "Link loss recovers the omission evaluator",
+    "note": "With faults only at delivery, the boundary sequence is the existing omission run for that same mask."
+  },
+  "DistributedAlgorithms.SynchronousFaults.run_omission": {
+    "title": "The inbox uses the intersection of two masks",
+    "note": "With send and receive omission as the only faults, a slot reaches the inbox exactly when both masks allow it. The boundaries then agree with the single-mask evaluator, even though the emission counts can differ."
+  },
+  "DistributedAlgorithms.SynchronousFaults.delivered_le_emitted": {
+    "title": "Delivery cannot increase the message count",
+    "note": "Over the first t rounds, every delivered payload occupied an emitted slot. The companion bound says emissions are at most attempts. The round count is t in each case."
+  },
+  "DistributedAlgorithms.SynchronousFaults.crashOnly_finalRound_selected_emit": {
+    "title": "Selected crash-round sends use the old state",
+    "note": "An allowed port carries its prescribed old-state message if there is an edge and that message is present. The complementary proof shows that omitted ports in this final round send nothing."
+  },
+  "DistributedAlgorithms.SynchronousFaults.emit_after_crash": {
+    "title": "The sender is silent in all subsequent rounds",
+    "note": "Once a process under the crash rules has completed its final sending round, later rounds have no emissions from it."
+  },
+  "DistributedAlgorithms.SynchronousFaults.run_frozen_after_crash": {
+    "title": "A crash freezes the local state",
+    "note": "The process stops updating in its final sending round. Every later boundary retains its state from the start of that round, regardless of arrivals on incoming ports."
+  },
+  "DistributedAlgorithms.SynchronousFaults.honest_delivery_some": {
+    "title": "An honest sender’s payload and port follow the protocol",
+    "note": "A delivered slot from an honest sender establishes an actual directed edge and the original send result at the sender’s current state. Earlier Byzantine messages may have changed that state through prior rounds."
+  },
+  "DistributedAlgorithms.SynchronousFaults.byzantine_delivery_eq": {
+    "title": "A Byzantine process can equivocate",
+    "note": "On each open actual edge from a designated process, its chosen payload is delivered in that process’s inbox slot at the recipient. Separate choices for two recipients can give different values."
+  },
+  "DistributedAlgorithms.SynchronousRandom.RoundTrace": {
+    "title": "A randomized round has an intermediate state",
+    "note": "The trace separates boundary states, states prepared by local samples, directed deliveries and next states. On reliable links, the sent and received message assignments coincide."
+  },
+  "DistributedAlgorithms.SynchronousRandom.observeRound": {
+    "title": "Read the stages of the chosen execution",
+    "note": "The tape supplies one sample per process and round. The process applies its state-dependent preparation rule before it sends. Each process then applies its deterministic update to the prepared state and inbox."
+  },
+  "DistributedAlgorithms.SynchronousRandom.delivery_eq_of_sender_sample": {
+    "title": "The sender's sample can affect the current delivery",
+    "note": "When the earlier tape slices and the sender's current sample agree, this directed delivery agrees. Other current samples can differ."
+  },
+  "DistributedAlgorithms.SynchronousRandom.observeRound_eq_of_tape_prefix": {
+    "title": "A finite tape prefix determines the whole round",
+    "note": "Agreement on every sample through this round fixes the complete round trace. The remaining tape has no effect on these observations."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.Trace": {
+    "title": "An execution records boundaries and directed messages",
+    "note": "Round t starts in boundary t. Its slots record directed deliveries before the update to boundary t + 1."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.Legal": {
+    "title": "The protocol constrains both parts of the trace",
+    "note": "Initial inputs fix boundary zero. Each slot follows the sender state and directed edge, and each next state follows the receiver state and inbox."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.legal_boundary_eq": {
+    "title": "The evaluator generates every legal boundary",
+    "note": "Induct over round boundaries. At each step the legal message slots give the same inboxes as the evaluator, so the updates agree."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.legal_slot_eq": {
+    "title": "The evaluator generates every legal delivery",
+    "note": "The sender state at the beginning of a round fixes its outgoing slot on each reliable directed edge."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.ViewEq.boundary_eq": {
+    "title": "Equal local views determine equal local states",
+    "note": "For each process in the selected group, the same starting state and inboxes before the chosen boundary give equal states at every boundary up to and including it."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.ViewEq.outgoing_eq": {
+    "title": "A local view also determines directed sends",
+    "note": "A group member with the same state at the last boundary sends the same messages in the following round, even when its inbox for that round can differ."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.messageCost_trace": {
+    "title": "Count occupied slots before the boundary",
+    "note": "The count of actual reliable deliveries before boundary t equals the evaluator’s message count for the first t rounds. The count gives one unit per message regardless of payload size."
+  },
+  "DistributedAlgorithms.Synchronous.Execution.FirstCompletion.unique": {
+    "title": "The first completion boundary is unique",
+    "note": "Two different boundaries cannot both satisfy the completion predicate before any earlier boundary does. The model still defines all later rounds."
   }
 }

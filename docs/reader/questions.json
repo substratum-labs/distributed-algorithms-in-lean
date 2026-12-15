@@ -62,6 +62,74 @@
     "intro": "Count attempts and deliveries from the same old state; each hop must be open in its actual sending round. This covers one link fault type."
   },
   {
+    "id": "synchronous-faults",
+    "section": "§2.2 · Process and link faults",
+    "steps": [
+      "DistributedAlgorithms.SynchronousFaults.Schedule",
+      "DistributedAlgorithms.SynchronousFaults.Byzantine",
+      "DistributedAlgorithms.SynchronousFaults.run_reliable",
+      "DistributedAlgorithms.SynchronousFaults.run_linkLoss",
+      "DistributedAlgorithms.SynchronousFaults.run_omission",
+      "DistributedAlgorithms.SynchronousFaults.delivered_le_emitted",
+      "DistributedAlgorithms.SynchronousFaults.crashOnly_finalRound_selected_emit",
+      "DistributedAlgorithms.SynchronousFaults.emit_after_crash",
+      "DistributedAlgorithms.SynchronousFaults.run_frozen_after_crash",
+      "DistributedAlgorithms.SynchronousFaults.honest_delivery_some",
+      "DistributedAlgorithms.SynchronousFaults.byzantine_delivery_eq"
+    ],
+    "chapter": 2,
+    "title": "Where can a synchronous round depart from the protocol?",
+    "intro": "A send omission suppresses a prescribed send. A receive omission suppresses an emitted message at its destination. A crash allows only selected sends in its final round and freezes the local state from that round on. A Byzantine process can choose different payloads for different recipients and arbitrary local states. Each port still has a fixed sender and recipient. The reliable and link-omission specializations recover the original executions at every boundary."
+  },
+  {
+    "id": "synchronous-io",
+    "section": "§§2.3–2.5 · inputs, outputs and execution correspondence",
+    "steps": [
+      "DistributedAlgorithms.SynchronousIO.Protocol",
+      "DistributedAlgorithms.SynchronousIO.initialOnly_run",
+      "DistributedAlgorithms.SynchronousIO.isLegalHistory_iff_eq_run",
+      "DistributedAlgorithms.SynchronousIO.run_eq_of_schedule_prefix",
+      "DistributedAlgorithms.SynchronousIO.encode_run",
+      "DistributedAlgorithms.SynchronousIO.encode_outputPrefix",
+      "DistributedAlgorithms.SynchronousIO.latchOutputs_step",
+      "DistributedAlgorithms.SynchronousIO.latchOutputs_persists"
+    ],
+    "chapter": 2,
+    "title": "How do start states and rounds determine the observed execution?",
+    "intro": "In §2.3, initial input is encoded in the start state and output variables keep their first write. The initial-input specialization and output register model these conventions. The round-input extension also accepts one local sample in each round. Its fixed-schedule encoding preserves the legal execution and its observations. The directed-path example checks that a message advances at most one edge in a round."
+  },
+  {
+    "id": "synchronous-execution-views",
+    "section": "§§2.4–2.6 · Executions, local views and cost",
+    "steps": [
+      "DistributedAlgorithms.Synchronous.Execution.Trace",
+      "DistributedAlgorithms.Synchronous.Execution.Legal",
+      "DistributedAlgorithms.Synchronous.Execution.legal_boundary_eq",
+      "DistributedAlgorithms.Synchronous.Execution.legal_slot_eq",
+      "DistributedAlgorithms.Synchronous.Execution.ViewEq.boundary_eq",
+      "DistributedAlgorithms.Synchronous.Execution.ViewEq.outgoing_eq",
+      "DistributedAlgorithms.Synchronous.Execution.messageCost_trace",
+      "DistributedAlgorithms.Synchronous.Execution.FirstCompletion.unique"
+    ],
+    "chapter": 2,
+    "title": "What can a process infer from its local execution?",
+    "intro": "A finite view through boundary t records the initial local states and the inboxes of rounds 0 through t − 1. On a directed path, the last process sees identical views through the first round in a seeded run and a silent run, yet receives the seed in the second round of the seeded run. A distant initial state can already differ. For a cost comparison, start with the first process informed, then add a fourth informed process with an edge to the first. In both runs the last process first learns at boundary two. The first two rounds carry three messages with one seed and five with two seeds. The controls count transmissions on individual directed edges and distinguish the completion boundary from later traffic. A payload’s bit length is a separate measure that requires an encoding."
+  },
+  {
+    "id": "synchronous-randomization",
+    "section": "§2.7 · Randomization",
+    "steps": [
+      "DistributedAlgorithms.SynchronousRandom.RoundTrace",
+      "DistributedAlgorithms.SynchronousRandom.observeRound",
+      "DistributedAlgorithms.SynchronousRandom.delivery_eq_of_sender_sample",
+      "DistributedAlgorithms.SynchronousRandom.observeRound_eq_of_tape_prefix",
+      "DistributedAlgorithms.SynchronousIO.encode_run"
+    ],
+    "chapter": 2,
+    "title": "When can a local random choice affect a message?",
+    "intro": "A process can advertise the result of its current sample in the same round. Fixing all local tapes gives a deterministic execution, which the ordinary synchronous evaluator can replay. To make a probability claim, specify a law for the samples. The local preparation rule can turn a sample into a state-dependent choice. Independent private samples require a law that makes the samples independent. A common coin may correlate the tapes. This round trace uses reliable links. With failures, specify when the schedule is chosen and what it can observe. For [Chapter 5’s threshold example](chapter-05.en.md#network-random-coordination), the omission schedule is fixed before the uniform key is sampled."
+  },
+  {
     "id": "model",
     "section": "§3.2",
     "steps": [
