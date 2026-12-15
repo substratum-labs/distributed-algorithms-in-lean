@@ -150,7 +150,7 @@
       {
         "number": 25,
         "title": "Agreement using timing bounds",
-        "summary": "Timeouts turn timing assumptions into information that can support agreement."
+        "summary": "Compare timed crash consensus, one-stop impossibility with only one timing bound, and consensus under eventual timing bounds."
       }
     ]
   }
