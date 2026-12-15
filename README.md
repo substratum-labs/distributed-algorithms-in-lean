@@ -37,7 +37,8 @@ A deterministic synchronous ring with at least two processes and identical initi
 
 | Chapters | Status |
 | :--- | :--- |
-| 1–5 | Partial coverage |
+| 1 | Introduction accepted with verified Lean examples |
+| 2–5 | Partial coverage |
 | **6–25** | **Core results verified and chapters accepted** |
 
 The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).
