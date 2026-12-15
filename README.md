@@ -39,7 +39,8 @@ A deterministic synchronous ring with at least two processes and identical initi
 | :--- | :--- |
 | 1 | Introduction accepted with verified Lean examples |
 | 2 | [Synchronous network model](docs/chapter-02.en.md) accepted |
-| 3–5 | Partial coverage |
+| 3 | [Synchronous ring election](docs/chapter-03.en.md) accepted |
+| 4–5 | Partial coverage |
 | **6–25** | **Core results verified and chapters accepted** |
 
 The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).
