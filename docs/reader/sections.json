@@ -21,6 +21,40 @@
       "text": "ℕ starts at zero and ℕ⁺ starts at one. The timing models distinguish nonnegative real values from strictly positive ones. The empty sequence has no events. Restricting a sequence to a set keeps its entries in that set, in their original order and with repetitions. In the ring example, Fin n indexes n processes, uid assigns natural-number identifiers, and t is the observation round. Round 0 observes the initial state. The quantifiers ∀ and ∃ express the difference between [[any two announcements|../DistributedAlgorithms/Intro.lean|#source/DistributedAlgorithms.Intro.SingleAnnouncer]] and [[some announcement by the bound|../DistributedAlgorithms/Intro.lean|#source/DistributedAlgorithms.Intro.AnnouncedBy]]."
     }
   ],
+  "2": [
+    {
+      "title": "2.1 Synchronous Network Systems",
+      "text": "A round starts at a state boundary. Each process chooses outgoing messages from its current state. Directed links deliver those messages and each process updates from its old state and inbox. The directed adjacency predicate allows at most one slot per ordered pair, including a self-slot where the predicate permits it. The evaluator passes process indices to the protocol and indexes each inbox by the actual sender. A protocol can carry application-specific identifiers in its input or state. The checked base execution initializes every process at boundary zero. A variable-start protocol still shares round boundaries, but must specify what a dormant process sends and when it begins. See [[the reliable round and flooding model|#synchronous|#read/synchronous]]."
+    },
+    {
+      "title": "2.2 Failures",
+      "text": "A link may lose a message after emission. Send omissions suppress emission and receive omissions suppress delivery. An honest process that crashes in a round can emit on selected outgoing slots during that round. Its state stays at the opening boundary’s value and its later sends are silent. A Byzantine schedule can select each faulty sender’s payload separately for each recipient and choose its next state. The model preserves directed endpoints and the identity of the immediate sender. See [[the fault model|#synchronous-faults|#read/synchronous-faults]] and [[receive omissions in flooding|#omission|#read/omission]]."
+    },
+    {
+      "title": "2.3 Inputs and Outputs",
+      "text": "Put each initial input in the starting-state computation. The round-input extension specializes to that initialization-only case. An output can be observed at a round boundary, including the initial boundary. A write-once register exposes the first value it records and keeps it through later attempted writes. See [[round I/O and execution correspondence|#synchronous-io|#read/synchronous-io]]."
+    },
+    {
+      "title": "2.4 Executions",
+      "text": "The initial boundary and each legal round determine the execution. A round’s directed deliveries sit between two boundaries. The model indexes a round by its opening boundary, so a prefix ending at boundary t contains the deliveries of rounds with indices below t. In the reliable model the sent and received slots coincide. The fault model distinguishes attempted, emitted and delivered slots. See [[trace legality|#synchronous-execution-views|#read/synchronous-execution-views]]."
+    },
+    {
+      "title": "2.5 Proof Methods",
+      "text": "To establish an invariant, prove it for initialization and prove preservation by each round. This yields a property of reachable states. The flooding characterization gives both directions of the connection between local knowledge and bounded walks. An execution correspondence checks each encoded step and then the observed prefix. A local-view proof uses only starting state and earlier inbound slots to determine the selected processes’ states and their outgoing deliveries at the observed boundary. See [[invariance and flooding|#synchronous|#read/synchronous]], [[the evaluator correspondence|#synchronous-io|#read/synchronous-io]] and [[local views|#synchronous-execution-views|#read/synchronous-execution-views]]."
+    },
+    {
+      "title": "2.6 Complexity Measures",
+      "text": "Choose the required completion observation before counting rounds. Count occupied single-hop slots strictly before the completion boundary. Two flooding examples first inform the target after two rounds and use three and five messages respectively. The round program can keep running after that observation. Under faults, attempted, emitted and delivered counts may differ. Message counts treat each occupied slot as one message. A bit bound additionally needs an encoding and the lengths of the transmitted values. See [[completion and cost|#synchronous-execution-views|#read/synchronous-execution-views]]."
+    },
+    {
+      "title": "2.7 Randomization",
+      "text": "A process may use its fresh sample when preparing the state for the send stage. The prepared state determines outgoing messages, and the inbox then contributes to the next state. Fixing a tape fixes the execution. Agreeing on earlier tape slices and the sender’s current sample fixes a directed delivery in the current round. Probability claims require a law for the samples and a specification of what a scheduler can observe. The linked Chapter 5 bound fixes an oblivious link mask before sampling. The mask can vary from round to round. See [[the random round model|#synchronous-randomization|#read/synchronous-randomization]] and [[Chapter 5|chapter-05.en.md|#chapter/5]]."
+    },
+    {
+      "title": "2.8 Bibliographic Notes",
+      "text": "Nancy A. Lynch’s Distributed Algorithms introduces the round model before its first applications to ring election. Her first MIT 6.852J lecture develops state assignments, directed message assignments, reachability invariants and complexity using the ring example. See the [[publisher’s contents|https://www.educate.elsevier.com/book/details/9781558603486|https://www.educate.elsevier.com/book/details/9781558603486]] and [[MIT 6.852J lecture 1|https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/77a61f8306aa20cbd64a022a08864526_MIT6_852JF09_lec01.pdf|https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/77a61f8306aa20cbd64a022a08864526_MIT6_852JF09_lec01.pdf]]."
+    }
+  ],
   "8": [
     {
       "title": "8.1–8.2 · Finite schedules and hiding",

@@ -20,7 +20,7 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 | :--- | :--- |
 | Follow the textbook | [Browse the 25-chapter outline](docs/README.en.md) |
 | Learn through one example | [Read why a ring can or cannot elect a leader](docs/chapter-03.en.md) |
-| Inspect a verified chapter | [Explore basic asynchronous network algorithms](docs/chapter-15.en.md) |
+| Inspect a verified chapter | [Explore the synchronous network model](docs/chapter-02.en.md) |
 | Trace proof dependencies | [Open the interactive atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars) or [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) |
 
 <a id="example-leader-election-in-a-ring"></a>
@@ -38,7 +38,8 @@ A deterministic synchronous ring with at least two processes and identical initi
 | Chapters | Status |
 | :--- | :--- |
 | 1 | Introduction accepted with verified Lean examples |
-| 2–5 | Partial coverage |
+| 2 | [Synchronous network model](docs/chapter-02.en.md) accepted |
+| 3–5 | Partial coverage |
 | **6–25** | **Core results verified and chapters accepted** |
 
 The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).
