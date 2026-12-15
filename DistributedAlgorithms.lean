@@ -100,6 +100,13 @@ import DistributedAlgorithms.IOA.ProbabilisticExecution
 import DistributedAlgorithms.HS
 import DistributedAlgorithms.HSLiveness
 import DistributedAlgorithms.HSElection
+import DistributedAlgorithms.HSMessages
+import DistributedAlgorithms.NumericElection
+import DistributedAlgorithms.VariableSpeedElection
+import DistributedAlgorithms.VariableStartElection
+import DistributedAlgorithms.ComparisonRingLowerBound
+import DistributedAlgorithms.GeneralComparisonRingLowerBound
+import DistributedAlgorithms.TimeBoundedRingLowerBound
 import DistributedAlgorithms.Coordination
 
 import DistributedAlgorithms.NetworkCoordination

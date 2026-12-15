@@ -12050,5 +12050,101 @@
   "DistributedAlgorithms.Synchronous.Execution.FirstCompletion.unique": {
     "title": "The first completion boundary is unique",
     "note": "Two different boundaries cannot both satisfy the completion predicate before any earlier boundary does. The model still defines all later rounds."
+  },
+  "DistributedAlgorithms.HS.maximum_announces_by_covering_phase": {
+    "title": "A deadline from a covering radius",
+    "note": "Each shorter phase costs at most twice its radius, since both probes travel in parallel. The geometric sum bounds the rounds before a covering phase, and a probe then returns in at most one lap."
+  },
+  "DistributedAlgorithms.HS.maximum_announces_by_linear_deadline": {
+    "title": "A linear announcement deadline",
+    "note": "The least covering power of two is below twice the ring size. Substituting it in the geometric bound gives an actual announcement by round 5n."
+  },
+  "DistributedAlgorithms.HS.messageCount_le_logarithmic": {
+    "title": "A logarithmic bound on actual hop transmissions",
+    "note": "Every finite execution prefix uses at most 4n + 8n ⌈log₂ n⌉ transmissions. Count each packet in the flight list, including both packets when two ports reach the same neighbor."
+  },
+  "DistributedAlgorithms.NumericElection.localSend": {
+    "title": "Send in the phase assigned to a numeric ID",
+    "note": "A queued token takes the next clockwise send slot. An eligible process can originate only at the start of its own phase."
+  },
+  "DistributedAlgorithms.NumericElection.outSlot_during_phase": {
+    "title": "Follow the minimum ID around the ring",
+    "note": "In the minimum ID’s phase, exactly one clockwise slot is occupied per round. Its source advances one edge each round."
+  },
+  "DistributedAlgorithms.NumericElection.elected_iff": {
+    "title": "Identify the leader at the lap boundary",
+    "note": "At boundary n times the minimum ID, its origin receives its own token and remains the only elected process."
+  },
+  "DistributedAlgorithms.NumericElection.prefixSends_eq": {
+    "title": "Count the actual sends in any prefix",
+    "note": "No sends occur before the winning phase. Each of its n rounds adds one send, and all later phases stay quiet."
+  },
+  "DistributedAlgorithms.VariableSpeedElection.localStep": {
+    "title": "Relay tokens using a local countdown",
+    "note": "Each hop waits 2 to the power of the token ID in rounds. A newly received lower ID replaces a pending larger token."
+  },
+  "DistributedAlgorithms.VariableSpeedElection.min_token_sent_iff": {
+    "title": "Trace the minimum token around the ring",
+    "note": "The winning token alone occupies its scheduled slot at each of its n successive hops."
+  },
+  "DistributedAlgorithms.VariableSpeedElection.elected_iff": {
+    "title": "Identify the unique leader at the lap boundary",
+    "note": "Only the minimum-ID owner announces, at boundary n times its token period. Its elected bit persists."
+  },
+  "DistributedAlgorithms.VariableSpeedElection.prefixMessageCount_lt_two_mul": {
+    "title": "Bound the actual number of sends",
+    "note": "Every finite prefix contains fewer than 2n occupied send slots. A larger token has at most half the rate of the next smaller one."
+  },
+  "DistributedAlgorithms.VariableStartElection.same_boundary_msg_overrides_wake": {
+    "title": "Resolve a wake signal and message at the same boundary",
+    "note": "An inactive process that receives a message at the same boundary as its external wake becomes a relay. Once active it cannot become a starter."
+  },
+  "DistributedAlgorithms.VariableStartElection.Analysis.exact_fast_sends_by_firstWake_add_n": {
+    "title": "Send one fast message over each edge",
+    "note": "The fast tokens wake the ring within n rounds of the first wake signal. Each edge carries exactly one fast transmission."
+  },
+  "DistributedAlgorithms.VariableStartElection.Analysis.election_unique_persistent_quiet": {
+    "title": "Elect the minimum-ID starter after its token returns",
+    "note": "Only the smallest ID among actual starters is elected. Its token completes one lap by the proved deadline, and all sends cease when it returns."
+  },
+  "DistributedAlgorithms.VariableStartElection.Analysis.totalSendCount_lt_four_mul_n": {
+    "title": "Bound the total below 4n physical sends",
+    "note": "Every finite prefix contains fewer than 4n actual transmissions. The bound includes fast and slow sends and arbitrary late wake signals."
+  },
+  "DistributedAlgorithms.ComparisonRingLowerBound.stateAt_window_equiv": {
+    "title": "Compare states through shifted identifier windows",
+    "note": "Earlier rounds with any clockwise or counterclockwise sends delimit the window. Matching identifier order gives matching control state and a consistent renaming of stored identifiers."
+  },
+  "DistributedAlgorithms.ComparisonRingLowerBound.revId_window_order_equiv_shift": {
+    "title": "Find symmetric windows using bit reversal",
+    "note": "For a window of length at most 2^j, shifts by multiples of 2^j retain the order of all its identifiers, even when the window wraps around the ring."
+  },
+  "DistributedAlgorithms.ComparisonRingLowerBound.round_charge_le_roundSends": {
+    "title": "Charge the occupied directed send slots",
+    "note": "Each active direction contributes one increase to the activity count. The charge covers a round with both directions active without counting any slot twice."
+  },
+  "DistributedAlgorithms.ComparisonRingLowerBound.powerOfTwo_message_lower_bound": {
+    "title": "Lower-bound messages through a unique election",
+    "note": "With bit-reversed integer identifiers on a bidirectional ring of size 2^m and m ≥ 1, the actual execution uses at least (n/2)(m + 1) sends before a boundary with exactly one elected process."
+  },
+  "DistributedAlgorithms.GeneralComparisonRingLowerBound.round_charge_le_roundSends_of_peers": {
+    "title": "Bound the charge of an active round",
+    "note": "Equivalent windows give the same send decision on each port. When both ports are active, their occupied slots pay for two increases, even across a window-size threshold."
+  },
+  "DistributedAlgorithms.GeneralComparisonRingLowerBound.generalId_log_injective": {
+    "title": "Assign distinct identifiers at arbitrary ring sizes",
+    "note": "Two terminal block sizes make the hierarchy fit exactly, including odd ring sizes and sizes that are not powers of nine. The identifier records the order of the block and the position within it."
+  },
+  "DistributedAlgorithms.GeneralComparisonRingLowerBound.general_message_lower_bound_log_explicit": {
+    "title": "Lower-bound actual sends on a ring of general size",
+    "note": "On a reliable synchronous bidirectional ring of size n ≥ 9⁴, the constructed identifiers force 162 times the send count to be at least n(⌊log₉ n⌋ − 5), with subtraction truncated at zero. The count covers both directed ports and ends at a boundary with exactly one elected process."
+  },
+  "DistributedAlgorithms.RingReplication.generalId_level_peers": {
+    "title": "Replicate order-equivalent cyclic windows",
+    "note": "A short window lies in two consecutive blocks, including across the end of the ring. Every parent contains a pair with the same block types and relative order, yielding distinct matching positions."
+  },
+  "DistributedAlgorithms.TimeBoundedRingLowerBound.time_bounded_message_lower_bound": {
+    "title": "Bound time-bounded ring election with arbitrary ID computations",
+    "note": "For each ring size and round deadline there is a finite identifier-pool threshold. If the protocol elects within the deadline for every distinct assignment from a sufficiently large pool, one assignment forces the general comparison lower bound on actual port sends."
   }
 }

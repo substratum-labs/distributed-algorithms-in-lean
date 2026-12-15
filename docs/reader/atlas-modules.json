@@ -47,6 +47,10 @@
     "chapter": 3,
     "label": "Liveness of bidirectional election"
   },
+  "DistributedAlgorithms.HSMessages": {
+    "chapter": 3,
+    "label": "Bidirectional ring message bound"
+  },
   "DistributedAlgorithms.IOA.Composition": {
     "chapter": 8,
     "label": "Finite schedule pasting"
@@ -2538,5 +2542,33 @@
   "DistributedAlgorithms.SynchronousExecution": {
     "chapter": 2,
     "label": "Synchronous executions and local views"
+  },
+  "DistributedAlgorithms.NumericElection": {
+    "chapter": 3,
+    "label": "Known-size numeric-ID election"
+  },
+  "DistributedAlgorithms.VariableSpeedElection": {
+    "chapter": 3,
+    "label": "Unknown-size variable-speed election"
+  },
+  "DistributedAlgorithms.VariableStartElection": {
+    "chapter": 3,
+    "label": "Variable-start election"
+  },
+  "DistributedAlgorithms.ComparisonRingLowerBound": {
+    "chapter": 3,
+    "label": "Comparison election lower bound"
+  },
+  "DistributedAlgorithms.GeneralComparisonRingLowerBound": {
+    "chapter": 3,
+    "label": "Comparison lower bound for general ring sizes"
+  },
+  "DistributedAlgorithms.RingReplication": {
+    "chapter": 3,
+    "label": "Cyclic identifier windows"
+  },
+  "DistributedAlgorithms.TimeBoundedRingLowerBound": {
+    "chapter": 3,
+    "label": "Time-bounded ring election"
   }
 }

@@ -262,37 +262,78 @@ theorem progress_of_two_replies {n : Nat} [NeZero n] (ids : Fin n → Nat) (m : 
     simp [finish, go, phase]
   exact .inr (launched_by_of_phase_le ids m (t+1) (k+1) (by omega))
 
+private theorem exists_covering_pow (n : Nat) (hn : 0 < n) :
+    ∃ k, n ≤ 2 ^ k ∧ 2 ^ k < 2 * n := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    cases n with
+    | zero => exact ⟨0, by decide, by decide⟩
+    | succ m =>
+      obtain ⟨k, hle, hlt⟩ := ih (by omega)
+      by_cases h : m + 2 ≤ 2 ^ k
+      · exact ⟨k, by omega, by omega⟩
+      · have hpow : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ, Nat.mul_comm]
+        exact ⟨k + 1, by omega, by omega⟩
+
+/-- For any covering phase `k` (`n ≤ 2 ^ k`), a maximum node announces by round
+`2 * (2 ^ k - 1) + n` in the actual execution. -/
+theorem maximum_announces_by_covering_phase {n : Nat} [NeZero n] (ids : Fin n → Nat)
+    (inj : Function.Injective ids) (m : Fin n) (maximum : ∀ i, ids i ≤ ids m)
+    (k : Nat) (cover : n ≤ 2 ^ k) :
+    ∃ t ≤ 2 * (2 ^ k - 1) + n, ((execute ids t).nodes m).announced = true := by
+  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  have long (t j : Nat) (ht : t ≤ 2 * (2 ^ j - 1)) (launch : launched ids m t j)
+      (hcov : n ≤ 2 ^ j) :
+      ∃ u ≤ 2 * (2 ^ j - 1) + n, ((execute ids u).nodes m).announced = true := by
+    have hp := maximum_out_right_returns ids inj m maximum t j (2 ^ j - 1)
+      (by omega) (launch.2 .right)
+    obtain ⟨u, hu, ha⟩ := announced_by_of_own_out ids m _ _ _ _ hp
+    exact ⟨u, by omega, ha⟩
+  have reach (j : Nat) :
+      (∃ u ≤ 2 * (2 ^ j - 1) + n, ((execute ids u).nodes m).announced = true) ∨
+      (∃ t ≤ 2 * (2 ^ j - 1), launched ids m t j) := by
+    induction j with
+    | zero =>
+      exact .inr ⟨0, Nat.zero_le _, launched_initial ids m⟩
+    | succ j ih =>
+      have hpow : 2 ^ (j + 1) = 2 * 2 ^ j := by rw [Nat.pow_succ, Nat.mul_comm]
+      have hpos : 0 < 2 ^ j := Nat.pow_pos (by decide)
+      rcases ih with ⟨u, hu, ha⟩ | ⟨t, ht, launch⟩
+      · exact .inl ⟨u, by omega, ha⟩
+      · by_cases short : 2 ^ j < n
+        · obtain ⟨hl, hr⟩ := maximum_short_phase_replies ids inj m maximum t j short
+            (launch.2 .left) (launch.2 .right)
+          let u := t + 2 * (2 ^ j) - 1
+          have htime : t ≤ u := by dsimp [u]; omega
+          have hu1 : u + 1 = t + 2 * (2 ^ j) := by dsimp [u]; omega
+          have hk := phase_mono ids m t u htime
+          rw [launch.1] at hk
+          rcases progress_of_two_replies ids m u j hk (fun d => by cases d <;> assumption) with
+            ⟨v, hv, ha⟩ | ⟨v, hv, next⟩
+          · exact .inl ⟨v, by omega, ha⟩
+          · exact .inr ⟨v, by omega, next⟩
+        · obtain ⟨u, hu, ha⟩ := long t j ht launch (by omega)
+          exact .inl ⟨u, by omega, ha⟩
+  rcases reach k with ha | ⟨t, ht, launch⟩
+  · exact ha
+  · exact long t k ht launch cover
+
+/-- In a finite reliable ring, a maximum node announces by round `5 * n` in the actual execution. -/
+theorem maximum_announces_by_linear_deadline {n : Nat} [NeZero n] (ids : Fin n → Nat)
+    (inj : Function.Injective ids) (m : Fin n) (maximum : ∀ i, ids i ≤ ids m) :
+    ∃ t ≤ 5 * n, ((execute ids t).nodes m).announced = true := by
+  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  obtain ⟨k, hcov, hlt⟩ := exists_covering_pow n hn
+  obtain ⟨t, ht, ha⟩ := maximum_announces_by_covering_phase ids inj m maximum k hcov
+  exact ⟨t, by omega, ha⟩
+
 /-- In a finite reliable ring a maximum eventually announces in the actual execution. -/
 theorem maximum_elected_eventually {n : Nat} [NeZero n] (ids : Fin n → Nat)
     (inj : Function.Injective ids) (m : Fin n) (maximum : ∀ i, ids i ≤ ids m) :
     ∃ t, ((execute ids t).nodes m).announced = true := by
-  let win := ∃ t, ((execute ids t).nodes m).announced = true
-  have long (t k : Nat) (launch : launched ids m t k) (cover : n ≤ 2^k) : win := by
-    have hp := maximum_out_right_returns ids inj m maximum t k (2^k-1) (by omega) (launch.2 .right)
-    obtain ⟨u, _, ha⟩ := announced_by_of_own_out ids m _ _ _ _ hp
-    exact ⟨u, ha⟩
-  have reach (k : Nat) : win ∨ ∃ t, launched ids m t k := by
-    induction k with
-    | zero => exact .inr ⟨0, launched_initial _ _⟩
-    | succ k ih =>
-      rcases ih with ha | ⟨t, launch⟩
-      · exact .inl ha
-      by_cases short : 2^k < n
-      · obtain ⟨hl, hr⟩ := maximum_short_phase_replies ids inj m maximum t k short
-          (launch.2 .left) (launch.2 .right)
-        let u := t + 2 * (2^k) - 1
-        have hpow : 0 < 2^k := Nat.pow_pos (by decide)
-        have htime : t ≤ u := by dsimp [u]; omega
-        have hk := phase_mono ids m t u htime
-        rw [launch.1] at hk
-        rcases progress_of_two_replies ids m u k hk (fun d => by cases d <;> assumption) with
-          ⟨v, _, ha⟩ | ⟨v, _, next⟩
-        · exact .inl ⟨v, ha⟩
-        · exact .inr ⟨v, next⟩
-      · exact .inl (long t k launch (by omega))
-  rcases reach n with ha | ⟨t, launch⟩
-  · exact ha
-  · exact long t n launch (Nat.le_of_lt (Nat.lt_two_pow_self))
+  obtain ⟨t, _, ha⟩ := maximum_announces_by_linear_deadline ids inj m maximum
+  exact ⟨t, ha⟩
 
 /-- Some node announces, it has maximum ID, and every announcer in every round is that node. -/
 theorem elects_unique_maximum {n : Nat} [NeZero n] (ids : Fin n → Nat) (inj : Function.Injective ids) :

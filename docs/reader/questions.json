@@ -214,11 +214,14 @@
       "DistributedAlgorithms.HS.announced_by_of_own_out",
       "DistributedAlgorithms.HS.maximum_elected_eventually",
       "DistributedAlgorithms.HS.no_later_announcement",
-      "DistributedAlgorithms.HS.elects_unique_maximum"
+      "DistributedAlgorithms.HS.elects_unique_maximum",
+      "DistributedAlgorithms.HS.maximum_announces_by_covering_phase",
+      "DistributedAlgorithms.HS.maximum_announces_by_linear_deadline",
+      "DistributedAlgorithms.HS.messageCount_le_logarithmic"
     ],
     "chapter": 3,
     "title": "Why do bidirectional probes eventually elect the maximum ID?",
-    "intro": "Assume a nonempty synchronous reliable ring with pairwise distinct IDs. Follow the actual packets from short-phase replies to an announcement by the maximum and then check uniqueness. The message bound remains open."
+    "intro": "Assume a nonempty synchronous reliable ring with pairwise distinct IDs. Follow the actual packets from short-phase replies to an announcement by the maximum and then check uniqueness. The message count is at most 4n + 8n ⌈log₂ n⌉ in every finite execution prefix."
   },
   {
     "id": "ioa-pasting",
