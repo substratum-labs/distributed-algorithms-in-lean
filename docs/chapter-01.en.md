@@ -14,31 +14,31 @@ This chapter contributes 6 declarations to the shared atlas. [Interactive reader
 
 ## 1.1 The Subject Matter
 
-The first-edition preview situates distributed algorithms in message-passing systems and shared-memory multiprocessors. Our example uses only the former. Imagine two processes starting together and sending only to their neighbor on a ring: each outgoing edge leads to the other process. Topology says who can communicate; synchronous timing delivers each hop reliably in a round. The identity uid is input, local state records what a process knows, and an announcement is an observable event. [Messages and announcements](../DistributedAlgorithms/LCR.lean). [First-edition §1.1 preview](https://www.oreilly.com/library/view/distributed-algorithms/9781558603486/OEBPS/B9781558603486500018.htm).
+A distributed algorithm specifies how independently executing processes use local information to solve a common problem. Communication can use shared memory or messages. Timing determines which steps and deliveries can overlap, and the failure model determines which actions may be missing or incorrect. These choices matter in communication networks, shared-memory computation and real-time control. In the worked example, processes start together on a directed ring. Each round delivers the message on every link that sends, and each process updates from its own state and incoming message. Its identifier is input, and its announcement is observable. [Lean model](../DistributedAlgorithms/LCR.lean). [First-edition preview](https://www.oreilly.com/library/view/distributed-algorithms/9781558603486/OEBPS/B9781558603486500018.htm).
 
 <a id="section-1-2"></a>
 
 ## 1.2 Our Viewpoint
 
-Specify finite-time observations: safety says any two announcements, even at different times, come from the same process; bounded progress says someone announces by round n. For a nonempty ring with simultaneous start, reliable rounds, and injective uid, the [existing LCR theorem](chapter-03.en.md) yields both. Two processes with ID 7 both announce in round one, showing why unique IDs matter; for n=1 the reliable self loop returns the ID in round one. With common initial state, a deterministic anonymous ring of at least two processes cannot have exactly one announcement at any round. This does not implement general fair infinite executions. [Follow the proof and counterexample](chapter-01.en.md#intro-observation); run checks/Intro.lean.
+Start with the allowed executions and state the required observations independently of the algorithm. Safety says that any two announcements, even at different rounds, come from the same process. Bounded progress says that someone announces by round n. For a nonempty reliable ring with simultaneous start and distinct identifiers, [LCR correctness](chapter-03.en.md) gives both and identifies round n as the first announcement. The same algorithm with two equal identifiers can produce two announcements in round one. The one-process ring uses a self-loop. A deterministic anonymous ring with common initial state remains symmetric at every round, so two or more processes cannot produce exactly one announcement. The argument separates a proof for one algorithm from a limitation of a model. Round count measures elapsed synchronous rounds, while message count records transmissions. [Follow the Lean examples](chapter-01.en.md#intro-observation).
 
 <a id="section-1-3"></a>
 
 ## 1.3 Overview of Chapters 2–25
 
-The navigation covers [synchronous networks: Chapters 2–7](README.en.md), asynchronous systems in [shared memory: Chapters 9–13](chapter-09.en.md) and [networks: Chapters 14–22](chapter-14.en.md), with the asynchronous model in Chapter 8, and [partially synchronous systems: Chapters 23–25](chapter-23.en.md). Current compiled evidence specifically covers Chapter 2 synchronous propagation and receive omissions, [Chapter 3 ring election](chapter-03.en.md), and this chapter’s reuse of those results. The project dependency graph is not the textbook chapter dependency graph.
+In [Chapters 2–7](chapter-02.en.md), synchronous networks give each process a common round structure for studying election, graph algorithms and consensus. [Chapter 8](chapter-08.en.md) introduces I/O automata for interleaving executions. [Chapters 9–13](chapter-09.en.md) specialize the model to shared memory and cover resource allocation, consensus and atomic objects. [Chapters 14–22](chapter-14.en.md) use asynchronous communication for graph algorithms, transformations between models, observation, coordination and reliable links. [Chapters 23–25](chapter-23.en.md) bring explicit time and timing bounds into the models for mutual exclusion and consensus. The [shared proof atlas](stars.svg) shows dependencies between Lean declarations.
 
 <a id="section-1-4"></a>
 
 ## 1.4 Bibliographic Notes
 
-The [publisher’s contents](https://www.educate.elsevier.com/book/details/9781558603486) support the chapter order and five English headings; the [author’s MIT 6.852J lecture notes](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/resources/lecture-notes/) provide a public algorithm account. The five publisher headings have been verified; this project’s companion and examples are original selections, not a sentence-by-sentence or exhaustive notation audit. The book’s full system examples, methodology, bibliography and notation remain unchecked. [Rights notice](RIGHTS.md).
+Nancy A. Lynch’s Distributed Algorithms (Morgan Kaufmann, 1996) organizes proofs by system assumptions and draws on research across distributed computing, concurrency and graph algorithms. For a companion account of the models and proof methods, see [Lamport and Lynch, Distributed Computing: Models and Methods](https://groups.csail.mit.edu/tds/papers/Lynch/handbook-chapter.pdf). The [author’s MIT 6.852J notes](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/resources/lecture-notes/) cover synchronous ring election. See also the [author’s book overview](https://groups.csail.mit.edu/tds/distalgs.html) and the [publisher’s contents](https://www.educate.elsevier.com/book/details/9781558603486).
 
 <a id="section-1-5"></a>
 
 ## 1.5 Notation
 
-n is the number of processes; Fin n indexes them from 0 to n−1. uid maps processes to natural-number identifiers; t is an observation round, 0 is the initial state and 1 is the end of the first round. ∀ means for all, ∃ means there exists. [Announcement](../DistributedAlgorithms/LCR.lean), [single announcer](../DistributedAlgorithms/Intro.lean), and [bounded announcement](../DistributedAlgorithms/Intro.lean) are Lean predicates. This list covers only notation used in these examples.
+ℕ starts at zero and ℕ⁺ starts at one. The timing models distinguish nonnegative real values from strictly positive ones. The empty sequence has no events. Restricting a sequence to a set keeps its entries in that set, in their original order and with repetitions. In the ring example, Fin n indexes n processes, uid assigns natural-number identifiers, and t is the observation round. Round 0 observes the initial state. The quantifiers ∀ and ∃ express the difference between [any two announcements](../DistributedAlgorithms/Intro.lean) and [some announcement by the bound](../DistributedAlgorithms/Intro.lean).
 
 <a id="intro-observation"></a>
 
