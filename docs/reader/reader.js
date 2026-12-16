@@ -5,12 +5,11 @@ const main = document.getElementById("reader");
 const chapters = contents.flatMap(part => part.chapters);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 const leaf = name => name.split(".").at(-1);
-const roots = [
-  "DistributedAlgorithms.Anonymous.no_unique_leader",
-  "DistributedAlgorithms.LCR.elects_maximum",
-  "DistributedAlgorithms.LCR.messages_le_triangular",
-  "DistributedAlgorithms.LCR.messages_eq_triangular_of_descending"
-];
+const proofsByChapter = new Map(chapters.map(c => [c.number, []]));
+for (const [name, node] of Object.entries(nodes)) {
+  if (node.kind === "theorem") proofsByChapter.get(node.chapter).push(name);
+}
+const chapterGraphLink = number => "#graph/chapter/" + number;
 const graphLink = name => "#graph/" + encodeURIComponent(name);
 const sourceLink = name => "#source/" + encodeURIComponent(name);
 const homeLink = '<a class="up" href="#home">← @@book@@</a>';
@@ -51,8 +50,9 @@ function chapter(c) {
   const declarations=owned.length?'<details><summary>@@decls@@ ('+owned.length+')</summary><ul>'+
     owned.map(n=>'<li><a href="'+sourceLink(n)+'">'+esc(nodes[n].title)+'</a></li>').join('')+'</ul></details>':'';
   return homeLink+'<p class="folio">@@chapterPrefix@@'+c.number+'@@chapterSuffix@@'+esc(contents.find(p=>p.chapters.includes(c)).part)+'</p><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p>'+
-    atlasThumbnail(c.number)+chapterSections(c)+(c.number===3?'<p>@@sectionIntro@@</p>':'')+questionLinks(qs)+declarations+
-    (c.number===3?'<div class="paths"><a href="#example">@@example@@ →</a><a href="#graph">@@seeGraph@@ →</a></div>':'');
+    atlasThumbnail(c.number)+
+    '<a class="more chapter-proofs" href="'+chapterGraphLink(c.number)+'">@@seeGraph@@ →</a>'+chapterSections(c)+(c.number===3?'<p>@@sectionIntro@@</p>':'')+questionLinks(qs)+declarations+
+    (c.number===3?'<div class="paths"><a href="#example">@@example@@ →</a></div>':'');
 }
 function sourceCode(d) {
   return '<pre tabindex="0"><code>'+esc(d.source).replace(/\b(theorem|def|by|private|have|exact|intro|apply|induction|fun|omega)\b/g,"<b>$1</b>")+'</code></pre>';
@@ -70,10 +70,11 @@ function readingTable(table) {
   return "<table><thead>"+cells("th",table.headers)+"</thead><tbody>"+table.rows.map(row => cells("td",row)).join("")+"</tbody></table><p>"+esc(table.caption)+"</p>";
 }
 function reading(q) {
+  const result = q.steps.findLast(name => nodes[name].kind === "theorem") || q.steps.at(-1);
   const base='#stars/chapter/'+q.chapter+'/';
   return '<a class="up" href="#chapter/'+q.chapter+'">← '+esc(chapters.find(c=>c.number===q.chapter).title)+'</a><p class="folio">'+esc(q.section)+'</p><h1>'+esc(q.title)+'</h1><p class="lead">'+esc(q.intro)+'</p>'+
     readingTable(q.table)+atlasThumbnail(q.chapter,q.steps.at(-1))+q.steps.map(n=>codeBlock(n,base)).join('')+
-    '<div class="paths"><a href="#questions">@@other@@ →</a><a href="#graph">@@exploreGraph@@ →</a></div>';
+    '<div class="paths"><a href="#questions">@@other@@ →</a><a href="'+graphLink(result)+'">@@exploreGraph@@ →</a></div>';
 }
 function example() {
   const rows=[[1,9,6,4,1,4],[2,"—",9,6,4,3],[3,"—","—",9,6,2],[4,"—","—","—",9,1],[5,"—","—","—","—",0]];
@@ -87,6 +88,41 @@ let direction=viewOptions.get("direction")==="users"?"users":"refs", showDefs=vi
 function kindLabel(kind) {
   return kind==="theorem"?"@@theorem@@":kind==="inductive"?"@@declType@@":"@@definition@@";
 }
+function proofDirectory(chapter) {
+  const back = chapter ? '<a class="up" href="#graph">← @@allProofs@@</a>' : homeLink;
+  const heading = chapter ? '@@chapterPrefix@@'+chapter.number+' · '+esc(chapter.title) : '@@explore@@';
+  return back+'<h1>'+heading+'</h1>'+
+    '<input id="proof-search" type="search" aria-label="@@proofSearch@@" placeholder="@@proofSearch@@">'+
+    '<div id="proof-results"></div>';
+}
+
+function proofResults(chapter, query) {
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  if (!chapter && !query.trim()) {
+    return '<div class="atlas">'+contents.map(part =>
+      '<section><h3>'+esc(part.part)+'</h3>'+part.chapters.map(c =>
+        '<a class="chapter active" href="'+chapterGraphLink(c.number)+'"><span>'+
+        String(c.number).padStart(2,"0")+'</span>'+esc(c.title)+
+        '<em>'+proofsByChapter.get(c.number).length+' @@proofs@@</em></a>'
+      ).join("")+'</section>'
+    ).join("")+'</div>';
+  }
+  const results = (chapter ? [chapter] : chapters).map(c => {
+    const matches = proofsByChapter.get(c.number).filter(name => {
+      const text = (nodes[name].title+" "+name+" "+nodes[name].note).toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+    if (!matches.length) return "";
+    const heading = chapter ? "" : '<h2><a href="'+chapterGraphLink(c.number)+'">'+
+      '@@chapterPrefix@@'+c.number+' · '+esc(c.title)+'</a></h2>';
+    return heading+matches.map(name =>
+      '<a class="proof-result" href="'+graphLink(name)+'"><strong>'+esc(nodes[name].title)+
+      '</strong><code>'+esc(name)+'</code></a>'
+    ).join("");
+  }).join("");
+  return results || '<p role="status">@@noProofs@@</p>';
+}
+
 function graph(trail) {
   const name=trail.at(-1), d=nodes[name];
   const neighbors=direction==="refs" ? d.refs : Object.keys(nodes).filter(n=>nodes[n].refs.includes(name));
@@ -96,7 +132,8 @@ function graph(trail) {
   const nodeTitle=n=>esc(nodes[n].title);
   return '<p class="folio">@@chapterPrefix@@'+d.chapter+'@@chapterSuffix@@@@proofNav@@</p><h1>@@graph@@</h1>'+
     '<p>@@descGraph@@</p>'+
-    '<a class="more" href="#stars">@@sky@@ ↗</a><nav class="roots">'+roots.map(n=>'<a href="'+graphLink(n)+'" '+(n===trail[0]?'aria-current="true"':'')+'>'+esc(nodes[n].title)+'</a>').join('')+'</nav>'+
+    '<nav class="paths"><a href="#graph">@@allProofs@@</a><a href="'+chapterGraphLink(d.chapter)+'">'+
+    '@@chapterPrefix@@'+d.chapter+' · @@proofs@@</a><a href="#stars/chapter/'+d.chapter+'/'+encodeURIComponent(name)+'">@@sky@@ ↗</a></nav>'+
     '<section class="explorer"><nav class="crumb" aria-label="@@trail@@">'+trail.map((n,i)=>'<a href="'+trailHref(trail.slice(0,i+1))+'">'+esc(leaf(n))+'</a>').join('<span>›</span>')+'</nav>'+
     '<div class="switches"><button id="deps" aria-pressed="'+(direction==="refs")+'">@@deps@@</button><button id="uses" aria-pressed="'+(direction==="users")+'">@@uses@@</button>'+
     '<label><input type="checkbox" id="defs" '+(showDefs?'checked':'')+'> @@showDefs@@</label></div>'+
@@ -139,10 +176,11 @@ function route() {
   const sector=origin && book.stars.groups.find(g=>g.chapter===origin.number && (g.id===zone || leaf(g.id)===zone))?.id;
   const moduleEntry=sector && Object.keys(nodes).find(n=>nodes[n].module===sector);
   const star=Object.hasOwn(nodes,requested)?requested:(moduleEntry||entry||firstOwned||book.stars.default);
+  const graphChapter = page==="graph" && args[0]==="chapter" && chapters.find(c=>String(c.number)===args[1]);
   if(page==="stars")html=starsView(star,sector,origin);
   else if(page==="graph") {
     const trail=args.filter(n=>Object.hasOwn(nodes,n));
-    html=graph(trail.length?trail:[roots[2]]);
+    html=trail.length ? graph(trail) : proofDirectory(graphChapter);
   } else if(page==="rights")html=homeLink+document.getElementById("notice").innerHTML;
   else if(page==="questions")html=questionPage();
   else if(page==="example")html=example();
@@ -158,7 +196,13 @@ function route() {
     focusStars(star,sector,origin?origin.number:null);
     restoreAtlasScroll(atlasScroll);
   }
-  if(page==="graph"){
+  const search = document.getElementById("proof-search");
+  if(search) {
+    const results = document.getElementById("proof-results");
+    const update = () => { results.innerHTML = proofResults(graphChapter, search.value); };
+    search.addEventListener("input", update);
+    update();
+  } else if(page==="graph"){
     function configure(id,fn){document.getElementById(id).onclick=()=>{fn();route();document.getElementById(id).focus({preventScroll:true});};}
     configure("deps",()=>direction="refs");configure("uses",()=>direction="users");configure("defs",()=>showDefs=!showDefs);
     observer=new ResizeObserver(drawWires);observer.observe(main.querySelector(".canvas"));drawWires();

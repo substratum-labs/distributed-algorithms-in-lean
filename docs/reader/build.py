@@ -173,7 +173,7 @@ def homepage(data):
     parts = ["# Distributed Algorithms in Lean", "[Copyright and sources](RIGHTS.md)",
              "An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.",
              thumbnail(),
-             "[Coverage map](coverage.en.md) · [Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)",
+             f"[Coverage map](coverage.en.md) · [Read by question]({READER_URL}#questions) · [Follow a proof]({READER_URL}#graph) · [Offline reader](#interactive)",
              "## Book outline"]
     for group in data["contents"]:
         parts.append("### " + group["part"])
@@ -188,7 +188,7 @@ def homepage(data):
         for dep in nodes[name]["refs"]:
             if nodes[dep]["kind"] == "theorem":
                 mermaid.append(f"  {name.split('.')[-1]} --> {dep.split('.')[-1]}")
-    parts += ['<a id="graph"></a>', "## Proof dependencies",
+    parts += ['<a id="graph"></a>', "## Example proof dependencies from Chapter 3",
               "Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.",
               "```mermaid\n" + "\n".join(mermaid) + "\n```", '<a id="interactive"></a>',
               "## Open the interactive reader",

@@ -12,7 +12,7 @@
 body { margin: 0; font: 16px/1.65 "Source Sans 3", system-ui, sans-serif; background: var(--paper); color: var(--ink) }
 header, footer { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:16px max(5vw, calc((100vw - 1100px)/2)); border-bottom:1px solid var(--line) }
 header a, footer a { text-decoration:none }
-header nav,.paths,.roots,.crumb,.switches { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+header nav,.paths,.crumb,.switches { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
 header nav a { font-size:14px; color:var(--ink) }
 .brand { font: bold 21px Georgia,serif; color:var(--ink) }
 .brand em { font-weight:normal; color:var(--teal) }
@@ -28,14 +28,14 @@ h2 { font-size:1.65rem }
 .lead { max-width:740px; font-size:1.15rem; color:#415959 }
 small,.folio,.up,.codehead { font-size:13px; color:var(--muted) }
 .folio { margin-top:9px; letter-spacing:.055em }
-.paths,.roots { margin:22px 0 }
+.paths { margin:22px 0 }
 .paths a,.more { display:inline-block; padding:7px 0; font-weight:600; margin-right:15px }
 .section-head { margin-top:35px; border-top:2px solid var(--ink); padding-top:18px; display:flex; justify-content:space-between; align-items:baseline; gap:12px }
 .atlas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px }
 .atlas section { border-top:1px solid var(--line); padding-top:12px }
 .atlas h3 { font-size:1.02rem; color:var(--muted) }
 .chapter { display:flex; align-items:baseline; gap:8px; border-bottom:1px solid #e0e5db; padding:6px 0; text-decoration:none; color:var(--ink) }
-.chapter span { color:var(--muted); font:12px ui-monospace,monospace }
+.chapter span { flex:none; white-space:nowrap; color:var(--muted); font:12px ui-monospace,monospace }
 .chapter.active { color:var(--teal); font-weight:650 }
 .chapter em { margin-left:auto; font-size:11px; font-style:normal; white-space:nowrap }
 .row { display:grid; grid-template-columns:140px 1fr auto; gap:18px; padding:18px 8px; border-top:1px solid var(--line); text-decoration:none; align-items:baseline }
@@ -47,8 +47,11 @@ pre { margin:0; overflow:auto; padding:17px; border:1px solid var(--line); backg
 pre code { overflow-wrap:normal } pre b { color:#834427 }
 table { width:min(100%,750px); margin:20px 0; border-collapse:collapse; text-align:center }
 td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9eee5 }
-.roots a { text-decoration:none; border:1px solid var(--line); border-radius:20px; padding:5px 14px }
-.roots a[aria-current] { border-color:var(--teal); background:#dcebe3 }
+#proof-search { width:100%; padding:12px 16px; margin:6px 0 24px; border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); background:white }
+#proof-results h2 { margin-top:24px; font-size:1.25rem }
+.proof-result { display:block; padding:12px 0; border-top:1px solid var(--line); text-decoration:none }
+.proof-result code { display:block; color:var(--muted); font-size:13px }
+.chapter-proofs { margin-left:12px }
 .explorer { padding:18px clamp(12px,3vw,34px) 24px; border-radius:14px; background:#102c30; color:#e5f3e9; box-shadow:0 8px 22px #173c3016 }
 .crumb { gap:7px; font:12px/1.6 ui-monospace,monospace; padding-bottom:13px; border-bottom:1px solid #476064 }
 .crumb a { color:#c4e4d9 }.crumb span { color:#edb783 }
@@ -75,7 +78,7 @@ td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9ee
   main {padding:24px 16px 45px}.atlas {grid-template-columns:1fr;gap:18px}
   .row { grid-template-columns:1fr auto;gap:4px }.row small {grid-column:1/-1}
   .canvas {grid-template-columns:minmax(0,1fr);gap:22px;align-items:stretch}.neighbors {margin-left:34px}
-  .switches label {margin-left:0}.caption {gap:2px}.roots {gap:6px}.roots a {font-size:14px}
+  .switches label {margin-left:0}.caption {gap:2px}
 }
 
 /* Chapter atlas: the copper line traces an actual shortest reference path. */
@@ -288,12 +291,11 @@ const main = document.getElementById("reader");
 const chapters = contents.flatMap(part => part.chapters);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[c]));
 const leaf = name => name.split(".").at(-1);
-const roots = [
-  "DistributedAlgorithms.Anonymous.no_unique_leader",
-  "DistributedAlgorithms.LCR.elects_maximum",
-  "DistributedAlgorithms.LCR.messages_le_triangular",
-  "DistributedAlgorithms.LCR.messages_eq_triangular_of_descending"
-];
+const proofsByChapter = new Map(chapters.map(c => [c.number, []]));
+for (const [name, node] of Object.entries(nodes)) {
+  if (node.kind === "theorem") proofsByChapter.get(node.chapter).push(name);
+}
+const chapterGraphLink = number => "#graph/chapter/" + number;
 const graphLink = name => "#graph/" + encodeURIComponent(name);
 const sourceLink = name => "#source/" + encodeURIComponent(name);
 const homeLink = '<a class="up" href="#home">← Book outline</a>';
@@ -334,8 +336,9 @@ function chapter(c) {
   const declarations=owned.length?'<details><summary>Theorems and definitions ('+owned.length+')</summary><ul>'+
     owned.map(n=>'<li><a href="'+sourceLink(n)+'">'+esc(nodes[n].title)+'</a></li>').join('')+'</ul></details>':'';
   return homeLink+'<p class="folio">Chapter '+c.number+' / '+esc(contents.find(p=>p.chapters.includes(c)).part)+'</p><h1>'+esc(c.title)+'</h1><p class="lead">'+esc(c.summary)+'</p>'+
-    atlasThumbnail(c.number)+chapterSections(c)+(c.number===3?'<p>Each message reliably crosses one edge per round. We follow §§3.2–3.3 and give an exact worst-case count for the construction in Exercise 3.2(a).</p>':'')+questionLinks(qs)+declarations+
-    (c.number===3?'<div class="paths"><a href="#example">Four-node example →</a><a href="#graph">Open the proof graph →</a></div>':'');
+    atlasThumbnail(c.number)+
+    '<a class="more chapter-proofs" href="'+chapterGraphLink(c.number)+'">Open the proof graph →</a>'+chapterSections(c)+(c.number===3?'<p>Each message reliably crosses one edge per round. We follow §§3.2–3.3 and give an exact worst-case count for the construction in Exercise 3.2(a).</p>':'')+questionLinks(qs)+declarations+
+    (c.number===3?'<div class="paths"><a href="#example">Four-node example →</a></div>':'');
 }
 function sourceCode(d) {
   return '<pre tabindex="0"><code>'+esc(d.source).replace(/\b(theorem|def|by|private|have|exact|intro|apply|induction|fun|omega)\b/g,"<b>$1</b>")+'</code></pre>';
@@ -353,10 +356,11 @@ function readingTable(table) {
   return "<table><thead>"+cells("th",table.headers)+"</thead><tbody>"+table.rows.map(row => cells("td",row)).join("")+"</tbody></table><p>"+esc(table.caption)+"</p>";
 }
 function reading(q) {
+  const result = q.steps.findLast(name => nodes[name].kind === "theorem") || q.steps.at(-1);
   const base='#stars/chapter/'+q.chapter+'/';
   return '<a class="up" href="#chapter/'+q.chapter+'">← '+esc(chapters.find(c=>c.number===q.chapter).title)+'</a><p class="folio">'+esc(q.section)+'</p><h1>'+esc(q.title)+'</h1><p class="lead">'+esc(q.intro)+'</p>'+
     readingTable(q.table)+atlasThumbnail(q.chapter,q.steps.at(-1))+q.steps.map(n=>codeBlock(n,base)).join('')+
-    '<div class="paths"><a href="#questions">Choose another question →</a><a href="#graph">Explore the proof →</a></div>';
+    '<div class="paths"><a href="#questions">Choose another question →</a><a href="'+graphLink(result)+'">Explore the proof →</a></div>';
 }
 function example() {
   const rows=[[1,9,6,4,1,4],[2,"—",9,6,4,3],[3,"—","—",9,6,2],[4,"—","—","—",9,1],[5,"—","—","—","—",0]];
@@ -370,6 +374,41 @@ let direction=viewOptions.get("direction")==="users"?"users":"refs", showDefs=vi
 function kindLabel(kind) {
   return kind==="theorem"?"theorem":kind==="inductive"?"inductive type":"definition";
 }
+function proofDirectory(chapter) {
+  const back = chapter ? '<a class="up" href="#graph">← All chapters</a>' : homeLink;
+  const heading = chapter ? 'Chapter '+chapter.number+' · '+esc(chapter.title) : 'Follow a proof';
+  return back+'<h1>'+heading+'</h1>'+
+    '<input id="proof-search" type="search" aria-label="Search by theorem, Lean name or keyword" placeholder="Search by theorem, Lean name or keyword">'+
+    '<div id="proof-results"></div>';
+}
+
+function proofResults(chapter, query) {
+  const terms = query.trim().toLowerCase().split(/\s+/);
+  if (!chapter && !query.trim()) {
+    return '<div class="atlas">'+contents.map(part =>
+      '<section><h3>'+esc(part.part)+'</h3>'+part.chapters.map(c =>
+        '<a class="chapter active" href="'+chapterGraphLink(c.number)+'"><span>'+
+        String(c.number).padStart(2,"0")+'</span>'+esc(c.title)+
+        '<em>'+proofsByChapter.get(c.number).length+' proofs</em></a>'
+      ).join("")+'</section>'
+    ).join("")+'</div>';
+  }
+  const results = (chapter ? [chapter] : chapters).map(c => {
+    const matches = proofsByChapter.get(c.number).filter(name => {
+      const text = (nodes[name].title+" "+name+" "+nodes[name].note).toLowerCase();
+      return terms.every(term => text.includes(term));
+    });
+    if (!matches.length) return "";
+    const heading = chapter ? "" : '<h2><a href="'+chapterGraphLink(c.number)+'">'+
+      'Chapter '+c.number+' · '+esc(c.title)+'</a></h2>';
+    return heading+matches.map(name =>
+      '<a class="proof-result" href="'+graphLink(name)+'"><strong>'+esc(nodes[name].title)+
+      '</strong><code>'+esc(name)+'</code></a>'
+    ).join("");
+  }).join("");
+  return results || '<p role="status">No matching theorems. Try a different keyword.</p>';
+}
+
 function graph(trail) {
   const name=trail.at(-1), d=nodes[name];
   const neighbors=direction==="refs" ? d.refs : Object.keys(nodes).filter(n=>nodes[n].refs.includes(name));
@@ -379,7 +418,8 @@ function graph(trail) {
   const nodeTitle=n=>esc(nodes[n].title);
   return '<p class="folio">Chapter '+d.chapter+' / Proof explorer</p><h1>Proof graph</h1>'+
     '<p>Choose a result and follow its edges. Each arrow points from a declaration to a project declaration referenced directly in its Lean body.</p>'+
-    '<a class="more" href="#stars">Star atlas ↗</a><nav class="roots">'+roots.map(n=>'<a href="'+graphLink(n)+'" '+(n===trail[0]?'aria-current="true"':'')+'>'+esc(nodes[n].title)+'</a>').join('')+'</nav>'+
+    '<nav class="paths"><a href="#graph">All chapters</a><a href="'+chapterGraphLink(d.chapter)+'">'+
+    'Chapter '+d.chapter+' · proofs</a><a href="#stars/chapter/'+d.chapter+'/'+encodeURIComponent(name)+'">Star atlas ↗</a></nav>'+
     '<section class="explorer"><nav class="crumb" aria-label="Expanded path">'+trail.map((n,i)=>'<a href="'+trailHref(trail.slice(0,i+1))+'">'+esc(leaf(n))+'</a>').join('<span>›</span>')+'</nav>'+
     '<div class="switches"><button id="deps" aria-pressed="'+(direction==="refs")+'">Dependencies</button><button id="uses" aria-pressed="'+(direction==="users")+'">Used by</button>'+
     '<label><input type="checkbox" id="defs" '+(showDefs?'checked':'')+'> Include definitions and types</label></div>'+
@@ -422,10 +462,11 @@ function route() {
   const sector=origin && book.stars.groups.find(g=>g.chapter===origin.number && (g.id===zone || leaf(g.id)===zone))?.id;
   const moduleEntry=sector && Object.keys(nodes).find(n=>nodes[n].module===sector);
   const star=Object.hasOwn(nodes,requested)?requested:(moduleEntry||entry||firstOwned||book.stars.default);
+  const graphChapter = page==="graph" && args[0]==="chapter" && chapters.find(c=>String(c.number)===args[1]);
   if(page==="stars")html=starsView(star,sector,origin);
   else if(page==="graph") {
     const trail=args.filter(n=>Object.hasOwn(nodes,n));
-    html=graph(trail.length?trail:[roots[2]]);
+    html=trail.length ? graph(trail) : proofDirectory(graphChapter);
   } else if(page==="rights")html=homeLink+document.getElementById("notice").innerHTML;
   else if(page==="questions")html=questionPage();
   else if(page==="example")html=example();
@@ -441,7 +482,13 @@ function route() {
     focusStars(star,sector,origin?origin.number:null);
     restoreAtlasScroll(atlasScroll);
   }
-  if(page==="graph"){
+  const search = document.getElementById("proof-search");
+  if(search) {
+    const results = document.getElementById("proof-results");
+    const update = () => { results.innerHTML = proofResults(graphChapter, search.value); };
+    search.addEventListener("input", update);
+    update();
+  } else if(page==="graph"){
     function configure(id,fn){document.getElementById(id).onclick=()=>{fn();route();document.getElementById(id).focus({preventScroll:true});};}
     configure("deps",()=>direction="refs");configure("uses",()=>direction="users");configure("defs",()=>showDefs=!showDefs);
     observer=new ResizeObserver(drawWires);observer.observe(main.querySelector(".canvas"));drawWires();
