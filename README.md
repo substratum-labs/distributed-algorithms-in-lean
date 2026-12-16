@@ -41,7 +41,7 @@ A deterministic synchronous ring with at least two processes and identical initi
 | 2 | [Synchronous network model](docs/chapter-02.en.md) accepted |
 | 3 | [Synchronous ring election](docs/chapter-03.en.md) accepted |
 | 4 | [General synchronous networks](docs/chapter-04.en.md) accepted |
-| 5 | Partial coverage |
+| 5 | [Coordination under message omissions](docs/chapter-05.en.md) accepted |
 | **6–25** | **Core results verified and chapters accepted** |
 
 The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).

@@ -131,6 +131,10 @@
     "chapter": 5,
     "label": "Probability lower bounds and optimality"
   },
+  "DistributedAlgorithms.CoordinationProbability": {
+    "chapter": 5,
+    "label": "Safety and liveness over probability spaces"
+  },
   "DistributedAlgorithms.StoppingConsensus": {
     "chapter": 6,
     "label": "Stopping and set flooding"
@@ -2658,5 +2662,21 @@
   "DistributedAlgorithms.SyncLubyMISProgress": {
     "chapter": 4,
     "label": "LubyMIS randomized progress"
+  },
+  "DistributedAlgorithms.CausalClipping": {
+    "chapter": 5,
+    "label": "Causal clipping under omissions"
+  },
+  "DistributedAlgorithms.CoordinationInformation": {
+    "chapter": 5,
+    "label": "Coordination information levels"
+  },
+  "DistributedAlgorithms.CoordinationThreshold": {
+    "chapter": 5,
+    "label": "Signal and private threshold"
+  },
+  "DistributedAlgorithms.CoordinationContinuous": {
+    "chapter": 5,
+    "label": "Continuous private threshold"
   }
 }

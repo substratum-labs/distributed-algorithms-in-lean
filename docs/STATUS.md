@@ -1,6 +1,6 @@
 # Coverage and verification
 
-Twenty-four of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
+All 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
 
 | Chapters | Scope on the main branch |
 | :--- | :--- |
@@ -8,7 +8,7 @@ Twenty-four of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* ha
 | 2 | Synchronous network model accepted with verified Lean results. |
 | 3 | Synchronous ring election accepted with verified Lean results. |
 | 4 | General synchronous networks accepted with verified Lean results. |
-| 5 | Partial coverage. The guides identify the formalized results. |
+| 5 | Coordination under message omissions accepted with verified Lean results. |
 | 6–25 | Accepted core results under the assumptions stated in each chapter. |
 
 ## Accepted chapters
@@ -17,6 +17,7 @@ Twenty-four of the 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* ha
 - [Chapter 2 · A network running in rounds](chapter-02.en.md)
 - [Chapter 3 · Electing a leader on a ring](chapter-03.en.md)
 - [Chapter 4 · Beyond the ring](chapter-04.en.md)
+- [Chapter 5 · When messages can be lost](chapter-05.en.md)
 - [Chapter 6 · Consensus with process failures](chapter-06.en.md)
 - [Chapter 7 · More consensus problems](chapter-07.en.md)
 - [Chapter 8 · Asynchronous system model](chapter-08.en.md)

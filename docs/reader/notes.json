@@ -1003,6 +1003,14 @@
     "title": "Optimality at each network size",
     "note": "For each n ≥ 2 the complete-network threshold protocol satisfies veto and reliable success, stays below or at 1/r in every world, and reaches equality in one. Every competitor with the same horizon, finite uniform tapes and both validity conditions has a fixed world with probability at least 1/r."
   },
+  "DistributedAlgorithms.CoordinationProbability.weak_tradeoff": {
+    "title": "Weak validity gives the r + 1 factor",
+    "note": "For n ≥ 2 under pointwise all-zero validity, the probability of unanimous true output on the reliable all-one run is at most (r + 1) times a uniform disagreement bound. The extra term comes from the mixed-input world with all deliveries blocked."
+  },
+  "DistributedAlgorithms.CoordinationProbability.veto_tradeoff": {
+    "title": "A zero-input veto gives the r factor",
+    "note": "One zero input rules out every true vote. This makes the fully blocked base probability zero, so only the r omitted rounds contribute."
+  },
   "DistributedAlgorithms.StoppingConsensus.run": {
     "title": "Flooding on actual arrivals",
     "note": "Each node starts with its own input. A live receiver unions its old values with the arrivals and removes duplicates. A stopped receiver keeps its old state."
@@ -12506,5 +12514,77 @@
   "DistributedAlgorithms.SyncLubyMIS.expected_rounds_log_bound": {
     "title": "The expected number of synchronous rounds is logarithmic",
     "note": "Sum the probabilities of an unfinished stage and count three rounds per stage. Once the geometric bound falls below one, the remaining tail sums to a constant."
+  },
+  "DistributedAlgorithms.CausalClipping.inCone": {
+    "title": "Find the causal past of a terminal observation",
+    "note": "Work backwards from one process at the horizon. Each step includes waiting at a process and following enabled open links backwards from their recipients."
+  },
+  "DistributedAlgorithms.CausalClipping.inCone_clipMask": {
+    "title": "Clipping preserves the target's cone",
+    "note": "Keep open slots that enter the cone. Each backward step still yields the same set of predecessors."
+  },
+  "DistributedAlgorithms.CausalClipping.run_clip": {
+    "title": "Clipping preserves the actual terminal state",
+    "note": "At each point in the cone, the original and clipped runs agree on the local state and every delivered inbox slot. Inputs outside the cone can be reset to false."
+  },
+  "DistributedAlgorithms.CoordinationProbability.voteProb_eq_zero_of_no_signal": {
+    "title": "No causal signal forces zero vote probability",
+    "note": "With a topology fixed across tapes, the same clipping works for every tape. If no true initial input is in the cone, the clipped input is all false and all-zero validity forces the target's vote to be false."
+  },
+  "DistributedAlgorithms.CoordinationInformation.informationLevel": {
+    "title": "Compute the target’s information level",
+    "note": "Reach height one by hearing a true input. Each higher height requires evidence from every other process at the preceding height."
+  },
+  "DistributedAlgorithms.CoordinationInformation.exists_laggard_in_clipped": {
+    "title": "Find a lower-level process after clipping",
+    "note": "If every other process still reached the target’s positive level in the clipped world, the target would hear that evidence and reach the next level."
+  },
+  "DistributedAlgorithms.CoordinationInformation.voteProb_le_informationLevel_mul": {
+    "title": "Bound the target’s true-vote probability",
+    "note": "All-zero validity gives a zero-probability base case. Each induction step uses the disagreement bound in one fixed clipped world."
+  },
+  "DistributedAlgorithms.CoordinationInformation.allTrueProb_le_minInformationLevel_mul": {
+    "title": "Bound unanimous true output",
+    "note": "Unanimity implies the target’s true vote for each target, so the bound holds at a process with minimum information level."
+  },
+  "DistributedAlgorithms.CoordinationThreshold.HasModHeight": {
+    "title": "Require the signal and the private threshold source",
+    "note": "A process reaches modified height one once both a true input and the designated root reach it through time-respecting communication."
+  },
+  "DistributedAlgorithms.CoordinationThreshold.modLevel_sandwich": {
+    "title": "Compare ordinary and modified levels",
+    "note": "Changing the base condition can lower the level by at most one. Evidence that the root itself heard a true input supplies both requirements at once."
+  },
+  "DistributedAlgorithms.CoordinationThreshold.thresholdVote_iff_lt_modLevel": {
+    "title": "Read the cutoff from the local execution",
+    "note": "The local machine forwards only threshold values learned from delivered messages. The vote tests the positive cutoff against the level computed at that process."
+  },
+  "DistributedAlgorithms.CoordinationThreshold.jointSuccessCount_eq": {
+    "title": "Count the cutoffs with unanimous true votes",
+    "note": "All nodes vote true exactly for cutoffs at or below the smallest modified level."
+  },
+  "DistributedAlgorithms.CoordinationThreshold.disagreementCount_le_one": {
+    "title": "Bound the number of disagreement cutoffs",
+    "note": "The largest and smallest modified levels differ by at most one. Only a cutoff between them can split the votes."
+  },
+  "DistributedAlgorithms.CoordinationContinuous.vote_eq_true_iff": {
+    "title": "Encode the positive cutoff",
+    "note": "A real cutoff in a unit interval produces the same comparison against every integer level as the ceiling of that cutoff. Only the root initially holds the encoded key."
+  },
+  "DistributedAlgorithms.CoordinationContinuous.successEvent_eq": {
+    "title": "Find the unanimity interval",
+    "note": "Every cutoff in (0, m] gives unanimous true votes, where m is the smallest modified level. This interval is empty when m is zero."
+  },
+  "DistributedAlgorithms.CoordinationContinuous.disagreementEvent_eq": {
+    "title": "Find the disagreement interval",
+    "note": "A cutoff strictly above the smallest level and at most the largest splits the votes."
+  },
+  "DistributedAlgorithms.CoordinationContinuous.success_probability": {
+    "title": "Measure the unanimity interval",
+    "note": "Intersect the unanimity interval with the sampling range and divide its length by the sampling width."
+  },
+  "DistributedAlgorithms.CoordinationContinuous.disagreement_probability_le": {
+    "title": "Bound the disagreement probability",
+    "note": "The spread of the levels is at most one. Even when the sampling range clips the interval, the disagreement probability is at most the reciprocal of its width."
   }
 }
