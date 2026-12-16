@@ -1,0 +1,202 @@
+[
+  {
+    "name": "DistributedAlgorithms.Synchronous.Execution.legal_boundary_eq",
+    "label": "Unique round states"
+  },
+  {
+    "name": "DistributedAlgorithms.Anonymous.no_unique_leader",
+    "label": "Anonymous ring symmetry"
+  },
+  {
+    "name": "DistributedAlgorithms.LCR.packet_path",
+    "label": "Surviving ID paths"
+  },
+  {
+    "name": "DistributedAlgorithms.LCR.elects_maximum",
+    "label": "LCR elects the maximum"
+  },
+  {
+    "name": "DistributedAlgorithms.Intro.identified_safety_and_progress",
+    "label": "Unique announcement"
+  },
+  {
+    "name": "DistributedAlgorithms.LCR.messages_le_triangular",
+    "label": "LCR message bound"
+  },
+  {
+    "name": "DistributedAlgorithms.LCR.messages_eq_triangular_of_descending",
+    "label": "Descending IDs attain it"
+  },
+  {
+    "name": "DistributedAlgorithms.SyncMSTIteration.syncMST_log2",
+    "label": "MST phase convergence"
+  },
+  {
+    "name": "DistributedAlgorithms.SyncMSTElection.syncMST_election_log2_succ",
+    "label": "Election on the MST"
+  },
+  {
+    "name": "DistributedAlgorithms.NetworkRandomCoordination.disagreement_probability_le",
+    "label": "Disagreement upper bound"
+  },
+  {
+    "name": "DistributedAlgorithms.RandomCoordinationLower.veto_probability_lower",
+    "label": "Veto lower bound"
+  },
+  {
+    "name": "DistributedAlgorithms.RandomCoordinationLower.network_threshold_optimal",
+    "label": "Optimal threshold protocol"
+  },
+  {
+    "name": "DistributedAlgorithms.StoppingRounds.stopping_round_lower_bound",
+    "label": "Crash round lower bound"
+  },
+  {
+    "name": "DistributedAlgorithms.CommitLowerBounds.strong_round_lower_bound",
+    "label": "Strong commit lower bound"
+  },
+  {
+    "name": "DistributedAlgorithms.NetworkConsensus.exists_protocol_iff",
+    "label": "Byzantine graph criterion"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.family_execution_projection",
+    "label": "Execution projection"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.family_fair_execution_projection",
+    "label": "Fair execution projection"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.AtomicFirstAgreement.fair_satisfies",
+    "label": "Atomic first agreement"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.ReadModifyWriteAgreement.fair_satisfies",
+    "label": "Read-modify-write transfer"
+  },
+  {
+    "name": "DistributedAlgorithms.MutualExclusion.Bakery.lemma_10_25",
+    "label": "Bakery exclusion"
+  },
+  {
+    "name": "DistributedAlgorithms.MutualExclusion.Bakery.theorem_10_28",
+    "label": "Bakery lockout freedom"
+  },
+  {
+    "name": "DistributedAlgorithms.ResourceAllocation.LehmannRabin.theorem_11_17",
+    "label": "Almost-sure dining progress"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.ReadWriteWaitFree.lemma_12_3",
+    "label": "Bivalent memory inputs"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.ReadWriteSingleFailure.theorem_12_8",
+    "label": "One-stop impossibility"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemoryVsNetworks.FLPTransfer.async_network_flp_impossibility",
+    "label": "FIFO impossibility by simulation"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.Run.bounded_finite_linearizable",
+    "label": "Linearizing finite histories"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.SnapshotRegister.TimestampValue.InfiniteRun.bounded_infinite_linearizable",
+    "label": "Linearizing infinite histories"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.PointToPoint.network_send_eventually_received",
+    "label": "Eventual FIFO delivery"
+  },
+  {
+    "name": "DistributedAlgorithms.GHS.Protocol.branch_graph_le_mst_global",
+    "label": "GHS edge safety"
+  },
+  {
+    "name": "DistributedAlgorithms.GHS.Protocol.fair_execution_reaches_mst_and_core_leader_global",
+    "label": "GHS converges to an MST"
+  },
+  {
+    "name": "DistributedAlgorithms.GHS.Protocol.ObservableElection.elects_final_core",
+    "label": "Observable GHS election"
+  },
+  {
+    "name": "DistributedAlgorithms.Synchronizers.LocalSync.localSync_simulates_synchronous",
+    "label": "Local round simulation"
+  },
+  {
+    "name": "DistributedAlgorithms.SyncLubyMIS.almost_sure_maximal_independent_set",
+    "label": "Synchronous MIS termination"
+  },
+  {
+    "name": "DistributedAlgorithms.Synchronizers.AsyncSyncMIS.almost_sure_async_maximal_independent_set",
+    "label": "Asynchronous MIS termination"
+  },
+  {
+    "name": "DistributedAlgorithms.LogicalTime.LamportClocks.causal_reordering_valid_execution",
+    "label": "Causal reordering"
+  },
+  {
+    "name": "DistributedAlgorithms.GlobalSnapshots.ChandyLamport.chandyLamport_recorded_eq_cut_config",
+    "label": "Snapshots as consistent cuts"
+  },
+  {
+    "name": "DistributedAlgorithms.GlobalSnapshots.StableProperties.chandyLamport_stable_property_detection",
+    "label": "Stable property detection"
+  },
+  {
+    "name": "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_messages_at_drained_cut",
+    "label": "Lamport message accounting"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.CrashFLP.Protocol.bivalent_initial",
+    "label": "Bivalent network inputs"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.CrashFLP.Protocol.bivalent_after_event",
+    "label": "Preserving bivalence"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.CrashFLP.Protocol.fair_bivalent_execution",
+    "label": "A fair bivalent execution"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.CrashFLP.Protocol.asynchronous_crash_flp",
+    "label": "FLP impossibility"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.AsyncBenOr.ben_or_consensus",
+    "label": "Ben-Or consensus"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.DataLink.AlternatingBit.Run.reliable_fifo",
+    "label": "Alternating-bit delivery"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.DataLink.BoundedReordering.Composed.Run.reliable_fifo",
+    "label": "FIFO despite reordering"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.MMTAdmissibleTrace.hasAdmissibleTrace_product_iff",
+    "label": "Admissible timed traces"
+  },
+  {
+    "name": "DistributedAlgorithms.SharedMemory.TimedOneRegisterLowerBound.no_progress_at_ratio_bound",
+    "label": "One-register time bound"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.SynchronousStepsAsyncConsensus.no_one_stop_consensus",
+    "label": "Fixed steps are insufficient"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.BoundedDelayFIFOConsensus.no_one_stop_bounded_fifo_consensus",
+    "label": "Bounded links are insufficient"
+  },
+  {
+    "name": "DistributedAlgorithms.IOA.EventualTimedRoundSimulation.real_consensus_growing",
+    "label": "Consensus with unknown bounds"
+  }
+]

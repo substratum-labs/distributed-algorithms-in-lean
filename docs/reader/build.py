@@ -1,5 +1,6 @@
 """Build the offline reader and its GitHub-readable companion from the same Lean environment."""
 from star_chart import build_atlas
+import theorem_map
 
 import argparse
 import json
@@ -19,7 +20,18 @@ def load(filename):
     return json.loads((HERE / filename).read_text(encoding="utf-8"))
 
 
-def declarations():
+def declaration_source(row, path):
+    lines = (ROOT / path).read_text(encoding="utf-8").splitlines(keepends=True)
+    start, left = row["start"]
+    end, right = row["end"]
+    # Lean columns count Unicode code points. The end position is exclusive.
+    selected = lines[start - 1:end]
+    selected[-1] = selected[-1][:right]
+    selected[0] = selected[0][left:]
+    return "".join(selected)
+
+
+def declarations(rows=None):
     subprocess.run(["lake", "build"], cwd=ROOT, check=True)
     output = subprocess.check_output(
         ["lake", "env", "lean", "docs/reader/Extract.lean"], cwd=ROOT, text=True
@@ -29,17 +41,13 @@ def declarations():
     for line in output.splitlines():
         row = json.loads(line)
         name = row["name"]
+        if rows is not None:
+            rows[name] = row
         if name not in notes:
             continue
         path = row["module"].replace(".", "/") + ".lean"
-        lines = (ROOT / path).read_text(encoding="utf-8").splitlines(keepends=True)
-        start, left = row["start"]
-        end, right = row["end"]
-        # Lean columns count Unicode code points; the end position is exclusive.
-        selected = lines[start - 1:end]
-        selected[-1] = selected[-1][:right]
-        selected[0] = selected[0][left:]
-        nodes[name] = dict(kind=row["kind"], source="".join(selected), module=row["module"], path=path, line=start,
+        start = row["start"][0]
+        nodes[name] = dict(kind=row["kind"], source=declaration_source(row, path), module=row["module"], path=path, line=start,
                            title=notes[name]["title"], note=notes[name]["note"],
                            refs=sorted((set(row["refs"]) & notes.keys()) - {name}))
     missing = notes.keys() - nodes.keys()
@@ -173,7 +181,7 @@ def homepage(data):
     parts = ["# Distributed Algorithms in Lean", "[Copyright and sources](RIGHTS.md)",
              "An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.",
              thumbnail(),
-             f"[Coverage map](coverage.en.md) · [Read by question]({READER_URL}#questions) · [Follow a proof]({READER_URL}#graph) · [Offline reader](#interactive)",
+             f"[Theorem Map]({READER_URL.rsplit('/', 1)[0]}/theorems.en.html) · [Coverage map](coverage.en.md) · [Read by question]({READER_URL}#questions) · [Follow a proof]({READER_URL}#graph) · [Offline reader](#interactive)",
              "## Book outline"]
     for group in data["contents"]:
         parts.append("### " + group["part"])
@@ -201,7 +209,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="fail if tracked pages differ")
     args = parser.parse_args()
-    data = dict(contents=load("contents.json"), questions=load("questions.json"), nodes=declarations(),
+    rows = {}
+    data = dict(contents=load("contents.json"), questions=load("questions.json"), nodes=declarations(rows),
                 sections=load("sections.json"))
     align_source_links(data["sections"], data["nodes"])
     modules = load("atlas-modules.json")
@@ -239,6 +248,7 @@ def main():
     pages = {
         "stars.svg": plate + "\n",
         "index.en.html": doc,
+        "theorems.en.html": theorem_map.render(data["nodes"], rows, declaration_source),
         "README.en.md": homepage(data),
         "RIGHTS.md": "# Distributed Algorithms in Lean\n\n## " + title + "\n\n" +
                      "\n\n".join(paragraphs) + "\n\n" +

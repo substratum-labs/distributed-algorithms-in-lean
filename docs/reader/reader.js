@@ -18,7 +18,7 @@ const questionLinks = (items=questions) => items.map(q =>
 function home() {
   return '<p class="folio">@@byline@@</p><h1>@@homeTitle@@</h1>'+
     '<p class="lead">@@lead@@</p>'+
-    '<div class="paths"><a href="#contents">@@browse@@ ↓</a><a href="#questions">@@start@@ →</a><a href="#stars">@@sky@@ →</a><a href="#graph">@@explore@@ →</a></div>'+
+    '<div class="paths"><a href="#contents">@@browse@@ ↓</a><a href="#questions">@@start@@ →</a><a href="theorems.en.html">Theorem Map →</a><a href="#stars">@@sky@@ →</a><a href="#graph">@@explore@@ →</a></div>'+
     '<div class="section-head"><h2>@@structure@@</h2><small>@@coverage@@</small></div>'+
     '<div class="atlas">'+contents.map(p=>'<section><h3>'+esc(p.part)+'</h3>'+p.chapters.map(c=>
       '<a class="chapter '+(Object.values(nodes).some(n=>n.chapter===c.number)?'active':'')+'" href="#chapter/'+c.number+'"><span>'+String(c.number).padStart(2,"0")+'</span>'+esc(c.title)+(Object.values(nodes).some(n=>n.chapter===c.number)?'<em>@@enter@@ →</em>':'')+'</a>').join("")+'</section>').join("")+'</div>';

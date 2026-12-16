@@ -4,7 +4,7 @@ Nancy A. Lynch’s _Distributed Algorithms_ is a foundational textbook on distri
 
 This library is developed independently of [CSLib](https://github.com/leanprover/cslib). When a proof uses a result from CSLib, we identify that result in the corresponding Lean source.
 
-**[Browse the book](docs/README.en.md)** · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Coverage map](docs/coverage.en.md)
+**[Browse the book](docs/README.en.md)** · [Theorem Map](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/theorems.en.html) · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Coverage map](docs/coverage.en.md)
 
 <p align="center">
   <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars"><img src="docs/stars.svg" width="410" alt="Radial proof atlas with one colored sector per chapter and a highlighted shortest dependency path"></a>
@@ -21,6 +21,7 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 | Follow the textbook | [Browse the 25-chapter outline](docs/README.en.md) |
 | Learn through one example | [Read why a ring can or cannot elect a leader](docs/chapter-03.en.md) |
 | Inspect a verified chapter | [Explore agreement in shared memory](docs/chapter-12.en.md) |
+| Compare 50 results across all 25 chapters | [Explore concepts and Lean proof paths](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/theorems.en.html) |
 | Trace proof dependencies | [Open the interactive atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars) or [explore chapters and modules offline](docs/README.en.md#interactive) |
 
 <a id="example-leader-election-in-a-ring"></a>

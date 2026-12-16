@@ -151,7 +151,7 @@ body:has(.astral) main {max-width:1350px;padding-top:20px}
 </head>
 <body>
 <header><a class="brand" href="#home">Distributed Algorithms <em>in Lean</em></a>
-<nav aria-label="Reader navigation"><a href="#home">Book outline</a><a href="#questions">Questions</a><a href="#graph">Proof graph</a><a href="#stars">Star atlas</a></nav></header>
+<nav aria-label="Reader navigation"><a href="#home">Book outline</a><a href="#questions">Questions</a><a href="theorems.en.html">Theorem Map</a><a href="#graph">Proof graph</a><a href="#stars">Star atlas</a></nav></header>
 <main id="reader" tabindex="-1"></main>
 <template id="star-plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="sky" aria-label="Distributed Algorithms · Proof atlas">
 <title>Distributed Algorithms · Proof atlas</title>
@@ -304,7 +304,7 @@ const questionLinks = (items=questions) => items.map(q =>
 function home() {
   return '<p class="folio">A companion to Nancy A. Lynch’s Distributed Algorithms</p><h1>Distributed algorithms</h1>'+
     '<p class="lead">Read the algorithms and their proofs as the model changes from synchronous networks to asynchronous and partially synchronous systems.</p>'+
-    '<div class="paths"><a href="#contents">Browse 25 chapters ↓</a><a href="#questions">Start with a question →</a><a href="#stars">Star atlas →</a><a href="#graph">Follow a proof →</a></div>'+
+    '<div class="paths"><a href="#contents">Browse 25 chapters ↓</a><a href="#questions">Start with a question →</a><a href="theorems.en.html">Theorem Map →</a><a href="#stars">Star atlas →</a><a href="#graph">Follow a proof →</a></div>'+
     '<div class="section-head"><h2>How the book fits together</h2><small>Choose a chapter for its topic guide and available proofs</small></div>'+
     '<div class="atlas">'+contents.map(p=>'<section><h3>'+esc(p.part)+'</h3>'+p.chapters.map(c=>
       '<a class="chapter '+(Object.values(nodes).some(n=>n.chapter===c.number)?'active':'')+'" href="#chapter/'+c.number+'"><span>'+String(c.number).padStart(2,"0")+'</span>'+esc(c.title)+(Object.values(nodes).some(n=>n.chapter===c.number)?'<em>Read proofs →</em>':'')+'</a>').join("")+'</section>').join("")+'</div>';
