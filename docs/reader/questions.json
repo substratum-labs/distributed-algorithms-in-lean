@@ -688,6 +688,71 @@
     "intro": "Couple local observations on the same tape, then remove one delivery round at a time. Weak validity and strong veto differ at the final blocked world."
   },
   {
+    "id": "coordination-probability",
+    "section": "§5.2.3",
+    "steps": [
+      "DistributedAlgorithms.CoordinationProbability.weak_tradeoff",
+      "DistributedAlgorithms.CoordinationProbability.veto_tradeoff"
+    ],
+    "chapter": 5,
+    "title": "How does reliable success constrain disagreement on arbitrary random tapes?",
+    "intro": "Fix the inputs and omission mask before sampling a tape from a probability space. Compare actual terminal vote events under the same law. One last-round edit changes the bound by at most one world's disagreement probability."
+  },
+  {
+    "id": "coordination-clipping",
+    "section": "§5.2.3",
+    "steps": [
+      "DistributedAlgorithms.CausalClipping.inCone",
+      "DistributedAlgorithms.CausalClipping.inCone_clipMask",
+      "DistributedAlgorithms.CausalClipping.run_clip",
+      "DistributedAlgorithms.CoordinationProbability.voteProb_eq_zero_of_no_signal"
+    ],
+    "chapter": 5,
+    "title": "Which inputs can affect a process's terminal vote?",
+    "intro": "Trace backwards from the process through open links and local state. Clip the world to this causal cone to preserve the process's execution and vote."
+  },
+  {
+    "id": "coordination-modified-threshold",
+    "section": "§5.2.2",
+    "steps": [
+      "DistributedAlgorithms.CoordinationThreshold.HasModHeight",
+      "DistributedAlgorithms.CoordinationThreshold.modLevel_sandwich",
+      "DistributedAlgorithms.CoordinationThreshold.thresholdVote_iff_lt_modLevel",
+      "DistributedAlgorithms.CoordinationThreshold.jointSuccessCount_eq",
+      "DistributedAlgorithms.CoordinationThreshold.disagreementCount_le_one"
+    ],
+    "chapter": 5,
+    "title": "How does a private cutoff turn causal knowledge into coordinated votes?",
+    "intro": "Count how much evidence each node has learned from delivered messages, then compare each node’s local count with the same private cutoff."
+  },
+  {
+    "id": "coordination-continuous-threshold",
+    "section": "§5.2.2",
+    "steps": [
+      "DistributedAlgorithms.CoordinationContinuous.vote_eq_true_iff",
+      "DistributedAlgorithms.CoordinationContinuous.successEvent_eq",
+      "DistributedAlgorithms.CoordinationContinuous.disagreementEvent_eq",
+      "DistributedAlgorithms.CoordinationContinuous.success_probability",
+      "DistributedAlgorithms.CoordinationContinuous.disagreement_probability_le"
+    ],
+    "chapter": 5,
+    "title": "What happens when the private cutoff is drawn from a real interval?",
+    "intro": "The integer level comparison preserves the real cutoff’s vote. The intervals of cutoffs then determine both probabilities."
+  },
+  {
+    "id": "coordination-information-bound",
+    "section": "§5.2.3",
+    "steps": [
+      "DistributedAlgorithms.CoordinationInformation.informationLevel",
+      "DistributedAlgorithms.CoordinationInformation.exists_laggard_in_clipped",
+      "DistributedAlgorithms.CoordinationInformation.voteProb_le_informationLevel_mul",
+      "DistributedAlgorithms.CoordinationInformation.allTrueProb_le_minInformationLevel_mul"
+    ],
+    "chapter": 5,
+    "title": "How does causal information bound unanimous success?",
+    "intro": "In a fixed omission world, clip to the target’s causal past and compare its vote probability with that of a process at a lower information level."
+  },
+  {
     "id": "stopping-consensus",
     "chapter": 6,
     "section": "§§6.1, 6.2.1",

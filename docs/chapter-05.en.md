@@ -6,9 +6,9 @@ A sender cannot tell whether its last message arrived.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/5"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-This chapter contributes 87 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 107 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
-[5.1 · Two-process coordination](#section-5-1) · [5.1 · Arbitrary finite networks](#section-5-2) · [5.2 · A finite private threshold for two processes](#section-5-3) · [5.2 · A private threshold on a complete network](#section-5-4) · [5.2.3 · A finite-coin disagreement lower bound](#section-5-5)
+[5.1 · Two-process coordination](#section-5-1) · [5.1 · Arbitrary finite networks](#section-5-2) · [5.2.1 · Fixed worlds and random tapes](#section-5-3) · [5.2.2 · A finite private threshold for two processes](#section-5-4) · [5.2.2 · A private threshold on a complete network](#section-5-5) · [5.2.2 · Signal and private threshold on a directed network](#section-5-6) · [5.2.2 · A continuous private threshold](#section-5-7) · [5.2.3 · A finite-coin disagreement lower bound](#section-5-8) · [5.2.3 · The safety–liveness tradeoff over probability spaces](#section-5-9) · [5.2.3 · Causal clipping and absence of a signal](#section-5-10) · [5.2.3 · The information-level probability bound](#section-5-11) · [5.3 · Bibliographic notes](#section-5-12) · [5.4 · Exercises](#section-5-13)
 
 <a id="section-5-1"></a>
 
@@ -24,21 +24,69 @@ For any graph with two distinct nodes a and b, retain all slots before round h a
 
 <a id="section-5-3"></a>
 
-## 5.2 · A finite private threshold for two processes
+## 5.2.1 · Fixed worlds and random tapes
 
-Two processes have private bits and decide after r ≥ 1 rounds. The root samples a uniform key from 1 to r. Its peer can learn the key only from a message. For a fixed omission mask disagreement has probability at most 1/r. With both inputs one, delivering all but the last round reliably and then delivering in only one direction attains equality. A mask that observes the key changes the experiment. This finite-uniform Boolean-input companion specializes the threshold method to two nodes. The paper uses input signals and a continuous threshold. The next route treats larger complete networks. [Varghese & Lynch, §§2, 7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf).
+A world fixes the Boolean inputs and permitted deliveries before the tape is sampled. The tape selects a protocol and an output map. Each process votes from its own state at the common horizon. For the information-level bound, the protocols selected by all tapes share one directed topology. The probability-space model assumes measurability of each local true-vote event. Unanimous true output is the intersection of these events. Disagreement means at least one true and at least one false vote. All-zero validity forbids a true vote on every tape in a world without a true input. The stronger zero-input veto forbids every true vote as soon as one input is false. The paper encodes the inputs as signals received in its initial round on an undirected network. Its fixed delivery patterns and the Lean fixed-world bounds exclude a schedule chosen using the sampled tape. [Varghese–Lynch, §2](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=3) · [Probability model](#coordination-probability).
 
 <a id="section-5-4"></a>
 
-## 5.2 · A private threshold on a complete network
+## 5.2.2 · A finite private threshold for two processes
 
-On a complete network with n ≥ 2, each node starts with its own bit, and only the root knows the key. A received table can convey information from a third process. Tracing the evidence establishes that true levels differ by at most one. For a fixed omission mask at most one of r keys causes disagreement. Deliver all peer traffic for r−1 rounds and then deliver to only one recipient to attain the bound. This is a finite-uniform, Boolean-input companion. Detailed textbook concordance remains open. [Varghese & Lynch, §§2, 7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf).
+Two processes have private bits and decide after r ≥ 1 rounds. The root samples a uniform key from 1 to r. Its peer can learn the key only from a message. For a fixed omission mask disagreement has probability at most 1/r. With both inputs one, delivering all but the last round reliably and then delivering in only one direction attains equality. A mask that observes the key changes the experiment. This finite-uniform Boolean-input companion specializes the threshold method to two nodes. The paper uses input signals and a continuous threshold. The next route treats larger complete networks. [Varghese & Lynch, §§2, 7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf).
 
 <a id="section-5-5"></a>
 
+## 5.2.2 · A private threshold on a complete network
+
+On a complete network with n ≥ 2, each node starts with its own bit, and only the root knows the key. A received table can convey information from a third process. Tracing the evidence establishes that true levels differ by at most one. For a fixed omission mask at most one of r keys causes disagreement. Deliver all peer traffic for r−1 rounds and then deliver to only one recipient to attain the bound. This is a finite-uniform, Boolean-input companion. [Varghese & Lynch, §§2, 7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf).
+
+<a id="section-5-6"></a>
+
+## 5.2.2 · Signal and private threshold on a directed network
+
+Fix Boolean input signals, a directed topology and an omission mask before sampling the root’s cutoff uniformly from 1 through W. A process starts counting once it learns both a true signal and the root’s threshold. Each further height requires causal evidence that every other process reached the preceding height. The modified level is at most the ordinary level and at least that level minus one. Unanimous true output occurs for exactly the smaller of W and the minimum modified level many cutoffs. At most one cutoff can split the votes, so the disagreement probability is at most 1/W. With no true input every vote is false. The earlier complete-network protocol requires all inputs to be true for a true vote. The source uses a real-valued threshold. For integer levels and an integer upper endpoint W, the W unit intervals give the same vote tests as their integer right endpoints; Lean checks the discrete law here. [Varghese–Lynch, §7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=8). [Follow the signal and threshold proof](chapter-05.en.md#coordination-modified-threshold).
+
+<a id="section-5-7"></a>
+
+## 5.2.2 · A continuous private threshold
+
+For any real B > 0 the root samples uniformly from (0, B]. It forwards the integer ceiling of its cutoff, which gives the same comparison against every integer level. The topology, input signals and omission schedule are fixed before sampling. With at least two processes, let m and M be the smallest and largest terminal modified levels. Every process votes true exactly when the cutoff is in (0, m], which is empty when m = 0. Under the sampling law, unanimous true output has probability min(B, m)/B. Disagreement has probability max(0, min(B, M) − m)/B and is at most 1/B because M ≤ m + 1. Without an input signal all votes are false. [Varghese–Lynch, §7](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=8) · [Follow the continuous cutoff proof](chapter-05.en.md#coordination-continuous-threshold).
+
+<a id="section-5-8"></a>
+
 ## 5.2.3 · A finite-coin disagreement lower bound
 
-For any local protocol on n ≥ 2 nodes, use W equally likely coupled tapes and a fixed horizon r ≥ 1. Inputs and the omission mask are fixed independently of the tape. Weak all-zero validity and reliable all-one success force some fixed world to have at least W/(r+1) bad tapes in the cross-multiplied integer sense. A strong zero-input veto removes the final mixed-world error, giving W/r. The earlier threshold protocol attains 1/r in this strong-veto class. Each edit preserves one witness on the same tape; the middle world spends its disagreement count. These are original fixed-horizon Boolean-input finite-space statements, not arbitrary stopping times or adaptive masks. Varghese–Lynch §4 and Lemma 2.1 use input signals and probability differences; the exact textbook statement and numbering have not been verified here. [Varghese–Lynch](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=5). [Follow the proof from tapes to optimality](chapter-05.en.md#coordination-lower).
+For any local protocol on n ≥ 2 nodes, use W equally likely coupled tapes and a fixed horizon r ≥ 1. Inputs and the omission mask are fixed independently of the tape. Weak all-zero validity and reliable all-one success force some fixed world to have at least W/(r+1) bad tapes in the cross-multiplied integer sense. A strong zero-input veto removes the final mixed-world error, giving W/r. The earlier threshold protocol attains 1/r in this strong-veto class. Each edit preserves one witness on the same tape; the middle world spends its disagreement count. The bounds use a fixed horizon, Boolean inputs and equally likely tapes. Varghese–Lynch §4 and Lemma 2.1 use input signals and probability differences. [Varghese–Lynch](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=5). [Follow the proof from tapes to optimality](chapter-05.en.md#coordination-lower).
+
+<a id="section-5-9"></a>
+
+## 5.2.3 · The safety–liveness tradeoff over probability spaces
+
+For n ≥ 2 nodes, fix the Boolean inputs and omission mask before sampling a tape. Every node emits a Boolean vote at the fixed horizon r ≥ 0, and each node’s true-vote event is measurable. Suppose that every fixed world has disagreement probability at most ε. On the reliable all-one run, unanimous true output has probability at most (r + 1)ε if all-zero inputs forbid true votes on every tape and mask. A zero-input veto on every tape and mask strengthens the bound to rε. The proof removes one delivery round at a time and compares terminal observations on the same tapes. [Follow the probability argument](chapter-05.en.md#coordination-probability). The independently published [Varghese–Lynch Theorem 6.4](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=8) treats input signals and measures causal information levels. The Lean result here uses Boolean initial inputs and a bound in terms of the horizon.
+
+<a id="section-5-10"></a>
+
+## 5.2.3 · Causal clipping and absence of a signal
+
+A terminal observation depends on the process's own earlier state and on deliveries along enabled open links. Trace both kinds of predecessor backwards from one target process. Keep incoming deliveries to this cone and reset all inputs outside it to false. Lean proves that the cone and the target's local state survive clipping. When the topology is fixed across tapes and the cone includes no true input, all-zero validity forces the target's true-vote probability to be zero. This is the base case of the information-level argument in [Varghese–Lynch §§5–6](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=6), expressed with Boolean initial inputs. [Read the clipping proof](chapter-05.en.md#coordination-clipping).
+
+<a id="section-5-11"></a>
+
+## 5.2.3 · The information-level probability bound
+
+At least two processes share a fixed directed topology across random tapes. Fix the Boolean initial inputs and omission mask before sampling a tape. A process reaches height one when a true input is in its causal past. To reach each higher height it needs causal evidence that every other process reached the preceding height. Clipping preserves the target’s information level and vote and leaves some process below the target’s level whenever that level is positive. Under all-zero validity and a uniform disagreement bound ε in every fixed world, the probability of a true vote is at most the process’s level times ε. Unanimous true output satisfies the same bound at each process, hence at the minimum level. This uses Boolean inputs and fixed worlds. [Varghese–Lynch, §§5–6](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf#page=6). [Follow the level argument](chapter-05.en.md#coordination-information-bound).
+
+<a id="section-5-12"></a>
+
+## 5.3 · Bibliographic notes
+
+Lynch’s lecture gives the deterministic impossibility argument for a bidirected network. The finite-network Lean proof allows a directed topology. Varghese and Lynch’s basic bound in §6 uses the ordinary information level, and their protocol in §7 uses the modified level and a continuous cutoff. The Lean comparison proves the one-level gap and gives exact probabilities for the encoded local protocol. The paper’s separate refined comparison in §8 uses independent process randomness, a connected graph with diameter at most the round horizon, and a disagreement budget below one half. The checked comparison here is the basic bound and the protocol guarantee. [Textbook outline](https://shop.elsevier.com/books/distributed-algorithms/lynch/978-1-55860-348-6) · [Lynch lecture 4](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/resources/mit6_852jf09_lec04/) · [Varghese–Lynch](https://groups.csail.mit.edu/tds/papers/Lynch/ic96.pdf)
+
+<a id="section-5-13"></a>
+
+## 5.4 · Exercises
+
+Standalone exercises remain deferred. The sections above link the Lean proofs and state the assumptions of the chapter’s core results.
 
 <a id="coordination"></a>
 
@@ -1505,6 +1553,561 @@ theorem network_threshold_optimal {n r} (hn : 2 ≤ n) (hr : 0 < r) (dest : Fin 
   · intro W S M e hw time reliable veto
     obtain ⟨x,m,h⟩ := veto_probability_lower e hn hw (by omega) veto reliable
     exact ⟨x,m,by simpa only [time] using h⟩
+```
+
+<a id="coordination-probability"></a>
+
+## §5.2.3 · How does reliable success constrain disagreement on arbitrary random tapes?
+
+Fix the inputs and omission mask before sampling a tape from a probability space. Compare actual terminal vote events under the same law. One last-round edit changes the bound by at most one world's disagreement probability.
+
+#### weak_tradeoff
+
+For n ≥ 2 under pointwise all-zero validity, the probability of unanimous true output on the reliable all-one run is at most (r + 1) times a uniform disagreement bound. The extra term comes from the mixed-input world with all deliveries blocked.
+
+[Lean source](../DistributedAlgorithms/CoordinationProbability.lean#L340)
+
+```lean
+/-- Fixed-world tradeoff under pointwise all-zero validity for `n ≥ 2` nodes: the
+probability of unanimous `true` output on the reliable all-one run is at most
+`((e.horizon + 1 : Nat) : ℝ≥0∞) * ε`. -/
+theorem weak_tradeoff (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (e : Experiment n Ω S M) (hn : 2 ≤ n)
+    (valid : WeakValid e) (ε : ℝ≥0∞)
+    (bound : ∀ input mask, disagreementProb μ e input mask ≤ ε) :
+    allTrueProb μ e (fun _ => true) allOpen ≤ ((e.horizon + 1 : Nat) : ℝ≥0∞) * ε := by
+  have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by
+    intro h
+    have hval := congrArg Fin.val h
+    simp at hval
+  exact weak_tradeoff_of_distinct μ e ⟨0, by omega⟩ ⟨1, by omega⟩ h01 valid ε bound
+```
+
+#### veto_tradeoff
+
+One zero input rules out every true vote. This makes the fully blocked base probability zero, so only the r omitted rounds contribute.
+
+[Lean source](../DistributedAlgorithms/CoordinationProbability.lean#L354)
+
+```lean
+/-- Fixed-world tradeoff under pointwise veto validity for `n ≥ 2` nodes: the
+probability of unanimous `true` output on the reliable all-one run is at most
+`(e.horizon : ℝ≥0∞) * ε`. -/
+theorem veto_tradeoff (μ : Measure Ω) [IsProbabilityMeasure μ]
+    (e : Experiment n Ω S M) (hn : 2 ≤ n)
+    (veto : Veto e) (ε : ℝ≥0∞)
+    (bound : ∀ input mask, disagreementProb μ e input mask ≤ ε) :
+    allTrueProb μ e (fun _ => true) allOpen ≤ (e.horizon : ℝ≥0∞) * ε := by
+  have h01 : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by
+    intro h
+    have hval := congrArg Fin.val h
+    simp at hval
+  exact veto_tradeoff_of_distinct μ e ⟨0, by omega⟩ ⟨1, by omega⟩ h01 veto ε bound
+```
+
+<a id="coordination-clipping"></a>
+
+## §5.2.3 · Which inputs can affect a process's terminal vote?
+
+Trace backwards from the process through open links and local state. Clip the world to this causal cone to preserve the process's execution and vote.
+
+#### inCone
+
+Work backwards from one process at the horizon. Each step includes waiting at a process and following enabled open links backwards from their recipients.
+
+[Lean source](../DistributedAlgorithms/CausalClipping.lean#L18)
+
+```lean
+/-- Backwards causal cone of `(horizon, target)` at `(time, node)`.
+False beyond the horizon, contains only `target` at the horizon, and includes earlier
+nodes that can reach the cone by waiting or along an enabled and open edge. -/
+def inCone {n : Nat} (edge : Fin n → Fin n → Bool) (mask : Mask n)
+    (horizon : Nat) (target : Fin n) (time : Nat) (node : Fin n) : Bool :=
+  if time ≤ horizon then
+    inConeAux edge mask target time (horizon - time) node
+  else
+    false
+```
+
+#### inCone_clipMask
+
+Keep open slots that enter the cone. Each backward step still yields the same set of predecessors.
+
+[Lean source](../DistributedAlgorithms/CausalClipping.lean#L111)
+
+```lean
+/-- Clipping the omission mask to the causal cone leaves the causal cone unchanged. -/
+theorem inCone_clipMask {n : Nat} (edge : Fin n → Fin n → Bool) (mask : Mask n)
+    (horizon : Nat) (target : Fin n) (time : Nat) (node : Fin n) :
+    inCone edge (clipMask edge mask horizon target) horizon target time node =
+      inCone edge mask horizon target time node := by
+  by_cases hle : time ≤ horizon
+  · have aux : ∀ rem t u, t ≤ horizon → horizon - t = rem →
+        inCone edge (clipMask edge mask horizon target) horizon target t u =
+          inCone edge mask horizon target t u := by
+      intro rem
+      induction rem with
+      | zero =>
+        intro t u ht hrem
+        have hEq : t = horizon := by omega
+        subst hEq
+        rw [inCone_horizon, inCone_horizon]
+      | succ r ih =>
+        intro t u _ht hrem
+        have hlt : t < horizon := by omega
+        have ht1 : t + 1 ≤ horizon := by omega
+        have hrem1 : horizon - (t + 1) = r := by omega
+        rw [inCone_step edge (clipMask edge mask horizon target) horizon target t u hlt,
+            inCone_step edge mask horizon target t u hlt]
+        rw [ih (t + 1) u ht1 hrem1]
+        apply congrArg (fun b => inCone edge mask horizon target (t + 1) u || b)
+        apply congrArg (List.any (List.finRange n))
+        funext v
+        rw [ih (t + 1) v ht1 hrem1]
+        simp only [clipMask]
+        cases edge u v <;> cases mask t u v <;>
+          cases inCone edge mask horizon target (t + 1) v <;> rfl
+    exact aux (horizon - time) time node hle rfl
+  · have hgt : horizon < time := by omega
+    rw [inCone_beyond edge (clipMask edge mask horizon target) horizon target time node hgt,
+        inCone_beyond edge mask horizon target time node hgt]
+```
+
+#### run_clip
+
+At each point in the cone, the original and clipped runs agree on the local state and every delivered inbox slot. Inputs outside the cone can be reset to false.
+
+[Lean source](../DistributedAlgorithms/CausalClipping.lean#L175)
+
+```lean
+/-- Causal-clipping invariance at `(horizon, target)` for any Boolean-input protocol. -/
+theorem run_clip {n : Nat} {S M : Type} (p : Protocol n Bool S M)
+    (input : Fin n → Bool) (mask : Mask n) (horizon : Nat) (target : Fin n) :
+    Omission.run p (clipInput p.edge mask horizon target input)
+      (clipMask p.edge mask horizon target) horizon target =
+    Omission.run p input mask horizon target :=
+  run_clip_inCone p input mask horizon target horizon target
+    (inCone_target p.edge mask horizon target)
+```
+
+#### voteProb_eq_zero_of_no_signal
+
+With a topology fixed across tapes, the same clipping works for every tape. If no true initial input is in the cone, the clipped input is all false and all-zero validity forces the target's vote to be false.
+
+[Lean source](../DistributedAlgorithms/CoordinationProbability.lean#L382)
+
+```lean
+/-- If no true input belongs to the target's cone, all-zero validity forces its
+true-vote probability to be zero. The topology and world are fixed across tapes. -/
+theorem voteProb_eq_zero_of_no_signal (μ : Measure Ω) (e : Experiment n Ω S M)
+    (edge : Fin n → Fin n → Bool) (fixedEdge : ∀ ω, (e.protocol ω).edge = edge)
+    (valid : WeakValid e) (input : Fin n → Bool) (mask : Mask n) (target : Fin n)
+    (noSignal : ∀ source, CausalClipping.inCone edge mask e.horizon target 0 source = true →
+      input source = false) :
+    voteProb μ e input mask target = 0 := by
+  have clipped : CausalClipping.clipInput edge mask e.horizon target input = fun _ => false := by
+    funext source
+    cases h : CausalClipping.inCone edge mask e.horizon target 0 source with
+    | false => simp [CausalClipping.clipInput, h]
+    | true => simp [CausalClipping.clipInput, h, noSignal source h]
+  have events := voteEvent_clip e edge fixedEdge input mask target
+  rw [clipped] at events
+  have empty : voteEvent e (fun _ => false)
+      (CausalClipping.clipMask edge mask e.horizon target) target = ∅ := by
+    ext ω
+    simp [voteEvent, valid _ ω target]
+  unfold voteProb
+  rw [← events, empty, measure_empty]
+```
+
+<a id="coordination-modified-threshold"></a>
+
+## §5.2.2 · How does a private cutoff turn causal knowledge into coordinated votes?
+
+Count how much evidence each node has learned from delivered messages, then compare each node’s local count with the same private cutoff.
+
+#### HasModHeight
+
+A process reaches modified height one once both a true input and the designated root reach it through time-respecting communication.
+
+[Lean source](../DistributedAlgorithms/CoordinationThreshold.lean#L93)
+
+```lean
+/-- Recursive modified information height with designated `root`:
+* Height `0` is automatic.
+* Height `1` requires both some initial `true` input and `(0, root)` in the causal cone.
+* Height `h + 2` requires every distinct peer `peer ≠ node` to attain modified height
+  `h + 1` at some time causally reaching `(time, node)`. -/
+def HasModHeight {n : Nat} (edge : Fin n → Fin n → Bool) (input : Fin n → Bool)
+    (mask : Mask n) (root : Fin n) : Nat → Nat → Fin n → Prop
+  | 0, _, _ => True
+  | 1, time, node =>
+      (∃ source : Fin n, inCone edge mask time node 0 source = true ∧ input source = true) ∧
+      inCone edge mask time node 0 root = true
+  | h + 2, time, node =>
+      ∀ peer : Fin n, peer ≠ node →
+        ∃ t : Nat, inCone edge mask time node t peer = true ∧
+          HasModHeight edge input mask root (h + 1) t peer
+```
+
+#### modLevel_sandwich
+
+Changing the base condition can lower the level by at most one. Evidence that the root itself heard a true input supplies both requirements at once.
+
+[Lean source](../DistributedAlgorithms/CoordinationThreshold.lean#L451)
+
+```lean
+/-- Combined comparison: `modLevel ≤ informationLevel ≤ modLevel + 1`. -/
+theorem modLevel_sandwich {n : Nat} (hn : 2 ≤ n)
+    (edge : Fin n → Fin n → Bool) (input : Fin n → Bool)
+    (mask : Mask n) (root : Fin n) (time : Nat) (node : Fin n) :
+    modLevel edge input mask root time node ≤
+        informationLevel edge input mask time node ∧
+      informationLevel edge input mask time node ≤
+        modLevel edge input mask root time node + 1 :=
+  ⟨modLevel_le_informationLevel hn edge input mask root time node,
+   informationLevel_le_modLevel_succ hn edge input mask root time node⟩
+```
+
+#### thresholdVote_iff_lt_modLevel
+
+The local machine forwards only threshold values learned from delivered messages. The vote tests the positive cutoff against the level computed at that process.
+
+[Lean source](../DistributedAlgorithms/CoordinationThreshold.lean#L1336)
+
+```lean
+/-- Equivalent strict-inequality form on zero-based index `c : Fin W`. -/
+theorem thresholdVote_iff_lt_modLevel {n W : Nat} (hn : 2 ≤ n)
+    (edge : Fin n → Fin n → Bool) (root : Fin n)
+    (input : Fin n → Bool) (mask : Mask n) (horizon : Nat)
+    (c : Fin W) (v : Fin n) :
+    thresholdVote edge root input mask horizon c v = true ↔
+      c.val < modLevel edge input mask root horizon v := by
+  rw [thresholdVote_eq_true_iff hn]
+  omega
+```
+
+#### jointSuccessCount_eq
+
+All nodes vote true exactly for cutoffs at or below the smallest modified level.
+
+[Lean source](../DistributedAlgorithms/CoordinationThreshold.lean#L1421)
+
+```lean
+/-- Joint success occurs on exactly `min W (minModLevel ...)` keys in `Fin W`. -/
+theorem jointSuccessCount_eq {n : Nat} (hn : 2 ≤ n) (W : Nat)
+    (edge : Fin n → Fin n → Bool) (root : Fin n)
+    (input : Fin n → Bool) (mask : Mask n) (horizon : Nat) :
+    jointSuccessCount W edge root input mask horizon =
+      min W (minModLevel edge input mask root horizon (by omega)) := by
+  unfold jointSuccessCount
+  have hfun :
+      (fun c : Fin W => allTrueVote (thresholdVote edge root input mask horizon c)) =
+      (fun c : Fin W => decide (c.val < minModLevel edge input mask root horizon (by omega))) := by
+    funext c
+    exact allTrueVote_thresholdVote_eq hn edge root input mask horizon c
+  rw [hfun]
+  exact countBelow_eq_min W (minModLevel edge input mask root horizon (by omega))
+```
+
+#### disagreementCount_le_one
+
+The largest and smallest modified levels differ by at most one. Only a cutoff between them can split the votes.
+
+[Lean source](../DistributedAlgorithms/CoordinationThreshold.lean#L1475)
+
+```lean
+/-- At most one key in `Fin W` can cause disagreement. -/
+theorem disagreementCount_le_one {n : Nat} (hn : 2 ≤ n) (W : Nat)
+    (edge : Fin n → Fin n → Bool) (root : Fin n)
+    (input : Fin n → Bool) (mask : Mask n) (horizon : Nat) :
+    disagreementCount W edge root input mask horizon ≤ 1 := by
+  rw [disagreementCount_eq_ite hn]
+  split <;> omega
+```
+
+<a id="coordination-continuous-threshold"></a>
+
+## §5.2.2 · What happens when the private cutoff is drawn from a real interval?
+
+The integer level comparison preserves the real cutoff’s vote. The intervals of cutoffs then determine both probabilities.
+
+#### vote_eq_true_iff
+
+A real cutoff in a unit interval produces the same comparison against every integer level as the ceiling of that cutoff. Only the root initially holds the encoded key.
+
+[Lean source](../DistributedAlgorithms/CoordinationContinuous.lean#L17)
+
+```lean
+theorem vote_eq_true_iff {n : ℕ} (hn : 2 ≤ n) (edge : Fin n → Fin n → Bool)
+    (root : Fin n) (input : Fin n → Bool) (mask : Mask n) (rounds : ℕ)
+    (cutoff : ℝ) (p : Fin n) :
+    vote edge root input mask rounds cutoff p = true ↔
+      0 < cutoff ∧ cutoff ≤ (modLevel edge input mask root rounds p : ℝ) := by
+  unfold vote
+  by_cases h : 0 < cutoff
+  · simp only [h, ite_true, true_and]
+    unfold localVote
+    rw [execState_key, execState_height_eq_modLevel hn]
+    cases heard : inCone edge mask rounds p 0 root with
+    | false =>
+      rw [modLevel_eq_zero_of_no_root hn edge input mask root rounds p heard]
+      simp [not_le.mpr h]
+    | true =>
+      simp
+  · simp [h]
+```
+
+#### successEvent_eq
+
+Every cutoff in (0, m] gives unanimous true votes, where m is the smallest modified level. This interval is empty when m is zero.
+
+[Lean source](../DistributedAlgorithms/CoordinationContinuous.lean#L58)
+
+```lean
+theorem successEvent_eq {n : ℕ} (hn : 2 ≤ n) (edge : Fin n → Fin n → Bool)
+    (root : Fin n) (input : Fin n → Bool) (mask : Mask n) (rounds : ℕ) :
+    successEvent edge root input mask rounds =
+      Ioc 0 (minModLevel edge input mask root rounds (by omega) : ℝ) := by
+  ext x
+  change (∀ p, vote edge root input mask rounds x p = true) ↔ _
+  simp only [vote_eq_true_iff hn, mem_Ioc]
+  constructor
+  · intro h
+    exact h (minModNode edge input mask root rounds (by omega))
+  · rintro ⟨hx, hmin⟩ p
+    have hp := minModLevel_le edge input mask root rounds (by omega) p
+    exact ⟨hx, hmin.trans (by exact_mod_cast hp)⟩
+```
+
+#### disagreementEvent_eq
+
+A cutoff strictly above the smallest level and at most the largest splits the votes.
+
+[Lean source](../DistributedAlgorithms/CoordinationContinuous.lean#L72)
+
+```lean
+theorem disagreementEvent_eq {n : ℕ} (hn : 2 ≤ n) (edge : Fin n → Fin n → Bool)
+    (root : Fin n) (input : Fin n → Bool) (mask : Mask n) (rounds : ℕ) :
+    disagreementEvent edge root input mask rounds =
+      Ioc (minModLevel edge input mask root rounds (by omega) : ℝ)
+          (maxModLevel edge input mask root rounds (by omega) : ℝ) := by
+  ext x
+  change ((∃ p, vote edge root input mask rounds x p = true) ∧
+    (∃ p, vote edge root input mask rounds x p = false)) ↔ _
+  simp only [vote_eq_true_iff hn, ← Bool.not_eq_true, mem_Ioc]
+  constructor
+  · rintro ⟨⟨p, hpos, hp⟩, q, hq⟩
+    have hlo := minModLevel_le edge input mask root rounds (by omega) q
+    have hhi := le_maxModLevel edge input mask root rounds (by omega) p
+    exact ⟨(show _ ≤ (_ : ℝ) by exact_mod_cast hlo).trans_lt
+      (lt_of_not_ge fun h => hq ⟨hpos, h⟩), hp.trans (by exact_mod_cast hhi)⟩
+  · rintro ⟨hlo, hhi⟩
+    have hpos : 0 < x := (Nat.cast_nonneg _).trans_lt hlo
+    exact ⟨⟨maxModNode edge input mask root rounds (by omega), hpos, hhi⟩,
+      minModNode edge input mask root rounds (by omega), fun h => (not_le_of_gt hlo) h.2⟩
+```
+
+#### success_probability
+
+Intersect the unanimity interval with the sampling range and divide its length by the sampling width.
+
+[Lean source](../DistributedAlgorithms/CoordinationContinuous.lean#L107)
+
+```lean
+theorem success_probability {n : ℕ} (hn : 2 ≤ n) (edge : Fin n → Fin n → Bool)
+    (root : Fin n) (input : Fin n → Bool) (mask : Mask n) (rounds : ℕ) (B : ℝ) :
+    cutoffLaw B (successEvent edge root input mask rounds) =
+      ENNReal.ofReal (min B (minModLevel edge input mask root rounds (by omega) : ℝ)) /
+        ENNReal.ofReal B := by
+  rw [successEvent_eq hn, cutoffLaw_Ioc _ _ _ le_rfl, sub_zero]
+```
+
+#### disagreement_probability_le
+
+The spread of the levels is at most one. Even when the sampling range clips the interval, the disagreement probability is at most the reciprocal of its width.
+
+[Lean source](../DistributedAlgorithms/CoordinationContinuous.lean#L121)
+
+```lean
+theorem disagreement_probability_le {n : ℕ} (hn : 2 ≤ n) (edge : Fin n → Fin n → Bool)
+    (root : Fin n) (input : Fin n → Bool) (mask : Mask n) (rounds : ℕ) (B : ℝ) :
+    cutoffLaw B (disagreementEvent edge root input mask rounds) ≤ (ENNReal.ofReal B)⁻¹ := by
+  rw [disagreement_probability hn, ENNReal.div_eq_inv_mul]
+  have hcast : (maxModLevel edge input mask root rounds (by omega) : ℝ) ≤
+      (minModLevel edge input mask root rounds (by omega) : ℝ) + 1 := by
+    exact_mod_cast maxModLevel_le_minModLevel_succ hn edge input mask root rounds
+  have hwidth : min B (maxModLevel edge input mask root rounds (by omega) : ℝ) -
+      (minModLevel edge input mask root rounds (by omega) : ℝ) ≤ 1 := by
+    linarith [min_le_right B (maxModLevel edge input mask root rounds (by omega) : ℝ)]
+  have hmass := ENNReal.ofReal_le_ofReal hwidth
+  rw [ENNReal.ofReal_one] at hmass
+  calc
+    _ ≤ (ENNReal.ofReal B)⁻¹ * 1 := by gcongr
+    _ = _ := mul_one _
+```
+
+<a id="coordination-information-bound"></a>
+
+## §5.2.3 · How does causal information bound unanimous success?
+
+In a fixed omission world, clip to the target’s causal past and compare its vote probability with that of a process at a lower information level.
+
+#### informationLevel
+
+Reach height one by hearing a true input. Each higher height requires evidence from every other process at the preceding height.
+
+[Lean source](../DistributedAlgorithms/CoordinationInformation.lean#L638)
+
+```lean
+/-- The information level of `(time, node)` in a fixed world `(edge, input, mask)`:
+the greatest attained information height, found over the tight range `0, ..., time + 1`. -/
+def informationLevel {n : Nat} (edge : Fin n → Fin n → Bool) (input : Fin n → Bool)
+    (mask : Mask n) (time : Nat) (node : Fin n) : Nat :=
+  findMaxTrue (fun h => hasHeightBool edge input mask h time node) (time + 1)
+```
+
+#### exists_laggard_in_clipped
+
+If every other process still reached the target’s positive level in the clipped world, the target would hear that evidence and reach the next level.
+
+[Lean source](../DistributedAlgorithms/CoordinationInformation.lean#L779)
+
+```lean
+/-- Core laggard lemma: with at least two processes, if `target` has positive
+information level at `horizon`, then in the world clipped to `(horizon, target)` there
+exists a distinct peer `laggard ≠ target` with strictly smaller information level. -/
+theorem exists_laggard_in_clipped {n : Nat} (hn : 2 ≤ n)
+    (edge : Fin n → Fin n → Bool) (input : Fin n → Bool) (mask : Mask n)
+    (horizon : Nat) (target : Fin n)
+    (hpos : 0 < informationLevel edge input mask horizon target) :
+    ∃ laggard : Fin n, laggard ≠ target ∧
+      informationLevel edge (clipInput edge mask horizon target input)
+        (clipMask edge mask horizon target) horizon laggard <
+      informationLevel edge input mask horizon target := by
+  let L := informationLevel edge input mask horizon target
+  let input' := clipInput edge mask horizon target input
+  let mask' := clipMask edge mask horizon target
+  obtain ⟨k, hLk⟩ : ∃ k, L = k + 1 := ⟨L - 1, by omega⟩
+  by_contra hnone
+  have hall : ∀ peer : Fin n, peer ≠ target →
+      HasHeight edge input' mask' (k + 1) horizon peer := by
+    intro peer hne
+    have hge : L ≤ informationLevel edge input' mask' horizon peer := by
+      by_contra hlt
+      exact hnone ⟨peer, hne, Nat.lt_of_not_ge hlt⟩
+    rw [hLk] at hge
+    exact (hasHeight_iff_le_informationLevel hn edge input' mask' (k + 1) horizon peer).mpr hge
+  have hsucc' : HasHeight edge input' mask' (k + 2) horizon target := by
+    intro peer hne
+    rcases exists_attaining_inCone_of_clipped hn edge input mask horizon target peer k
+      (hall peer hne) with ⟨s, hs, hhs⟩
+    refine ⟨s, ?_, hhs⟩
+    simp only [mask', inCone_clipMask]
+    exact hs
+  have hsucc : HasHeight edge input mask (k + 2) horizon target :=
+    (hasHeight_clip edge input mask horizon target (k + 2)).mp hsucc'
+  have hle : k + 2 ≤ L := le_informationLevel hn edge input mask hsucc
+  omega
+```
+
+#### voteProb_le_informationLevel_mul
+
+All-zero validity gives a zero-probability base case. Each induction step uses the disagreement bound in one fixed clipped world.
+
+[Lean source](../DistributedAlgorithms/CoordinationInformation.lean#L889)
+
+```lean
+/-- Fixed-world true-vote upper bound in terms of recursive information level.
+Over an arbitrary measurable tape space `(Ω, μ)` (in particular any probability space)
+with a common directed topology `edge` across tapes, pointwise all-zero validity
+`WeakValid e`, and a fixed-world disagreement bound `disagreementProb μ e input mask ≤ ε`
+for every fixed pair `(input, mask)`, every node's true-vote measure is at most
+`(informationLevel edge input mask e.horizon target : ℝ≥0∞) * ε`. -/
+theorem voteProb_le_informationLevel_mul (μ : Measure Ω)
+    (e : Experiment n Ω S M) (hn : 2 ≤ n)
+    (edge : Fin n → Fin n → Bool)
+    (fixedEdge : ∀ ω, (e.protocol ω).edge = edge)
+    (valid : WeakValid e) (ε : ℝ≥0∞)
+    (bound : ∀ input mask, disagreementProb μ e input mask ≤ ε)
+    (input : Fin n → Bool) (mask : Mask n) (target : Fin n) :
+    voteProb μ e input mask target ≤
+      (informationLevel edge input mask e.horizon target : ℝ≥0∞) * ε := by
+  suffices hmain : ∀ level : Nat, ∀ (input : Fin n → Bool) (mask : Mask n) (target : Fin n),
+      informationLevel edge input mask e.horizon target ≤ level →
+      voteProb μ e input mask target ≤ (level : ℝ≥0∞) * ε by
+    exact hmain (informationLevel edge input mask e.horizon target) input mask target le_rfl
+  intro level
+  induction level with
+  | zero =>
+    intro input mask target hlev
+    have h0 : informationLevel edge input mask e.horizon target = 0 := by omega
+    have hno : ∀ source : Fin n,
+        inCone edge mask e.horizon target 0 source = true → input source = false :=
+      (informationLevel_eq_zero_iff hn edge input mask e.horizon target).mp h0
+    rw [voteProb_eq_zero_of_no_signal μ e edge fixedEdge valid input mask target hno]
+    simp
+  | succ k ih =>
+    intro input mask target hlev
+    have hstep : ((k + 1 : Nat) : ℝ≥0∞) * ε = (k : ℝ≥0∞) * ε + ε := by
+      rw [Nat.cast_add, Nat.cast_one, add_mul, one_mul]
+    by_cases hle : informationLevel edge input mask e.horizon target ≤ k
+    · calc voteProb μ e input mask target
+        _ ≤ (k : ℝ≥0∞) * ε := ih input mask target hle
+        _ = (k : ℝ≥0∞) * ε + 0 := (add_zero _).symm
+        _ ≤ (k : ℝ≥0∞) * ε + ε := add_le_add le_rfl (by simp)
+        _ = ((k + 1 : Nat) : ℝ≥0∞) * ε := hstep.symm
+    · have hpos : 0 < informationLevel edge input mask e.horizon target := by omega
+      rcases exists_laggard_in_clipped hn edge input mask e.horizon target hpos with
+        ⟨laggard, _, hlag⟩
+      have hlag_le : informationLevel edge
+          (clipInput edge mask e.horizon target input)
+          (clipMask edge mask e.horizon target) e.horizon laggard ≤ k := by
+        omega
+      have hclip_prob :
+          voteProb μ e input mask target =
+            voteProb μ e (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target) target := by
+        unfold voteProb
+        rw [voteEvent_clip e edge fixedEdge input mask target]
+      calc voteProb μ e input mask target
+        _ = voteProb μ e (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target) target := hclip_prob
+        _ ≤ voteProb μ e (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target) laggard +
+            disagreementProb μ e (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target) :=
+          marginal_le μ e (clipInput edge mask e.horizon target input)
+            (clipMask edge mask e.horizon target) target laggard
+        _ ≤ (k : ℝ≥0∞) * ε + ε :=
+          add_le_add
+            (ih (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target) laggard hlag_le)
+            (bound (clipInput edge mask e.horizon target input)
+              (clipMask edge mask e.horizon target))
+        _ = ((k + 1 : Nat) : ℝ≥0∞) * ε := hstep.symm
+```
+
+#### allTrueProb_le_minInformationLevel_mul
+
+Unanimity implies the target’s true vote for each target, so the bound holds at a process with minimum information level.
+
+[Lean source](../DistributedAlgorithms/CoordinationInformation.lean#L971)
+
+```lean
+/-- Fixed-world unanimous-`true` upper bound at the minimum information level across
+all processes. -/
+theorem allTrueProb_le_minInformationLevel_mul (μ : Measure Ω)
+    (e : Experiment n Ω S M) (hn : 2 ≤ n)
+    (edge : Fin n → Fin n → Bool)
+    (fixedEdge : ∀ ω, (e.protocol ω).edge = edge)
+    (valid : WeakValid e) (ε : ℝ≥0∞)
+    (bound : ∀ input mask, disagreementProb μ e input mask ≤ ε)
+    (input : Fin n → Bool) (mask : Mask n) :
+    allTrueProb μ e input mask ≤
+      (minInformationLevel edge input mask e.horizon (by omega) : ℝ≥0∞) * ε :=
+  allTrueProb_le_informationLevel_mul μ e hn edge fixedEdge valid ε bound input mask
+    (minInformationNode edge input mask e.horizon (by omega))
 ```
 
 ## Supporting definitions and lemmas

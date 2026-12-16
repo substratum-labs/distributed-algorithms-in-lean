@@ -138,6 +138,12 @@ import DistributedAlgorithms.NetworkRandomProbability
 
 import DistributedAlgorithms.CoordinationOptimality
 
+import DistributedAlgorithms.CausalClipping
+import DistributedAlgorithms.CoordinationProbability
+import DistributedAlgorithms.CoordinationInformation
+import DistributedAlgorithms.CoordinationThreshold
+import DistributedAlgorithms.CoordinationContinuous
+
 import DistributedAlgorithms.StoppingAgreement
 import DistributedAlgorithms.StoppingRounds
 import DistributedAlgorithms.StoppingReplay
