@@ -8,7 +8,7 @@ variable {Node Port : Type} [DecidableEq Node] [DecidableEq Port]
 variable {W : WeightedLinks Node Port}
 variable {r : Path (Config Node Port) (Action Node Port)}
 
-private theorem awake_persists
+theorem awake_persists
     (run : r.IsExecution (network W.toLinks))
     {i a n} (before : a ≤ n)
     (awake : (r.stateAt a (.inl i)).phase ≠ .asleep) :

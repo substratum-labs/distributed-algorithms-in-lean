@@ -4,12 +4,12 @@ import Mathlib.Logic.Relation
 import Mathlib.Tactic
 
 /-!
-# Chapter 20 — §§20.1–20.2 Asynchronous Network Mutual Exclusion
+# Chapter 20 — §20.1 Asynchronous Network Mutual Exclusion
 
 This module formalizes two foundational asynchronous network mutual exclusion
-algorithms from Lynch (1996) Chapter 20 (§§20.1–20.2):
+algorithms from Lynch (1996) Chapter 20 (§20.1):
 
-1. **Le Lann (1977) Ring-Token Mutual Exclusion (§20.2.1)**:
+1. **Le Lann (1977) Ring-Token Mutual Exclusion (§20.1.3)**:
    - Over an `n`-node directed ring (`Fin n`, `[NeZero n]`) with a single circulating
      token and asynchronous FIFO ring channels `wire : Fin n → Nat` (counting tokens
      in transit on edge `i → (i + 1) % n`).
@@ -18,7 +18,7 @@ algorithms from Lynch (1996) Chapter 20 (§§20.1–20.2):
    - `ring_mutex_liveness`: under weak fairness of token delivery, token forwarding,
      and critical-section exit, every trying process eventually enters `.crit`.
 
-2. **Ricart–Agrawala (1981) `2(n − 1)` Distributed Mutual Exclusion (§20.2.2)**:
+2. **Ricart–Agrawala (1981) `2(n − 1)` Distributed Mutual Exclusion (§20.1.5)**:
    - Over a complete asynchronous FIFO network of `n` nodes (`Fin n`, `[NeZero n]`)
      using Lamport scalar timestamps `(reqTS, id)` and deferred replies (omitting
      Lamport's `RELEASE` messages).
@@ -271,7 +271,7 @@ theorem ring_token_conservation {n : Nat} [NeZero n] {s : RingConfig n}
     (∑ i : Fin n, if s.holdsToken i then 1 else 0) + (∑ i : Fin n, s.wire i) = 1 :=
   (ringInv_reach hReach).token_sum
 
-/-- **Le Lann (1977) Ring-Token Mutual Exclusion Safety (Lynch §20.2.1)**:
+/-- **Le Lann (1977) Ring-Token Mutual Exclusion Safety (Lynch §20.1.3)**:
     In every reachable configuration, at most one process is in `.crit`. -/
 theorem ring_mutex_safety {n : Nat} [NeZero n] {s : RingConfig n}
     (hReach : RingReach n s) {i j : Fin n}
@@ -310,7 +310,7 @@ private lemma ringFairRun_reach {n : Nat} [NeZero n] (r : RingFairRun n) (k : Na
   | zero => rw [r.init]; exact Relation.ReflTransGen.refl
   | succ m ih => exact Relation.ReflTransGen.tail ih ⟨r.act m, r.step m⟩
 
-/-- **Le Lann (1977) Ring-Token Mutual Exclusion Liveness (Lynch §20.2.1)**:
+/-- **Le Lann (1977) Ring-Token Mutual Exclusion Liveness (Lynch §20.1.3)**:
     In any weakly fair run `r`, every process `i0` in `.trying` at step `k0`
     eventually enters `.crit` (lockout-freedom). -/
 theorem ring_mutex_liveness {n : Nat} [NeZero n] (r : RingFairRun n)
@@ -1297,7 +1297,7 @@ private lemma raInv_reach {n : Nat} {s : RAConfig n} (hReach : RAReach n s) : RA
   | refl => exact raInv_init n
   | tail _ hStep ih => obtain ⟨_, hS⟩ := hStep; exact raInv_step ih hS
 
-/-- **Ricart–Agrawala (1981) Mutual Exclusion Safety (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) Mutual Exclusion Safety (Lynch §20.1.5)**:
     In every reachable configuration, at most one process is in `.crit`. -/
 theorem ra_mutex_safety {n : Nat} {s : RAConfig n} (hReach : RAReach n s)
     {i j : Fin n} (hi : s.status i = .crit) (hj : s.status j = .crit) : i = j := by
@@ -1311,9 +1311,10 @@ theorem ra_mutex_safety {n : Nat} {s : RAConfig n} (hReach : RAReach n s)
   · have := (hInv.priority_excl j i (Ne.symm hne) (by simp [hj]) (by simp [hi]) hGt).2
     rw [hRecIJ] at this; cases this
 
-/-- **Ricart–Agrawala (1981) `2(n − 1)` Message Complexity (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) `2(n − 1)` Message Complexity (Lynch §20.1.5)**:
     In every reachable configuration, `reqSends = (n - 1) * numTries`,
-    `replySends ≤ reqSends`, and `reqSends + replySends ≤ 2 * (n - 1) * numTries`. -/
+    `replySends ≤ reqSends`, and `reqSends + replySends ≤ 2 * (n - 1) * numTries`.
+    The denominator counts attempts, including those still waiting to enter. -/
 theorem ra_message_complexity {n : Nat} {s : RAConfig n} (hReach : RAReach n s) :
     s.reqSends = (n - 1) * s.numTries ∧
     s.replySends ≤ s.reqSends ∧
@@ -1323,6 +1324,189 @@ theorem ra_message_complexity {n : Nat} {s : RAConfig n} (hReach : RAReach n s) 
   have h2 := hInv.reply_balance
   have h3 : 2 * (n - 1) * s.numTries = 2 * ((n - 1) * s.numTries) := by ring
   refine ⟨h1, by omega, by omega⟩
+
+/-- Total messages sent (`REQUEST` + `REPLY`) in a Ricart–Agrawala configuration. -/
+def raTotalSends {n : Nat} (s : RAConfig n) : Nat :=
+  s.reqSends + s.replySends
+
+/-- Outstanding request/reply obligations: unreceived wire requests plus deferred replies. -/
+def raPendingReplies {n : Nat} (s : RAConfig n) : Nat :=
+  ∑ i : Fin n, ∑ j : Fin n, ((s.reqWire i j).length + (if s.deferred j i then 1 else 0))
+
+/-- Exact message conservation for Ricart–Agrawala (1981):
+    `reqSends + replySends + raPendingReplies = 2 * (n - 1) * numTries`. -/
+theorem ra_message_accounting {n : Nat} {s : RAConfig n} (hReach : RAReach n s) :
+    raTotalSends s + raPendingReplies s = 2 * (n - 1) * s.numTries := by
+  have hInv := raInv_reach hReach
+  have hReq := hInv.req_count
+  have hRep : s.replySends + raPendingReplies s = s.reqSends := hInv.reply_balance
+  have hTwo : 2 * (n - 1) * s.numTries = (n - 1) * s.numTries + (n - 1) * s.numTries := by ring
+  unfold raTotalSends
+  omega
+
+/-- Multi-step execution of Ricart–Agrawala recording the observed list of actions. -/
+inductive RASteps (n : Nat) : RAConfig n → List (RAAction n) → RAConfig n → Prop where
+  | nil (s : RAConfig n) : RASteps n s [] s
+  | cons {s0 s1 s2 : RAConfig n} (a : RAAction n) {as : List (RAAction n)}
+      (hStep : RAStep n s0 a s1) (hRest : RASteps n s1 as s2) :
+      RASteps n s0 (a :: as) s2
+
+lemma RASteps.trans {n : Nat} {s0 s1 s2 : RAConfig n} {as1 as2 : List (RAAction n)}
+    (h1 : RASteps n s0 as1 s1) (h2 : RASteps n s1 as2 s2) :
+    RASteps n s0 (as1 ++ as2) s2 := by
+  induction h1 with
+  | nil _ => exact h2
+  | cons a hStep _ ih => exact RASteps.cons a hStep (ih h2)
+
+lemma RASteps.snoc {n : Nat} {s0 s1 s2 : RAConfig n} {as : List (RAAction n)} {a : RAAction n}
+    (hPre : RASteps n s0 as s1) (hStep : RAStep n s1 a s2) :
+    RASteps n s0 (as ++ [a]) s2 :=
+  hPre.trans (RASteps.cons a hStep (RASteps.nil s2))
+
+lemma RASteps.to_reflTransGen {n : Nat} {s0 s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n s0 as s) :
+    Relation.ReflTransGen (fun s1 s2 => ∃ a, RAStep n s1 a s2) s0 s := by
+  induction hSteps with
+  | nil _ => exact Relation.ReflTransGen.refl
+  | cons a hStep _ ih => exact Relation.ReflTransGen.head ⟨a, hStep⟩ ih
+
+lemma RASteps.to_raReach {n : Nat} {s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n (raInit n) as s) : RAReach n s :=
+  hSteps.to_reflTransGen
+
+/-- Number of processes currently in `.trying`. -/
+def raTryingCount {n : Nat} (s : RAConfig n) : Nat :=
+  ∑ i : Fin n, if s.status i = .trying then 1 else 0
+
+/-- Predicate identifying critical-section entry actions (`.enterCrit _`). -/
+private def raIsEnterCrit {n : Nat} : RAAction n → Bool
+  | .enterCrit _ => true
+  | _ => false
+
+/-- Number of observed `.enterCrit` steps in an action list. -/
+def raEnterCritCount {n : Nat} (as : List (RAAction n)) : Nat :=
+  as.countP raIsEnterCrit
+
+private lemma raTryingCount_update {n : Nat} (st : Fin n → MutexStatus) (i : Fin n) (v : MutexStatus) :
+    (∑ u : Fin n, if Function.update st i v u = .trying then 1 else 0) +
+      (if st i = .trying then 1 else 0) =
+    (∑ u : Fin n, if st u = .trying then 1 else 0) +
+      (if v = .trying then 1 else 0) := by
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i),
+      ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  have hRest :
+      ∑ u ∈ Finset.univ.erase i, (if Function.update st i v u = .trying then 1 else 0) =
+      ∑ u ∈ Finset.univ.erase i, (if st u = .trying then 1 else 0) := by
+    apply Finset.sum_congr rfl
+    intro u hu
+    have hne : u ≠ i := (Finset.mem_erase.mp hu).1
+    simp [Function.update, hne]
+  rw [hRest, Function.update_self]
+  omega
+
+private lemma ra_trying_step_conservation {n : Nat} {s s' : RAConfig n} {a : RAAction n}
+    (hStep : RAStep n s a s') :
+    s.numTries + raTryingCount s' + (if raIsEnterCrit a then 1 else 0) =
+      s'.numTries + raTryingCount s := by
+  cases hStep with
+  | enterTry i hRem =>
+    have hUpdate := raTryingCount_update s.status i .trying
+    simp only [hRem, reduceCtorEq, ↓reduceIte] at hUpdate
+    simp only [raTryingCount, raIsEnterCrit, Bool.false_eq_true, ↓reduceIte]
+    omega
+  | recvReq _ _ _ _ _ _ => rfl
+  | recvReply _ _ _ _ => rfl
+  | enterCrit i hTry _ =>
+    have hUpdate := raTryingCount_update s.status i .crit
+    simp only [hTry, reduceCtorEq, ↓reduceIte] at hUpdate
+    simp only [raTryingCount, raIsEnterCrit, ↓reduceIte]
+    omega
+  | exitCrit i hCrit =>
+    have hUpdate := raTryingCount_update s.status i .rem
+    simp only [hCrit, reduceCtorEq, ↓reduceIte] at hUpdate
+    simp only [raTryingCount, raIsEnterCrit, Bool.false_eq_true, ↓reduceIte]
+    omega
+
+/-- Relative conservation between observed `.enterCrit` steps, `.trying` processes, and `numTries`. -/
+theorem ra_enterCrit_trying_conservation_from {n : Nat} {s0 s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n s0 as s) :
+    s0.numTries + raEnterCritCount as + raTryingCount s = s.numTries + raTryingCount s0 := by
+  induction hSteps with
+  | nil _ => simp [raEnterCritCount]
+  | cons a hStep _ ih =>
+    have h1 := ra_trying_step_conservation hStep
+    simp only [raEnterCritCount] at ih ⊢
+    rw [List.countP_cons]
+    cases hb : raIsEnterCrit a <;> simp [hb] at h1 ⊢ <;> omega
+
+/-- Conservation between observed `.enterCrit` steps and `.trying` processes from `raInit n`:
+    `raEnterCritCount as + raTryingCount s = s.numTries`. -/
+theorem ra_enterCrit_trying_conservation {n : Nat} {s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n (raInit n) as s) :
+    raEnterCritCount as + raTryingCount s = s.numTries := by
+  have h := ra_enterCrit_trying_conservation_from hSteps
+  have hInitTrying : raTryingCount (raInit n) = 0 := by
+    unfold raTryingCount
+    apply Finset.sum_eq_zero
+    intro i _
+    simp [raInit]
+  rw [hInitTrying, Nat.add_zero] at h
+  simpa [raInit] using h
+
+/-- When no process remains in `.trying`, `RAInv.pair_balance` (with `diag_zero` and
+    `crit_all_replies`) implies there are no outstanding reply obligations. -/
+theorem ra_pendingReplies_eq_zero_of_no_trying {n : Nat} {s : RAConfig n}
+    (hReach : RAReach n s) (hNoTrying : ∀ i : Fin n, s.status i ≠ .trying) :
+    raPendingReplies s = 0 := by
+  have hInv := raInv_reach hReach
+  unfold raPendingReplies
+  apply Finset.sum_eq_zero
+  intro i _
+  apply Finset.sum_eq_zero
+  intro j _
+  by_cases hij : i = j
+  · subst hij
+    obtain ⟨hW, hD, _⟩ := hInv.diag_zero i
+    simp [hW, hD]
+  · have hBal := hInv.pair_balance i j hij
+    cases hStatus : s.status i with
+    | rem =>
+      simp [hStatus] at hBal
+      omega
+    | trying => exact (hNoTrying i hStatus).elim
+    | crit =>
+      have hRec := hInv.crit_all_replies i hStatus j (Ne.symm hij)
+      have hBalance : 1 = (s.reqWire i j).length + (if s.deferred j i then 1 else 0) +
+          s.replyWire j i + 1 := by
+        simpa only [hStatus, hRec, reduceCtorEq, ↓reduceIte] using hBal
+      omega
+
+/-- When no attempts remain in `.trying`, every try has completed `.enterCrit`. -/
+theorem ra_entries_eq_tries_of_no_trying {n : Nat} {s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n (raInit n) as s)
+    (hNoTrying : ∀ i : Fin n, s.status i ≠ .trying) :
+    raEnterCritCount as = s.numTries := by
+  have hTryCons := ra_enterCrit_trying_conservation hSteps
+  have hTryZero : raTryingCount s = 0 := by
+    unfold raTryingCount
+    apply Finset.sum_eq_zero
+    intro i _
+    simp [hNoTrying i]
+  omega
+
+/-- **Ricart–Agrawala (1981) Exact `2 * (n - 1)` Messages per Completed Entry**:
+    When no attempts remain in `.trying`, total messages sent equal exactly
+    `2 * (n - 1) * raEnterCritCount as`. -/
+theorem ra_messages_at_completed_entries {n : Nat} {s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n (raInit n) as s)
+    (hNoTrying : ∀ i : Fin n, s.status i ≠ .trying) :
+    raTotalSends s = 2 * (n - 1) * raEnterCritCount as := by
+  have hReach : RAReach n s := hSteps.to_raReach
+  have hCons := ra_message_accounting hReach
+  have hPend := ra_pendingReplies_eq_zero_of_no_trying hReach hNoTrying
+  have hEntries := ra_entries_eq_tries_of_no_trying hSteps hNoTrying
+  rw [hEntries]
+  omega
 
 /-- Infinite weakly fair execution of Ricart–Agrawala (1981). -/
 structure RAFairRun (n : Nat) where
@@ -1340,11 +1524,21 @@ structure RAFairRun (n : Nat) where
   fair_exitCrit : ∀ (i : Fin n) (k : Nat),
     (∀ m ≥ k, (state m).status i = .crit) → ∃ m ≥ k, act m = .exitCrit i
 
-private lemma raFairRun_reach {n : Nat} (r : RAFairRun n) (k : Nat) :
-    RAReach n (r.state k) := by
+/-- The actual action list before a boundary of a fair run. -/
+def RAFairRun.prefixActions {n : Nat} (r : RAFairRun n) : Nat → List (RAAction n)
+  | 0 => []
+  | k + 1 => r.prefixActions k ++ [r.act k]
+
+/-- Each finite prefix of the fair run is a legal labeled history from initialization. -/
+theorem RAFairRun.prefix_steps {n : Nat} (r : RAFairRun n) (k : Nat) :
+    RASteps n (raInit n) (r.prefixActions k) (r.state k) := by
   induction k with
-  | zero => rw [r.init]; exact Relation.ReflTransGen.refl
-  | succ m ih => exact Relation.ReflTransGen.tail ih ⟨r.act m, r.step m⟩
+  | zero => rw [r.init]; exact .nil _
+  | succ k ih => exact ih.snoc (r.step k)
+
+private lemma raFairRun_reach {n : Nat} (r : RAFairRun n) (k : Nat) :
+    RAReach n (r.state k) :=
+  (r.prefix_steps k).to_raReach
 
 private lemma ra_clock_mono {n : Nat} (r : RAFairRun n) (u : Fin n) {k1 k2 : Nat} (hle : k1 ≤ k2) :
     (r.state k1).clock u ≤ (r.state k2).clock u := by
@@ -1371,7 +1565,7 @@ private lemma ra_clock_mono {n : Nat} (r : RAFairRun n) (u : Fin n) {k1 k2 : Nat
       | exitCrit _ _ => exact le_rfl
     exact le_trans ih hStepLe
 
-/-- **Ricart–Agrawala (1981) Mutual Exclusion Liveness (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) Mutual Exclusion Liveness (Lynch §20.1.5)**:
     In any weakly fair run `r`, every process `i0` in `.trying` at step `k0`
     eventually enters `.crit` (lockout-freedom). -/
 theorem ra_mutex_liveness {n : Nat} (r : RAFairRun n)

@@ -863,7 +863,7 @@ private lemma cmInv_reach {n : Nat} {G : ConflictGraph n} {s : CMConfig n}
   | refl => exact cmInv_init G
   | tail _ hStep ih => obtain ⟨_, hS⟩ := hStep; exact cmInv_step ih hS
 
-/-- **Chandy–Misra (1984) Fork & Request Token Conservation (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Fork & Request Token Conservation (Lynch §20.2.4)**:
     On every conflict edge `{u, v}`, the total count of forks (and separately of
     request tokens) held at endpoints or in transit on the channels equals `1`. -/
 theorem cm_fork_conservation {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
@@ -874,7 +874,7 @@ theorem cm_fork_conservation {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
       countMsg .req (s.chan u v) + countMsg .req (s.chan v u) = 1) :=
   ⟨(cmInv_reach hReach).fork_sum u v hAdj, (cmInv_reach hReach).req_sum u v hAdj⟩
 
-/-- **Chandy–Misra (1984) Mutual Exclusion Safety (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Mutual Exclusion Safety (Lynch §20.2.4)**:
     In every reachable configuration, no two adjacent philosophers eat simultaneously. -/
 theorem cm_mutex_safety {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
     (hReach : CMReach G s) {u v : Fin n} (hAdj : G.adj u v = true)
@@ -885,7 +885,7 @@ theorem cm_mutex_safety {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
   have hSum := hInv.fork_sum u v hAdj
   simp [hFu, hFv] at hSum; omega
 
-/-- **Chandy–Misra (1984) Acyclic Precedence Graph Invariant (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Acyclic Precedence Graph Invariant (Lynch §20.2.4)**:
     In every reachable configuration, the hygienic precedence graph `cmPrec G s`
     has no directed cycle. -/
 theorem cm_precedence_acyclic {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
@@ -957,7 +957,7 @@ private lemma exists_source_of_acyclic {α : Type*} [DecidableEq α] {R : α →
       refine ⟨u, huS, fun v hvS hvu => huMin v ?_ hvu⟩
       exact Finset.mem_filter.mpr ⟨hvS, Relation.TransGen.head hvu hua⟩
 
-/-- **Chandy–Misra (1984) Starvation-Freedom / Liveness (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Starvation-Freedom / Liveness (Lynch §20.2.4)**:
     In every weakly fair execution `r`, every hungry philosopher eventually enters `.eating`. -/
 theorem cm_liveness {n : Nat} (G : ConflictGraph n) (r : CMFairRun G)
     (i0 : Fin n) (k0 : Nat) (hHung0 : (r.state k0).status i0 = .hungry) :

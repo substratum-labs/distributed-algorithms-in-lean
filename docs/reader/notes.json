@@ -10424,8 +10424,20 @@
     "note": "Closes the seven-component wave-boundary invariant globally to prove that the physical GHS branch graph stays a subgraph of the unique minimum spanning tree at every step."
   },
   "DistributedAlgorithms.GHS.Protocol.fair_execution_reaches_mst_and_core_leader_global": {
-    "title": "GHS fair MST convergence and unique core-leader election",
-    "note": "Every live woken weakly fair GHS execution on a finite connected graph with distinct edge weights reaches the exact minimum spanning tree and elects a unique core-edge leader."
+    "title": "GHS fair MST convergence and logical core identification",
+    "note": "A live, woken, weakly fair GHS execution on a finite connected graph with distinct edge weights reaches the minimum spanning tree. At positive rank, the unique logical core identifies its larger-UID endpoint."
+  },
+  "DistributedAlgorithms.GHS.Protocol.ObservableElection.elects_final_core": {
+    "title": "Observable GHS election on a nonsingleton network",
+    "note": "Derives a real halt from weakly fair GHS execution. The halted endpoint's FIFO Report header identifies the larger UID on the final core edge. All processes learn that UID, and its owner announces exactly once."
+  },
+  "DistributedAlgorithms.GHS.Protocol.ObservableElection.elects_singleton": {
+    "title": "Observable GHS singleton election",
+    "note": "A woken singleton reaches the local halt, learns its own UID and announces exactly once."
+  },
+  "DistributedAlgorithms.GHS.Protocol.ObservableElection.Run.extra_sends_le": {
+    "title": "Additional GHS election packet bound",
+    "note": "The announcement extension sends at most one additional UID packet per directed port. Existing Report packets each carry a sender UID header."
   },
   "DistributedAlgorithms.GHS.Protocol.physical_packets_le_five_n_log_n_of_no_halt_global": {
     "title": "Unconditional GHS physical packet bound",
@@ -10435,9 +10447,9 @@
     "title": "Operational GHS level-advancement deadline",
     "note": "Discharges level advancement operationally from concrete local send, handler, and FIFO delivery task caps without abstract level-step assumptions."
   },
-  "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global": {
-    "title": "Unconditional GHS elapsed-time bound",
-    "note": "Proves exact MST agreement and unique core-edge leader election within (⌊log₂ N⌋ + 1) operational level-step durations directly from concrete IOA task caps."
+  "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_from_startup_global": {
+    "title": "GHS elapsed-time bound from external startup",
+    "note": "Uses actual wake inputs by B and their latest event boundary to prove exact MST agreement and conditional logical core uniqueness by B + (⌊log₂ N⌋ + 1)(4P + 2N² + 8N + 10)Δ. The hop cap Δ depends on N, P and the three task caps."
   },
   "DistributedAlgorithms.Synchronizers.SimulatesSynchronous": {
     "title": "Synchronizer simulation specification",
@@ -10595,6 +10607,30 @@
     "title": "AFL83 Ω((s − 1) D d) lower bound",
     "note": "Proves Theorem 16.9: any d-delay execution whose causal reorderings all achieve s sessions must contain an event at timestamp at least (s − 1) D d."
   },
+  "DistributedAlgorithms.Synchronizers.AsyncSyncMIS.asyncDecision_independent": {
+    "title": "Asynchronous MIS prefix safety",
+    "note": "Adjacent nodes cannot both select themselves, even if they are at different simulated rounds."
+  },
+  "DistributedAlgorithms.Synchronizers.AsyncSyncMIS.almost_sure_async_maximal_independent_set": {
+    "title": "Almost-sure asynchronous MIS completion",
+    "note": "Almost every independent uniform local priority tape yields a finite cut with complete MIS decisions in every stop-free weakly fair FIFO execution."
+  },
+  "DistributedAlgorithms.Synchronizers.AsyncSyncMIS.async_mis_by_round_deadline": {
+    "title": "Asynchronous MIS deadline at a successful simulated round",
+    "note": "Under bounded local and wire delays, translates a successful logical round into a common timed decision cut."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionProtocolBound.TimedBoundedExec.reorderedZeroDelay": {
+    "title": "Causal replay of clock-free FIFO executions",
+    "note": "Preserves each process's local history and message matching and constructs a legal schedule with admissible timestamps."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionProtocolBound.afl83_protocol_s_session_lower_bound": {
+    "title": "Algorithm-level s-session lower bound",
+    "note": "If every legal complete bounded-delay execution solves the s-session problem, an exact-delay execution has a special action at or after (s − 1) D d."
+  },
+  "DistributedAlgorithms.Synchronizers.SessionLowerBound.afl83_special_event_lower_bound": {
+    "title": "AFL83 lower bound on special actions",
+    "note": "With s sessions in every causal reordering, some special action is at or after the bound, regardless of later nonspecial events."
+  },
   "DistributedAlgorithms.SharedMemoryVsNetworks.NetToSM.sm_swsr_access_discipline": {
     "title": "SWSR channel-log access discipline",
     "note": "Proves that each simulated channel register (src, dst) is written exclusively by src and read exclusively by dst."
@@ -10744,8 +10780,16 @@
     "note": "Proves that no two distinct processes can simultaneously hold the critical section in any reachable state."
   },
   "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_messages_bound": {
-    "title": "Lamport mutual exclusion 3(n − 1) message bound",
-    "note": "Proves an exact wire-level message conservation invariant bounding total messages sent by 3(n − 1) per critical-section entry."
+    "title": "Lamport mutual exclusion prefix send bound",
+    "note": "Every prefix has at most 3(n − 1) wire sends per effective idle-to-trying invocation in that prefix. A request can be sent before any process enters."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_message_accounting": {
+    "title": "Lamport send conservation",
+    "note": "Adds the messages still queued for sending and the acknowledgments still owed for unreceived requests to the observed wire sends. The resulting total allocates two peer broadcasts per attempt and one per exit."
+  },
+  "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_messages_at_drained_cut": {
+    "title": "Lamport exact sends after completed cycles",
+    "note": "At a cut with every process idle and all outboxes and wires empty, every effective attempt has exited. The prefix has exactly 3(n − 1) wire sends per exit."
   },
   "DistributedAlgorithms.LogicalTime.LamportMutex.lamport_mutex_eventually_enters": {
     "title": "Lamport mutual exclusion lockout-freedom",
@@ -10812,7 +10856,7 @@
     "note": "Lifts one-step transition preservation of a stable property Q along any suffix i ≤ j of a finite execution."
   },
   "DistributedAlgorithms.GlobalSnapshots.StableProperties.chandyLamport_stable_property_detection": {
-    "title": "Chandy–Lamport stable-property detection (Lynch §19.3)",
+    "title": "Chandy–Lamport stable-property detection (Lynch §19.2.3)",
     "note": "Proves both safety (Q at recorded snapshot implies Q at completion) and completeness from any pre-snapshot initiation state tInit (Q at tInit implies Q at recorded snapshot) without assuming process determinism."
   },
   "DistributedAlgorithms.GlobalSnapshots.StableProperties.quiescentConfig_is_stable": {
@@ -10884,8 +10928,16 @@
     "note": "Strict total ordering on (reqTS, id) with priority exclusion prevents any two distinct processes from holding all n − 1 replies simultaneously."
   },
   "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_message_complexity": {
-    "title": "Ricart–Agrawala 2(n − 1) message complexity",
-    "note": "Proves reqSends = (n − 1) · numTries, replySends ≤ reqSends, and reqSends + replySends ≤ 2(n − 1) · numTries in every reachable configuration."
+    "title": "Ricart–Agrawala prefix send bound",
+    "note": "Every prefix has exactly (n − 1) request sends per attempt and at most as many reply sends. An attempt may send requests before it enters."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_message_accounting": {
+    "title": "Ricart–Agrawala send conservation",
+    "note": "Adds one unsent reply for each undelivered request or deferred reply to the observed sends. The total is exactly 2(n − 1) per attempt."
+  },
+  "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_messages_at_completed_entries": {
+    "title": "Ricart–Agrawala exact sends for completed entries",
+    "note": "Counts actual entry actions in a legal initialized history. If nobody is still trying, all attempts have entered and total sends are exactly 2(n − 1) per entry."
   },
   "DistributedAlgorithms.NetworkResourceAllocation.NetworkMutex.ra_mutex_liveness": {
     "title": "Ricart–Agrawala lockout-freedom",
@@ -12586,5 +12638,77 @@
   "DistributedAlgorithms.CoordinationContinuous.disagreement_probability_le": {
     "title": "Bound the disagreement probability",
     "note": "The spread of the levels is at most one. Even when the sampling range clips the interval, the disagreement probability is at most the reciprocal of its width."
+  },
+  "DistributedAlgorithms.LogicalTime.Banking.Conservation.audit_total": {
+    "title": "Banking audit conserves the initial assets",
+    "note": "The local reports together count the cut balances and the money in transit at the cutoff."
+  },
+  "DistributedAlgorithms.LogicalTime.Banking.Progress.eventually_observable_audit": {
+    "title": "Every process eventually reports",
+    "note": "An actual audit initiation yields observable reports under recurring heartbeat, FIFO delivery, and report fairness."
+  },
+  "DistributedAlgorithms.LogicalTime.Banking.Model.noninterference_unblocked_base_step": {
+    "title": "The audit preserves ordinary banking steps",
+    "note": "Hiding the audit-specific state and controls recovers ordinary FIFO debit and credit steps."
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkColoring.mutual_exclusion": {
+    "title": "Resource exclusion",
+    "note": "Clients with a common required resource cannot both occupy their critical regions."
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkColoring.eventual_entry_of_invoke": {
+    "title": "Fair entry after an invocation",
+    "note": "Color-ordered acquisition and FIFO service give each actual request eventual entry under the stated fairness conditions."
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkColoring.step_hasPrefix": {
+    "title": "FIFO resource service",
+    "note": "Resource managers serve waiting acquisitions in queue order."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.QueryAdapter.Step": {
+    "title": "Query-adapter transitions",
+    "note": "Specifies the endpoint and channel transitions for a discrete query-adapter step."
+  },
+  "DistributedAlgorithms.IOA.DataLink.BoundedReordering.QueryAdapter.Run.ordering": {
+    "title": "Ordered virtual sends",
+    "note": "Deliveries in execution order have nondecreasing witnessed virtual-send times."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Step": {
+    "title": "Handshake transitions",
+    "note": "Relates a local action and its timestamp to the next five-packet handshake state."
+  },
+  "DistributedAlgorithms.IOA.DataLink.FivePacketHandshake.Run.allocates_on_parked_need": {
+    "title": "Allocation after a parked need",
+    "note": "Under endpoint and channel fairness, a persistent parked need and a receiver that stays up yield an idle receiver that accepts with its fresh identifier."
+  },
+  "DistributedAlgorithms.IOA.GeneralTimed.project_left": {
+    "title": "Project the left timed component",
+    "note": "A finite execution of compatible timed components projects to a valid left-component execution."
+  },
+  "DistributedAlgorithms.IOA.TimedTimeoutSimulation.timeoutSimulation": {
+    "title": "Countdown simulation",
+    "note": "Packages the countdown invariant in a timed simulation between the source and target timeout automata."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.observed_alive_before_receive_no_timeout": {
+    "title": "Bound the first receive interval",
+    "note": "Under the heartbeat policy, a step before the first receive of an initially live execution occurs before the timeout threshold and cannot be a timeout."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.finiteRun_observedTrace_alive": {
+    "title": "No timeout observed in a live finite run",
+    "note": "Under the heartbeat policy, an initially live finite run yields an empty observed timed trace."
+  },
+  "DistributedAlgorithms.IOA.MMTHeartbeat.infiniteAdmissible_observedTrace_empty": {
+    "title": "No timeout in admissible prefixes",
+    "note": "Under the heartbeat policy, each finite prefix of an admissible run yields an empty observed timed trace."
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels.infinite_episode_closes": {
+    "title": "Finite task deadline in an infinite run",
+    "note": "An enabled task with a finite upper bound first fires or becomes disabled by its deadline in an admissible run."
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels.finite_episode_closes": {
+    "title": "Finite task deadline in a terminal run",
+    "note": "If the final state has no enabled finite task, the enabled task first fires or becomes disabled by its deadline."
+  },
+  "DistributedAlgorithms.IOA.TimedSystemModels.network_process_step_bounds": {
+    "title": "Local process timing",
+    "note": "An action assigned to a process task obeys that task’s lower and finite upper timestamp bounds in the timed network."
   }
 }

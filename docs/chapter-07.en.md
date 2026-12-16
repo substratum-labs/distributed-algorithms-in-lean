@@ -1,6 +1,6 @@
 # Chapter 7 · Variants of agreement
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Weaker decision requirements change solvability. Atomic commitment adds constraints on votes.
 

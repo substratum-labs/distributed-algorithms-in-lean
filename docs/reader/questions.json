@@ -6230,14 +6230,17 @@
     "id": "async-ghs-mst-and-bounds",
     "chapter": 15,
     "section": "§15.5 · Gallager–Humblet–Spira minimum spanning tree",
-    "title": "How does asynchronous GHS build the unique MST and elect a leader within O(N log N + |E|) messages and operational elapsed time?",
-    "intro": "A global seven-component wave-boundary invariant guarantees that every branch edge stays inside the unique MST. Weak fairness drives level alignment and minimum outgoing edge joins to full MST convergence and unique core-edge leader election, with unconditional 5N log₂ N + 2|E| physical packet bounds and operational elapsed-time bounds from concrete IOA task caps.",
+    "title": "How does asynchronous GHS build the MST and announce a leader?",
+    "intro": "A global seven-component wave-boundary invariant keeps every branch edge inside the unique MST. Under the fair-run hypotheses, the completed join graph reaches that MST. The extension derives an observable announcement by the larger-UID endpoint of the final core and agreement at all processes. It adds at most one send per directed port. The base packet theorem counts physical sends on non-halted prefixes. The elapsed-time theorem combines concrete I/O automaton task caps with a deadline for actual external wake inputs.",
     "steps": [
       "DistributedAlgorithms.GHS.Protocol.branch_graph_le_mst_global",
       "DistributedAlgorithms.GHS.Protocol.fair_execution_reaches_mst_and_core_leader_global",
+      "DistributedAlgorithms.GHS.Protocol.ObservableElection.elects_final_core",
+      "DistributedAlgorithms.GHS.Protocol.ObservableElection.elects_singleton",
+      "DistributedAlgorithms.GHS.Protocol.ObservableElection.Run.extra_sends_le",
       "DistributedAlgorithms.GHS.Protocol.physical_packets_le_five_n_log_n_of_no_halt_global",
       "DistributedAlgorithms.GHS.Protocol.ghs_operational_level_step_global",
-      "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_global"
+      "DistributedAlgorithms.GHS.Protocol.ghs_mst_and_core_leader_elapsed_time_from_startup_global"
     ]
   },
   {

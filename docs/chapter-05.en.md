@@ -1,6 +1,6 @@
 # Chapter 5 · When messages can be lost
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 A sender cannot tell whether its last message arrived.
 

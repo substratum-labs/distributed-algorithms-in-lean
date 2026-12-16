@@ -5,16 +5,16 @@ import DistributedAlgorithms.SharedMemory.AtomicHistory
 import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
 
 /-!
-# Chapter 17 — §17.4 Asynchronous Network FLP Impossibility & Simulation Transfer
+# Chapter 17 — §17.2.3 Asynchronous Network FLP Impossibility & Simulation Transfer
 
 This module formalizes the two signature consequences of Chapter 17's bidirectional simulations
-(Lynch §17.4, pp. 566–571):
+(Lynch §17.2.3, pp. 566–571):
 
-1. **§17.4.1 Asynchronous Network FLP Impossibility via Shared-Memory Simulation**:
+1. **Asynchronous Network FLP Impossibility via Shared-Memory Simulation**:
    - We define a deterministic asynchronous point-to-point FIFO network consensus protocol
      `NetConsensusProtocol n M Local` whose processes execute `send`, `recv` (non-blocking FIFO
      dequeue), `decide`, and `noop` steps over directed FIFO channels `(src, dst) : Fin n × Fin n`.
-   - Using the §17.1 SWSR channel-log simulation (`compileNetToSM`), we compile any
+   - Using the §17.2.1 SWSR channel-log simulation (`compileNetToSM`), we compile any
      `NetConsensusProtocol n M Local` into a deterministic shared-memory read/write register
      program `ReadWriteWaitFree.Program n (Fin n × Fin n) (List M) (SMState n M Local)` where
      register `(src, dst)` holds the append-only log of messages sent on `(src, dst)`, each
@@ -27,10 +27,10 @@ This module formalizes the two signature consequences of Chapter 17's bidirectio
      for `n ≥ 2`, no deterministic asynchronous point-to-point network protocol solves binary
      consensus tolerating even a single stopping failure!
 
-2. **§17.4.2 General `f < n / 2` Shared-Memory-to-Network Safety Transfer**:
+2. **General `f < n / 2` Shared-Memory-to-Network Safety Transfer**:
    - Given any shared-memory algorithm whose executions are determined by a linearized sequence
      of atomic register operations, replacing each atomic register with any linearizable
-     `f`-resilient network implementation (such as §17.3.3 MWMR ABD for `n > 2f`) preserves
+     `f`-resilient network implementation (such as §17.1.3 MWMR ABD for `n > 2f`) preserves
      every linearizable safety property (`sm_to_net_safety_transfer`).
 -/
 
@@ -41,7 +41,7 @@ open DistributedAlgorithms.SharedMemory.ReadWriteSingleFailure
 open DistributedAlgorithms.SharedMemory.AtomicHistory
 open DistributedAlgorithms.SharedMemory.RegisterPrecedence
 
-/-! ## §17.4.1 Asynchronous Point-to-Point FIFO Network Consensus Model -/
+/-! ## Asynchronous Point-to-Point FIFO Network Consensus Model -/
 
 /-- Single atomic step of a process in a deterministic asynchronous FIFO network protocol:
 - `send dst msg next`: enqueue `msg` onto directed FIFO channel `(i, dst)` and transition to `next`.
@@ -153,7 +153,7 @@ structure NetOneStopConsensus {n : Nat} {M State : Type}
       ∀ i : Fin n, Cofinal σ i →
         ∃ t : Nat, ∃ b : Bool, Net.execDecisionAt inputs σ t = some (i, b)
 
-/-! ## §17.4.2 SWSR Shared-Memory Compiler (`compileNetToSM`) -/
+/-! ## SWSR Shared-Memory Compiler (`compileNetToSM`) -/
 
 /-- Simulated local state of process `i` in shared memory:
 - `inner`: the process's network protocol state `State`.
@@ -166,7 +166,7 @@ structure SMState (n : Nat) (M State : Type) where
 
 /-- Compile any asynchronous FIFO network protocol `Net` into a deterministic atomic read/write
 shared-memory program `ReadWriteWaitFree.Program n (Fin n × Fin n) (List M) (SMState n M State)`
-using the §17.1 SWSR channel-log simulation (one SWSR log register per directed edge). -/
+using the §17.2.1 SWSR channel-log simulation (one SWSR log register per directed edge). -/
 def compileNetToSM {n : Nat} {M State : Type}
     (Net : NetConsensusProtocol n M State) :
     Program n (Fin n × Fin n) (List M) (SMState n M State) where
@@ -458,7 +458,7 @@ theorem compileNetToSM_prefixDecided_iff {n : Nat} {M State : Type}
     (compileNetToSM Net).PrefixDecided inputs π b ↔ Net.PrefixDecided inputs π b :=
   runEvents_decision_iff Net π _ _ (simInv_init Net inputs) b
 
-/-- **§17.4.1 Asynchronous Network FLP Impossibility Theorem (Lynch §17.4 / FLP 1985)**:
+/-- **Asynchronous Network FLP Impossibility Theorem (Lynch §17.2.3 / FLP 1985)**:
 For `n ≥ 2`, NO deterministic asynchronous point-to-point FIFO network protocol solves binary
 consensus tolerating even a single stopping failure (`NetOneStopConsensus`), proved by compiling
 the network protocol to SWSR atomic registers via `compileNetToSM` and invoking Chapter 12's
@@ -493,7 +493,7 @@ theorem async_network_flp_impossibility {n : Nat} {M State : Type}
   }
   exact core_theorem_12_8 hn (compileNetToSM Net) hSpec
 
-/-! ## §17.4.2 General `f < n / 2` Shared-Memory-to-Network Safety Transfer -/
+/-! ## General `f < n / 2` Shared-Memory-to-Network Safety Transfer -/
 
 /-- A sequential trace `seq` of atomic register `(input, output)` pairs is valid from initial
 register state `s` iff it can be replayed step-by-step under `registerStep`. -/
@@ -505,11 +505,11 @@ inductive ValidRegSeq {Val : Type} :
       (hStep : registerStep s inp out s') (hTl : ValidRegSeq s' tl) :
       ValidRegSeq s ((inp, out) :: tl)
 
-/-- **§17.4.2 Shared-Memory-to-Network Safety Transfer**:
+/-- **Shared-Memory-to-Network Safety Transfer**:
 Given any shared-memory safety property `Safe : List (Input Val × Output Val) → Prop`
 that holds on all valid sequential executions of an atomic register initialized at `v0` (`ValidRegSeq`),
-ANY linearizable network implementation of that register (such as §17.2 Home-Node in reliable
-networks or §17.3.3 MWMR ABD for `n > 2f`) automatically satisfies `Safe` on the linearized
+ANY linearizable network implementation of that register (such as §17.1.2 Home-Node in reliable
+networks or §17.1.3 MWMR ABD for `n > 2f`) automatically satisfies `Safe` on the linearized
 trace of every network execution! -/
 theorem sm_to_net_safety_transfer {Val : Type} {v0 : Val}
     {Safe : List (Input Val × Output Val) → Prop}

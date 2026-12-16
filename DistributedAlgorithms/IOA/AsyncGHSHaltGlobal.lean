@@ -1060,58 +1060,18 @@ private theorem halt_trace_no_winning_report_before [Fintype Node]
         simpa [hSub] using hInd (m - trace.sendAt) (by omega)
       exact hBWNeNone (hInv k_w (by omega) (le_refl k_w)).2.2.2.2
 
-/-- **Global unconditional `haltImpliesConnected`**: if any node `i` is in `.halted`
-at step `k`, then `CompletedJoinGraph W r k` is preconnected (spans the entire network). -/
-theorem haltImpliesConnected_global [Fintype Node]
+/-- Servicing the final empty report certifies a spanning completed graph and
+the weight of its logical core at the reporting endpoint. -/
+theorem HaltReportTrace.spanning_and_core_global [Fintype Node]
     (run : r.IsExecution (network W.toLinks)) {T : SimpleGraph Node}
     (networkConnected : W.graph.Connected)
     (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
     (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
-    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q) :
-    ∀ k i, (r.stateAt k (.inl i)).phase = .halted → (CompletedJoinGraph W r k).Preconnected := by
-  intro k i hHaltedK
-  -- Trivial case: `i` has no incident ports → graph has only 1 node `i`!
-  by_cases hInc : W.incident i = []
-  · intro u v
-    have hEqI : ∀ x, x = i := by
-      intro x
-      by_contra hNe
-      obtain ⟨w⟩ := networkConnected i x
-      cases w with
-      | nil => exact hNe rfl
-      | @cons _ y _ hAdj _ =>
-        obtain ⟨e, hs, _⟩ := (W.adjacent_iff _ _).mp hAdj
-        have hMem : e ∈ W.incident i := (W.incident_exact i e).mpr hs
-        rw [hInc] at hMem
-        cases hMem
-    rw [hEqI u, hEqI v]
-  -- Find the earliest step `h < k` where `i` transitions into `.halted`.
-  have hExHalt : ∃ m, (r.stateAt m (.inl i)).phase = .halted := ⟨k, hHaltedK⟩
-  classical
-  let m0 := Nat.find hExHalt
-  have hm0Halt : (r.stateAt m0 (.inl i)).phase = .halted := Nat.find_spec hExHalt
-  have hm0LeK : m0 ≤ k := Nat.find_min' hExHalt hHaltedK
-  have hm0Pos : 0 < m0 := by
-    by_contra h0
-    have hEq : m0 = 0 := by omega
-    rw [hEq] at hm0Halt
-    have hInit := run.1 (.inl i)
-    have hAsl : (r.stateAt 0 (.inl i)).phase = .asleep := by
-      change (r.start (.inl i)).phase = .asleep
-      rw [hInit]; rfl
-    rw [hAsl] at hm0Halt
-    cases hm0Halt
-  set h := m0 - 1
-  have hh1 : h + 1 = m0 := by omega
-  have hhLtK : h < k := by omega
-  have hActH : (r.stateAt h (.inl i)).phase ≠ .halted :=
-    Nat.find_min hExHalt (by omega)
-  have hHaltsH : (r.stateAt (h + 1) (.inl i)).phase = .halted := hh1 ▸ hm0Halt
-  obtain ⟨trace⟩ := physical_halt_has_report_parent_epochs run hInc hActH hHaltsH
-  -- It suffices to prove `(CompletedJoinGraph W r h).Preconnected`.
-  suffices hPreH : (CompletedJoinGraph W r h).Preconnected by
-    intro u v
-    exact (hPreH u v).mono (completed_join_graph_mono W hhLtK.le)
+    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q)
+    {i h} (trace : HaltReportTrace W r i h) :
+    (∃ core birth, LogicalParticipationCore W r h i core birth ∧
+      W.weight core = W.weight trace.parent) ∧
+    (CompletedJoinGraph W r h).Preconnected := by
   have hCert := wave_boundary_certificate_global run minimum distinct onePort
   have hForestH : (BranchGraph W (r.stateAt h)).IsAcyclic :=
     minimum.1.2.2.anti (branch_graph_le_mst_global run minimum distinct onePort h)
@@ -1298,6 +1258,13 @@ theorem haltImpliesConnected_global [Fintype Node]
         rcases hL1Eq.symm with rfl
         exact hRefuteStg st_1 (W.reverse e_0) act_1 u_1 hst1LtJ ev1 hAbs1 hQue1
           (by rw [W.source_reverse]; exact hRTgt)
+  have logicalCore : ∃ core birth, LogicalParticipationCore W r h i core birth ∧
+      W.weight core = W.weight trace.parent := by
+    obtain ⟨core, birth, name, prior, origin, attached⟩ :=
+      wave_boundary_stored_core_has_completed_rank_origin run distinct onePort
+        (le_refl h) (le_refl h) hCoreI (fun b _ => hCert b) hForestH
+    exact ⟨core, birth, ⟨prior, hRankEq.symm ▸ origin, attached⟩, name⟩
+  refine ⟨logicalCore, ?_⟩
   -- Now prove `(CompletedJoinGraph W r h).Preconnected`!
   by_contra hNotPre
   have hExCross : ∃ q : Port, (CompletedJoinGraph W r h).Reachable i (W.source q) ∧
@@ -1655,6 +1622,58 @@ theorem haltImpliesConnected_global [Fintype Node]
       rw [hPeerBW] at hMin
       exact not_lt_of_ge hMin (WithTop.coe_lt_top (W.weight g))
 
+
+/-- **Global unconditional `haltImpliesConnected`**: if any node `i` is in `.halted`
+at step `k`, then `CompletedJoinGraph W r k` is preconnected (spans the entire network). -/
+theorem haltImpliesConnected_global [Fintype Node]
+    (run : r.IsExecution (network W.toLinks)) {T : SimpleGraph Node}
+    (networkConnected : W.graph.Connected)
+    (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
+    (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
+    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q) :
+    ∀ k i, (r.stateAt k (.inl i)).phase = .halted → (CompletedJoinGraph W r k).Preconnected := by
+  intro k i hHaltedK
+  -- Trivial case: `i` has no incident ports → graph has only 1 node `i`!
+  by_cases hInc : W.incident i = []
+  · intro u v
+    have hEqI : ∀ x, x = i := by
+      intro x
+      by_contra hNe
+      obtain ⟨w⟩ := networkConnected i x
+      cases w with
+      | nil => exact hNe rfl
+      | @cons _ y _ hAdj _ =>
+        obtain ⟨e, hs, _⟩ := (W.adjacent_iff _ _).mp hAdj
+        have hMem : e ∈ W.incident i := (W.incident_exact i e).mpr hs
+        rw [hInc] at hMem
+        cases hMem
+    rw [hEqI u, hEqI v]
+  -- Find the earliest step `h < k` where `i` transitions into `.halted`.
+  have hExHalt : ∃ m, (r.stateAt m (.inl i)).phase = .halted := ⟨k, hHaltedK⟩
+  classical
+  let m0 := Nat.find hExHalt
+  have hm0Halt : (r.stateAt m0 (.inl i)).phase = .halted := Nat.find_spec hExHalt
+  have hm0LeK : m0 ≤ k := Nat.find_min' hExHalt hHaltedK
+  have hm0Pos : 0 < m0 := by
+    by_contra h0
+    have hEq : m0 = 0 := by omega
+    rw [hEq] at hm0Halt
+    have hInit := run.1 (.inl i)
+    have hAsl : (r.stateAt 0 (.inl i)).phase = .asleep := by
+      change (r.start (.inl i)).phase = .asleep
+      rw [hInit]; rfl
+    rw [hAsl] at hm0Halt
+    cases hm0Halt
+  set h := m0 - 1
+  have hh1 : h + 1 = m0 := by omega
+  have hhLtK : h < k := by omega
+  have hActH : (r.stateAt h (.inl i)).phase ≠ .halted :=
+    Nat.find_min hExHalt (by omega)
+  have hHaltsH : (r.stateAt (h + 1) (.inl i)).phase = .halted := hh1 ▸ hm0Halt
+  obtain ⟨trace⟩ := physical_halt_has_report_parent_epochs run hInc hActH hHaltsH
+  have atHalt := (trace.spanning_and_core_global run networkConnected minimum distinct onePort).2
+  intro u v
+  exact (atHalt u v).mono (completed_join_graph_mono W hhLtK.le)
 
 end DistributedAlgorithms.GHS.Protocol
 

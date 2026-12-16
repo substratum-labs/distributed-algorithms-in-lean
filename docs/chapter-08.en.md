@@ -1,6 +1,6 @@
 # Chapter 8 · An asynchronous execution model
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 I/O automata connect internal steps, observable traces and specifications.
 

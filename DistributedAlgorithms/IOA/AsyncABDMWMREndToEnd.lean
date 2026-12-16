@@ -7,7 +7,7 @@ import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
 import DistributedAlgorithms.IOA.AsyncABDMWMR
 
 /-!
-# Chapter 17 — §17.3.3 End-to-End MWMR ABD Atomicity, Fault-Tolerant Liveness & Timing
+# Chapter 17 — §17.1.3 End-to-End MWMR ABD Atomicity, Fault-Tolerant Liveness & Timing
 
 This module closes all remaining end-to-end operational obligations for the Attiya–Bar-Noy–Dolev
 (1995) MWMR atomic register (`ABDMWMR.network hn v0` in `AsyncABDMWMR.lean`):

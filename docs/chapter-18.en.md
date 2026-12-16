@@ -1,54 +1,170 @@
 # Chapter 18 · Ordering events
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
-Happened-before partial order and causal reordering (Lynch Theorem 18.1), Lamport logical clock IOA transformer and total-order tie-breaking, Lamport replicated state machine (total-order prefix agreement, deterministic state consistency, weak-fairness eventual application), Lamport distributed mutual exclusion (safety, ≤ 3(n − 1) messages per entry, weak-fairness lockout-freedom), vector clocks with the exact Mattern–Fidge causality equivalence and Charron-Bost dimension n lower bound, and Welch / Neiger–Toueg clock-aligned real-time simulation and internal specification transfer.
+Happened-before, causal reordering, Lamport clocks, a bank audit at an agreed logical cutoff and replicated state machines. The real-time simulation applies to finite executions. Vector clocks and their dimension lower bound are companion results.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/18"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 21 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
-[18.1 · Happened-before and causal reordering](#section-18-1) · [18.2 · Lamport clocks, replicated state machines, and mutual exclusion](#section-18-2) · [18.3 · Vector clocks and the Charron-Bost lower bound](#section-18-3) · [18.4 · Simulating synchronized real-time clocks](#section-18-4) · [18.5 · Bibliographic notes and scope boundaries](#section-18-5)
+[§18.1.1 · Happened-before and causal reordering](#section-18-1) · [§18.2 · Adding Lamport clocks to a FIFO network](#section-18-2) · [§18.3.1 · A banking audit at a logical cutoff](#section-18-3) · [§18.3.2 · Snapshots](#section-18-7) · [§18.3.3 · A replicated state machine](#section-18-8) · [§18.4 · Finite real-time simulation](#section-18-5) · [§18.5–18.6 · Sources and exercises](#section-18-6) · [Companion · Vector clocks and the Charron-Bost lower bound](#section-18-4)
 
 <a id="section-18-1"></a>
 
-## 18.1 · Happened-before and causal reordering
+## §18.1.1 · Happened-before and causal reordering
 
-In an asynchronous point-to-point FIFO network, the happened-before relation HB is the transitive closure of per-process program order and FIFO-matched send-before-receive edges. Every HB-respecting permutation of a finite execution produces another valid execution with the exact same initial and final configurations and identical per-node local histories (Lynch Theorem 18.1). Consequently, sorting events by any strict logical-time function into a linear order yields a causally equivalent valid execution. [Respect execution order](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L101) [Match FIFO sends](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L347) [Prove causal reordering](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L593) [Sort by logical time](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1083)
+In an asynchronous point-to-point FIFO network, the happened-before relation HB is the transitive closure of per-process program order and FIFO-matched send-before-receive edges. Every HB-respecting permutation of a finite execution produces another valid execution with the exact same initial and final configurations and identical per-node local histories (Lynch Theorem 18.1). Consequently, sorting events by any strict logical-time function into a linear order yields a causally equivalent valid execution. [Respect execution order](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L100) [Match FIFO sends](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L345) [Prove causal reordering](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L585) [Sort by logical time](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1078) The separate broadcast treatment in §18.1.2 is outside this point-to-point result.
 
 <a id="section-18-2"></a>
 
-## 18.2 · Lamport clocks, replicated state machines, and mutual exclusion
+## §18.2 · Adding Lamport clocks to a FIFO network
 
-Instrumenting any asynchronous FIFO network with Lamport scalar clocks preserves the base protocol's exact behavior by projection while guaranteeing strict clock monotonicity along happened-before edges; breaking ties by process identifier yields a total-order causal reordering. [Project to base network](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1211) [Prove clock condition](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1415) [Reorder by total timestamps](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1428)
-
-Building on FIFO timestamp monotonicity, Lamport’s Replicated State Machine (RSM) broadcasts timestamped commands and applies entries once acknowledged past all replicas, guaranteeing prefix agreement, deterministic state consistency, and weak-fairness eventual application. [Prove RSM prefix agreement](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1203) [Prove state consistency](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1227) [Prove eventual application](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1563)
-
-The same logical-clock queue discipline gives Lamport’s distributed mutual exclusion algorithm: at most one process occupies the critical section at any time, each entry incurs at most 3(n − 1) wire-level messages, and under weak fairness every trying process eventually enters. [Prove mutual exclusion](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1250) [Bound 3(n − 1) messages](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1634) [Prove lockout-freedom](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L2670)
+Instrumenting any asynchronous FIFO network with Lamport scalar clocks preserves the base protocol's exact behavior by projection while guaranteeing strict clock monotonicity along happened-before edges; breaking ties by process identifier yields a total-order causal reordering. [Project to base network](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1210) [Prove clock condition](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1412) [Reorder by total timestamps](../DistributedAlgorithms/IOA/AsyncLamportClocks.lean#L1424) This construction covers clock instrumentation and finite event reordering. A separate event-delay protocol for §18.2.2 is deferred. [Lamport mutual exclusion](chapter-20.en.md#section-20-8) applies these clocks.
 
 <a id="section-18-3"></a>
 
-## 18.3 · Vector clocks and the Charron-Bost lower bound
+## §18.3.1 · A banking audit at a logical cutoff
 
-Replacing scalar timestamps with n-coordinate vector clocks (Fidge 1988; Mattern 1989) yields an exact order isomorphism between happened-before and strict coordinatewise vector comparison: e₁ → e₂ if and only if V(e₁) < V(e₂), so concurrent events are characterized precisely by incomparable vector timestamps. [Project vector clocks](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L221) [Prove Mattern–Fidge equivalence](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L634) [Characterize concurrency](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L645)
+Lynch §18.3.1 audits a closed bank over reliable FIFO channels. A transfer debits the sender when it enters the channel and credits the receiver when it arrives. Each process reports its local balance through the agreed logical cutoff together with the funds on incoming links that crossed the cutoff. The receiver counts a crossing transfer when the send is at or before the cutoff and the receive is later. A packet sent after the cutoff closes the count on that FIFO link. Zero-amount heartbeats allow the audit to finish even when no user transfers occur.
 
-Moreover, n coordinates are strictly necessary (Charron-Bost 1991): any poset containing an n-crown has order dimension at least n, and a concrete 4-phase n-process FIFO execution embeds the n-crown into HB, ruling out any k < n vector-clock characterization. [Bound crown dimension](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L668) [Prove Charron-Bost bound](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L1071)
+The model uses clocked nonnegative integer transfers on a finite complete network with self-channels and one cutoff configured at initialization. Local observers maintain the cutoff data from initialization so an audit can begin after a process's clock has passed the cutoff. The audit does not choose or negotiate that cutoff.
 
-<a id="section-18-4"></a>
+After an actual local trigger, recurring zero-value sends on every link, eventual service of each nonempty FIFO, and fair service of continuously enabled report actions imply that every process reports. The report action emits its locally computed value at most once. Ordinary transfers can proceed throughout the audit. [Verify the reported total](../DistributedAlgorithms/IOA/AsyncBanking.lean#L1241) [Prove eventual reports](../DistributedAlgorithms/IOA/AsyncBanking.lean#L1984) [Project to the underlying bank](../DistributedAlgorithms/IOA/AsyncBanking.lean#L644) [MIT 6.852 banking-system notes](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/b1eb7ebe942a5b8dc54d142cf78ac880_MIT6_852JF09_lec11.pdf#page=27)
 
-## 18.4 · Simulating synchronized real-time clocks
+<a id="section-18-7"></a>
 
-Following Welch (1987) and Neiger–Toueg (1993), every finite execution of a Lamport-clocked asynchronous FIFO network is locally indistinguishable from a causally reordered execution equipped with a clock-aligned real-time assignment rt satisfying (eventTS ex' k : ℝ) ≤ rt k < (eventTS ex' k : ℝ) + 1 and exact timestamp preservation eventTS ex' k = eventTS ex (σ k). Consequently, any internal specification depending only on initial/final states and per-node local histories that holds for all clock-aligned real-time executions holds for all asynchronous executions. [Prove real-time simulation](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L251) [Prove local indistinguishability](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L347) [Transfer internal specs](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L361)
+## §18.3.2 · Snapshots
+
+The logical-time snapshot construction is deferred. The related marker-based FIFO snapshot and its stable-property applications appear in [Chapter 19](chapter-19.en.md#section-19-2). In Chapter 19, local recording begins at initiation or on receipt of the first incoming marker.
+
+<a id="section-18-8"></a>
+
+## §18.3.3 · A replicated state machine
+
+Building on FIFO timestamp monotonicity, Lamport’s Replicated State Machine (RSM) broadcasts timestamped commands and applies entries once acknowledged past all replicas, guaranteeing prefix agreement, deterministic state consistency, and weak-fairness eventual application. [Prove RSM prefix agreement](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1199) [Prove state consistency](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1225) [Prove eventual application](../DistributedAlgorithms/IOA/AsyncLamportRSM.lean#L1560)
 
 <a id="section-18-5"></a>
 
-## 18.5 · Bibliographic notes and scope boundaries
+## §18.4 · Finite real-time simulation
+
+Following Welch (1987) and Neiger–Toueg (1993), every finite execution of a Lamport-clocked asynchronous FIFO network is locally indistinguishable from a causally reordered execution equipped with a clock-aligned real-time assignment rt satisfying (eventTS ex' k : ℝ) ≤ rt k < (eventTS ex' k : ℝ) + 1 and exact timestamp preservation eventTS ex' k = eventTS ex (σ k). Consequently, any internal specification depending only on initial/final states and per-node local histories that holds for all clock-aligned real-time executions holds for all asynchronous executions. [Prove real-time simulation](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L243) [Prove local indistinguishability](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L344) [Transfer internal specs](../DistributedAlgorithms/IOA/AsyncLogicalTimeSim.lean#L357)
+
+<a id="section-18-6"></a>
+
+## §18.5–18.6 · Sources and exercises
 
 Happened-before, scalar logical clocks, total-order tie-breaking, replicated state machines, and 3(n − 1) distributed mutual exclusion originate with Lamport (1978); Ricart and Agrawala (1981) later reduced the mutual-exclusion message complexity to 2(n − 1) via deferred replies. Vector clocks and their exact causality characterization were introduced independently by Fidge (1988) and Mattern (1989), and the tight dimension n lower bound is due to Charron-Bost (1991). Logical-time simulation of synchronized clocks for internal specifications follows Welch (1987) and Neiger–Toueg (1993), organized as in Lynch (1996), Chapter 18.
 
-Explicit modeling boundaries: all modules assume reliable crash-free asynchronous point-to-point FIFO networks with unbounded Nat timestamps; causal reordering and real-time simulation are proved for finite executions (FinExec); Ricart–Agrawala 2(n − 1) mutual exclusion, non-FIFO channels, dynamic membership, and standalone exercises (§18.7) are deferred.
+Explicit modeling boundaries: all modules assume reliable crash-free asynchronous point-to-point FIFO networks with unbounded Nat timestamps; causal reordering and real-time simulation are proved for finite executions (FinExec); Chapter 20 covers both mutual exclusion protocols. Non-FIFO channels, dynamic membership and standalone exercises (§18.6) are deferred.
+
+<a id="section-18-4"></a>
+
+## Companion · Vector clocks and the Charron-Bost lower bound
+
+Replacing scalar timestamps with n-coordinate vector clocks (Fidge 1988; Mattern 1989) yields an exact order isomorphism between happened-before and strict coordinatewise vector comparison: e₁ → e₂ if and only if V(e₁) < V(e₂), so concurrent events are characterized precisely by incomparable vector timestamps. [Project vector clocks](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L219) [Prove Mattern–Fidge equivalence](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L631) [Characterize concurrency](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L643)
+
+Moreover, n coordinates are strictly necessary (Charron-Bost 1991): any poset containing an n-crown has order dimension at least n, and a concrete 4-phase n-process FIFO execution embeds the n-crown into HB, ruling out any k < n vector-clock characterization. [Bound crown dimension](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L661) [Prove Charron-Bost bound](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L1067)
 
 ## Supporting definitions and lemmas
+
+#### audit_total
+
+The local reports together count the cut balances and the money in transit at the cutoff.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncBanking.lean#L1241)
+
+```lean
+/-- Universal audit total theorem (prefix safety, no fairness needed):
+    under explicit cutoff agreement, whenever every process has emitted its local
+    once-only report, each report equals `(cutBal, crossTotal)` and the sum of
+    reported totals equals the initial system assets. -/
+theorem audit_total {P : Type*} [Fintype P] [DecidableEq P]
+    {initBal : P → Nat} {cutoff : P → Nat} {cut : Nat}
+    {st : AuditState P} {reps : P → Report}
+    (hAgree : CutoffAgreed cutoff cut)
+    (hReach : Reachable initBal cutoff st)
+    (hAll : ∀ p : P, (st.nodes p).report = some (reps p)) :
+    (∀ p : P, (reps p).cutBalance = (st.nodes p).cutBal ∧
+              (reps p).inTransit = (st.nodes p).crossTotal) ∧
+    (∑ p : P, (reps p).total) = ∑ p : P, initBal p := by
+  have hInv := reachable_invariant hAgree hReach
+  have hComp : ∀ p : P,
+      (reps p).cutBalance = (st.nodes p).cutBal ∧
+      (reps p).inTransit = (st.nodes p).crossTotal := by
+    intro p
+    obtain ⟨_, _, _, hcb, hct⟩ := hInv.reportValid p (reps p) (hAll p)
+    exact ⟨hcb, hct⟩
+  have hQZero : (∑ s : P, ∑ r : P, queueEligibleSum cut (st.q s r)) = 0 := by
+    refine Finset.sum_eq_zero fun s _ => ?_
+    refine Finset.sum_eq_zero fun r _ => ?_
+    obtain ⟨_, _, hpass, _, _⟩ := hInv.reportValid r (reps r) (hAll r)
+    exact queueEligibleSum_eq_zero (hInv.passedClosed s r (hpass s)).2
+  have hSum : (∑ p : P, (reps p).total) = ∑ p : P, initBal p := by
+    calc
+      ∑ p : P, (reps p).total
+          = ∑ p : P, ((st.nodes p).cutBal + (st.nodes p).crossTotal) := by
+            refine Finset.sum_congr rfl ?_
+            intro p _
+            rcases hComp p with ⟨hcb, hct⟩
+            simp [Report.total, hcb, hct]
+      _ = (∑ p : P, (st.nodes p).cutBal) + (∑ p : P, (st.nodes p).crossTotal) :=
+            Finset.sum_add_distrib
+      _ = auditPotential cut st := by
+            simp [auditPotential, hQZero]
+      _ = ∑ p : P, initBal p := hInv.auditConservation
+  exact ⟨hComp, hSum⟩
+```
+
+#### noninterference_unblocked_base_step
+
+Hiding the audit-specific state and controls recovers ordinary FIFO debit and credit steps.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncBanking.lean#L644)
+
+```lean
+/-- Backward responsiveness (no audit gate on money steps): every base step enabled on
+    `project st` can execute immediately in the audited system regardless of trigger,
+    report, or cutoff state. -/
+theorem noninterference_unblocked_base_step {P : Type*} [DecidableEq P]
+    (st : AuditState P) {bact : Base.Action P} {b' : Base.State P}
+    (hb : Base.Step (project st) bact b') :
+    ∃ (act : Action P) (st' : AuditState P), Step st act st' ∧ project st' = b' := by
+  cases hb with
+  | @send s r amt hbal =>
+    exact ⟨Action.send s r amt, applySend st s r amt, Step.send hbal, project_applySend st s r amt⟩
+  | @recv s r amt rest hq =>
+    cases hqs : st.q s r with
+    | nil =>
+      simp [project, hqs] at hq
+    | cons pkt prest =>
+      simp [project, hqs] at hq
+      rcases hq with ⟨hamt, hrest⟩
+      refine ⟨Action.recv s r, applyRecv st s r pkt prest, Step.recv hqs, ?_⟩
+      rw [project_applyRecv, hamt, hrest]
+```
+
+#### eventually_observable_audit
+
+An actual audit initiation yields observable reports under recurring heartbeat, FIFO delivery, and report fairness.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncBanking.lean#L1984)
+
+```lean
+/-- A triggered fair audit emits one visible result per process by a finite execution
+    position, and the sum of those results is the initial total. -/
+theorem eventually_observable_audit {P : Type*} [Fintype P] [DecidableEq P]
+    (T : Trace P) {initial cutoff : P → Nat} {cut : Nat}
+    (hAgree : CutoffAgreed cutoff cut) (hInit : T.state 0 = init initial cutoff)
+    (hTrig : EventuallyTriggered T) (hHb : RecurringHeartbeats T)
+    (hFifo : ReliableFIFO T) (hFair : FairReport T) :
+    ∃ N : Nat, ∃ report : P → Report,
+      (∀ p, ∃ k < N, outputAt T k = some (p, report p)) ∧
+      (∑ p : P, (report p).total) = ∑ p : P, initial p := by
+  obtain ⟨N, report, hr, _, ht⟩ :=
+    eventually_all_report_with_audit_total T hAgree hInit hTrig hHb hFifo hFair
+  exact ⟨N, report, fun p => report_has_output T hInit N (hr p), ht⟩
+```
 
 #### fifo_matching_send
 
@@ -809,719 +925,6 @@ theorem logical_time_sorting_valid_execution [DecidableEq Node] [DecidableEq Edg
   exact ⟨ex', hActs, hInit, hFin, hNode, Tuple.monotone_sort ltime⟩
 ```
 
-#### lamport_mutex_eventually_enters
-
-Proves under weak fairness that every process entering the trying region eventually enters the critical section.
-
-[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L2667)
-
-```lean
-/-- **Lamport Mutual Exclusion Lockout-Freedom (Liveness, Lamport 1978; Lynch §18.2)**:
-In any weakly fair execution `fair : r.IsFairExecution (tasks n)`, whenever process `i` is in
-`.trying` at step `k0`, there exists `k ≥ k0` at which process `i` is in `.critical`. -/
-theorem lamport_mutex_eventually_enters {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
-    (fair : r.IsFairExecution (tasks n)) {k0 : Nat} {i : Fin n}
-    (hTry0 : (node (r.stateAt k0) i).phase = .trying) :
-    ∃ k ≥ k0, (node (r.stateAt k) i).phase = .critical := by
-  classical
-  have hMy0Ex : ∃ ri, (node (r.stateAt k0) i).myReq = some ri := by
-    cases h : (node (r.stateAt k0) i).myReq with
-    | none => have := ((lamport_mutex_active_invariant fair.1 k0).1 i).1.mpr h; rw [hTry0] at this; cases this
-    | some ri => exact ⟨ri, rfl⟩
-  obtain ⟨ri, hMy0⟩ := hMy0Ex
-  have hOrgI : ri.origin = i := ((lamport_mutex_active_invariant fair.1 k0).1 i).2 ri hMy0 |>.1
-  -- Step 1: Wait until `i` either enters `.critical` or receives `lastSeen_i p > ri.ts` from every `p ≠ i`!
-  obtain ⟨kStab, hkStab, hRes⟩ := fair_eventually_acked fair hTry0 hMy0
-  rcases hRes with hCrit | ⟨hTryS, hMyS, hAckS⟩
-  · exact ⟨kStab, hkStab, hCrit⟩
-  -- For all `m ≥ kStab`, every `p ≠ i` has `clock_p ≥ lastSeen_i p > ri.ts`!
-  have hClkGt : ∀ m ≥ kStab, ∀ p : Fin n, p ≠ i → ri.ts < (node (r.stateAt m) p).clock := by
-    intro m hm p hpi
-    have h1 := hAckS p hpi
-    have h2 := (lamport_mutex_fifo_monotone fair.1 kStab p i hpi).1
-    have h3 := mutex_clock_le_of_le fair.1 p hm
-    omega
-  -- Finite universe of all `ReqId n` with `ts ≤ ri.ts` and `reqLt r' ri`:
-  let univReqs : Finset (ReqId n) :=
-    ((Finset.range (ri.ts + 1)).product Finset.univ).image (fun p => ⟨p.1, p.2⟩)
-  let remReqs : Nat → Finset (ReqId n) := fun m =>
-    univReqs.filter (fun req => reqLt req ri ∧ ReqPresent (r.stateAt m) req)
-  have hMemUniv : ∀ req : ReqId n, reqLt req ri → req ∈ univReqs := by
-    intro req hlt
-    exact Finset.mem_image.mpr ⟨(req.ts, req.origin),
-      Finset.mem_product.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le (reqLt_ts_le hlt)), Finset.mem_univ _⟩,
-      by cases req; rfl⟩
-  -- Key monotonicity: while `i` has not entered `.critical` (so `phase_i = .trying`, `myReq_i = some ri`),
-  -- NO new request with `reqLt req ri` can EVER become present (`remReqs (m + 1) ⊆ remReqs m`)!
-  have hRemMono : ∀ m ≥ kStab,
-      (node (r.stateAt m) i).phase = .trying → (node (r.stateAt m) i).myReq = some ri →
-      remReqs (m + 1) ⊆ remReqs m := by
-    intro m hm hTryM hMyM req hIn
-    simp only [remReqs, Finset.mem_filter] at hIn ⊢
-    refine ⟨hIn.1, hIn.2.1, ?_⟩
-    have hPres1 := hIn.2.2
-    have hMB := lamport_mutex_msg_bound fair.1 m
-    cases hEv : r.events.get? m with
-    | none => simpa [ReqPresent, Path.stateAt, hEv] using hPres1
-    | some pair =>
-      rcases pair with ⟨a, cfg'⟩
-      simp only [ReqPresent, Path.stateAt, hEv] at hPres1
-      cases a with
-      | invoke u x =>
-        cases x
-        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
-        rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
-        · simp [role, PointToPoint.control, listener] at hAbs
-        · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m) v := fun v hv => by
-            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
-            · exact hEq
-            · exact absurd hV.symm hv
-          by_cases hId : (node (r.stateAt m) u).phase = .idle
-          · simp only [hId, ↓reduceIte] at hU
-            have hui : u ≠ i := by intro h; subst h; rw [hTryM] at hId; cases hId
-            have hNewNe : req ≠ ⟨(node (r.stateAt m) u).clock + 1, u⟩ := by
-              intro hEq; have := hClkGt m hm u hui; have := reqLt_ts_le hIn.2.1; rw [hEq] at this; dsimp only at this; omega
-            rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-            · left
-              by_cases ho : req.origin = u
-              · rw [ho, hU] at hMy; injection hMy with hEq; exact absurd hEq.symm hNewNe
-              · rw [hOther _ ho] at hMy; exact hMy
-            · right; left; refine ⟨q, ?_⟩
-              by_cases hq : q = u
-              · subst hq; rw [hU] at hP; dsimp only at hP
-                rcases List.mem_append.mp hP with hOld | hNew
-                · exact hOld
-                · exact absurd (List.mem_singleton.mp hNew) hNewNe
-              · rw [hOther _ hq] at hP; exact hP
-            · right; right; refine ⟨q, ?_⟩
-              rw [hW] at hQ
-              by_cases ho : req.origin = u
-              · rw [ho, hU] at hQ; dsimp only at hQ
-                by_cases hq : q = u
-                · simp only [hq, ↓reduceIte] at hQ; rw [ho, hq]; exact hQ
-                · simp only [hq, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton] at hQ
-                  rcases hQ with hOld | hNew
-                  · rw [ho]; exact List.mem_append.mpr hOld
-                  · injection hNew with hEq; exact absurd hEq hNewNe
-              · rw [hOther _ ho] at hQ; exact hQ
-          · simp only [hId, ↓reduceIte] at hU
-            have hAll : ∀ v, node cfg' v = node (r.stateAt m) v := fun v => by
-              by_cases hv : v = u
-              · subst hv; exact hU
-              · exact hOther v hv
-            simpa [ReqPresent, hAll, hW] using hPres1
-      | respond u y =>
-        cases y
-        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
-        have hPres : ∀ v, (node cfg' v).myReq = (node (r.stateAt m) v).myReq ∧
-            (node cfg' v).pending = (node (r.stateAt m) v).pending ∧
-            (node cfg' v).outbox = (node (r.stateAt m) v).outbox := fun v => by
-          rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
-          · rw [hEq]; exact ⟨rfl, rfl, rfl⟩
-          · rw [hU]; exact ⟨rfl, rfl, rfl⟩
-        rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-        · exact Or.inl (by rw [(hPres _).1] at hMy; exact hMy)
-        · exact Or.inr (Or.inl ⟨q, by rw [(hPres q).2.1] at hP; exact hP⟩)
-        · exact Or.inr (Or.inr ⟨q, by rw [hW, (hPres _).2.2] at hQ; exact hQ⟩)
-      | stop _ =>
-        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
-        have hN : ∀ v, node cfg' v = node (r.stateAt m) v := fun v => by
-          rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, hU⟩ <;> assumption
-        simpa [ReqPresent, hN, hW] using hPres1
-      | internal u d =>
-        cases d
-        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
-        rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, hU⟩
-        · simp [role, PointToPoint.control] at hAbs
-        · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m) v := fun v hv => by
-            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
-            · exact hEq
-            · exact absurd hV.symm hv
-          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-          · left
-            by_cases ho : req.origin = u
-            · rw [ho, hU] at hMy; cases hMy
-            · rw [hOther _ ho] at hMy; exact hMy
-          · right; left; refine ⟨q, ?_⟩
-            by_cases hq : q = u
-            · subst hq; rw [hU] at hP; exact (List.mem_filter.mp hP).1
-            · rw [hOther _ hq] at hP; exact hP
-          · right; right; refine ⟨q, ?_⟩
-            rw [hW] at hQ
-            by_cases ho : req.origin = u
-            · rw [ho, hU] at hQ; dsimp only at hQ
-              by_cases hq : q = u
-              · simp only [hq, ↓reduceIte] at hQ; rw [ho, hq]; exact hQ
-              · simp only [hq, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton] at hQ
-                rcases hQ with hOld | hNew
-                · rw [ho]; exact List.mem_append.mpr hOld
-                · cases hNew
-            · rw [hOther _ ho] at hQ; exact hQ
-      | send e ms =>
-        have hW := wire_send_of_exec fair.1 hEv
-        rcases node_step_of_exec fair.1 hEv e.1 with ⟨hAbs, _⟩ | ⟨_, _, rest, hOB, hU⟩
-        · simp [role, PointToPoint.control, completeTopo] at hAbs
-        · have hOtherN : ∀ v, v ≠ e.1 → node cfg' v = node (r.stateAt m) v := fun v hv => by
-            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hS, _⟩
-            · exact hEq
-            · exact absurd hS.symm hv
-          have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m) d := fun d hd =>
-            wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => hd (by injection h with h1; exact h1.symm)) (fun _ h => by cases h)
-          have hQEq : ∀ s d, wire cfg' (s, d) ++ (node cfg' s).outbox d =
-              wire (r.stateAt m) (s, d) ++ (node (r.stateAt m) s).outbox d := by
-            intro s d
-            by_cases hsd : (s, d) = e
-            · rcases e with ⟨es, ed⟩; injection hsd with h1 h2; subst h1; subst h2
-              rw [hW, hU]; dsimp only; rw [Function.update_self, hOB, List.append_assoc]; rfl
-            · rw [hOtherW _ hsd]
-              by_cases hs : s = e.1
-              · subst hs; have hd : d ≠ e.2 := fun h => hsd (Prod.ext rfl h)
-                rw [hU]; dsimp only; rw [Function.update_of_ne hd]
-              · rw [hOtherN _ hs]
-          have hPres : ∀ v, (node cfg' v).myReq = (node (r.stateAt m) v).myReq ∧
-              (node cfg' v).pending = (node (r.stateAt m) v).pending := fun v => by
-            by_cases hv : v = e.1
-            · subst hv; rw [hU]; exact ⟨rfl, rfl⟩
-            · rw [hOtherN _ hv]; exact ⟨rfl, rfl⟩
-          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-          · exact Or.inl (by rw [(hPres _).1] at hMy; exact hMy)
-          · exact Or.inr (Or.inl ⟨q, by rw [(hPres q).2] at hP; exact hP⟩)
-          · exact Or.inr (Or.inr ⟨q, by rw [hQEq] at hQ; exact hQ⟩)
-      | receive e ms =>
-        have hW := wire_recv_of_exec fair.1 hEv
-        rcases node_step_of_exec fair.1 hEv e.2 with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
-        · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
-        · have hOtherN : ∀ v, v ≠ e.2 → node cfg' v = node (r.stateAt m) v := fun v hv => by
-            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hD, _⟩
-            · exact hEq
-            · exact absurd hD.symm hv
-          have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m) d := fun d hd =>
-            wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => by cases h) (fun _ h => hd (by injection h with h1; exact h1.symm))
-          have hInE : ms ∈ wire (r.stateAt m) e ++ (node (r.stateAt m) e.1).outbox e.2 := by
-            rw [hW]; exact List.mem_cons_self
-          have hEM := hMB.1 e.1 e.2 ms hInE
-          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-          · left
-            by_cases ho : req.origin = e.2
-            · rw [ho] at hMy; cases ms <;> (rw [hU] at hMy; exact ho ▸ hMy)
-            · rw [hOtherN _ ho] at hMy; exact hMy
-          · by_cases hq : q = e.2
-            · subst hq
-              cases ms with
-              | req req0 =>
-                rw [hU] at hP; dsimp only at hP
-                rcases List.mem_append.mp hP with hOld | hNew
-                · exact Or.inr (Or.inl ⟨e.2, hOld⟩)
-                · rw [List.mem_singleton.mp hNew]
-                  exact Or.inr (Or.inr ⟨e.2, by rw [hEM.2.1, show (e.1, e.2) = e from Prod.eta e, hW, List.cons_append]; exact List.mem_cons_self⟩)
-              | ack _ => rw [hU] at hP; exact Or.inr (Or.inl ⟨e.2, hP⟩)
-              | rel _ _ => rw [hU] at hP; exact Or.inr (Or.inl ⟨e.2, (List.mem_filter.mp hP).1⟩)
-            · rw [hOtherN _ hq] at hP; exact Or.inr (Or.inl ⟨q, hP⟩)
-          · right; right; refine ⟨q, ?_⟩
-            rcases List.mem_append.mp hQ with hWr | hOB
-            · apply List.mem_append_left
-              by_cases heq : (req.origin, q) = e
-              · rw [heq, hW]; exact List.mem_cons_of_mem _ (heq ▸ hWr)
-              · rw [hOtherW _ heq] at hWr; exact hWr
-            · apply List.mem_append_right
-              by_cases ho : req.origin = e.2
-              · rw [ho] at hOB
-                cases ms with
-                | req _ =>
-                  rw [hU] at hOB; dsimp only at hOB
-                  by_cases hq1 : q = e.1
-                  · subst hq1; rw [Function.update_self, List.mem_append, List.mem_singleton] at hOB
-                    rcases hOB with hOld | hEqM
-                    · exact ho ▸ hOld
-                    · cases hEqM
-                  · rw [Function.update_of_ne hq1] at hOB; exact ho ▸ hOB
-                | ack _ => rw [hU] at hOB; exact ho ▸ hOB
-                | rel _ _ => rw [hU] at hOB; exact ho ▸ hOB
-              · rw [hOtherN _ ho] at hOB; exact hOB
-  -- Step 2: Strong induction on `(remReqs k).card`!
-  have hDesc : ∀ d : Nat, ∀ k ≥ kStab, (remReqs k).card ≤ d →
-      (node (r.stateAt k) i).phase = .trying → (node (r.stateAt k) i).myReq = some ri →
-      ∃ k' ≥ k, (node (r.stateAt k') i).phase = .critical := by
-    intro d
-    induction d with
-    | zero =>
-      intro k hk hCard hTryK hMyK
-      -- `remReqs k = ∅`, so while `i` stays in `.trying`, `remReqs m = ∅` and `respond i ()` is enabled!
-      have hAdv := fair_stage_advance fair ⟨.inl i, .inr ()⟩
-        (fun m => k ≤ m ∧ (node (r.stateAt m) i).phase = .trying ∧ (node (r.stateAt m) i).myReq = some ri ∧ (remReqs m).card = 0)
-        (fun m => (node (r.stateAt m) i).phase = .critical)
-        ⟨le_rfl, hTryK, hMyK, Nat.eq_zero_of_le_zero hCard⟩
-        (by
-          intro m _ ⟨hkm, hTryM, hMyM, hC0⟩
-          have hSub := hRemMono m (le_trans hk hkm) hTryM hMyM
-          have hC1 : (remReqs (m + 1)).card = 0 := Nat.eq_zero_of_le_zero (by have := Finset.card_le_card hSub; omega)
-          cases hEv : r.events.get? m with
-          | none => left; refine ⟨Nat.le_succ_of_le hkm, ?_, ?_, hC1⟩ <;> simpa [Path.stateAt, hEv]
-          | some pair =>
-            rcases pair with ⟨a, cfg'⟩
-            simp only [Path.stateAt, hEv]
-            rcases node_step_of_exec fair.1 hEv i with ⟨_, hEq⟩ | ⟨_, hSt⟩
-            · left; exact ⟨Nat.le_succ_of_le hkm, by rw [hEq]; exact hTryM, by rw [hEq]; exact hMyM, hC1⟩
-            · cases a with
-              | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m) i).phase ≠ .idle := (by rw [hTryM]; decide); simp only [hNeIdle, ↓reduceIte] at hU; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
-              | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; right; rw [hU]
-              | stop _ => obtain ⟨_, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
-              | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [hTryM] at hC; cases hC
-              | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
-              | receive _ ms => obtain ⟨_, hU⟩ := hSt; left; cases ms <;> exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩)
-        (by
-          intro m _ ⟨hkm, hTryM, hMyM, hC0⟩
-          have hAckM : IsAcked i (node (r.stateAt m) i) ri := fun p hpi =>
-            Nat.lt_of_lt_of_le (hAckS p hpi) (mutex_lastSeen_monotone fair.1 i p (le_trans hk hkm))
-          have hMinM : IsMinPending (node (r.stateAt m) i) ri := by
-            intro r' hr' hne
-            rcases reqLt_trichotomy ri r' with hlt | rfl | hgt
-            · exact hlt
-            · exact absurd rfl hne
-            · exfalso
-              have hMem : r' ∈ remReqs m := by
-                simp only [remReqs, Finset.mem_filter]
-                exact ⟨hMemUniv r' hgt, hgt, Or.inr (Or.inl ⟨i, hr'⟩)⟩
-              have hPos := Finset.card_pos.mpr ⟨r', hMem⟩
-              omega
-          exact enter_enabled (r.stateAt m) i ri hTryM hMyM hOrgI hAckM hMinM)
-        (by
-          intro m _ a cfg' _ hEv hMem
-          cases a with
-          | respond u y =>
-            cases y; have hu : u = i := hMem; rcases hu.symm with rfl
-            rcases node_step_of_exec fair.1 hEv i with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
-            · simp [role, PointToPoint.control] at hAbs
-            · simp only [Path.stateAt, hEv]; rw [hU]
-          | _ => cases hMem)
-      exact hAdv
-    | succ d ih =>
-      intro k hk hCard hTryK hMyK
-      by_cases hEmpty : (remReqs k).card = 0
-      · -- Already 0, recurse via `ih` with `0 ≤ d`!
-        exact ih k hk (by omega) hTryK hMyK
-      · -- `remReqs k` is nonempty! Pick its `reqLt`-minimum element `rStar`!
-        have hNonempty : (remReqs k).Nonempty := Finset.card_pos.mp (Nat.pos_of_ne_zero hEmpty)
-        let score : ReqId n → Nat := fun x => x.ts * n + x.origin.1
-        obtain ⟨rStar, hStarMem, hStarMin⟩ := Finset.exists_min_image (remReqs k) score hNonempty
-        have hStarLtI : reqLt rStar ri := (Finset.mem_filter.mp hStarMem).2.1
-        let pStar := rStar.origin
-        -- Helper: if `i` enters `.critical` at any step `m ≥ k`, we are done!
-        by_cases hCritAny : ∃ kc ≥ k, (node (r.stateAt kc) i).phase = .critical
-        · exact hCritAny
-        -- Otherwise, `i` stays in `.trying` with `myReq = some ri` for all `m ≥ k`, so `remReqs` is monotone non-increasing!
-        have hStayI : ∀ m ≥ k, (node (r.stateAt m) i).phase = .trying ∧ (node (r.stateAt m) i).myReq = some ri := by
-          intro m hm
-          induction m, hm using Nat.le_induction with
-          | base => exact ⟨hTryK, hMyK⟩
-          | succ m' hm' ihS =>
-            cases hEv : r.events.get? m' with
-            | none => simpa [Path.stateAt, hEv] using ihS
-            | some pair =>
-              rcases pair with ⟨a, cfg'⟩
-              simp only [Path.stateAt, hEv]
-              rcases node_step_of_exec fair.1 hEv i with ⟨_, hEq⟩ | ⟨_, hSt⟩
-              · rw [hEq]; exact ihS
-              · cases a with
-                | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m') i).phase ≠ .idle := (by rw [ihS.1]; decide); simp only [hNeIdle, ↓reduceIte] at hU; rw [hU]; exact ihS
-                | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; exfalso; exact hCritAny ⟨m' + 1, Nat.le_succ_of_le hm', by simp only [Path.stateAt, hEv]; rw [hU]⟩
-                | stop _ => obtain ⟨_, hU⟩ := hSt; rw [hU]; exact ihS
-                | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [ihS.1] at hC; cases hC
-                | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; rw [hU]; exact ihS
-                | receive _ ms => obtain ⟨_, hU⟩ := hSt; cases ms <;> (rw [hU]; exact ihS)
-        have hRemSub : ∀ m ≥ k, remReqs m ⊆ remReqs k := by
-          intro m hm
-          induction m, hm using Nat.le_induction with
-          | base => exact Finset.Subset.rfl
-          | succ m' hm' ihSub =>
-            exact Finset.Subset.trans (hRemMono m' (le_trans hk hm') (hStayI m' hm').1 (hStayI m' hm').2) ihSub
-        -- Minimality of `rStar`: at ANY `m ≥ k`, NO `r' ∈ pending_{pStar}` can satisfy `reqLt r' rStar`!
-        have hStarIsMinPending : ∀ m ≥ k, IsMinPending (node (r.stateAt m) pStar) rStar := by
-          intro m hm r' hr' hne
-          rcases reqLt_trichotomy rStar r' with hlt | rfl | hgt
-          · exact hlt
-          · exact absurd rfl hne
-          · exfalso
-            have hltI : reqLt r' ri := reqLt_trans hgt hStarLtI
-            have hInM : r' ∈ remReqs m := by
-              simp only [remReqs, Finset.mem_filter]
-              exact ⟨hMemUniv r' hltI, hltI, Or.inr (Or.inl ⟨pStar, hr'⟩)⟩
-            have hSc := hStarMin r' (hRemSub m hm hInM)
-            rcases hgt with hltTs | ⟨hEqTs, hLtOrg⟩
-            · have h1 : r'.ts * n + r'.origin.1 < (r'.ts + 1) * n := by
-                rw [Nat.add_mul, Nat.one_mul]; exact Nat.add_lt_add_left r'.origin.2 _
-              have h2 : (r'.ts + 1) * n ≤ rStar.ts * n := Nat.mul_le_mul_right n (Nat.succ_le_of_lt hltTs)
-              dsimp only [score] at hSc; omega
-            · dsimp only [score] at hSc; rw [hEqTs] at hSc; omega
-        -- Step A: Show there exists `kRel ≥ k` at which `(node (r.stateAt kRel) pStar).myReq ≠ some rStar`!
-        have hEventuallyNotMy : ∃ kRel ≥ k, (node (r.stateAt kRel) pStar).myReq ≠ some rStar := by
-          by_cases hMyS : (node (r.stateAt k) pStar).myReq = some rStar
-          · -- `pStar` is currently holding `rStar` (either `.trying` or `.critical`)!
-            have hPhaseNotIdle : (node (r.stateAt k) pStar).phase ≠ .idle := by
-              intro hId; have := ((lamport_mutex_active_invariant fair.1 k).1 pStar).1.mp hId; rw [hMyS] at this; cases this
-            cases hPh : (node (r.stateAt k) pStar).phase with
-            | idle => exact absurd hPh hPhaseNotIdle
-            | critical => exact fair_critical_eventually_exits fair hPh hMyS
-            | trying =>
-              obtain ⟨kAck, hkAck, hResP⟩ := fair_eventually_acked fair hPh hMyS
-              rcases hResP with hCritP | ⟨hTryP, hMyP, hAckP⟩
-              · -- `pStar` entered `.critical` at `kAck`! Check if `myReq` is still `some rStar`:
-                by_cases hStill : (node (r.stateAt kAck) pStar).myReq = some rStar
-                · obtain ⟨kRel, hkRel, hNe⟩ := fair_critical_eventually_exits fair hCritP hStill
-                  exact ⟨kRel, le_trans hkAck hkRel, hNe⟩
-                · exact ⟨kAck, hkAck, hStill⟩
-              · -- `pStar` is acked AND `rStar` is `IsMinPending` for all `m ≥ kAck`, so `respond pStar ()` fires!
-                have hEnterP := fair_stage_advance fair ⟨.inl pStar, .inr ()⟩
-                  (fun m => kAck ≤ m ∧ (node (r.stateAt m) pStar).phase = .trying ∧ (node (r.stateAt m) pStar).myReq = some rStar)
-                  (fun m => (node (r.stateAt m) pStar).phase = .critical ∨ (node (r.stateAt m) pStar).myReq ≠ some rStar)
-                  ⟨le_rfl, hTryP, hMyP⟩
-                  (by
-                    intro m _ ⟨hmA, hT, hM⟩
-                    cases hEv : r.events.get? m with
-                    | none => left; refine ⟨Nat.le_succ_of_le hmA, ?_, ?_⟩ <;> simpa [Path.stateAt, hEv]
-                    | some pair =>
-                      rcases pair with ⟨a, cfg'⟩
-                      simp only [Path.stateAt, hEv]
-                      rcases node_step_of_exec fair.1 hEv pStar with ⟨_, hEq⟩ | ⟨_, hSt⟩
-                      · left; exact ⟨Nat.le_succ_of_le hmA, by rw [hEq]; exact hT, by rw [hEq]; exact hM⟩
-                      · cases a with
-                        | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m) pStar).phase ≠ .idle := (by rw [hT]; decide); simp only [hNeIdle, ↓reduceIte] at hU; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
-                        | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; right; left; rw [hU]
-                        | stop _ => obtain ⟨_, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
-                        | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [hT] at hC; cases hC
-                        | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
-                        | receive _ ms => obtain ⟨_, hU⟩ := hSt; left; cases ms <;> exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩)
-                  (fun m _ ⟨hmA, hT, hM⟩ =>
-                    enter_enabled (r.stateAt m) pStar rStar hT hM rfl
-                      (fun q hqp => Nat.lt_of_lt_of_le (hAckP q hqp) (mutex_lastSeen_monotone fair.1 pStar q hmA))
-                      (hStarIsMinPending m (le_trans hkAck hmA)))
-                  (by
-                    intro m _ a cfg' _ hEv hMem
-                    cases a with
-                    | respond u y =>
-                      cases y; have hu : u = pStar := hMem; rcases hu.symm with rfl
-                      rcases node_step_of_exec fair.1 hEv pStar with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
-                      · simp [role, PointToPoint.control] at hAbs
-                      · left; simp only [Path.stateAt, hEv]; rw [hU]
-                    | _ => cases hMem)
-                obtain ⟨kC, hkC, hCritP | hNeP⟩ := hEnterP
-                · by_cases hStill : (node (r.stateAt kC) pStar).myReq = some rStar
-                  · obtain ⟨kRel, hkRel, hNe⟩ := fair_critical_eventually_exits fair hCritP hStill
-                    exact ⟨kRel, le_trans hkAck (le_trans hkC hkRel), hNe⟩
-                  · exact ⟨kC, le_trans hkAck hkC, hStill⟩
-                · exact ⟨kC, le_trans hkAck hkC, hNeP⟩
-          · exact ⟨k, le_rfl, hMyS⟩
-        -- Step B: Once `(node (r.stateAt kRel) pStar).myReq ≠ some rStar`, `rStar` can NEVER become `myReq` again
-        -- (since `clock_{pStar} ≥ rStar.ts`), AND by `RelCleanInv`, for every `q ≠ pStar`, if `.req rStar` or `rStar ∈ pending_q`
-        -- is still present, there is a `.rel t rStar` in `wire (pStar, q) ++ outbox_{pStar} q` which weak fairness delivers,
-        -- completely erasing `rStar` from `q`!
-        obtain ⟨kRel, hkRel, hNotMy⟩ := hEventuallyNotMy
-        have hNotMyForever : ∀ m ≥ kRel, (node (r.stateAt m) pStar).myReq ≠ some rStar := by
-          intro m hm
-          induction m, hm using Nat.le_induction with
-          | base => exact hNotMy
-          | succ m' hm' ihN =>
-            cases hEv : r.events.get? m' with
-            | none => simpa [Path.stateAt, hEv] using ihN
-            | some pair =>
-              rcases pair with ⟨a, cfg'⟩
-              simp only [Path.stateAt, hEv]
-              rcases node_step_of_exec fair.1 hEv pStar with ⟨_, hEq⟩ | ⟨_, hSt⟩
-              · rw [hEq]; exact ihN
-              · cases a with
-                | invoke _ u =>
-                  cases u; obtain ⟨_, hU⟩ := hSt
-                  split_ifs at hU with hId
-                  · rw [hU]; dsimp only; intro hEq; injection hEq with hEqR
-                    have hMBk := lamport_mutex_msg_bound fair.1 k
-                    have hClkLe : rStar.ts ≤ (node (r.stateAt k) pStar).clock := by
-                      rcases (Finset.mem_filter.mp hStarMem).2.2 with hM | ⟨q, hP⟩ | ⟨q, hQ⟩
-                      · exact (hMBk.2.2 pStar rStar hM).2
-                      · exact hMBk.2.1 q rStar hP
-                      · exact (hMBk.1 pStar q (.req rStar) hQ).2.2
-                    have hMono := mutex_clock_le_of_le fair.1 pStar (le_trans hkRel hm')
-                    have hTs : (node (r.stateAt m') pStar).clock + 1 = rStar.ts := congrArg ReqId.ts hEqR
-                    omega
-                  · rw [hU]; exact ihN
-                | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; rw [hU]; exact ihN
-                | stop _ => obtain ⟨_, hU⟩ := hSt; rw [hU]; exact ihN
-                | internal _ u => cases u; obtain ⟨_, _, _, _, _, hU⟩ := hSt; rw [hU]; simp
-                | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; rw [hU]; exact ihN
-                | receive _ ms => obtain ⟨_, hU⟩ := hSt; cases ms <;> (rw [hU]; exact ihN)
-        -- For every `q ≠ pStar`, eventually `rStar ∉ pending_q ∧ .req rStar ∉ wire (pStar, q) ++ outbox_{pStar} q` (and stays gone forever!):
-        have hCleanPeer : ∀ q : Fin n, q ≠ pStar → ∃ kq ≥ kRel,
-            ∀ m ≥ kq, rStar ∉ (node (r.stateAt m) q).pending ∧
-              .req rStar ∉ wire (r.stateAt m) (pStar, q) ++ (node (r.stateAt m) pStar).outbox q := by
-          intro q hqp
-          -- First show: once BOTH are false at some `m0 ≥ kRel`, they stay false forever!
-          have hStayGone : ∀ m0 ≥ kRel,
-              (rStar ∉ (node (r.stateAt m0) q).pending ∧
-               .req rStar ∉ wire (r.stateAt m0) (pStar, q) ++ (node (r.stateAt m0) pStar).outbox q) →
-              ∀ m ≥ m0, rStar ∉ (node (r.stateAt m) q).pending ∧
-                .req rStar ∉ wire (r.stateAt m) (pStar, q) ++ (node (r.stateAt m) pStar).outbox q := by
-            intro m0 hm0 hGone0 m hm
-            induction m, hm using Nat.le_induction with
-            | base => exact hGone0
-            | succ m' hm' ihG =>
-              have hMBm := lamport_mutex_msg_bound fair.1 m'
-              have hNotMyM' := hNotMyForever (m' + 1) (le_trans hm0 (Nat.le_succ_of_le hm'))
-              cases hEv : r.events.get? m' with
-              | none => simpa [Path.stateAt, hEv] using ihG
-              | some pair =>
-                rcases pair with ⟨a, cfg'⟩
-                simp only [Path.stateAt, hEv] at hNotMyM' ⊢
-                cases a with
-                | invoke u x =>
-                  cases x
-                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
-                  rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
-                  · simp [role, PointToPoint.control, listener] at hAbs
-                  · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m') v := fun v hv => by
-                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
-                      · exact hEq
-                      · exact absurd hV.symm hv
-                    by_cases hId : (node (r.stateAt m') u).phase = .idle
-                    · simp only [hId, ↓reduceIte] at hU
-                      constructor
-                      · by_cases hqu : q = u
-                        · subst hqu; rw [hU]; dsimp only; rw [List.mem_append, List.mem_singleton]
-                          rintro (hOld | hEq)
-                          · exact ihG.1 hOld
-                          · exact hqp (congrArg ReqId.origin hEq).symm
-                        · rw [hOther _ hqu]; exact ihG.1
-                      · rw [hW]
-                        by_cases hpu : pStar = u
-                        · rw [hpu, hU]; dsimp only
-                          simp only [hpu ▸ hqp, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton]
-                          rintro (hOld | hEqM)
-                          · exact ihG.2 (by rw [hpu]; exact List.mem_append.mpr hOld)
-                          · injection hEqM with hEqR; exact hNotMyM' (by rw [hpu, hU, hEqR])
-                        · rw [hOther _ hpu]; exact ihG.2
-                    · simp only [hId, ↓reduceIte] at hU
-                      have hAll : ∀ v, node cfg' v = node (r.stateAt m') v := fun v => by
-                        by_cases hv : v = u
-                        · subst hv; exact hU
-                        · exact hOther v hv
-                      simpa [hAll, hW] using ihG
-                | respond u y =>
-                  cases y
-                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
-                  have hPres : ∀ v, (node cfg' v).pending = (node (r.stateAt m') v).pending ∧
-                      (node cfg' v).outbox = (node (r.stateAt m') v).outbox := fun v => by
-                    rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
-                    · rw [hEq]; exact ⟨rfl, rfl⟩
-                    · rw [hU]; exact ⟨rfl, rfl⟩
-                  rw [(hPres q).1, (hPres pStar).2, hW]; exact ihG
-                | stop _ =>
-                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
-                  have hN : ∀ v, node cfg' v = node (r.stateAt m') v := fun v => by
-                    rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, hU⟩ <;> assumption
-                  simpa [hN, hW] using ihG
-                | internal u d =>
-                  cases d
-                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
-                  rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, hU⟩
-                  · simp [role, PointToPoint.control] at hAbs
-                  · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m') v := fun v hv => by
-                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
-                      · exact hEq
-                      · exact absurd hV.symm hv
-                    constructor
-                    · by_cases hqu : q = u
-                      · subst hqu; rw [hU]; dsimp only; rw [List.mem_filter]; intro h; exact ihG.1 h.1
-                      · rw [hOther _ hqu]; exact ihG.1
-                    · rw [hW]
-                      by_cases hpu : pStar = u
-                      · rw [hpu, hU]; dsimp only
-                        simp only [hpu ▸ hqp, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton]
-                        rintro (hOld | hEqM)
-                        · exact ihG.2 (by rw [hpu]; exact List.mem_append.mpr hOld)
-                        · cases hEqM
-                      · rw [hOther _ hpu]; exact ihG.2
-                | send e ms =>
-                  have hW := wire_send_of_exec fair.1 hEv
-                  rcases node_step_of_exec fair.1 hEv e.1 with ⟨hAbs, _⟩ | ⟨_, _, rest, hOB, hU⟩
-                  · simp [role, PointToPoint.control, completeTopo] at hAbs
-                  · have hOtherN : ∀ v, v ≠ e.1 → node cfg' v = node (r.stateAt m') v := fun v hv => by
-                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hS, _⟩
-                      · exact hEq
-                      · exact absurd hS.symm hv
-                    have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m') d := fun d hd =>
-                      wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => hd (by injection h with h1; exact h1.symm)) (fun _ h => by cases h)
-                    constructor
-                    · by_cases hq1 : q = e.1
-                      · subst hq1; rw [hU]; exact ihG.1
-                      · rw [hOtherN _ hq1]; exact ihG.1
-                    · by_cases heq : (pStar, q) = e
-                      · rcases e with ⟨es, ed⟩; injection heq with h1 h2; subst h2
-                        rw [h1, hW, hU]; dsimp only; rw [Function.update_self]
-                        rw [h1, hOB] at ihG
-                        rw [List.append_assoc]; exact ihG.2
-                      · rw [hOtherW _ heq]
-                        by_cases hp1 : pStar = e.1
-                        · have hq2 : q ≠ e.2 := fun h => heq (Prod.ext hp1 h)
-                          rw [hp1, hU]; dsimp only; rw [Function.update_of_ne hq2]; rw [← hp1]; exact ihG.2
-                        · rw [hOtherN _ hp1]; exact ihG.2
-                | receive e ms =>
-                  have hW := wire_recv_of_exec fair.1 hEv
-                  rcases node_step_of_exec fair.1 hEv e.2 with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
-                  · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
-                  · have hOtherN : ∀ v, v ≠ e.2 → node cfg' v = node (r.stateAt m') v := fun v hv => by
-                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hD, _⟩
-                      · exact hEq
-                      · exact absurd hD.symm hv
-                    have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m') d := fun d hd =>
-                      wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => by cases h) (fun _ h => hd (by injection h with h1; exact h1.symm))
-                    have hEM := hMBm.1 e.1 e.2 ms (by rw [hW]; exact List.mem_cons_self)
-                    constructor
-                    · by_cases hq2 : q = e.2
-                      · subst hq2
-                        cases ms with
-                        | req req0 =>
-                          rw [hU]; dsimp only; rw [List.mem_append, List.mem_singleton]
-                          rintro (hOld | rfl)
-                          · exact ihG.1 hOld
-                          · have heq : (pStar, e.2) = e := Prod.ext hEM.2.1 rfl
-                            exact ihG.2 (List.mem_append_left _ (by rw [heq, hW]; exact List.mem_cons_self))
-                        | ack _ => rw [hU]; exact ihG.1
-                        | rel _ _ => rw [hU]; dsimp only; rw [List.mem_filter]; intro h; exact ihG.1 h.1
-                      · rw [hOtherN _ hq2]; exact ihG.1
-                    · intro hIn
-                      rcases List.mem_append.mp hIn with hWr | hOB
-                      · apply ihG.2; apply List.mem_append_left
-                        by_cases heq : (pStar, q) = e
-                        · rw [heq, hW]; exact List.mem_cons_of_mem _ (heq ▸ hWr)
-                        · rw [hOtherW _ heq] at hWr; exact hWr
-                      · apply ihG.2; apply List.mem_append_right
-                        by_cases hp2 : pStar = e.2
-                        · rw [hp2] at hOB ⊢; cases ms with
-                          | req _ =>
-                            rw [hU] at hOB; dsimp only at hOB
-                            by_cases hq1 : q = e.1
-                            · subst hq1; rw [Function.update_self, List.mem_append, List.mem_singleton] at hOB
-                              rcases hOB with hOld | hEqM
-                              · exact hOld
-                              · cases hEqM
-                            · rw [Function.update_of_ne hq1] at hOB; exact hOB
-                          | ack _ => rw [hU] at hOB; exact hOB
-                          | rel _ _ => rw [hU] at hOB; exact hOB
-                        · rw [hOtherN _ hp2] at hOB; exact hOB
-          -- Now check at `kRel`: either already gone, or by `RelCleanInv` there is `.rel t rStar` in `wire (pStar, q) ++ outbox_{pStar} q`!
-          by_cases hGone : rStar ∉ (node (r.stateAt kRel) q).pending ∧
-              .req rStar ∉ wire (r.stateAt kRel) (pStar, q) ++ (node (r.stateAt kRel) pStar).outbox q
-          · exact ⟨kRel, le_rfl, hStayGone kRel le_rfl hGone⟩
-          · have hSome : .req rStar ∈ wire (r.stateAt kRel) (pStar, q) ++ (node (r.stateAt kRel) pStar).outbox q ∨
-                rStar ∈ (node (r.stateAt kRel) q).pending := by tauto
-            obtain ⟨t, ht⟩ := (lamport_mutex_rel_clean_invariant fair.1 kRel pStar rStar rfl hNotMy).2 q hqp hSome
-            have hDeliv : ∃ kD ≥ kRel, ∃ cfgD, r.events.get? kD = some (.receive (pStar, q) (.rel t rStar), cfgD) := by
-              rcases List.mem_append.mp ht with hWr | hOB
-              · exact fair_wire_delivers_mem fair hWr
-              · exact fair_outbox_delivers_mem fair hOB
-            obtain ⟨kD, hkD, cfgD, hEvD⟩ := hDeliv
-            -- Immediately after `kD`, `rStar ∉ pending_q` AND `.req rStar ∉ wire (pStar, q) ++ outbox_{pStar} q`!
-            have hGoneD : rStar ∉ (node (r.stateAt (kD + 1)) q).pending ∧
-                .req rStar ∉ wire (r.stateAt (kD + 1)) (pStar, q) ++ (node (r.stateAt (kD + 1)) pStar).outbox q := by
-              simp only [Path.stateAt, hEvD]
-              have hW := wire_recv_of_exec fair.1 hEvD
-              rcases node_step_of_exec fair.1 hEvD q with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
-              · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
-              · have hEqP : node cfgD pStar = node (r.stateAt kD) pStar := by
-                  rcases node_step_of_exec fair.1 hEvD pStar with ⟨_, hEq⟩ | ⟨_, hD, _⟩
-                  · exact hEq
-                  · exact absurd hD hqp
-                constructor
-                · rw [hU]; dsimp only; rw [List.mem_filter]; simp
-                · rw [hEqP]; intro hIn
-                  have hPW := (lamport_mutex_fifo_monotone fair.1 kD pStar q hqp.symm).2.2
-                  rw [hW, List.cons_append, List.pairwise_cons] at hPW
-                  have hGt : t < rStar.ts := hPW.1 (.req rStar) hIn
-                  have hLt : rStar.ts < t := (lamport_mutex_msg_bound fair.1 kD).1 pStar q (.rel t rStar) (by rw [hW]; exact List.mem_cons_self) |>.2.2.1
-                  omega
-            exact ⟨kD + 1, Nat.le_succ_of_le hkD, hStayGone (kD + 1) (Nat.le_succ_of_le hkD) hGoneD⟩
-        -- Take max `kDone` over all `q ≠ pStar`!
-        let f : Fin n → Nat := fun q => if h : q ≠ pStar then (hCleanPeer q h).choose else kRel
-        let kDone := Finset.univ.sup f ⊔ kRel
-        have hkDoneGe : kRel ≤ kDone := le_sup_right
-        have hStarGone : rStar ∉ remReqs kDone := by
-          simp only [remReqs, Finset.mem_filter]; intro h
-          rcases h.2.2 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
-          · exact hNotMyForever kDone hkDoneGe hMy
-          · by_cases hqp : q = pStar
-            · subst hqp; exact (lamport_mutex_rel_clean_invariant fair.1 kDone pStar rStar rfl (hNotMyForever kDone hkDoneGe)).1 hP
-            · have hLe : f q ≤ kDone := le_trans (Finset.le_sup (Finset.mem_univ q)) le_sup_left
-              have hfq : f q = (hCleanPeer q hqp).choose := by simp [f, hqp]
-              rw [hfq] at hLe
-              exact ((hCleanPeer q hqp).choose_spec.2 kDone hLe).1 hP
-          · by_cases hqp : q = pStar
-            · subst hqp
-              have hMBd := lamport_mutex_msg_bound fair.1 kDone
-              exact (hMBd.1 pStar pStar (.req rStar) hQ).1 rfl
-            · have hLe : f q ≤ kDone := le_trans (Finset.le_sup (Finset.mem_univ q)) le_sup_left
-              have hfq : f q = (hCleanPeer q hqp).choose := by simp [f, hqp]
-              rw [hfq] at hLe
-              exact ((hCleanPeer q hqp).choose_spec.2 kDone hLe).2 hQ
-        have hSubDone : remReqs kDone ⊂ remReqs k :=
-          Finset.ssubset_iff_subset_ne.mpr ⟨hRemSub kDone (le_trans hkRel hkDoneGe), fun hEq => hStarGone (hEq ▸ hStarMem)⟩
-        have hCardLt : (remReqs kDone).card < (remReqs k).card := Finset.card_lt_card hSubDone
-        obtain ⟨k', hk'Ge, hC'⟩ := ih kDone (le_trans hk (le_trans hkRel hkDoneGe)) (by omega)
-          (hStayI kDone (le_trans hkRel hkDoneGe)).1 (hStayI kDone (le_trans hkRel hkDoneGe)).2
-        exact ⟨k', le_trans (le_trans hkRel hkDoneGe) hk'Ge, hC'⟩
-  obtain ⟨k', hk'Ge, hC'⟩ := hDesc (remReqs kStab).card kStab le_rfl le_rfl hTryS hMyS
-  exact ⟨k', le_trans hkStab hk'Ge, hC'⟩
-```
-
-#### lamport_mutex_messages_bound
-
-Proves an exact wire-level message conservation invariant bounding total messages sent by 3(n − 1) per critical-section entry.
-
-[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1631)
-
-```lean
-/-- **Lamport Mutual Exclusion Message Complexity Bound (Lamport 1978; Lynch §18.2)**:
-Across any `k`-step prefix of any execution of `LamportMutex.network n`, the total number of
-sent messages is at most `3 * (n - 1) * numEntries r k`. -/
-theorem lamport_mutex_messages_bound {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
-    (hExec : r.IsExecution (network n)) (k : Nat) :
-    sentMsgs r k ≤ 3 * (n - 1) * numEntries r k := by
-  obtain ⟨h1, h2, h3⟩ := mutex_message_conservation hExec k
-  have hExLe : numExits r k ≤ numEntries r k := by omega
-  have hRecLe : numRecvReqs r k ≤ (n - 1) * numEntries r k := by omega
-  have hMulLe : (n - 1) * numExits r k ≤ (n - 1) * numEntries r k := Nat.mul_le_mul_left (n - 1) hExLe
-  have hSum : 3 * (n - 1) * numEntries r k =
-      (n - 1) * numEntries r k + (n - 1) * numEntries r k + (n - 1) * numEntries r k := by ring
-  omega
-```
-
-#### lamport_mutex_safety
-
-Proves that no two distinct processes can simultaneously hold the critical section in any reachable state.
-
-[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1248)
-
-```lean
-/-- **Lamport Mutual Exclusion Safety Theorem (Lamport 1978; Lynch §18.2)**:
-At every step `k` of any execution of `LamportMutex.network n`, at most one process is in `.critical`. -/
-theorem lamport_mutex_safety {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
-    (hExec : r.IsExecution (network n)) (k : Nat) {i j : Fin n}
-    (hi : (node (r.stateAt k) i).phase = .critical)
-    (hj : (node (r.stateAt k) j).phase = .critical) :
-    i = j := by
-  by_contra hne
-  obtain ⟨h1, h2⟩ := lamport_mutex_active_invariant hExec k
-  have hMyI : ∃ ri, (node (r.stateAt k) i).myReq = some ri := by
-    cases h : (node (r.stateAt k) i).myReq with
-    | none => have := (h1 i).1.mpr h; rw [hi] at this; cases this
-    | some ri => exact ⟨ri, rfl⟩
-  have hMyJ : ∃ rj, (node (r.stateAt k) j).myReq = some rj := by
-    cases h : (node (r.stateAt k) j).myReq with
-    | none => have := (h1 j).1.mpr h; rw [hj] at this; cases this
-    | some rj => exact ⟨rj, rfl⟩
-  obtain ⟨ri, hRi⟩ := hMyI
-  obtain ⟨rj, hRj⟩ := hMyJ
-  exact reqLt_asymm ((h2 i ri hi hRi).2 j (Ne.symm hne) rj hRj)
-    ((h2 j rj hj hRj).2 i hne ri hRi)
-```
-
 #### lamport_rsm_eventually_applies
 
 Proves that under weak task fairness, every submitted command eventually appears in every replica’s applied log.
@@ -2034,7 +1437,7 @@ Constructs an explicit 4-phase n-process FIFO execution (n ≥ 2) whose HB poset
 [Lean source](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L1067)
 
 ```lean
-/-- **Charron-Bost (1991) Vector Clock Dimension Lower Bound (Lynch §18.3)**:
+/-- **Charron-Bost (1991) Vector Clock Dimension Lower Bound**:
 For any `n ≥ 2` and any `k < n`, there exists a valid finite execution `ex` on `n` processes
 (`cbEndpoints n` over `cbTopo n`) such that NO `k`-dimensional vector clock assignment
 `C : Fin ex.acts.length → (Fin k → Nat)` characterizes the happened-before partial order `HB`. -/
@@ -2204,7 +1607,7 @@ Proves the exact biconditional HB G ex.acts i j ↔ vcLt (eventVC ex i) (eventVC
 [Lean source](../DistributedAlgorithms/IOA/AsyncVectorClocks.lean#L631)
 
 ```lean
-/-- **Mattern–Fidge Exact Causality Theorem (Lynch §18.3)**:
+/-- **Mattern–Fidge Exact Causality Theorem**:
 In any execution of `vectorNetwork P`, event `i` happened before event `j` IF AND ONLY IF
 `eventVC ex i < eventVC ex j` in the coordinatewise vector-clock order. -/
 theorem vector_clock_lt_iff_hb {P : Endpoints G State M Input Output Local}

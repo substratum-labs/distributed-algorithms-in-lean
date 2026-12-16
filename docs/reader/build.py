@@ -58,14 +58,62 @@ def thumbnail(chapter=None):
             'alt="Open the interactive proof atlas" width="180"></a>')
 
 
+INLINE_LINK = re.compile(r"\[\[([^|\[\]]+)\|([^|\[\]]*)\|([^|\[\]]+)\]\]")
+
+
+def replace_links(text, replace):
+    if "[[" in INLINE_LINK.sub("", text):
+        raise ValueError(f"Malformed reader link in {text[:100]}")
+    return INLINE_LINK.sub(replace, text)
+
+
 def markdown_links(text):
     def render(match):
-        label, url = match[1], match[2]
-        if url.startswith("index.en.html#stars"):
-            url = READER_URL + url.removeprefix("index.en.html")
-        return f"[{label}]({url})"
+        label, target, _ = match.groups()
+        if not target:
+            raise ValueError(f"Missing Markdown link destination for {label}")
+        if target.startswith("index.en.html#stars"):
+            target = READER_URL + target.removeprefix("index.en.html")
+        return f"[{label}]({target})"
+    return replace_links(text, render)
 
-    return re.sub(r"\[\[([^|]+)\|([^|]+)\|([^]]+)\]\]", render, text)
+
+def align_source_links(sections, nodes):
+    def refresh(text):
+        def replace(match):
+            label, target, route = match.groups()
+            if not route.startswith("#source/"):
+                return match[0]
+            name = route.removeprefix("#source/")
+            if name not in nodes:
+                raise ValueError(f"Section links to an undocumented declaration: {name}")
+            node = nodes[name]
+            path = f"../{node['path']}"
+            file, _, fragment = target.partition("#")
+            # Markdown can link to a chapter guide or a checked witness while
+            # the interactive reader opens the underlying declaration.
+            if re.fullmatch(r"chapter-\d{2}\.en\.md|\.\./checks/[A-Za-z0-9_]+\.lean", file):
+                if not (DOCS / file).is_file():
+                    raise ValueError(f"Missing alternate source link destination: {target}")
+                return match[0]
+            # A curated range can show the relevant portion of a declaration.
+            span = re.fullmatch(r"L([1-9]\d*)-L([1-9]\d*)", fragment)
+            if file == path and span:
+                start, end = map(int, span.groups())
+                first = node["line"]
+                last = first + len(node["source"].splitlines()) - 1
+                if end < max(start, first) or start > last or end > len((DOCS / path).read_text().splitlines()):
+                    raise ValueError(f"Source range {target} does not select {name}")
+                return match[0]
+            return f"[[{label}|{path}#L{node['line']}|{route}]]"
+        return replace_links(text, replace)
+
+    for chapter in sections.values():
+        for section in chapter:
+            section["text"] = refresh(section["text"])
+            if "table" in section:
+                table = section["table"]
+                table["rows"] = [[refresh(cell) for cell in row] for row in table["rows"]]
 
 
 def markdown_table(table):
@@ -78,7 +126,8 @@ def chapter_markdown(data, chapter):
     number = chapter["number"]
     nodes = {n: d for n, d in data["nodes"].items() if d["chapter"] == number}
     questions = [q for q in data["questions"] if q["chapter"] == number]
-    navigation = "[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md)"
+    navigation = ("[Book outline](README.en.md) · [Coverage map](coverage.en.md) · "
+                  "[Copyright and sources](RIGHTS.md)")
     if nodes or questions:
         navigation += " · [Lean code license (Apache-2.0)](../LICENSE)"
     parts = [f"# Chapter {number} · {chapter['title']}",
@@ -86,11 +135,16 @@ def chapter_markdown(data, chapter):
              f"This chapter contributes {len(nodes)} declarations to the shared atlas. "
              "[Interactive reader](README.en.md#interactive)"]
     sections = data["sections"].get(str(number), [])
+    anchors = [f"section-{number}-{section.get('bookmark', i)}"
+               for i, section in enumerate(sections, 1)]
+    if len(set(anchors)) != len(anchors):
+        raise ValueError(f"Duplicate section bookmark in Chapter {number}")
     if sections:
-        parts.append(" · ".join(f"[{section['title']}](#section-{number}-{i})" for i, section in enumerate(sections, 1)))
-    for i, section in enumerate(sections, 1):
+        parts.append(" · ".join(f"[{section['title']}](#{anchor})"
+                                for section, anchor in zip(sections, anchors)))
+    for section, anchor in zip(sections, anchors):
         text = markdown_links(section["text"])
-        parts.extend([f'<a id="section-{number}-{i}"></a>', "## " + section["title"], text])
+        parts.extend([f'<a id="{anchor}"></a>', "## " + section["title"], text])
         if "table" in section:
             parts.extend(markdown_table(section["table"]))
     if not nodes and not questions:
@@ -119,7 +173,7 @@ def homepage(data):
     parts = ["# Distributed Algorithms in Lean", "[Copyright and sources](RIGHTS.md)",
              "An independent companion to Nancy A. Lynch’s textbook. Each chapter links to the shared atlas of documented proofs.",
              thumbnail(),
-             "[Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)",
+             "[Coverage map](coverage.en.md) · [Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)",
              "## Book outline"]
     for group in data["contents"]:
         parts.append("### " + group["part"])
@@ -149,6 +203,7 @@ def main():
     args = parser.parse_args()
     data = dict(contents=load("contents.json"), questions=load("questions.json"), nodes=declarations(),
                 sections=load("sections.json"))
+    align_source_links(data["sections"], data["nodes"])
     modules = load("atlas-modules.json")
     chapter_numbers = {c["number"] for part in data["contents"] for c in part["chapters"]}
     for node in data["nodes"].values():

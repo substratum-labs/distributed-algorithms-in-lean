@@ -7,10 +7,10 @@ import DistributedAlgorithms.SharedMemory.AtomicHistory
 import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
 
 /-!
-# Chapter 17 — §17.3.2 Attiya–Bar-Noy–Dolev (1995) SWMR Atomic Register (`n > 2f`)
+# Chapter 17 — §17.1.3 Attiya–Bar-Noy–Dolev (1995) SWMR Atomic Register (`n > 2f`)
 
 Executable `PointToPoint.network` I/O automaton implementing the fault-tolerant single-writer
-multi-reader (SWMR) atomic register of Attiya, Bar-Noy, and Dolev (J. ACM 1995) / Lynch §17.3.2
+multi-reader (SWMR) atomic register of Attiya, Bar-Noy, and Dolev (J. ACM 1995) / Lynch §17.1.3
 on a complete asynchronous network of `n` processes tolerating `f < n / 2` stopping failures:
 
 - **Write(`v`) at `writer`** (1 communication phase, `≤ 2n` messages):
@@ -102,7 +102,7 @@ abbrev node {n : Nat} {Val : Type} (cfg : ABDConfig n Val) (i : Fin n) : NodeSta
 abbrev wire {n : Nat} {Val : Type} (cfg : ABDConfig n Val) (e : Fin n × Fin n) : List (SWMRMsg Val) :=
   cfg (.inr e)
 
-/-! ## §17.3.2.1 Executable `PointToPoint.network` IOA -/
+/-! ## §17.1.3.1 Executable `PointToPoint.network` IOA -/
 
 /-- Process I/O automaton for node `i` in SWMR ABD with designated single writer `writer`. -/
 def nodeAutomaton {n : Nat} {Val : Type} (v0 : Val) (writer i : Fin n) :
@@ -414,7 +414,7 @@ def nodeTaskPartition {n : Nat} {Val : Type} (v0 : Val) (writer i : Fin n) :
 noncomputable def tasks {n : Nat} {Val : Type} (v0 : Val) (writer : Fin n) :=
   PointToPoint.tasks (endpoints v0 writer) (fun i => nodeTaskPartition v0 writer i)
 
-/-! ## §17.3.2.2 Majority Intersection & Core Safety Invariants -/
+/-! ## §17.1.3.2 Majority Intersection & Core Safety Invariants -/
 
 /-- **Majority Intersection (Pigeonhole)**: any two strict majorities in `Fin n` share a node. -/
 theorem majority_inter_nonempty {n : Nat} {Q1 Q2 : Finset (Fin n)}
@@ -545,7 +545,7 @@ lemma abd_swmr_opSeq_monotone {n : Nat} {Val : Type} {v0 : Val} {writer : Fin n}
               all_goals first | (rw [hU]) | (split_ifs at hU <;> rw [hU])
           · simp only [hSt, ↓reduceIte] at hU; rw [hU]
 
-/-! ## §17.3.2.3 External Register History & Global Tag-Quorum Invariant -/
+/-! ## External Register History & Global Tag-Quorum Invariant -/
 
 /-- External register history event emitted at step `k`. -/
 def historyAt {n : Nat} {Val : Type} (r : Path (ABDConfig n Val) (ABDAct n Val)) (k : Nat) :
@@ -573,7 +573,7 @@ def SWMRWellFormedClient {n : Nat} {Val : Type} (writer : Fin n)
     (∀ v, inp = .write v → i = writer)
 
 /-- Abstract tag-and-quorum invariant bundle for any completed SWMR ABD history:
-captures the exact mathematical core of ABD95 / Lynch §17.3.2 connecting any completed
+captures the exact mathematical core of ABD95 / Lynch §17.1.3 connecting any completed
 execution to `RegisterPrecedence.RegisterCriterion` (Chapter 13 Lemma 13.16):
 - Every operation `a` in `ops` carries a tag `opTag a : Nat`.
 - Writes have strictly positive, pairwise distinct tags; every write returns `.ack`.
@@ -673,7 +673,7 @@ theorem abd_tagCertificate_linearizable {Val : Type} {v0 : Val}
   }
   exact atomic_register_criterion_sufficient hCrit
 
-/-! ## §17.3.2.4 Full Operational Safety Invariant & Linearizability of `ABDSWMR.network` -/
+/-! ## §17.1.3.4 Full Operational Safety Invariant & Linearizability of `ABDSWMR.network` -/
 
 /-- Operational invariant maintained across every step of `ABDSWMR.network v0 writer`:
 1. `valOfTag : Nat → Val` maps `0 ↦ v0` and every tag `1 ≤ t ≤ writer.tag` to the value of the
@@ -1110,7 +1110,7 @@ theorem abd_swmr_tagMap_invariant {n : Nat} {Val : Type} {v0 : Val} {writer : Fi
           · subst hd; exact hInv.wireOk d msg (by rw [hWireE]; exact List.mem_cons_of_mem _ hmem)
           · rw [hWireNe d hd] at hmem; exact hInv.wireOk d msg hmem
 
-/-! ## §17.3.2.5 Message Complexity (`≤ 2n` per write, `≤ 4n` per read) -/
+/-! ## §17.1.3.5 Message Complexity (`≤ 2n` per write, `≤ 4n` per read) -/
 
 /-- Count of `.send` events in the first `N` steps. -/
 def sendCount {n : Nat} {Val : Type} (r : Path (ABDConfig n Val) (ABDAct n Val)) : Nat → Nat
@@ -1169,7 +1169,7 @@ private lemma sum_update_single {α : Type} [DecidableEq α] [Fintype α]
     Finset.sum_congr rfl (fun x hx => hRest x (Finset.mem_erase.mp hx).1)
   omega
 
-/-- **§17.3.2 Message Complexity Bound (`≤ 2n` per write, `≤ 4n` per read)**:
+/-- **§17.1.3 Message Complexity Bound (`≤ 2n` per write, `≤ 4n` per read)**:
 Unconditionally (even with arbitrary stopping failures and no fairness),
 `sendCount r N ≤ 2 * n * writeInvokeCount writer r N + 4 * n * readInvokeCount r N`! -/
 theorem abd_swmr_sends_bound {n : Nat} {Val : Type} {v0 : Val} {writer : Fin n}

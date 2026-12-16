@@ -1,9 +1,9 @@
 import DistributedAlgorithms.IOA.PointToPoint
 
 /-!
-# Chapter 17 — §17.1 Simulating Asynchronous Networks in Shared Memory (SWSR Bisimulation)
+# Chapter 17 — §17.2.1 Simulating Asynchronous Networks in Shared Memory (SWSR Bisimulation)
 
-Formalizes the **Network → Shared Memory** direction of Lynch Chapter 17 (§17.1):
+Formalizes the **Network → Shared Memory** direction of Lynch Chapter 17 (§17.2.1):
 every asynchronous point-to-point FIFO network `PointToPoint.network P` over any directed
 topology `G : Topology Node Edge` is **trace-equivalent (bisimilar)** — over both finite and
 infinite executions — to a Single-Writer Single-Reader (SWSR) atomic read/write shared-memory
@@ -573,7 +573,7 @@ theorem net_to_sm_execution (P : Endpoints G State M Input Output Local)
     | inl i => rfl
     | inr e => exact (liftState_invariant P rNet hExec k e).2
 
-/-- **Exact Trace Equivalence (Lynch §17.1)**:
+/-- **Exact Trace Equivalence (Lynch §17.2.1)**:
 a (finite or infinite) action word `trace` is the action sequence of an execution of
 `PointToPoint.network P` if and only if it is the action sequence of an execution of the SWSR
 shared-memory automaton `smAutomaton P` (preserving all external invocations, responses, and

@@ -4,7 +4,7 @@ Nancy A. Lynch’s _Distributed Algorithms_ is a foundational textbook on distri
 
 This library is developed independently of [CSLib](https://github.com/leanprover/cslib). When a proof uses a result from CSLib, we identify that result in the corresponding Lean source.
 
-**[Browse the book](docs/README.en.md)** · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Track coverage](docs/STATUS.md)
+**[Browse the book](docs/README.en.md)** · [Try ring election](docs/chapter-03.en.md) · [Verify locally](#quick-start) · [Coverage map](docs/coverage.en.md)
 
 <p align="center">
   <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars"><img src="docs/stars.svg" width="410" alt="Radial proof atlas with one colored sector per chapter and a highlighted shortest dependency path"></a>
@@ -20,14 +20,14 @@ This library is developed independently of [CSLib](https://github.com/leanprover
 | :--- | :--- |
 | Follow the textbook | [Browse the 25-chapter outline](docs/README.en.md) |
 | Learn through one example | [Read why a ring can or cannot elect a leader](docs/chapter-03.en.md) |
-| Inspect a verified chapter | [Explore the synchronous network model](docs/chapter-02.en.md) |
-| Trace proof dependencies | [Open the interactive atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars) or [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) |
+| Inspect a verified chapter | [Explore agreement in shared memory](docs/chapter-12.en.md) |
+| Trace proof dependencies | [Open the interactive atlas](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars) or [explore chapters and modules offline](docs/README.en.md#interactive) |
 
 <a id="example-leader-election-in-a-ring"></a>
 
 ### 🔍 Example: Leader election in a ring
 
-A deterministic synchronous ring with at least two processes and identical initial states cannot elect a unique leader. On a reliable unidirectional ring with pairwise distinct IDs, LCR elects the maximum ID in round `n`. It sends at most `n(n + 1)/2` messages, attaining the bound when IDs strictly decrease along the sending direction from the maximum.
+An anonymous synchronous ring with at least two processes cannot elect a unique leader when all processes start together in identical states and use the same deterministic update. Processes see the same oriented communication environment and have no visible unique IDs. On a reliable unidirectional ring with pairwise distinct IDs, LCR elects the maximum ID in round `n`. It sends at most `n(n + 1)/2` messages, attaining the bound when IDs strictly decrease along the sending direction from the maximum in a run of at least `n` rounds.
 
 [Chapter 3 guide](docs/chapter-03.en.md) · [Lean: symmetry](DistributedAlgorithms/Anonymous.lean#L24) · [Lean: LCR correctness](DistributedAlgorithms/LCR.lean#L104) · [Lean: message bound](DistributedAlgorithms/LCRComplexity.lean#L113)
 
@@ -35,16 +35,9 @@ A deterministic synchronous ring with at least two processes and identical initi
 
 ## 📊 Coverage
 
-| Chapters | Status |
-| :--- | :--- |
-| 1 | Introduction accepted with verified Lean examples |
-| 2 | [Synchronous network model](docs/chapter-02.en.md) accepted |
-| 3 | [Synchronous ring election](docs/chapter-03.en.md) accepted |
-| 4 | [General synchronous networks](docs/chapter-04.en.md) accepted |
-| 5 | [Coordination under message omissions](docs/chapter-05.en.md) accepted |
-| **6–25** | **Core results verified and chapters accepted** |
+The library formalizes selected results from all 25 chapters. The [coverage map](docs/coverage.en.md) lists the Lean evidence, assumptions, alternative models and omissions chapter by chapter. Standalone exercises are deferred.
 
-The chapter guides record the scope of each result and the status of standalone exercises and alternative proofs. Chapter acceptance follows the project’s core-result checklist. [See the coverage record](docs/STATUS.md).
+The shared atlas shows annotated Lean declarations. An edge connects two displayed declarations when the first directly references the second in its proof or definition body. The graph excludes references found only in statement types and paths through unannotated intermediate declarations.
 
 <a id="quick-start"></a>
 
@@ -59,7 +52,7 @@ lake env lean checks/Ring.lean
 
 The second command checks the ring-election examples and prints the axioms used by the main theorems. To use the library in Lean, write `import DistributedAlgorithms`.
 
-To use the atlas offline, [download the source ZIP](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip), extract it, and open `docs/index.en.html` in your browser. Select **Star atlas**, then choose a chapter or Lean module. [Reader build instructions](docs/reader/README.en.md) cover regeneration and consistency checks.
+For offline reading, [download](https://github.com/substratum-labs/distributed-algorithms-in-lean/archive/refs/heads/main.zip) and extract the source archive and open [`docs/index.en.html`](docs/index.en.html) in your browser. Select **Star atlas**, then choose a chapter or Lean module. [Reader build instructions](docs/reader/README.en.md) cover regeneration and consistency checks.
 
 <a id="contributing"></a>
 

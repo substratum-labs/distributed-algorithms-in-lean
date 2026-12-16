@@ -1,12 +1,12 @@
 # Chapter 22 · Building a data link
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Retransmission and acknowledgments support ordered delivery. Reusing a bounded tag raises a separate question.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/22"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-This chapter contributes 51 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 55 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
 [22.1 · Reliable FIFO over unreliable channels](#section-22-1) · [22.2 · Stenning’s protocol](#section-22-2) · [22.3 · Alternating Bit](#section-22-3) · [22.4.1 · Reordering with duplication](#section-22-4) · [22.4.2 · Reordering without duplication](#section-22-5) · [22.4.3 · Best-case recovery lower bound](#section-22-6) · [22.5.1 · The elementary crash obstruction](#section-22-7) · [22.5.2 · The general crash obstruction](#section-22-8) · [22.5.3 · The five-packet handshake](#section-22-9) · [22.6 · Bibliographic notes](#section-22-10)
 
@@ -14,17 +14,17 @@ This chapter contributes 51 declarations to the shared atlas. [Interactive reade
 
 ## 22.1 · Reliable FIFO over unreliable channels
 
-Two endpoints communicate over independent forward and return channels. The physical medium may drop packets, deliver them out of order, or retain a copy and deliver it again. A receive is caused by a specific earlier physical send. The cause index belongs to the model and does not occupy packet header space. [Read the physical receive rule](../DistributedAlgorithms/IOA/DataLink.lean#L13) [Check the distinct-send fairness condition](../DistributedAlgorithms/IOA/DataLink.lean#L44)
+Two endpoints communicate over independent forward and return channels. The physical medium may drop packets, deliver them out of order, or retain a copy and deliver it again. A receive is caused by a specific earlier physical send. The cause index belongs to the model and does not occupy packet header space. [Read the physical receive rule](../DistributedAlgorithms/IOA/DataLink.lean#L10) [Check the distinct-send fairness condition](../DistributedAlgorithms/IOA/DataLink.lean#L42)
 
-The application sees submissions and deliveries. At every cut, delivered payloads form a prefix of submitted payloads. The position identifies a submission even when two messages carry identical data. In a fair run every position submitted by a finite cut eventually appears at the output. [Read the FIFO contract](../DistributedAlgorithms/IOA/DataLink.lean#L50)
+The application sees submissions and deliveries. At every cut, delivered payloads form a prefix of submitted payloads. The position identifies a submission even when two messages carry identical data. In a fair run every position submitted by a finite cut eventually appears at the output. [Read the FIFO contract](../DistributedAlgorithms/IOA/DataLink.lean#L47)
 
 <a id="section-22-2"></a>
 
 ## 22.2 · Stenning’s protocol
 
-The sender retries the head of its queue with an unbounded sequence number. The receiver accepts only its next sequence number, repeatedly acknowledges its accepted count, and delivers from a separate queue. A fresh matching acknowledgement advances the sender. [Read the protocol transitions](../DistributedAlgorithms/IOA/Stenning.lean#L37) [Check the abstract queue refinement](../DistributedAlgorithms/IOA/Stenning.lean#L459)
+The sender retries the head of its queue with an unbounded sequence number. The receiver accepts only its next sequence number, repeatedly acknowledges its accepted count, and delivers from a separate queue. A fresh matching acknowledgement advances the sender. [Read the protocol transitions](../DistributedAlgorithms/IOA/Stenning.lean#L34) [Check the abstract queue refinement](../DistributedAlgorithms/IOA/Stenning.lean#L457)
 
-Queue safety holds on every legal run. Progress uses weak fairness for sending when a submission is pending and for delivery while the receiver has buffered messages. Acknowledgement sends are always enabled and occur cofinally. The physical fairness condition holds in both directions. If the sender is behind the receiver, fairly transmitted acknowledgements let it catch up. If the next packet is pending, sufficiently late retransmissions let the receiver accept it. [Check acknowledgement catch-up](../DistributedAlgorithms/IOA/Stenning.lean#L324) [Check eventual application delivery](../DistributedAlgorithms/IOA/Stenning.lean#L402) [Read the FIFO implementation theorem](../DistributedAlgorithms/IOA/Stenning.lean#L422)
+Queue safety holds on every legal run. Progress uses weak fairness for sending when a submission is pending and for delivery while the receiver has buffered messages. Acknowledgement sends are always enabled and occur cofinally. The physical fairness condition holds in both directions. If the sender is behind the receiver, fairly transmitted acknowledgements let it catch up. If the next packet is pending, sufficiently late retransmissions let the receiver accept it. [Check acknowledgement catch-up](../DistributedAlgorithms/IOA/Stenning.lean#L322) [Check eventual application delivery](../DistributedAlgorithms/IOA/Stenning.lean#L400) [Read the FIFO implementation theorem](../DistributedAlgorithms/IOA/Stenning.lean#L421)
 
 The construction follows [Lynch’s Lecture 26, pp. 375–382](https://fmfi-uk.hq.sk/Informatika/Uvod%20Do%20Distribuovanych%20Algoritmov/prednasky/lynch.pdf). Bounded sequence numbers and endpoint resets require separate treatment.
 
@@ -32,9 +32,9 @@ The construction follows [Lynch’s Lecture 26, pp. 375–382](https://fmfi-uk.h
 
 ## 22.3 · Alternating Bit
 
-The sender retries the pending payload with one bit and advances on an acknowledgement with the same bit. The receiver accepts the expected bit and then expects its complement. The two wires allow loss and repeated delivery while preserving order. Receiving from a position discards the earlier prefix and leaves the received occurrence at the head. [Read the ordered channel and endpoint steps](../DistributedAlgorithms/IOA/AlternatingBit.lean#L39)
+The sender retries the pending payload with one bit and advances on an acknowledgement with the same bit. The receiver accepts the expected bit and then expects its complement. The two wires allow loss and repeated delivery while preserving order. Receiving from a position discards the earlier prefix and leaves the received occurrence at the head. [Read the ordered channel and endpoint steps](../DistributedAlgorithms/IOA/AlternatingBit.lean#L37)
 
-For the proof, each physical send receives the unbounded position of its original transmission. After the receiver accepts a frame, the remaining forward wire contains positions at least as new. The return wire has the corresponding property after the sender advances. Each endpoint therefore has only two adjacent positions to distinguish. The Boolean guard makes the same decision as the unbounded comparison. The simulation preserves visible actions and the send indices used in fair-loss progress. [Read the queue refinement](../DistributedAlgorithms/IOA/AlternatingBit.lean#L378) [Check the fairness premises](../DistributedAlgorithms/IOA/AlternatingBit.lean#L71) [Read the fair FIFO guarantee](../DistributedAlgorithms/IOA/AlternatingBit.lean#L363)
+For the proof, each physical send receives the unbounded position of its original transmission. After the receiver accepts a frame, the remaining forward wire contains positions at least as new. The return wire has the corresponding property after the sender advances. Each endpoint therefore has only two adjacent positions to distinguish. The Boolean guard makes the same decision as the unbounded comparison. The simulation preserves visible actions and the send indices used in fair-loss progress. [Read the queue refinement](../DistributedAlgorithms/IOA/AlternatingBit.lean#L376) [Check the fairness premises](../DistributedAlgorithms/IOA/AlternatingBit.lean#L71) [Read the fair FIFO guarantee](../DistributedAlgorithms/IOA/AlternatingBit.lean#L361)
 
 An old copy would match again after two rounds if it could overtake a newer one. The executable controls exercise that bit collision on both wires. The construction follows [Lynch’s Alternating Bit lecture, p. 383](https://fmfi-uk.hq.sk/Informatika/Uvod%20Do%20Distribuovanych%20Algoritmov/prednasky/lynch.pdf).
 
@@ -42,13 +42,13 @@ An old copy would match again after two rounds if it could overtake a newer one.
 
 ## 22.4.1 · Reordering with duplication
 
-Fix a finite application alphabet. With bounded headers the complete forward packet alphabet is finite. The two endpoints have separate local state and may use nondeterminism or inspect the entire packet. The model records the set of previously sent packets. On the physical wire, a reception can choose an old occurrence and retain a copy. [Check the physical wire realization](../DistributedAlgorithms/IOA/BoundedHeader.lean#L109)
+Fix a finite application alphabet. With bounded headers the complete forward packet alphabet is finite. The two endpoints have separate local state and may use nondeterminism or inspect the entire packet. The model records the set of previously sent packets. On the physical wire, a reception can choose an old occurrence and retain a copy. [Check the physical wire realization](../DistributedAlgorithms/IOA/BoundedHeader.lean#L106)
 
-Choose a reachable prefix with the largest set of forward packets seen. Every packet in a continuation of that prefix was already seen. Now supply one more message and follow a live execution until all submissions have corresponding outputs. Freeze the sender at the chosen prefix, omit the new submission, and replay the receiver’s actions using copies of earlier packets. The receiver reaches the same state and produces the same number of outputs. At least one output has no corresponding submission. [Check saturation](../DistributedAlgorithms/IOA/BoundedHeader.lean#L158) [Check receiver replay](../DistributedAlgorithms/IOA/BoundedHeader.lean#L174)
+Choose a reachable prefix with the largest set of forward packets seen. Every packet in a continuation of that prefix was already seen. Now supply one more message and follow a live execution until all submissions have corresponding outputs. Freeze the sender at the chosen prefix, omit the new submission, and replay the receiver’s actions using copies of earlier packets. The receiver reaches the same state and produces the same number of outputs. At least one output has no corresponding submission. [Check saturation](../DistributedAlgorithms/IOA/BoundedHeader.lean#L156) [Check receiver replay](../DistributedAlgorithms/IOA/BoundedHeader.lean#L171)
 
-The contradiction needs only eventual delivery and the requirement that outputs never outnumber submissions. If safety is specified only on fair runs, take a fair continuation of the forged prefix with no new input. The proof uses exact packet values and needs no message-independence or uniform bound on packets per submission. [Read the fair-run impossibility](../DistributedAlgorithms/IOA/BoundedHeader.lean#L254)
+The contradiction needs only eventual delivery and the requirement that outputs never outnumber submissions. If safety is specified only on fair runs, take a fair continuation of the forged prefix with no new input. The proof uses exact packet values and needs no message-independence or uniform bound on packets per submission. [Read the fair-run impossibility](../DistributedAlgorithms/IOA/BoundedHeader.lean#L250)
 
-The lossless case needs a fair continuation of the replay. Keep each send occurrence from the finite prefix, even if copies of it have already been received. Then serve the oldest pending occurrence on each wire and schedule continuously enabled endpoint tasks. Every send reaches its destination, and after the cut each occurrence is received at most once. The finitely many earlier events therefore contribute only finitely many copies. Theorem 22.8 follows even when both wires deliver every physical send. [Check the lossless continuation](../DistributedAlgorithms/IOA/BoundedHeaderConcrete.lean#L1462) [Read the lossless impossibility theorem](../DistributedAlgorithms/IOA/BoundedHeaderConcrete.lean#L1563)
+The lossless case needs a fair continuation of the replay. Keep each send occurrence from the finite prefix, even if copies of it have already been received. Then serve the oldest pending occurrence on each wire and schedule continuously enabled endpoint tasks. Every send reaches its destination, and after the cut each occurrence is received at most once. The finitely many earlier events therefore contribute only finitely many copies. Theorem 22.8 follows even when both wires deliver every physical send. [Check the lossless continuation](../DistributedAlgorithms/IOA/BoundedHeaderConcrete.lean#L1458) [Read the lossless impossibility theorem](../DistributedAlgorithms/IOA/BoundedHeaderConcrete.lean#L1557)
 
 The argument follows [Lynch’s lecture, pp. 393–394](https://fmfi-uk.hq.sk/Informatika/Uvod%20Do%20Distribuovanych%20Algoritmov/prednasky/lynch.pdf#page=394), which presents the obstruction from [Wang and Zuck](https://doi.org/10.1145/72981.72986).
 
@@ -56,9 +56,9 @@ The argument follows [Lynch’s lecture, pp. 393–394](https://fmfi-uk.hq.sk/In
 
 ## 22.4.2 · Reordering without duplication
 
-The receiver repeatedly sends queries. The sender answers each received query once, using the most recent value its client submitted to the link. The receiver remembers how many queries were unanswered when it last delivered a value. It can deliver again when replies for one value exceed that snapshot. At least one of those replies used a query sent since the last delivery. This version delivers immediately on a threshold-crossing reply. [Read the receiver rule](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L298) Because replies contain the value current when the sender answered, the selected virtual send positions never decrease. [Check the fresh-query witness](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L975) [Check ordered reception](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L1056)
+The receiver repeatedly sends queries. The sender answers each received query once, using the most recent value its client submitted to the link. The receiver remembers how many queries were unanswered when it last delivered a value. It can deliver again when replies for one value exceed that snapshot. At least one of those replies used a query sent since the last delivery. This version delivers immediately on a threshold-crossing reply. [Read the receiver rule](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L295) Because replies contain the value current when the sender answered, the selected virtual send positions never decrease. [Check the fresh-query witness](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L970) [Check ordered reception](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L1054)
 
-The construction uses this channel in both directions for Alternating Bit. Packet tags are bounded. The query and response counts can grow without bound. Progress uses fair loss for each of the two kinds of traffic sharing a physical direction. With finitely many possible response values, infinitely many received replies eventually take one value over any fixed threshold. [Check the virtual channel fairness](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L1251) [Read the queue refinement](../DistributedAlgorithms/IOA/BoundedReordering.lean#L605) [Read fair FIFO delivery](../DistributedAlgorithms/IOA/BoundedReordering.lean#L770)
+The construction uses this channel in both directions for Alternating Bit. Packet tags are bounded. The query and response counts can grow without bound. Progress uses fair loss for each of the two kinds of traffic sharing a physical direction. With finitely many possible response values, infinitely many received replies eventually take one value over any fixed threshold. [Check the virtual channel fairness](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L1248) [Read the queue refinement](../DistributedAlgorithms/IOA/BoundedReordering.lean#L603) [Read fair FIFO delivery](../DistributedAlgorithms/IOA/BoundedReordering.lean#L767)
 
 The algorithm follows [Afek et al., Reliable Communication over Unreliable Channels](https://groups.csail.mit.edu/tds/papers/Lynch/jacm94.pdf).
 
@@ -68,17 +68,17 @@ The algorithm follows [Afek et al., Reliable Communication over Unreliable Chann
 
 Start after the application has received every submitted message. A candidate continuation submits one message and delivers it. Each forward packet received in the continuation must have been sent after the cut. Older return packets can still arrive. The budget counts forward receptions, including multiple receptions of equal values from distinct sends. [Read the bounded extension](../DistributedAlgorithms/IOA/ReorderingEfficiency.lean#L237)
 
-If the receiver needs only old packet values and multiplicities already pending at a complete cut, replay its actions while freezing the sender. This produces an output with no submission to match. A cheap valid continuation must therefore need a packet value with fewer than the budgeted number of copies pending. Stop the continuation once a fresh copy is available. Keep that copy and the previously retained packets while draining outstanding work. The sum of the pending counts capped separately at the budget strictly grows, but a finite forward alphabet bounds that sum. [Check receiver replay](../DistributedAlgorithms/IOA/ReorderingEfficiency.lean#L152) [Find a complete cut that defeats every cheap continuation](../DistributedAlgorithms/IOA/ReorderingEfficiency.lean#L322)
+If the receiver needs only old packet values and multiplicities already pending at a complete cut, replay its actions while freezing the sender. This produces an output with no submission to match. A cheap valid continuation must therefore need a packet value with fewer than the budgeted number of copies pending. Stop the continuation once a fresh copy is available. Keep that copy and the previously retained packets while draining outstanding work. The sum of the pending counts capped separately at the budget strictly grows, but a finite forward alphabet bounds that sum. [Check receiver replay](../DistributedAlgorithms/IOA/ReorderingEfficiency.lean#L150) [Find a complete cut that defeats every cheap continuation](../DistributedAlgorithms/IOA/ReorderingEfficiency.lean#L320)
 
-After any reachable finite cut, stop new submissions and leave all pending forward copies undelivered. A recurrent schedule visits endpoint tasks and each wire's packet values. It consumes a copy of the scheduled value when one is available. If a value is sent infinitely often, every tail contains a new send and a later reception of that value. The schedule also runs every continuously enabled endpoint task. This supplies the continuation used in Lynch's Theorem 22.11. The lower bound needs only the count consequence of FIFO correctness. [Read the strong-loss lower bound](../DistributedAlgorithms/IOA/ReorderingEfficiencySLL.lean#L844) [Related recovery measure in Afek et al., §6](https://groups.csail.mit.edu/tds/papers/Lynch/jacm94.pdf#page=26)
+After any reachable finite cut, stop new submissions and leave all pending forward copies undelivered. A recurrent schedule visits endpoint tasks and each wire's packet values. It consumes a copy of the scheduled value when one is available. If a value is sent infinitely often, every tail contains a new send and a later reception of that value. The schedule also runs every continuously enabled endpoint task. This supplies the continuation used in Lynch's Theorem 22.11. The lower bound needs only the count consequence of FIFO correctness. [Read the strong-loss lower bound](../DistributedAlgorithms/IOA/ReorderingEfficiencySLL.lean#L841) [Related recovery measure in Afek et al., §6](https://groups.csail.mit.edu/tds/papers/Lynch/jacm94.pdf#page=26)
 
 <a id="section-22-7"></a>
 
 ## 22.5.1 · The elementary crash obstruction
 
-Allow a single receiver crash with immediate recovery to a start state. The reset erases the entire receiver state while leaving the sender and both reliable FIFO queues intact. The receiver delivers to a passive application in a separate local action. The application supplies no feedback. Each queued occurrence reaches its destination under weak fairness of its wire task. [Check forward FIFO service](../DistributedAlgorithms/IOA/CrashResetLink.lean#L454) [Check return FIFO service](../DistributedAlgorithms/IOA/CrashResetLink.lean#L460) [Read the transitions](../DistributedAlgorithms/IOA/CrashResetLink.lean#L60)
+Allow a single receiver crash with immediate recovery to a start state. The reset erases the entire receiver state while leaving the sender and both reliable FIFO queues intact. The receiver delivers to a passive application in a separate local action. The application supplies no feedback. Each queued occurrence reaches its destination under weak fairness of its wire task. [Check forward FIFO service](../DistributedAlgorithms/IOA/CrashResetLink.lean#L452) [Check return FIFO service](../DistributedAlgorithms/IOA/CrashResetLink.lean#L459) [Read the transitions](../DistributedAlgorithms/IOA/CrashResetLink.lean#L58)
 
-Start with one submission and find its delivery in a fair run without crashes. In one execution reset just before that delivery. In the other deliver first, then reset to the same start state. The two configurations after recovery are identical. Choose a fair suffix without new submissions or resets and use it in both executions. Progress requires a delivery in that suffix for the first execution. The same output is a duplicate in the second. Safety and progress are required only on fair runs. [Construct the fair suffix](../DistributedAlgorithms/IOA/CrashResetLink.lean#L114) [Check the shared reset state](../DistributedAlgorithms/IOA/CrashResetLink.lean#L148) [Read the impossibility theorem](../DistributedAlgorithms/IOA/CrashResetLink.lean#L212)
+Start with one submission and find its delivery in a fair run without crashes. In one execution reset just before that delivery. In the other deliver first, then reset to the same start state. The two configurations after recovery are identical. Choose a fair suffix without new submissions or resets and use it in both executions. Progress requires a delivery in that suffix for the first execution. The same output is a duplicate in the second. Safety and progress are required only on fair runs. [Construct the fair suffix](../DistributedAlgorithms/IOA/CrashResetLink.lean#L114) [Check the shared reset state](../DistributedAlgorithms/IOA/CrashResetLink.lean#L146) [Read the impossibility theorem](../DistributedAlgorithms/IOA/CrashResetLink.lean#L212)
 
 This is the argument of Lynch, Theorem 22.13, pp. 716–717. The atomic reset represents the adjacent crash and recovery allowed by the source. A service may use unbounded packet headers, nondeterministic transitions and arbitrarily large endpoint state. The argument uses only inputs for one message, so it already contradicts the corresponding one-message consequence of reliable FIFO.
 
@@ -86,11 +86,11 @@ This is the argument of Lynch, Theorem 22.13, pp. 716–717. The atomic reset re
 
 ## 22.5.2 · The general crash obstruction
 
-Allow both endpoints to lose all local memory on recovery. The physical wires can lose packets while preserving the order of surviving occurrences. The application contract permits reordering, and requires delivery only for submissions made after the final recovery at either endpoint. Delivery counts can never exceed submissions. The proof works for any packet alphabet and for nondeterministic endpoints. [Read the wire transitions](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L56) [Check the weak service](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L512) [Check fair wire service](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L646)
+Allow both endpoints to lose all local memory on recovery. The physical wires can lose packets while preserving the order of surviving occurrences. The application contract permits reordering, and requires delivery only for submissions made after the final recovery at either endpoint. Delivery counts can never exceed submissions. The proof works for any packet alphabet and for nondeterministic endpoints. [Read the wire transitions](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L53) [Check the weak service](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L507) [Check fair wire service](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L645)
 
-Begin with a crash-free reference run in which one submission is delivered. A recovery can replay an endpoint's whole local history if the other wire holds the required receive sequence. FIFO loss selects this sequence in order. An induction constructs the full send sequence of either side in a pending wire, which makes the next replay possible. [Check reference packet accounting](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L302) [Read local replay](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L368) [Read the reachability induction](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L403)
+Begin with a crash-free reference run in which one submission is delivered. A recovery can replay an endpoint's whole local history if the other wire holds the required receive sequence. FIFO loss selects this sequence in order. An induction constructs the full send sequence of either side in a pending wire, which makes the next replay possible. [Check reference packet accounting](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L302) [Read local replay](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L367) [Read the reachability induction](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L399)
 
-One last sender recovery and replay reconstructs both reference endpoint states, with a submission after the last recovery and no delivery after that submission. Empty the two wires by finite losses, and take a fair suffix with no further submissions, losses or recoveries. The service must deliver in this suffix. Attach the same suffix to the clean reference configuration, where the one submission has already been delivered. The resulting second delivery violates count safety. [Check the reconstruction](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L434) [Read the impossibility theorem](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L537)
+One last sender recovery and replay reconstructs both reference endpoint states, with a submission after the last recovery and no delivery after that submission. Empty the two wires by finite losses, and take a fair suffix with no further submissions, losses or recoveries. The service must deliver in this suffix. Attach the same suffix to the clean reference configuration, where the one submission has already been delivered. The resulting second delivery violates count safety. [Check the reconstruction](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L432) [Read the impossibility theorem](../DistributedAlgorithms/IOA/VolatileCrashReplay.lean#L537)
 
 This follows Lynch's Theorem 22.14 and Claim 22.15, pp. 718–721, using adjacent crash and recovery as a single action. The closely related [Lynch, Mansour and Fekete paper](https://groups.csail.mit.edu/tds/papers/Lynch/podc88-datalink.pdf#page=14) uses message independence and fresh message values. The textbook model replays exact packet values and permits repeated application payloads. A protocol that keeps state across crashes falls outside the volatile recovery model.
 
@@ -98,11 +98,11 @@ This follows Lynch's Theorem 22.14 and Claim 22.15, pp. 718–721, using adjacen
 
 ## 22.5.3 · The five-packet handshake
 
-The requester sends a fresh sender identifier. The receiver pairs it with a fresh receiver identifier. The sender then transmits the head of its queue under that receiver identifier. Delivery enables acknowledgement, and cleanup releases the receiver to accept another session. Both endpoints keep their identifier allocators across recovery and clear their volatile queues. [Read the endpoint transitions](../DistributedAlgorithms/IOA/FivePacketHandshake.lean#L113) [Check channel fairness](../DistributedAlgorithms/IOA/FivePacketHandshake.lean#L157)
+The requester sends a fresh sender identifier. The receiver pairs it with a fresh receiver identifier. The sender then transmits the head of its queue under that receiver identifier. Delivery enables acknowledgement, and cleanup releases the receiver to accept another session. Both endpoints keep their identifier allocators across recovery and clear their volatile queues. [Read the endpoint transitions](../DistributedAlgorithms/IOA/FivePacketHandshake.lean#L111) [Check channel fairness](../DistributedAlgorithms/IOA/FivePacketHandshake.lean#L155)
 
-Every visible delivery has an earlier submission with the same payload. Its origin is an actual FIFO occurrence, so identical payloads still have distinct submission indices. Pending submissions can be lost during recovery. Every submission after the final recovery at either endpoint reaches the receiver. [Check ordered origins](../DistributedAlgorithms/IOA/FivePacketSafety.lean#L391) [Read the service theorem](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L1784)
+Every visible delivery has an earlier submission with the same payload. Its origin is an actual FIFO occurrence, so identical payloads still have distinct submission indices. Pending submissions can be lost during recovery. Every submission after the final recovery at either endpoint reaches the receiver. [Check ordered origins](../DistributedAlgorithms/IOA/FivePacketSafety.lean#L389) [Read the service theorem](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L1782)
 
-Once the sender parks on a request, copies of earlier requests and data drain. Fair accept and cleanup actions dislodge an old receiver session. A fresh allocation protects its first delivery from stale acknowledgements and cleanups. During data retransmission the proof accounts for queued old ACKs separately from the receiver's persistent ACK, since weak fairness schedules the task across packet values. [Check fresh allocation](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L859) [Check data progress](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L677)
+Once the sender parks on a request, copies of earlier requests and data drain. Fair accept and cleanup actions dislodge an old receiver session. A fresh allocation protects its first delivery from stale acknowledgements and cleanups. During data retransmission the proof accounts for queued old ACKs separately from the receiver's persistent ACK, since weak fairness schedules the task across packet values. [Check fresh allocation](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L857) [Check data progress](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L675)
 
 This is the service of Lynch's Theorem 22.16, pp. 721–728. The model uses unbounded counters for fresh identifiers. The source also discusses eventual quiescence and reuse of finite identifiers after all copies with the reused identifier have drained. Those properties are outside the service theorem stated here.
 
@@ -843,6 +843,29 @@ theorem Run.exists_fresh_witness {B : Type} [DecidableEq B] (r : Run B) (t : Nat
   exact ⟨w, hw_parts.2, hfresh, hw_valid.1, hw_valid.2⟩
 ```
 
+#### ordering
+
+Deliveries in execution order have nondecreasing witnessed virtual-send times.
+
+[Lean source](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L1054)
+
+```lean
+/-- **Monotonic virtual-send ordering**: for any two deliveries at `t₁ < t₂`,
+the witnessed virtual-send timestamp at `t₁` is `≤` that at `t₂`. -/
+theorem Run.ordering {B : Type} [DecidableEq B] (r : Run B)
+    {t₁ t₂ : Nat} {resp₁ resp₂ : ResponseOcc B}
+    (h₁ : r.action t₁ = .deliverResponse resp₁)
+    (h₂ : r.action t₂ = .deliverResponse resp₂)
+    (hlt : t₁ < t₂) :
+    (r.witness t₁ resp₁ h₁).virtualAt ≤ (r.witness t₂ resp₂ h₂).virtualAt := by
+  obtain ⟨_, _, hv₁, hs₁⟩ := r.witness_spec t₁ resp₁ h₁
+  have hbnd : t₁ + 1 ≤ boundary r t₂ := boundary_after_deliver r h₁ hlt
+  have hv_lt : (r.witness t₁ resp₁ h₁).virtualAt < boundary r t₂ := by
+    have := hv₁.virtual_lt_sent
+    omega
+  exact r.no_earlier_than_boundary h₂ hv_lt hv₁.virtual_send
+```
+
 #### virtual_fairLoss
 
 Fair query and response traffic forces repeated deliveries over a finite alphabet. A second delivery after any new virtual send must use an occurrence at least as recent.
@@ -868,6 +891,62 @@ theorem Run.virtual_fairLoss {B : Type} [DecidableEq B] [Fintype B]
     r.no_earlier_than_boundary hdel₂ hv_lt hvs
   exact ⟨t₂, ⟨(r.witness t₂ resp₂ hdel₂).virtualAt, resp₂.body⟩,
     by omega, ht_vs.trans hw_ge, r.deliveredOcc_eq_some hdel₂⟩
+```
+
+#### Step
+
+Specifies the endpoint and channel transitions for a discrete query-adapter step.
+
+[Lean source](../DistributedAlgorithms/IOA/BoundedReorderingAdapter.lean#L295)
+
+```lean
+/-- Transition relation of the query adapter. All endpoint guards and emitted
+packet bodies depend strictly on physical fields (`credits.length > 0`,
+`latest.isSome`, `body`, `pending`, `old`, `count`), never on ghost timestamps. -/
+inductive Step {B : Type} [DecidableEq B] (t : Nat) (s : State B) :
+    Action B → State B → Prop
+  | virtualSend (b : B) :
+      Step t s (.virtualSend b) { s with latest := some ⟨t, b⟩ }
+  | sendQuery :
+      Step t s .sendQuery
+        { s with
+          pending := s.pending + 1
+          queryWire := s.queryWire ++ [⟨t, ()⟩] }
+  | loseQuery {wire : List (Occurrence Unit)} (loss : wire.Sublist s.queryWire) :
+      Step t s .loseQuery { s with queryWire := wire }
+  | receiveQuery (q : Occurrence Unit) {nextWire : List (Occurrence Unit)}
+      (recv : Remove q s.queryWire nextWire) :
+      Step t s (.receiveQuery q)
+        { s with
+          credits := q.sentAt :: s.credits
+          queryWire := nextWire }
+  | sendResponse (qid : Nat) (v : Occurrence B) {nextCredits : List Nat}
+      (takeCredit : Remove qid s.credits nextCredits)
+      (hasLatest : s.latest = some v) :
+      Step t s (.sendResponse ⟨t, qid, v.sentAt, v.body⟩)
+        { s with
+          credits := nextCredits
+          respWire := s.respWire ++ [⟨t, qid, v.sentAt, v.body⟩] }
+  | loseResponse {wire : List (ResponseOcc B)} (loss : wire.Sublist s.respWire) :
+      Step t s .loseResponse { s with respWire := wire }
+  | receiveResponse (r : ResponseOcc B) {nextWire : List (ResponseOcc B)}
+      (recv : Remove r s.respWire nextWire)
+      (below : s.count r.body + 1 ≤ s.old) :
+      Step t s (.receiveResponse r)
+        { s with
+          pending := s.pending - 1
+          count := updateCount s.count r.body
+          respWire := nextWire }
+  | deliverResponse (r : ResponseOcc B) {nextWire : List (ResponseOcc B)}
+      (recv : Remove r s.respWire nextWire)
+      (exceeds : s.old < s.count r.body + 1) :
+      Step t s (.deliverResponse r)
+        { s with
+          pending := s.pending - 1
+          old := s.pending - 1
+          count := fun _ => 0
+          respWire := nextWire }
+  | idle : Step t s .idle s
 ```
 
 #### FairLoss
@@ -901,6 +980,43 @@ structure ChannelFair (r : Run M) : Prop where
     r.action t = .receiveForward p → cut ≤ p.sentAt
   backwardDrain : ∀ cut, ∃ bound, ∀ t p, bound ≤ t →
     r.action t = .receiveBackward p → cut ≤ p.sentAt
+```
+
+#### allocates_on_parked_need
+
+Under endpoint and channel fairness, a persistent parked need and a receiver that stays up yield an idle receiver that accepts with its fresh identifier.
+
+[Lean source](../DistributedAlgorithms/IOA/FivePacketProgress.lean#L857)
+
+```lean
+/-- Beyond drainage, some actual idle-to-accept step allocates a fresh
+receiver UID for the parked request. -/
+theorem Run.allocates_on_parked_need (r : Run M) (endpoint : EndpointFair r) (channel : ChannelFair r)
+    {start v} (up : ∀ t ≥ start, (r.state t).receiver ≠ .crashed)
+    (park : ∀ t ≥ start, (r.state t).sender = .need v) :
+    ∃ t ≥ start, (r.state t).receiver = .idle ∧
+      (r.state (t + 1)).receiver = .accept (r.state t).receiverUID v := by
+  obtain ⟨bound, drained⟩ := r.foreign_need_drained channel park
+  obtain ⟨t, ht, idle⟩ := r.idle_on_parked_need endpoint channel up park (max start bound)
+  by_contra! never
+  have stays : ∀ j ≥ t, (r.state j).receiver = .idle := by
+    intro j hj
+    induction j, hj using Nat.le_induction with
+    | base => exact idle
+    | succ j hj ih =>
+      rcases idle_next (r.step j) ih (up (j + 1) (by omega)) with unchanged | ⟨k, w, rx, accepted⟩
+      · exact unchanged
+      · have eq := drained j (by omega) k w rx
+        exact (never j (by omega) ih (eq ▸ accepted)).elim
+  obtain ⟨j, hj, k, rx⟩ := r.need_parked endpoint channel park t
+  have step := r.step j
+  rw [rx] at step
+  have effect : ∀ {s s' : State M}, Step j s (.receiveForward ⟨k, .need v⟩) s' →
+      s.receiver = .idle → s'.receiver = .accept s.receiverUID v := by
+    intro s s' step idle
+    cases step
+    simp [State.onForward, State.onNeed, idle]
+  exact never j (by omega) (stays j hj) (effect step (stays j hj))
 ```
 
 #### cleanup_served
@@ -1166,6 +1282,46 @@ theorem Run.five_packet_service (r : Run M)
   obtain ⟨t, u, delivered, ready, unique⟩ :=
     r.post_recovery_submit_delivers endpoint channel hs noSender noReceiver submit
   exact ⟨t, delivered, r.deliveryOrigin_of_head delivered ready unique⟩
+```
+
+#### Step
+
+Relates a local action and its timestamp to the next five-packet handshake state.
+
+[Lean source](../DistributedAlgorithms/IOA/FivePacketHandshake.lean#L111)
+
+```lean
+/-- The counters are the only live protocol state carried across recovery.
+The receiver emits application delivery separately from accepting data. -/
+inductive Step (time : Nat) (s : State M) : Action M → State M → Prop
+  | submit (m : M) : Step time s (.submit m)
+      (if s.sender = .crashed then s else {s with pending := s.pending ++ [⟨time, m⟩]})
+  | choose (idle : s.sender = .idle) (head : s.pending ≠ []) :
+      Step time s .choose {s with sender := .need s.senderUID, senderUID := s.senderUID + 1}
+  | sendNeed (v : Nat) (mode : s.sender = .need v) :
+      Step time s (.sendForward (.need v)) s
+  | sendData (u : Nat) (item : Submission M) (mode : s.sender = .data u)
+      (head : s.pending.head? = some item) :
+      Step time s (.sendForward (.data u item.message)) s
+  | sendCleanup (u : Nat) (up : s.sender ≠ .crashed) (head : s.cleanups.head? = some u) :
+      Step time s (.sendForward (.cleanup u)) {s with cleanups := s.cleanups.drop 1}
+  | sendAccept (u v : Nat) (mode : s.receiver = .accept u v) :
+      Step time s (.sendBackward (.accept u v)) s
+  | sendAck (u : Nat) (up : s.receiver ≠ .crashed)
+      (enabled : s.receiver = .ack u ∨ s.oldAcks.head? = some u) :
+      Step time s (.sendBackward (.ack u))
+        (if s.oldAcks.head? = some u then {s with oldAcks := s.oldAcks.drop 1} else s)
+  | receiveForward (p : Occurrence (Forward M)) : Step time s (.receiveForward p) (s.onForward p.body)
+  | receiveBackward (p : Occurrence Backward) : Step time s (.receiveBackward p) (s.onBackward p.body)
+  | deliver (u : Nat) (m : M) (mode : s.receiver = .ready u m) :
+      Step time s (.deliver m) {s with receiver := .ack u}
+  | crashSender : Step time s .crashSender {s with sender := .crashed}
+  | recoverSender (crashed : s.sender = .crashed) :
+      Step time s .recoverSender {s with sender := .idle, pending := [], cleanups := []}
+  | crashReceiver : Step time s .crashReceiver {s with receiver := .crashed}
+  | recoverReceiver (crashed : s.receiver = .crashed) :
+      Step time s .recoverReceiver {s with receiver := .idle, oldAcks := []}
+  | idle : Step time s .idle s
 ```
 
 #### ReliableFIFO

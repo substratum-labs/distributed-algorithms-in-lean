@@ -1,6 +1,6 @@
 # Chapter 9 · Processes sharing memory
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Atomic access and the state visible to each process determine which executions it can distinguish.
 

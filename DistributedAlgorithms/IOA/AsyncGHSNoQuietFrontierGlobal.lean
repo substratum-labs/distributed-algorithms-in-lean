@@ -2727,17 +2727,16 @@ private theorem wave_boundary_quiet_no_all_settled_component
     (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
     (onePort : ∀ {p q}, W.source p = W.source q → W.target p = W.target q → p = q)
     (live : ∀ j x, (r.stateAt j (.inl x)).stopped = false)
-    {n : Nat} {i : Node} {e : Port}
+    {n : Nat} {i : Node}
     (noSend : ∀ k ≥ n, ∀ p m t, r.events.get? k ≠ some (.send p m, t))
     (noRecv : ∀ k ≥ n, ∀ p m t, r.events.get? k ≠ some (.receive p m, t))
     (allDef : ∀ x p m, (p, m) ∈ (r.stateAt n (.inl x)).inbox →
       DeferredAt (W.incident x) W.weight (r.stateAt n (.inl x)) p m)
     (aligned : ∀ x, (r.stateAt n (.inl x)).level = completedLevels W r n x)
-    (_minLev : ∀ x, (r.stateAt n (.inl i)).level ≤ (r.stateAt n (.inl x)).level)
     (noBranchExit : ¬ ∃ p, (CompletedJoinGraph W r n).Reachable i (W.source p) ∧
       ¬ (CompletedJoinGraph W r n).Reachable i (W.target p) ∧
       HasBranch (r.stateAt n) (W.source p) p)
-    (hNotReachE : ¬ (CompletedJoinGraph W r n).Reachable i (W.target e))
+    (hNoHaltAt : ∀ k ≤ n, ∀ x, (r.stateAt k (.inl x)).phase ≠ .halted)
     (hPosL : 0 < (r.stateAt n (.inl i)).level)
     (hNoSearch : ∀ x, (CompletedJoinGraph W r n).Reachable i x →
       (r.stateAt n (.inl x)).phase ≠ .searching) :
@@ -2756,13 +2755,6 @@ private theorem wave_boundary_quiet_no_all_settled_component
     minimum.1.2.isAcyclic.anti (branch_graph_le_mst_global run minimum distinct onePort n)
   have hCompForestN : (CompletedJoinGraph W r n).IsAcyclic :=
     hForestN.anti (completed_join_graph_le_branch W run n)
-  have hNotPreconn : ¬ (CompletedJoinGraph W r n).Preconnected := by
-    intro hPre; exact hNotReachE (hPre i (W.target e))
-  have hNetConn : W.graph.Connected := minimum.1.2.connected.mono minimum.1.1
-  have hNoHaltAt : ∀ k ≤ n, ∀ x, (r.stateAt k (.inl x)).phase ≠ .halted := by
-    intro k hk x hHalt
-    have hPreK := haltImpliesConnected_global run hNetConn minimum distinct onePort k x hHalt
-    exact hNotPreconn (fun u v => (hPreK u v).mono (completed_join_graph_mono W hk))
   obtain ⟨hWireEmpty, hOutEmpty⟩ := fair_physically_quiet_wire_and_outbox_empty fair
     noRecv noSend (fun j _ y => live j y)
   set L := (r.stateAt n (.inl i)).level
@@ -4747,12 +4739,17 @@ theorem noQuietFrontier_global
     have hPosL : 0 < (r.stateAt n (.inl i)).level := Nat.pos_of_ne_zero hZeroL
     have hNoSearch := wave_boundary_quiet_no_searching_in_component fair minimum distinct onePort live
       noSend noRecv allDef aligned minLev
+    have noHalt : ∀ k ≤ n, ∀ x, (r.stateAt k (.inl x)).phase ≠ .halted := by
+      intro k before x halted
+      have connected := haltImpliesConnected_global fair.1
+        (minimum.1.2.connected.mono minimum.1.1) minimum distinct onePort k x halted
+      exact hNotReachTgt ((connected i (W.target e)).mono (completed_join_graph_mono W before))
     exact wave_boundary_quiet_no_all_settled_component fair minimum distinct onePort live
-      noSend noRecv allDef aligned minLev noBranchExit hNotReachTgt hPosL hNoSearch
+      noSend noRecv allDef aligned noBranchExit noHalt hPosL hNoSearch
 
-/-- Unconditional end-to-end GHS liveness, MST convergence, and unique core
-leader election for any live woken fair execution on a connected weighted graph
-with distinct edge weights and unique oriented ports. -/
+/-- Fair GHS executions reach the MST. At positive completed rank the unique
+logical core identifies its larger-UID endpoint. This conclusion is about the
+completed join graph and does not assert an output event. -/
 theorem fair_execution_reaches_mst_and_core_leader_global
     [Fintype Node] [Finite Port] [Countable Node] [Countable Port]
     (fair : r.IsFairExecution (tasks W.toLinks))
@@ -4788,6 +4785,75 @@ theorem fair_execution_reaches_mst_and_core_leader_global
       completed_join_graph_eq_mst_of_spanning fair.1 minimum hIncl hSpan
     refine ⟨k, hEqT, fun x0 hPos => ?_⟩
     exact (spanning_mst_elects_unique_core_leader fair.1 uidInj minimum hIncl hSpan hPos).2
+
+
+/-- In a nonsingleton connected network, fairness forces an actual process
+to halt. A completed tree alone only identifies the logical core. -/
+theorem fair_execution_eventually_halts_global
+    [Fintype Node] [Nontrivial Node] [Finite Port] [Countable Node] [Countable Port]
+    (fair : r.IsFairExecution (tasks W.toLinks))
+    (networkConnected : W.graph.Connected)
+    (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
+    (onePort : ∀ {p q}, W.source p = W.source q → W.target p = W.target q → p = q)
+    (live : ∀ j i, (r.stateAt j (.inl i)).stopped = false)
+    (woken : ∀ i, ∃ k, (r.stateAt k (.inl i)).phase ≠ .asleep)
+    {T : SimpleGraph Node} (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
+    (uid : Node → Nat) (uidInj : Function.Injective uid) :
+    ∃ k i, (r.stateAt k (.inl i)).phase = .halted := by
+  classical
+  by_contra! noHalt
+  have forest k := minimum.1.2.isAcyclic.anti
+    (branch_graph_le_mst_global fair.1 minimum distinct onePort k)
+  have upper k := (wave_boundary_certificate_global fair.1 minimum distinct onePort k).ext.boundary.upper
+  rcases branch_forest_eventual_local_deferrals_or_reciprocal W fair live onePort forest with
+    ⟨quiet, notSent, notReceived, _⟩ | ⟨_, p, _, unbounded, _⟩
+  · obtain ⟨align, alignedFrom⟩ :=
+      fair_alignment_of_no_halt_global fair minimum distinct onePort live woken noHalt
+    obtain ⟨spanAt, spanning, _⟩ :=
+      fair_execution_reaches_mst_and_core_leader_global fair networkConnected distinct onePort
+        live woken minimum uid uidInj
+    choose wakeAt awakeAt using woken
+    let awakeBound := Finset.univ.sup wakeAt
+    let cut := max quiet (max align (max spanAt awakeBound))
+    have quietBefore : quiet ≤ cut := le_max_left ..
+    have alignBefore : align ≤ cut := (le_max_left ..).trans (le_max_right ..)
+    have spanBefore : spanAt ≤ cut :=
+      (le_max_left ..).trans ((le_max_right ..).trans (le_max_right ..))
+    have wakeBefore (x) : wakeAt x ≤ cut :=
+      (Finset.le_sup (f := wakeAt) (Finset.mem_univ x)).trans
+        ((le_max_right ..).trans ((le_max_right ..).trans (le_max_right ..)))
+    have eventuallyDeferred (x) :=
+      fair_quiescent_active_inbox_only_deferred (i := x) fair
+        (fun k later => notReceived k (quietBefore.trans later))
+        (fun k later => notSent k (quietBefore.trans later))
+        (fun k _ => live k x)
+        (fun k later => awake_persists fair.1 ((wakeBefore x).trans later) (awakeAt x))
+        (fun k _ => noHalt k x)
+    choose relaxed _ deferredFrom using eventuallyDeferred
+    let n := max cut (Finset.univ.sup relaxed)
+    have later : cut ≤ n := le_max_left ..
+    have noSend k (after : n ≤ k) := notSent k (quietBefore.trans (later.trans after))
+    have noRecv k (after : n ≤ k) := notReceived k (quietBefore.trans (later.trans after))
+    have allDef x := deferredFrom x n
+      ((Finset.le_sup (f := relaxed) (Finset.mem_univ x)).trans (le_max_right ..))
+    have aligned := alignedFrom n (alignBefore.trans later)
+    have preconnected : (CompletedJoinGraph W r n).Preconnected := by
+      intro x y
+      have reach : (CompletedJoinGraph W r spanAt).Reachable x y :=
+        spanning.symm ▸ minimum.1.2.connected x y
+      exact reach.mono (completed_join_graph_mono W (spanBefore.trans later))
+    let i : Node := Classical.choice (inferInstance : Nonempty Node)
+    have minLev (x) : (r.stateAt n (.inl i)).level ≤ (r.stateAt n (.inl x)).level := by
+      rw [aligned i, aligned x, completedLevels_eq_of_reachable W (preconnected i x)]
+    have positive : 0 < (r.stateAt n (.inl i)).level :=
+      (aligned i).symm ▸ completedLevels_pos_of_preconnected preconnected i
+    have noSearching := wave_boundary_quiet_no_searching_in_component fair minimum distinct
+      onePort live noSend noRecv allDef aligned minLev
+    exact wave_boundary_quiet_no_all_settled_component fair minimum distinct onePort live
+      noSend noRecv allDef aligned (by rintro ⟨q, _, outside, _⟩; exact outside (preconnected i _))
+      (fun k _ x => noHalt k x) positive noSearching
+  · exact not_unbounded_changeRoot_of_one_per_level fair.1 forest upper
+      (oneChangeRootPerLevel_global fair.1 minimum distinct onePort) unbounded
 
 
 end DistributedAlgorithms.GHS.Protocol

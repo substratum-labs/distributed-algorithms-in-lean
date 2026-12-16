@@ -1,6 +1,6 @@
 # Chapter 10 · Taking turns in shared memory
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Lemma 10.1 derives an enabled action of each trying or exiting process from mutual exclusion’s global progress conditions. Dijkstra’s register algorithm gives global progress under process fairness. The printed peer scan has a singleton boundary.
 
@@ -102,8 +102,8 @@ Lynch, pp. 279–283. Exactly two processes share turn and each writes its own f
 | The printed steps | The entrance writes the flag and turn separately. Leaving the critical region clears the flag before the remainder reply. | [machine](../DistributedAlgorithms/MutualExclusion/PetersonMachine.lean#L78) |
 | Mutual exclusion | The flag and turn invariants constrain every reachable prefix. With both processes in C, turn would have to differ from both process indices. | [reachable_mutex](../DistributedAlgorithms/MutualExclusion/PetersonFair.lean#L71) |
 | Global progress | Use one weakly fair task per process. While a request waits and nobody enters, a rank counts the remaining stages and favorable reads. Once the rank stops decreasing, some process stays eligible. Fairness gives it an instruction that must decrease the rank or grant the resource. | [entry_progress](../DistributedAlgorithms/MutualExclusion/PetersonProgress.lean#L103) |
-| Two-bounded bypass | Count peer grants after the waiting process’s first controlled trying step. After the first peer grant, another peer success requires a fresh turn write by the waiter. The waiter can make that write at most once in this trying episode. | [lemma_10_12](../DistributedAlgorithms/MutualExclusion/PetersonTheorem.lean#L88) |
-| Lockout freedom | Every exiting user receives its remainder reply under low-level fairness. Applying Theorem 10.8 gives individual entry when holders return, and individual exit even if another user retains the resource. | [individual_exit](../DistributedAlgorithms/MutualExclusion/PetersonProgress.lean#L28) · [theorem_10_13](../DistributedAlgorithms/MutualExclusion/PetersonTheorem.lean#L113) |
+| Two-bounded bypass | Count peer grants after the waiting process’s first controlled trying step. After the first peer grant, another peer success requires a fresh turn write by the waiter. The waiter can make that write at most once in this trying episode. | [lemma_10_12](../DistributedAlgorithms/MutualExclusion/PetersonTheorem.lean#L86) |
+| Lockout freedom | Every exiting user receives its remainder reply under low-level fairness. Applying Theorem 10.8 gives individual entry when holders return, and individual exit even if another user retains the resource. | [individual_exit](../DistributedAlgorithms/MutualExclusion/PetersonProgress.lean#L28) · [theorem_10_13](../DistributedAlgorithms/MutualExclusion/PetersonTheorem.lean#L111) |
 
 Theorem 10.13 combines the cycle and safety proof, global progress, and individual service. The timed bound in Theorem 10.14 has separate assumptions.
 
@@ -116,10 +116,10 @@ Lynch §10.5.1 with the time assumptions of §10.3.4. For the split-register Pet
 | Time charged | What the execution must do | Lean |
 | --- | --- | --- |
 | Process steps | At each trying or exit boundary, the active process takes a controlled step within ℓ. The waiter raises its flag and writes turn before polling. | [ProcessTiming](../DistributedAlgorithms/MutualExclusion/IndividualTimeBounds.lean#L24) |
-| Polling rank | After the waiter writes turn, the rank counts down the peer’s outstanding entry steps and reset, followed by the waiter’s remaining reads and grant. An instruction by either process preserves or lowers the rank until the grant. | [waitRank](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L19) |
+| Polling rank | After the waiter writes turn, the rank counts down the peer’s outstanding entry steps and reset, followed by the waiter’s remaining reads and grant. An instruction by either process preserves or lowers the rank until the grant. | [waitRank](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L15) |
 | Critical residence | If the peer holds the resource, charge through its first release. Even when the peer’s grant was earlier than the current phase, the remaining time is at most c. | [release_due](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L95) |
 | One residence charge | Every deadline phase either reaches the grant or strictly lowers the rank. Only the peer’s residence rank can charge c, and its successor has no residence allowance. | [budget_drop](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L174) |
-| Grant | The peer may clear its flag or start a fresh attempt. A fresh turn write favors the waiter until it enters. Separate flag and turn reads and the final grant take only a constant number of further deadlines. | [theorem_10_14](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L233) |
+| Grant | The peer may clear its flag or start a fresh attempt. A fresh turn write favors the waiter until it enters. Separate flag and turn reads and the final grant take only a constant number of further deadlines. | [theorem_10_14](../DistributedAlgorithms/MutualExclusion/PetersonTiming.lean#L232) |
 
 Under the process-step and first-release deadlines, the same requesting user receives its first grant by c + 13ℓ. Events are timed at their post-step boundaries.
 
@@ -132,10 +132,10 @@ Lynch’s PetersonNP algorithm guarantees mutual exclusion for every finite popu
 | Step | What the proof establishes | Lean |
 | --- | --- | --- |
 | Register accesses | A process writes its own flag, then writes the level’s turn. A blocking flag read discards the scan and moves to a separate turn read. | [machine](../DistributedAlgorithms/MutualExclusion/PetersonNPMachine.lean#L174) |
-| Saved observations | If a process checking flags has already recorded another current competitor, it no longer owns the turn. A winner sharing the level with another competitor also cannot own the turn. | [assertion_10_5_3](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L75) |
+| Saved observations | If a process checking flags has already recorded another current competitor, it no longer owns the turn. A winner sharing the level with another competitor also cannot own the turn. | [assertion_10_5_3](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L74) |
 | Turn owner | At a level with any competitors, the turn names a competitor. | [assertion_10_5_4](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L89) |
-| Count winners | Competitors at the next level come from the previous level’s winners. If a new level has competitors, its turn owner cannot be a winner when another competitor is present. The number of winners is at most n − k at level k. | [assertion_10_5_5](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L132) |
-| Mutual exclusion | A user in the critical region corresponds to a winner at the last level. Its winner bound is one. | [lemma_10_15](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L155) |
+| Count winners | Competitors at the next level come from the previous level’s winners. If a new level has competitors, its turn owner cannot be a winner when another competitor is present. The number of winners is at most n − k at level k. | [assertion_10_5_5](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L131) |
+| Mutual exclusion | A user in the critical region corresponds to a winner at the last level. Its winner bound is one. | [lemma_10_15](../DistributedAlgorithms/MutualExclusion/PetersonNP.lean#L153) |
 
 The claim holds at every reachable boundary, independently of fairness and process deadlines. Exercises 10.9 and 10.10 supply assertions used in this proof.
 
@@ -364,10 +364,10 @@ Lynch §10.9.2 contrasts basic progress with lockout freedom. One initialized in
 | An exit completes | Weak process fairness supplies any pending reset and then the separate done action. | [trivialME_exitProgress](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L809) |
 | Count repeated bypass | In the legal two-process prefix, the peer repeats its grant while the waiter takes one failed test per cycle and never receives a grant in the prefix. | [repeatedPeerGrantPrefix_counts](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1219) |
 | Assemble basic correctness | Exclusion and the cyclic interface hold on all reachable prefixes. Global entry and exit progress use weak process fairness. | [theorem_10_38](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L979) |
-| Check fairness at recurring boundaries | Only the peer’s request and the waiter’s test are enabled at the start of each cycle. Both occur in the cycle. Each task either contains one of these recurring actions or is disabled at every cycle boundary. | [starvationRun_fair](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1538) |
+| Check fairness at recurring boundaries | Only the peer’s request and the waiter’s test are enabled at the start of each cycle. Both occur in the cycle. Each task either contains one of these recurring actions or is disabled at every cycle boundary. | [starvationRun_fair](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1535) |
 | Return every holder | Only the peer enters the critical region, and it releases the resource in each cycle. | [starvationRun_holdersReturn](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1605) |
-| Build the infinite starvation execution | The waiter requests at event 0. The peer repeatedly acquires, grants, releases, resets and finishes. The waiter takes its test while the bit is set and remains in trying. | [exists_fair_starvation_execution](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1644) |
-| Refute lockout freedom | The waiter is trying at boundary 1 and has no later grant. Its pending request violates individual trying service even though the run is fair and holders return. | [trivialME_not_lockoutFree](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1670) |
+| Build the infinite starvation execution | The waiter requests at event 0. The peer repeatedly acquires, grants, releases, resets and finishes. The waiter takes its test while the bit is set and remains in trying. | [exists_fair_starvation_execution](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1641) |
+| Refute lockout freedom | The waiter is trying at boundary 1 and has no later grant. Its pending request violates individual trying service even though the run is fair and holders return. | [trivialME_not_lockoutFree](../DistributedAlgorithms/MutualExclusion/TrivialME.lean#L1668) |
 
 A successful test reserves the resource before the separate grant output. Reset releases the reservation before the separate done output.
 
