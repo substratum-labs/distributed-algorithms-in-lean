@@ -1,36 +1,38 @@
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.Data.Set.Finite.Lemmas
 
 namespace DistributedAlgorithms.GHS
 
 open SimpleGraph
 
-variable {V : Type} [Fintype V]
+variable {V W : Type} [Fintype V]
 
 /-- A tree spanning the vertex set, using only edges of the network. -/
 def SpanningTree (G T : SimpleGraph V) : Prop :=
   T ≤ G ∧ T.IsTree
 
 /-- The undirected edge weight is counted once. -/
-noncomputable def weight (w : Sym2 V → ℕ) (T : SimpleGraph V) : ℕ := by
+noncomputable def weight [AddCommMonoid W] (w : Sym2 V → W) (T : SimpleGraph V) : W := by
   classical
   exact ∑ e ∈ T.edgeFinset, w e
 
-theorem weight_eq_sum (w : Sym2 V → ℕ) (T : SimpleGraph V) [Fintype T.edgeSet] :
+theorem weight_eq_sum [AddCommMonoid W] (w : Sym2 V → W) (T : SimpleGraph V) [Fintype T.edgeSet] :
     weight w T = ∑ e ∈ T.edgeFinset, w e := by
   unfold weight
   exact Finset.sum_congr (Finset.ext fun _ => by simp) (fun _ _ => rfl)
 
-def IsMinimumTree (G : SimpleGraph V) (w : Sym2 V → ℕ) (T : SimpleGraph V) : Prop :=
+def IsMinimumTree [AddCommMonoid W] [LE W] (G : SimpleGraph V) (w : Sym2 V → W) (T : SimpleGraph V) : Prop :=
   SpanningTree G T ∧ ∀ U, SpanningTree G U → weight w T ≤ weight w U
 
-theorem exists_minimum_tree {G : SimpleGraph V} (connected : G.Connected)
-    (w : Sym2 V → ℕ) : ∃ T, IsMinimumTree G w T := by
-  obtain ⟨T, sub, tree⟩ := connected.exists_isTree_le
-  let admissible : ℕ → Prop := fun n => ∃ U, SpanningTree G U ∧ weight w U = n
+theorem exists_minimum_tree [AddCommMonoid W] [LinearOrder W]
+    {G : SimpleGraph V} (connected : G.Connected) (w : Sym2 V → W) :
+    ∃ T, IsMinimumTree G w T := by
   classical
-  have existsWeight : ∃ n, admissible n := ⟨weight w T, T, ⟨sub, tree⟩, rfl⟩
-  obtain ⟨U, spanning, minimal⟩ := Nat.find_spec existsWeight
-  exact ⟨U, spanning, fun W hW => minimal.symm ▸ Nat.find_min' existsWeight ⟨W, hW, rfl⟩⟩
+  obtain ⟨T, sub, tree⟩ := connected.exists_isTree_le
+  let trees : Set (SimpleGraph V) := {U | SpanningTree G U}
+  obtain ⟨U, hU, least⟩ :=
+    Set.exists_min_image trees (weight w) trees.toFinite ⟨T, sub, tree⟩
+  exact ⟨U, hU, least⟩
 
 omit [Fintype V] in
 /-- Adding a missing link and deleting any edge of the tree path
@@ -84,7 +86,8 @@ theorem connected_cut_exchange {G T : SimpleGraph V} (sub : T ≤ G) (tree : T.I
 
 /-- A connected one-edge exchange of a minimum tree cannot replace
 an old edge by a strictly lighter one. -/
-theorem minimum_tree_connected_exchange_weight_le {G T : SimpleGraph V} {w : Sym2 V → ℕ}
+theorem minimum_tree_connected_exchange_weight_le [AddCommMonoid W] [LinearOrder W]
+    [IsOrderedCancelAddMonoid W] {G T : SimpleGraph V} {w : Sym2 V → W}
     (optimal : IsMinimumTree G w T) {u v : V} {oldEdge : Sym2 V}
     (available : G.Adj u v) (missing : ¬ T.Adj u v) (old : oldEdge ∈ T.edgeSet)
     (connected : ((T ⊔ edge u v).deleteEdges {oldEdge}).Connected) :
@@ -117,13 +120,17 @@ theorem minimum_tree_connected_exchange_weight_le {G T : SimpleGraph V} {w : Sym
   have costEqual : weight w T' + w oldEdge = weight w T + w s(u, v) := by
     rw [weight_eq_sum, weight_eq_sum w T, swapped, Finset.sum_insert newFresh]
     have erased := Finset.sum_erase_add _ w oldMem
-    omega
+    rw [← erased]
+    ac_rfl
   have cannot := optimal.2 T' ⟨sub, newTree⟩
-  omega
+  apply le_of_add_le_add_left (a := weight w T)
+  rw [← costEqual]
+  exact add_le_add_left cannot _
 
 /-- With distinct edge weights, every edge along the minimum-tree
 path is strictly lighter than a missing link between its endpoints. -/
-theorem minimum_tree_path_edges_lt_missing {G T : SimpleGraph V} {w : Sym2 V → ℕ}
+theorem minimum_tree_path_edges_lt_missing [AddCommMonoid W] [LinearOrder W]
+    [IsOrderedCancelAddMonoid W] {G T : SimpleGraph V} {w : Sym2 V → W}
     (optimal : IsMinimumTree G w T) (distinct : Set.InjOn w G.edgeSet)
     {u v : V} (available : G.Adj u v) (missing : ¬ T.Adj u v)
     {p : T.Walk u v} (isPath : p.IsPath) {e : Sym2 V} (onPath : e ∈ p.edges) :
@@ -139,7 +146,8 @@ theorem minimum_tree_path_edges_lt_missing {G T : SimpleGraph V} {w : Sym2 V →
 
 /-- With distinct weights, the lightest edge crossing a cut belongs to every
 minimum spanning tree. -/
-theorem lightest_cut_edge_mem {G T : SimpleGraph V} {w : Sym2 V → ℕ}
+theorem lightest_cut_edge_mem [AddCommMonoid W] [LinearOrder W]
+    [IsOrderedCancelAddMonoid W] {G T : SimpleGraph V} {w : Sym2 V → W}
     (optimal : IsMinimumTree G w T) (distinct : Set.InjOn w G.edgeSet)
     (cut : Set V) {u v : V} (hu : u ∈ cut) (hv : v ∉ cut) (available : G.Adj u v)
     (lightest : ∀ x y, x ∈ cut → y ∉ cut → G.Adj x y → w s(u, v) ≤ w s(x, y)) :
@@ -160,12 +168,13 @@ theorem lightest_cut_edge_mem {G T : SimpleGraph V} {w : Sym2 V → ℕ}
 
 /-- Each accepted undirected edge has a cut for which it is lightest. The cut
 may differ for each edge and records the fragment at the time of selection. -/
-def HasLightestCuts (G : SimpleGraph V) (w : Sym2 V → ℕ) (accepted : SimpleGraph V) : Prop :=
+def HasLightestCuts [LE W] (G : SimpleGraph V) (w : Sym2 V → W) (accepted : SimpleGraph V) : Prop :=
   ∀ ⦃u v⦄, accepted.Adj u v →
     ∃ cut : Set V, u ∈ cut ∧ v ∉ cut ∧ G.Adj u v ∧
       ∀ x y, x ∈ cut → y ∉ cut → G.Adj x y → w s(u, v) ≤ w s(x, y)
 
-theorem accepted_le_minimum_tree {G T accepted : SimpleGraph V} {w : Sym2 V → ℕ}
+theorem accepted_le_minimum_tree [AddCommMonoid W] [LinearOrder W]
+    [IsOrderedCancelAddMonoid W] {G T accepted : SimpleGraph V} {w : Sym2 V → W}
     (optimal : IsMinimumTree G w T) (distinct : Set.InjOn w G.edgeSet)
     (certified : HasLightestCuts G w accepted) : accepted ≤ T := by
   intro u v h
@@ -174,7 +183,8 @@ theorem accepted_le_minimum_tree {G T accepted : SimpleGraph V} {w : Sym2 V → 
 
 /-- Certification at individual joins suffices for the forest invariant and,
 once the accepted edges connect the network, for agreement with every MST. -/
-theorem accepted_forest_and_agreement {G accepted : SimpleGraph V} {w : Sym2 V → ℕ}
+theorem accepted_forest_and_agreement [AddCommMonoid W] [LinearOrder W]
+    [IsOrderedCancelAddMonoid W] {G accepted : SimpleGraph V} {w : Sym2 V → W}
     (network : G.Connected) (distinct : Set.InjOn w G.edgeSet)
     (certified : HasLightestCuts G w accepted) :
     accepted.IsAcyclic ∧ (accepted.Connected → IsMinimumTree G w accepted ∧

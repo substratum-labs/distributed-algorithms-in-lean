@@ -499,6 +499,22 @@
     "title": "Pasting finite traces",
     "note": "Fix a finite word over the external signature of the product. It is a trace from a product initial state exactly when each external projection is a trace from an initial state of its component."
   },
+  "DistributedAlgorithms.FloodMax.protocol": {
+    "title": "Flooding protocol and deadline",
+    "note": "Each node initializes its estimate to its own UID, then takes the largest value it has seen. Optimized mode sends an estimate only when newly learned."
+  },
+  "DistributedAlgorithms.FloodMax.election_correct": {
+    "title": "Unique election at the deadline",
+    "note": "A common bound on directed hop distances and distinct UIDs force all nodes to see the same maximum by the deadline. The maximum UID holder alone reports leader."
+  },
+  "DistributedAlgorithms.FloodMax.basic_messages": {
+    "title": "Exact FloodMax message count",
+    "note": "One actual transmission uses each directed edge in every round before the deadline. The prefix count saturates at the deadline."
+  },
+  "DistributedAlgorithms.FloodMax.optimized_messages_bound": {
+    "title": "OptFloodMax message bound",
+    "note": "The send rule suppresses unchanged estimates while keeping the same deadline and upper bound on actual directed transmissions."
+  },
   "DistributedAlgorithms.BFS.protocol": {
     "title": "Single-shot protocol",
     "note": "A node sends only while active; the receiver chooses the first sender in port order."
@@ -12146,5 +12162,349 @@
   "DistributedAlgorithms.TimeBoundedRingLowerBound.time_bounded_message_lower_bound": {
     "title": "Bound time-bounded ring election with arbitrary ID computations",
     "note": "For each ring size and round deadline there is a finite identifier-pool threshold. If the protocol elects within the deadline for every distinct assignment from a sufficiently large pool, one assignment forces the general comparison lower bound on actual port sends."
+  },
+  "DistributedAlgorithms.TreeConvergecast.protocol": {
+    "title": "Convergecast on registered ports",
+    "note": "Each marked process contributes its own tag and stores one report from each registered child. After all reports arrive it holds a result and sends it to its parent in the following round."
+  },
+  "DistributedAlgorithms.TreeConvergecast.ready_agg_iff_inSubtree": {
+    "title": "Exact subtree coverage",
+    "note": "At any boundary a ready result contains exactly the tags in that process’s subtree. The result persists when the process spends its send."
+  },
+  "DistributedAlgorithms.TreeConvergecast.root_convergecast_complete": {
+    "title": "Completion on the reachable component",
+    "note": "At every boundary from D onward, the root has a result whose tags are precisely the reachable vertices. D bounds shortest tree depth and does not appear in the local send rule."
+  },
+  "DistributedAlgorithms.TreeConvergecast.messages_from_D": {
+    "title": "One report per nonroot",
+    "note": "From boundary D, the prefix count of actual upward deliveries is R−1 for R reachable vertices. The count excludes BFS and registration."
+  },
+  "DistributedAlgorithms.TreeConvergecast.quiet_from_D": {
+    "title": "Silence after completion bound",
+    "note": "There are no actual deliveries in rounds starting at or after D."
+  },
+  "DistributedAlgorithms.BFSCompletion.protocol": {
+    "title": "One execution with three phases",
+    "note": "Each process uses its own clock and inbox. The search runs for D+1 rounds, followed by one registration round and the return phase."
+  },
+  "DistributedAlgorithms.BFSCompletion.root_report_iff_reachable": {
+    "title": "Exact root report",
+    "note": "A result at the root contains a tag exactly when the corresponding vertex is reachable. The symmetry assumption ensures the selected parent links can carry replies."
+  },
+  "DistributedAlgorithms.BFSCompletion.root_complete_persistent": {
+    "title": "Completion and persistence",
+    "note": "Once the depth bound covers the reachable component, the root has its report by boundary 2D+2. Its contents persist at every later boundary."
+  },
+  "DistributedAlgorithms.BFSCompletion.messages_total": {
+    "title": "Search, registration and return costs",
+    "note": "The actual trace sends once on each directed edge with a reachable tail, plus one registration and one upward report per reachable nonroot."
+  },
+  "DistributedAlgorithms.BFSTermination.protocol": {
+    "title": "Search, reply, and report",
+    "note": "Processes repeat three local phases from startup. They know their outgoing ports and use the inbox to learn which neighbors chose them as parent."
+  },
+  "DistributedAlgorithms.BFSTermination.bfs_projection_runTerm": {
+    "title": "The same BFS frontier",
+    "note": "Every three physical rounds produce one step of the basic BFS execution. Reply and report rounds preserve the search state."
+  },
+  "DistributedAlgorithms.BFSTermination.safety_all_reachable_done": {
+    "title": "What the root's flag certifies",
+    "note": "When the root is done, every reachable process has been discovered, sent its search, and completed its own reply and child-report obligations."
+  },
+  "DistributedAlgorithms.BFSTermination.liveness_bound": {
+    "title": "A deadline without a configured depth",
+    "note": "On reliable bidirectional links, every reachable vertex within D hops suffices for the root to be done by round 3(2D+1). D appears in the proof and the executable uses local port information."
+  },
+  "DistributedAlgorithms.BFSTermination.messages_eq_after_bound": {
+    "title": "Two deliveries per search edge, plus child reports",
+    "note": "With reverse links, each search receives a reply and each reachable nonroot sends one report to its parent. The total is 2Eᵣ + R−1, counting directed edges with reachable tails and reachable vertices respectively."
+  },
+  "DistributedAlgorithms.BFSPiggyback.protocol": {
+    "title": "Piggyback protocol",
+    "note": "The root starts with its own input. Each search carries the sender’s stored value. A process receives its value on the same incoming port it chooses as its first BFS parent."
+  },
+  "DistributedAlgorithms.BFSPiggyback.run_projection": {
+    "title": "Plain BFS state and stored payload",
+    "note": "At each round boundary the search state agrees with the original BFS execution. A marked vertex stores the root’s payload. An unmarked vertex has no value."
+  },
+  "DistributedAlgorithms.BFSPiggyback.payload_iff_walk": {
+    "title": "Receipt and reachability",
+    "note": "A vertex holds the root’s payload exactly when a directed walk from the root can reach it by that boundary."
+  },
+  "DistributedAlgorithms.BFSPiggyback.messages_eq_bfs": {
+    "title": "Message parity on every prefix",
+    "note": "The payload fills the existing BFS message slots. The number of actual messages agrees for every finite prefix."
+  },
+  "DistributedAlgorithms.BFSPiggyback.messages_eq_reachable_edges": {
+    "title": "Exact total traffic",
+    "note": "By one round after all reachable processes receive the payload, every directed edge with a reachable tail has carried one message."
+  },
+  "DistributedAlgorithms.BFSAllRoots.protocol": {
+    "title": "One protocol for all roots",
+    "note": "Each process advances one BFS component for each root tag. It sends one bundle when any of its components is active."
+  },
+  "DistributedAlgorithms.BFSAllRoots.run_bfs_eq": {
+    "title": "Read one tag as its own BFS",
+    "note": "Unpacking one tag’s messages leaves exactly the inbox of the corresponding single-root search."
+  },
+  "DistributedAlgorithms.BFSAllRoots.distanceAt_eq_some_iff": {
+    "title": "First arrival gives the shortest distance",
+    "note": "A receiver stores the boundary when it first sees a tag. A directed walk of that length exists, and every shorter walk is ruled out."
+  },
+  "DistributedAlgorithms.BFSAllRoots.distanceAt_isSome_at_cover": {
+    "title": "Which sources reach the receiver?",
+    "note": "Once the cover includes all reachable distances from a root, its distance entry is present exactly where a walk from that root exists."
+  },
+  "DistributedAlgorithms.BFSAllRoots.messages_le_cover_mul_edges": {
+    "title": "Count each occupied edge slot once",
+    "note": "If D covers every reachable distance, the run uses at most (D+1) times the number of directed edges in physical bundles. This count measures messages, with no bound here on the number of bits per bundle."
+  },
+  "DistributedAlgorithms.BFSElection.protocol": {
+    "title": "Carry each root's UID in its BFS",
+    "note": "A process supplies only its own UID. Every physical send bundles the active per-root searches on that link."
+  },
+  "DistributedAlgorithms.BFSElection.payloadAt_eq_some_iff_walk": {
+    "title": "Recover the root's UID",
+    "note": "A received tag carries the UID its root supplied. Its entry is present at a boundary exactly when a directed walk of at most that many hops reaches the receiver."
+  },
+  "DistributedAlgorithms.BFSElection.decisionAt_isSome_iff_all_walks": {
+    "title": "Know when to decide",
+    "note": "The known roster lets a receiver check whether every root has reached it. Readiness depends on the local table."
+  },
+  "DistributedAlgorithms.BFSElection.election_correct": {
+    "title": "Elect the unique maximum UID",
+    "note": "With distinct UIDs, a common bound D on directed hop distances guarantees that by round D the maximum UID has announced leader and all other processes have announced nonleader."
+  },
+  "DistributedAlgorithms.BFSElection.decision_persistent": {
+    "title": "Keep the decision",
+    "note": "Each complete UID table remains complete and gives the same decision at every later boundary."
+  },
+  "DistributedAlgorithms.BFSElection.messages_eq_allRoots": {
+    "title": "Count actual occupied slots",
+    "note": "Adding UID payloads preserves the number of physical messages at every prefix. This equality counts bundles and leaves their bit size open."
+  },
+  "DistributedAlgorithms.BFSDiameter.maxProtocol": {
+    "title": "Send one maximum to the parent",
+    "note": "Start with the local input. Wait until each registered child has sent a report, then take the maximum of those reports and the local input. Freeze that result and send it once to the parent."
+  },
+  "DistributedAlgorithms.BFSDiameter.heightAt_complete": {
+    "title": "Compute the height of each BFS tree",
+    "note": "The input at each vertex is its observed BFS depth from this root. The root receives their maximum, and some reachable vertex attains that depth."
+  },
+  "DistributedAlgorithms.BFSDiameter.diameter_end_to_end": {
+    "title": "Convergecast the heights to the collector",
+    "note": "Every vertex contributes its completed root height to the collector’s tree. The collector reports an attained maximum over all pairs’ shortest distances. The bound for each individual convergecast counts actual scalar deliveries."
+  },
+  "DistributedAlgorithms.BFSDiameter.scheduledDiameter_correct": {
+    "title": "Schedule the phases using the known roster",
+    "note": "With n vertices, n−1 rounds cover discovery and bound each aggregation stage. The schedule also uses the existing reverse registration round. It requires the known roster size and bidirectional links."
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration.protocol": {
+    "title": "Search and return notices share directed links",
+    "note": "Each process relays the search once. When it joins the tree, it also starts one tagged flood announcing its own parent. A directed link carries one bundle with the active search and notices."
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration.reply_sound": {
+    "title": "Every observed reply matches the chosen parent",
+    "note": "A returned notice gives the current, persistent BFS parent of the outgoing neighbor. A receiver can recognize acceptance even when the reply went through other vertices."
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration.registration_complete": {
+    "title": "Every process learns its exact children",
+    "note": "By twice a directed diameter bound, every outgoing port has replied and each local accepted-port set agrees with the parent choices in the BFS tree."
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration.messages_le_deadline": {
+    "title": "Count one physical message for each bundle",
+    "note": "Every prefix sends at most (2D+1) times the number of directed edges, since there is at most one bundle per edge each round and none in the quiet suffix."
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration.tagEdgeSends_le_one": {
+    "title": "Each notice crosses a directed edge at most once",
+    "note": "An origin tag becomes active once at each relay. Bounding the number of carried tags separately accounts for payload inside the bundles."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.run_reg_eq": {
+    "title": "Completion preserves child registration",
+    "note": "Adding completion notices preserves the original child-registration run at every round."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.done_children_done_strict": {
+    "title": "Children finish before their parent",
+    "note": "When a process finishes, every child in its BFS tree has finished in a strictly earlier round."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.root_done_implies_all_reachable_done": {
+    "title": "Root completion covers every reachable process",
+    "note": "The root can report completion only after all reachable processes have joined the BFS tree and finished locally."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.completion_complete": {
+    "title": "A directed diameter bound gives a quadratic deadline",
+    "note": "A directed diameter bound D gives local completion and exact child sets everywhere by 2D + (D+1)²."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.messages_le_deadline": {
+    "title": "Physical messages count complete bundles",
+    "note": "Count each nonempty bundle as one physical message per directed edge. After the final forwarding round no further traffic is possible."
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion.doneTagEdgeSends_le_one": {
+    "title": "Each completion tag crosses an edge at most once",
+    "note": "Each relay forwards a particular completion tag at most once on each directed edge."
+  },
+  "DistributedAlgorithms.SyncShortestPaths.bounded_walk_minimum": {
+    "title": "Rounds bound the number of hops",
+    "note": "At round t through the deadline, a finite estimate is realized by a walk with at most t hops. The estimate is no larger than the weight of any such walk."
+  },
+  "DistributedAlgorithms.SyncShortestPaths.final_shortest": {
+    "title": "The deadline gives global shortest distances",
+    "note": "With nonnegative real weights, removing cycles cannot increase weight. By round n−1, every finite estimate is optimal among walks of any length."
+  },
+  "DistributedAlgorithms.SyncShortestPaths.final_parent_chain": {
+    "title": "Recorded parents trace shortest paths from the root",
+    "note": "Each finite result is supported by a chain of the actual recorded parent links. The sum of the edge weights from the root to each vertex on the chain equals that vertex’s final distance, even when some edges cost zero."
+  },
+  "DistributedAlgorithms.SyncShortestPaths.messages_exact": {
+    "title": "Every edge carries one estimate per active round",
+    "note": "Infinity is a transmitted value. A prefix of t rounds carries exactly min(t, n−1) times the number of directed edges in physical messages."
+  },
+  "DistributedAlgorithms.SyncMSTMinimum.selected_sound": {
+    "title": "The root obtains a lightest outgoing edge",
+    "note": "The selected edge crosses the fragment boundary and weighs no more than any other crossing edge."
+  },
+  "DistributedAlgorithms.SyncMSTMinimum.selected_none_iff": {
+    "title": "An empty result means there is no outgoing edge",
+    "note": "An empty result at the root at the phase deadline is equivalent to the absence of any edge crossing the fragment boundary."
+  },
+  "DistributedAlgorithms.SyncMSTMinimum.selected_none_iff_spanning": {
+    "title": "An empty root result detects a spanning fragment",
+    "note": "If the network is connected, any proper fragment has an outgoing edge. A root with an empty final result therefore represents the whole roster."
+  },
+  "DistributedAlgorithms.SyncMSTMinimum.messages_phase": {
+    "title": "Labels and reports have distinct costs",
+    "note": "The phase uses one label per directed port and one report per nonroot. Even an empty report is sent."
+  },
+  "DistributedAlgorithms.SyncMSTMinimum.phase_preserves_mst": {
+    "title": "Simultaneous choices are safe",
+    "note": "With distinct edge weights, adding the chosen edges to the certified forest preserves acyclicity. If the union is connected, it is a minimum spanning tree."
+  },
+  "DistributedAlgorithms.SyncMSTJoin.parentGraph_reachable_iff": {
+    "title": "Old parent links recover the fragments",
+    "note": "Two vertices are connected by old parent links exactly when they have the same fragment label."
+  },
+  "DistributedAlgorithms.SyncMSTJoin.oldFragment_subset_joinedComponent": {
+    "title": "The join keeps old fragments intact",
+    "note": "Every vertex in an old fragment remains reachable from any member of that fragment after selected edges are added."
+  },
+  "DistributedAlgorithms.SyncMSTJoin.all_joinedComponents_card_ge_twice": {
+    "title": "Every nonterminal join doubles the minimum size",
+    "note": "In a connected network with more than one old fragment, each old fragment reaches another across an edge chosen by its root. The two old fragments are disjoint, so the new component has at least twice the old minimum size."
+  },
+  "DistributedAlgorithms.SyncMSTJoin.joined_forest_and_minimum": {
+    "title": "The joined forest retains the MST guarantee",
+    "note": "On a connected network with distinct edge weights, the join preserves the cut certificate and acyclicity. A connected joined graph is a minimum spanning tree."
+  },
+  "DistributedAlgorithms.SyncMSTRoots.existsUnique_mutualEdge": {
+    "title": "The joined fragment has one mutually selected edge",
+    "note": "Following the selected edges leads to a pair of old fragments that chose the same edge. Distinct weights rule out ties between different edges."
+  },
+  "DistributedAlgorithms.SyncMSTRoots.existsUnique_seedBool": {
+    "title": "The higher-UID endpoint seeds the next fragment",
+    "note": "Each joined component in a nonterminal phase has one such endpoint. The theorem looks up the two reports in the phase snapshot. The local check takes those reports as inputs, so report delivery is a separate step."
+  },
+  "DistributedAlgorithms.SyncMSTNotify.delivery_classify": {
+    "title": "Each choice follows the old tree and its selected link",
+    "note": "An old root's choice passes from each parent to its child. The selected source then sends the choice across its outgoing edge."
+  },
+  "DistributedAlgorithms.SyncMSTNotify.localPort_iff_joinedGraph_adj": {
+    "title": "The notified ports give the joined graph",
+    "note": "Each process knows its old tree ports and the selected edges incident to it."
+  },
+  "DistributedAlgorithms.SyncMSTNotify.existsUnique_seed_local": {
+    "title": "The two delivered choices identify the new root",
+    "note": "The local check identifies the higher endpoint when both old fragments chose the same edge."
+  },
+  "DistributedAlgorithms.SyncMSTNotify.messages_notify_le": {
+    "title": "The notification stage sends at most n messages",
+    "note": "Each old tree edge carries one downcast. Each fragment that chose an edge contributes one crossing send."
+  },
+  "DistributedAlgorithms.SyncMSTReroot.joined_validForest": {
+    "title": "The flood builds the next rooted forest",
+    "note": "The first message assigns a process its root label and a parent one level closer to the seed."
+  },
+  "DistributedAlgorithms.SyncMSTReroot.joined_parentGraph_eq": {
+    "title": "The new parents recover the joined forest",
+    "note": "On the acyclic joined graph, each new component has exactly the edges installed by notifications."
+  },
+  "DistributedAlgorithms.SyncMSTReroot.joined_delivery_isSome_iff": {
+    "title": "Each joined edge carries one reroot message",
+    "note": "A process forwards the root label once and leaves out its parent port."
+  },
+  "DistributedAlgorithms.SyncMSTIteration.iterForest_fragment_card_ge_min": {
+    "title": "Fragments grow between phase boundaries",
+    "note": "While the forest has several components, each joins at least one other component."
+  },
+  "DistributedAlgorithms.SyncMSTIteration.syncMST_log2": {
+    "title": "One component yields a minimum spanning tree",
+    "note": "The edges selected by the verified stages retain their cut certificates as the forest grows."
+  },
+  "DistributedAlgorithms.SyncMSTIteration.iterMessages_le": {
+    "title": "Each phase has a bounded cost",
+    "note": "The proof sums the occupied message slots in selection, notification and rerooting."
+  },
+  "DistributedAlgorithms.SyncMSTTermination.parent_delivery_downcast_none_iff": {
+    "title": "The parent delivers an explicit empty report",
+    "note": "The notification run carries the root's empty selection on each parent-to-child tree edge."
+  },
+  "DistributedAlgorithms.SyncMSTTermination.stopped_iff": {
+    "title": "Each process waits for its local notification",
+    "note": "Only at or after the scheduled depth can a process interpret the empty report as a stop decision."
+  },
+  "DistributedAlgorithms.SyncMSTTermination.syncMST_local_log2_succ": {
+    "title": "Every process can stop with a minimum spanning tree",
+    "note": "Local decisions preserve the certified forest after the terminal notification."
+  },
+  "DistributedAlgorithms.SyncMSTRejection.phase_local_minimum": {
+    "title": "Ordered tests find the lightest outgoing port",
+    "note": "Each process waits for the tested neighbor's reply and remembers a same-fragment rejection."
+  },
+  "DistributedAlgorithms.SyncMSTRejection.phases_message_bound": {
+    "title": "A rejected directed port is charged once",
+    "note": "Fragments only join, so a recorded internal port needs no further test. Each process can have at most one of its outgoing probes accepted per phase."
+  },
+  "DistributedAlgorithms.SyncMSTRejection.syncMST_rejection_log2_succ": {
+    "title": "The optimized run produces a minimum spanning tree",
+    "note": "Ordered tests feed the existing report and notification stages, preserving the certified result while reducing occupied message slots."
+  },
+  "DistributedAlgorithms.SyncMSTElection.liftedWeight_injective": {
+    "title": "Break edge-weight ties consistently",
+    "note": "Both endpoints compare the same key: the original weight, then the smaller and larger endpoint identifiers."
+  },
+  "DistributedAlgorithms.SyncMSTElection.isMinimumTree_of_lifted": {
+    "title": "Keep the original objective",
+    "note": "The first coordinate of the sum of the keys is exactly the sum of original edge weights."
+  },
+  "DistributedAlgorithms.SyncMSTElection.syncMST_election_log2_succ": {
+    "title": "Elect the final root",
+    "note": "Each halted process checks its own parent pointer. The root declares itself leader and every other process declares itself a nonleader."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.phase_boundary_summary": {
+    "title": "Three rounds per stage",
+    "note": "Active processes exchange priorities, then send winner notices and loser notices. Survivors update their neighbor lists from the notices."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.decision_independent": {
+    "title": "Adjacent vertices cannot both win",
+    "note": "A process joins only if its sampled priority exceeds every received priority. Equal priorities may leave both neighbors active."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.decision_maximal_independent": {
+    "title": "A completed run dominates every vertex",
+    "note": "Every process that drops out without joining has a neighbor that joined. When all processes have decided, the selected vertices form a maximal independent set."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.expected_remaining_edges_contract": {
+    "title": "A phase removes edges in expectation",
+    "note": "Each endpoint benefits from a neighbor whose priority strictly exceeds every other priority in the union of their active neighborhoods. The bound includes ties in the finite sample space."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.undecided_probability_bound": {
+    "title": "Few live edges imply few unfinished runs",
+    "note": "Each phase uses fresh priorities. Iterating the one-phase contraction bounds the chance of a remaining edge. One more phase decides all isolated survivors."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.almost_sure_maximal_independent_set": {
+    "title": "The protocol finishes almost surely",
+    "note": "The chance that some process is still undecided tends to zero. At the first completed boundary, the selected vertices form a maximal independent set."
+  },
+  "DistributedAlgorithms.SyncLubyMIS.expected_rounds_log_bound": {
+    "title": "The expected number of synchronous rounds is logarithmic",
+    "note": "Sum the probabilities of an unfinished stage and count three rounds per stage. Once the geometric bound falls below one, the remaining tail sums to a constant."
   }
 }
