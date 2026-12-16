@@ -21,3 +21,9 @@ Open `#stars` in the interactive reader for the radial atlas. The overview group
 Every chapter thumbnail opens the same book-wide atlas. To add a chapter, import its Lean modules from the project entry point, register each fully qualified module and its chapter and display label in `atlas-modules.json`, and add its declaration notes. Set the chapter field on any guided questions. Rebuilding updates the shared graph, cross-chapter references and every thumbnail. Each declaration counts toward its owning module’s chapter.
 
 Documented inductive types display their source. The inductive declaration itself has no value body and therefore has no outgoing body-reference edges; constructor signatures are not used to infer additional edges.
+
+## Theorem Map
+
+Open [Theorem Map](../theorems.en.html) from the reader or the source archive. The conceptual view compares models and guarantees. The proof view follows compiled Lean body references, including intermediate declarations omitted from the atlas.
+
+The order in `theorem-map/selection.json` assigns stable IDs to the 50 theorems. The conceptual comparisons and proof diagram use those IDs. Keep their order when editing a title. The reader build finds shortest paths through the full source-located export, removes links already represented through another selected theorem, and embeds the source of each retained step. After changing a selection or proof, check the diagram layout and the paired explanations.

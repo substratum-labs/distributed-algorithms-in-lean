@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/pages.yml
       - docs/index.en.html
+      - docs/theorems.en.html
       - docs/stars.svg
       - LICENSE
       - 'LICENSES/**'
@@ -29,7 +30,7 @@ jobs:
       - name: Stage the interactive reader and licenses
         run: |
           mkdir -p _site/docs
-          cp docs/index.en.html docs/stars.svg _site/docs/
+          cp docs/index.en.html docs/theorems.en.html docs/stars.svg _site/docs/
           cp LICENSE _site/
           cp -R LICENSES _site/
           cat > _site/index.html <<'HTML'

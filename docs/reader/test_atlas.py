@@ -2566,6 +2566,36 @@ class AtlasGrowthTest(unittest.TestCase):
                 self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
 
 
+class TheoremMapTest(unittest.TestCase):
+    def test_reduction_retains_helpers_and_reachability(self):
+        from theorem_map import reduce_paths
+
+        selection = [dict(name=name) for name in ("base", "middle", "end", "independent")]
+        refs = {"middle": ["helper"], "helper": ["base"], "end": ["base", "middle"]}
+        edges, reach = reduce_paths(selection, refs)
+        self.assertEqual(reach, 3)
+        self.assertEqual(edges, [
+            dict(a=1, b=2, path=["base", "helper", "middle"]),
+            dict(a=2, b=3, path=["middle", "end"]),
+        ])
+
+    def test_theorem_map_matches_reader(self):
+        from build import DOCS
+
+        html = (DOCS / "theorems.en.html").read_text()
+        data = json.loads(html.split('id="theorems">', 1)[1].split("</script>", 1)[0])
+        nodes = data["nodes"]
+        self.assertEqual(len(nodes), 50)
+        self.assertEqual({node["ch"] for node in nodes}, set(range(1, 26)))
+        self.assertEqual((data["reach"], len(data["edges"])), (53, 30))
+        for edge in data["edges"]:
+            self.assertEqual(edge["path"][0], nodes[edge["a"] - 1]["name"])
+            self.assertEqual(edge["path"][-1], nodes[edge["b"] - 1]["name"])
+            for name in edge["path"]:
+                self.assertTrue(data["refs"][name]["code"].strip())
+        self.assertIn('href="theorems.en.html"', (DOCS / "index.en.html").read_text())
+
+
 class ReleaseReaderTest(unittest.TestCase):
     def test_publisher_order_preserves_existing_bookmarks(self):
         from build import DOCS, load

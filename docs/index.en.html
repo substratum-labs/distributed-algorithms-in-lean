@@ -28,6 +28,11 @@ h2 { font-size:1.65rem }
 .lead { max-width:740px; font-size:1.15rem; color:#415959 }
 small,.folio,.up,.codehead { font-size:13px; color:var(--muted) }
 .folio { margin-top:9px; letter-spacing:.055em }
+@media(max-width:650px) {
+  header,footer {flex-wrap:wrap}
+  header {gap:8px}
+  main {padding:24px 16px 45px}
+}
 .paths { margin:22px 0 }
 .paths a,.more { display:inline-block; padding:7px 0; font-weight:600; margin-right:15px }
 .section-head { margin-top:35px; border-top:2px solid var(--ink); padding-top:18px; display:flex; justify-content:space-between; align-items:baseline; gap:12px }
@@ -74,55 +79,48 @@ td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9ee
 .caption a { flex-shrink:0 }
 @media(max-width:800px) { .atlas {grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media(max-width:650px) {
-  header,footer,.section-head,.caption { flex-wrap:wrap } header { gap:8px }
-  main {padding:24px 16px 45px}.atlas {grid-template-columns:1fr;gap:18px}
+  .section-head,.caption { flex-wrap:wrap }
+  .atlas {grid-template-columns:1fr;gap:18px}
   .row { grid-template-columns:1fr auto;gap:4px }.row small {grid-column:1/-1}
   .canvas {grid-template-columns:minmax(0,1fr);gap:22px;align-items:stretch}.neighbors {margin-left:34px}
   .switches label {margin-left:0}.caption {gap:2px}
 }
 
 /* Chapter atlas: the copper line traces an actual shortest reference path. */
-body:has(.astral) {background:#091d20;color:#e4e8d6}
-body:has(.astral) header,body:has(.astral) footer {border-color:#38504e}
-body:has(.astral) header a,body:has(.astral) footer a {color:#c6d6c9}
-body:has(.astral) main {max-width:1350px;padding-top:20px}
-.astral {color:#d8e2cf;font:16px/1.55 system-ui,sans-serif}
-.astral a {color:#a7e3cc}
-.sky-mast,.sky-section,.sky-key,.sky-group,.sky-heading,.sky-actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sky-mast,.sky-key,.sky-section {border-bottom:1px solid #3a5953;padding:10px 0}
-.sky-mast span,.sky-heading dt,.sky-key,.sky-note code {font-family:"IBM Plex Mono",ui-monospace,monospace}
-.sky-mast span {color:#e8c992;letter-spacing:.16em;font-size:13px}
-.sky-heading {padding:22px 0 12px;align-items:flex-end}
-.sky-heading h1 {color:#f1e5c3;margin:0 0 9px}
-.sky-heading em {font-style:normal;color:#e6ae75}
-.sky-heading p {max-width:680px;color:#b1c6bd;margin:0}
-.sky-heading dl {display:flex;gap:20px;margin:0}.sky-heading dt {font-size:26px;color:#ecdab3}.sky-heading dd {margin:0;color:#b8c7bb;font-size:12px;white-space:nowrap}
-.sky-grid {display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,.85fr);gap:clamp(22px,4vw,60px);align-items:start}
+.sky-plate {background:#091d20;border-radius:12px;padding:10px;min-width:0}
+.sky-key {padding:10px 4px}
+.sky-section,.sky-key,.sky-group,.sky-heading,.sky-actions {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sky-section {border-bottom:1px solid var(--line);padding:10px 0}
+.sky-heading dt,.sky-key,.sky-note code {font-family:"IBM Plex Mono",ui-monospace,monospace}
+.sky-heading {margin:0 0 24px;align-items:flex-end}
+.sky-heading h1 {margin-bottom:9px}
+.sky-heading em {font-style:normal;color:var(--teal)}
+.sky-heading p {max-width:680px;color:var(--muted);margin:0}
+.sky-heading dl {display:flex;gap:20px;margin:0}.sky-heading dt {font-size:26px;color:var(--teal)}.sky-heading dd {margin:0;color:var(--muted);font-size:12px;white-space:nowrap}
+.sky-grid {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.85fr);gap:clamp(22px,3vw,36px);align-items:start}
 .sky {display:block;width:100%;height:auto}.sky text {font-family:Georgia,serif}
 .sky-stars a {cursor:pointer}.sky-stars a:hover circle:nth-of-type(2),.sky-stars a:focus circle:nth-of-type(2) {fill:#fff;opacity:.7}
 .sky-stars .lit circle:nth-of-type(2) {fill:#ffcd89;opacity:.45}
 .sky-route path {fill:none;stroke:#ffd197;stroke-width:2.8;filter:drop-shadow(0 0 2px #d19045)}
 .sky-wires .muted,.sky-stars .muted {opacity:.12}
-.sky-section {margin-top:16px}.sky-section h2 {font-size:20px;color:#e6d7ae;margin:0}.sky-section small,.sky-group small {color:#b2c7b9}
-.sky-section a,.sky-group {text-decoration:none}.sky-group {padding:5px 0;justify-content:flex-start;color:#cddaca!important}.sky-group span {color:var(--star);flex-shrink:0;white-space:nowrap}.sky-group small {margin-left:auto}.sky-group[aria-pressed=true]{text-decoration:underline;color:#fff!important}
-.sky-note {border-left:2px solid #c5895e;padding-left:12px;margin:16px 0}.sky-note h3 {color:#efdcac;font-size:19px}.sky-note code {font-size:12px;color:#b6cfc1}.sky-note p {margin:7px 0;color:#bfcec3;font-size:14px}
-.sky-actions {justify-content:flex-start;flex-wrap:wrap}.sky-actions a {border:1px solid #57786b;border-radius:3px;text-decoration:none;padding:4px 9px;font-size:14px}
+.sky-section {margin-top:16px}.sky-section h2 {font-size:20px;color:var(--ink);margin:0}.sky-section small,.sky-group small {color:var(--muted)}
+.sky-section a,.sky-group {text-decoration:none}.sky-group {padding:5px 0;justify-content:flex-start;color:var(--ink)}.sky-group span {color:var(--teal);flex-shrink:0;white-space:nowrap}.sky-group small {margin-left:auto}.sky-group[aria-pressed=true]{text-decoration:underline;color:var(--teal)}
+.sky-note {border-left:2px solid var(--copper);padding-left:12px;margin:16px 0}.sky-note h3 {color:var(--ink);font-size:19px}.sky-note code {font-size:12px;color:var(--muted)}.sky-note p {margin:7px 0;color:var(--muted);font-size:14px}
+.sky-actions {justify-content:flex-start;flex-wrap:wrap}.sky-actions a {border:1px solid var(--line);border-radius:3px;text-decoration:none;padding:4px 9px;font-size:14px}
 .sky-key {margin:0;flex-wrap:wrap;border-top:1px solid #35544c;color:#9eb4a4;font-size:12px}.sky-key span:last-child {color:#f3c88c}
-.sky-chain {margin:16px 0;color:#e5c08e}.sky-chain ol {padding-left:1.5em;font-size:14px}.sky-chain li {padding-left:.3em}
-@media(max-width:790px){.sky-heading{align-items:flex-start;flex-direction:column}.sky-grid{display:block}.sky-heading dl {gap:20px}.sky-heading dt{font-size:21px}.sky-side{padding:0 4px}.sky-mast span{font-size:11px}}
+.sky-chain {margin:16px 0;color:var(--copper)}.sky-chain ol {padding-left:1.5em;font-size:14px}.sky-chain li {padding-left:.3em}
+@media(max-width:790px){.sky-heading{align-items:flex-start;flex-direction:column}.sky-grid{display:block}.sky-heading dl {gap:20px}.sky-heading dt{font-size:21px}.sky-side{padding:0 4px}}
 
 .atlas-thumb {display:inline-flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 20px 8px 8px;text-decoration:none;margin:5px 0 16px;max-width:100%}
 .atlas-thumb img {width:112px;height:112px;border-radius:5px;background:#091d20}
 .atlas-thumb small {display:block;margin-top:5px}.atlas-thumb:hover {border-color:var(--teal)}
 .codehead {flex-wrap:wrap}
 
-.sky-groups {max-height:min(45vh,26rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#57786b #0b2022;padding:6px 8px 6px 0}
+.sky-groups {max-height:min(45vh,26rem);overflow-y:auto;overscroll-behavior:contain;scrollbar-color:var(--teal) var(--paper);padding:6px 8px 6px 0}
 .sky-groups:focus-visible {outline:2px solid #e6ae75;outline-offset:4px}
 
 .sky-group {scroll-margin-block:6px}
 
-.sky-heading h1 {line-height:1.12}
-.sky-heading p {font-size:15px}
 .chapter-rim a {cursor:pointer;outline:none}
 .chapter-rim text {font:600 11px ui-monospace,monospace;pointer-events:none}
 .chapter-rim .rim-other {opacity:.19}
@@ -133,25 +131,25 @@ body:has(.astral) main {max-width:1350px;padding-top:20px}
 .chapter-view .sky-stars a > g,.chapter-view .sky-stars a > circle:nth-of-type(2) {fill:var(--module-color)}
 .chapter-view .sky-stars .lit > circle:nth-of-type(2) {fill:#ffcd89}
 .active-module-rim {stroke-width:6}
-.atlas-back {padding:4px 11px;border:1px solid #55706a;border-radius:4px;text-decoration:none}
+.sky-group .module-marker {color:color-mix(in srgb,var(--star),black 45%)}
 .sky-side .sky-section:first-child {margin-top:3px}
-.sky-groups {max-height:min(64vh,34rem)}
-.sky-group {padding:8px 3px;border-bottom:1px solid #29433f;align-items:center}
-.sky-group:hover,.sky-group:focus-visible {background:#163634}
+.sky-groups {max-height:min(56vh,27rem)}
+.sky-group {padding:8px 3px;border-bottom:1px solid var(--line);align-items:center}
+.sky-group:hover,.sky-group:focus-visible {background:#e8ede5}
 .sky-group strong {font-size:14px;font-weight:500;line-height:1.3}
 .sky-group small {font:12px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chapter-index-number {font:13px ui-monospace,monospace;padding:3px 0;width:35px;text-align:center;border-left:3px solid var(--star);background:#173431}
+.chapter-index-number {font:13px ui-monospace,monospace;padding:3px 0;width:35px;text-align:center;border-left:3px solid var(--star);background:#e8ede5}
 .module-row div {min-width:0}
-.module-row code {display:block;font:11px ui-monospace,monospace;color:#9aafa6;overflow-wrap:anywhere;margin-top:3px}
+.module-row code {display:block;font:11px ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere;margin-top:3px}
 .sky-stars .muted.lit {opacity:1}
 .sky-note code {overflow-wrap:anywhere}
-.atlas-empty {font-size:14px;color:#b1c6bd}
-@media(max-width:790px){.sky-groups {max-height:24rem}.sky-heading h1{font-size:clamp(29px,6vw,42px)}}
+.atlas-empty {font-size:14px;color:var(--muted)}
+@media(max-width:790px){.sky-groups {max-height:24rem}}
 </style>
 </head>
 <body>
 <header><a class="brand" href="#home">Distributed Algorithms <em>in Lean</em></a>
-<nav aria-label="Reader navigation"><a href="#home">Book outline</a><a href="#questions">Questions</a><a href="#graph">Proof graph</a><a href="#stars">Star atlas</a></nav></header>
+<nav aria-label="Reader navigation"><a href="#home">Book outline</a><a href="#questions">Questions</a><a href="theorems.en.html">Theorem Map</a><a href="#graph">Proof graph</a><a href="#stars">Star atlas</a></nav></header>
 <main id="reader" tabindex="-1"></main>
 <template id="star-plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" class="sky" aria-label="Distributed Algorithms · Proof atlas">
 <title>Distributed Algorithms · Proof atlas</title>
@@ -178,7 +176,7 @@ function starsView(name, sector, origin) {
   const prefix = origin ? '#stars/chapter/'+origin.number : '#stars';
   const starLink = n => prefix+'/'+encodeURIComponent(n);
   const chapterLabel = c => String(c.number).padStart(2,'0');
-  const back = origin ? '<a href="#stars" class="atlas-back">← All chapters</a>' : homeLink;
+  const back = origin ? '<a href="#stars" class="up">← All chapters</a>' : homeLink;
   const heading = origin ? 'Chapter '+chapterLabel(origin)+' <em>·</em> '+esc(origin.title)
     : 'Book-wide proof <em>atlas</em>';
   const intro = origin
@@ -202,7 +200,7 @@ function starsView(name, sector, origin) {
     '<div class="sky-actions"><a href="'+sourceLink(name)+'">Read the Lean source ↗</a><a href="'+graphLink(name)+'">Explore dependencies ↗</a></div>'+
     '<details class="sky-chain" open><summary>Shortest reference path · '+(path.length-1)+'</summary><ol>'+
     path.map(n=>'<li><a href="'+starLink(n)+'">'+esc(nodes[n].title)+'</a></li>').join('')+'</ol></details>' : '';
-  return '<div class="astral '+(origin?'chapter-view':'atlas-overview')+'"><div class="sky-mast"><span>✧ DISTRIBUTED ALGORITHMS / ATLAS</span>'+back+'</div>'+
+  return '<div class="astral '+(origin?'chapter-view':'atlas-overview')+'">'+back+
     '<div class="sky-heading"><div><h1>'+heading+'</h1><p>'+intro+'</p></div>'+
     '<dl>'+numbers.map(([v,k])=>'<div><dt>'+v.toLocaleString('en-US')+'</dt><dd>'+k+'</dd></div>').join('')+'</dl></div>'+
     '<div class="sky-grid"><div class="sky-plate">'+document.getElementById('star-plate').innerHTML+
@@ -304,7 +302,7 @@ const questionLinks = (items=questions) => items.map(q =>
 function home() {
   return '<p class="folio">A companion to Nancy A. Lynch’s Distributed Algorithms</p><h1>Distributed algorithms</h1>'+
     '<p class="lead">Read the algorithms and their proofs as the model changes from synchronous networks to asynchronous and partially synchronous systems.</p>'+
-    '<div class="paths"><a href="#contents">Browse 25 chapters ↓</a><a href="#questions">Start with a question →</a><a href="#stars">Star atlas →</a><a href="#graph">Follow a proof →</a></div>'+
+    '<div class="paths"><a href="#contents">Browse 25 chapters ↓</a><a href="#questions">Start with a question →</a><a href="theorems.en.html">Theorem Map →</a><a href="#stars">Star atlas →</a><a href="#graph">Follow a proof →</a></div>'+
     '<div class="section-head"><h2>How the book fits together</h2><small>Choose a chapter for its topic guide and available proofs</small></div>'+
     '<div class="atlas">'+contents.map(p=>'<section><h3>'+esc(p.part)+'</h3>'+p.chapters.map(c=>
       '<a class="chapter '+(Object.values(nodes).some(n=>n.chapter===c.number)?'active':'')+'" href="#chapter/'+c.number+'"><span>'+String(c.number).padStart(2,"0")+'</span>'+esc(c.title)+(Object.values(nodes).some(n=>n.chapter===c.number)?'<em>Read proofs →</em>':'')+'</a>').join("")+'</section>').join("")+'</div>';
