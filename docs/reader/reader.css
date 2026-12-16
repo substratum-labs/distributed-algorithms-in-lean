@@ -7,7 +7,7 @@
 body { margin: 0; font: 16px/1.65 "Source Sans 3", system-ui, sans-serif; background: var(--paper); color: var(--ink) }
 header, footer { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:16px max(5vw, calc((100vw - 1100px)/2)); border-bottom:1px solid var(--line) }
 header a, footer a { text-decoration:none }
-header nav,.paths,.roots,.crumb,.switches { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+header nav,.paths,.crumb,.switches { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
 header nav a { font-size:14px; color:var(--ink) }
 .brand { font: bold 21px Georgia,serif; color:var(--ink) }
 .brand em { font-weight:normal; color:var(--teal) }
@@ -23,14 +23,14 @@ h2 { font-size:1.65rem }
 .lead { max-width:740px; font-size:1.15rem; color:#415959 }
 small,.folio,.up,.codehead { font-size:13px; color:var(--muted) }
 .folio { margin-top:9px; letter-spacing:.055em }
-.paths,.roots { margin:22px 0 }
+.paths { margin:22px 0 }
 .paths a,.more { display:inline-block; padding:7px 0; font-weight:600; margin-right:15px }
 .section-head { margin-top:35px; border-top:2px solid var(--ink); padding-top:18px; display:flex; justify-content:space-between; align-items:baseline; gap:12px }
 .atlas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 32px }
 .atlas section { border-top:1px solid var(--line); padding-top:12px }
 .atlas h3 { font-size:1.02rem; color:var(--muted) }
 .chapter { display:flex; align-items:baseline; gap:8px; border-bottom:1px solid #e0e5db; padding:6px 0; text-decoration:none; color:var(--ink) }
-.chapter span { color:var(--muted); font:12px ui-monospace,monospace }
+.chapter span { flex:none; white-space:nowrap; color:var(--muted); font:12px ui-monospace,monospace }
 .chapter.active { color:var(--teal); font-weight:650 }
 .chapter em { margin-left:auto; font-size:11px; font-style:normal; white-space:nowrap }
 .row { display:grid; grid-template-columns:140px 1fr auto; gap:18px; padding:18px 8px; border-top:1px solid var(--line); text-decoration:none; align-items:baseline }
@@ -42,8 +42,11 @@ pre { margin:0; overflow:auto; padding:17px; border:1px solid var(--line); backg
 pre code { overflow-wrap:normal } pre b { color:#834427 }
 table { width:min(100%,750px); margin:20px 0; border-collapse:collapse; text-align:center }
 td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9eee5 }
-.roots a { text-decoration:none; border:1px solid var(--line); border-radius:20px; padding:5px 14px }
-.roots a[aria-current] { border-color:var(--teal); background:#dcebe3 }
+#proof-search { width:100%; padding:12px 16px; margin:6px 0 24px; border:1px solid var(--line); border-radius:8px; font:inherit; color:var(--ink); background:white }
+#proof-results h2 { margin-top:24px; font-size:1.25rem }
+.proof-result { display:block; padding:12px 0; border-top:1px solid var(--line); text-decoration:none }
+.proof-result code { display:block; color:var(--muted); font-size:13px }
+.chapter-proofs { margin-left:12px }
 .explorer { padding:18px clamp(12px,3vw,34px) 24px; border-radius:14px; background:#102c30; color:#e5f3e9; box-shadow:0 8px 22px #173c3016 }
 .crumb { gap:7px; font:12px/1.6 ui-monospace,monospace; padding-bottom:13px; border-bottom:1px solid #476064 }
 .crumb a { color:#c4e4d9 }.crumb span { color:#edb783 }
@@ -70,7 +73,7 @@ td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9ee
   main {padding:24px 16px 45px}.atlas {grid-template-columns:1fr;gap:18px}
   .row { grid-template-columns:1fr auto;gap:4px }.row small {grid-column:1/-1}
   .canvas {grid-template-columns:minmax(0,1fr);gap:22px;align-items:stretch}.neighbors {margin-left:34px}
-  .switches label {margin-left:0}.caption {gap:2px}.roots {gap:6px}.roots a {font-size:14px}
+  .switches label {margin-left:0}.caption {gap:2px}
 }
 
 /* Chapter atlas: the copper line traces an actual shortest reference path. */

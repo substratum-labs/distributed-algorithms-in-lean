@@ -6,7 +6,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-[Coverage map](coverage.en.md) · [Read by question](chapter-03.en.md) · [Proof graph](#graph) · [Offline reader](#interactive)
+[Coverage map](coverage.en.md) · [Read by question](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#questions) · [Follow a proof](https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#graph) · [Offline reader](#interactive)
 
 ## Book outline
 
@@ -55,7 +55,7 @@ An independent companion to Nancy A. Lynch’s textbook. Each chapter links to t
 
 <a id="graph"></a>
 
-## Proof dependencies
+## Example proof dependencies from Chapter 3
 
 Each arrow points to a directly used theorem. Explore further or include definitions in the interactive reader.
 
