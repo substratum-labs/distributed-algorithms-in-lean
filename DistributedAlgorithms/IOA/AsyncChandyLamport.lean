@@ -5,10 +5,10 @@ import DistributedAlgorithms.IOA.PointToPoint
 import DistributedAlgorithms.IOA.AsyncLamportClocks
 
 /-!
-# Chapter 19 — §§19.1–19.2 Consistent Cuts and the Chandy–Lamport Global Snapshot Algorithm
+# Chapter 19 — §19.2 Consistent Cuts and the Chandy–Lamport Global Snapshot Algorithm
 
 Formalizes consistent cuts and the Chandy–Lamport (1985) distributed snapshot algorithm
-(Lynch 1996, Chapter 19 §§19.1–19.2) over arbitrary asynchronous point-to-point FIFO networks
+(Lynch 1996, Chapter 19 §19.2) over arbitrary asynchronous point-to-point FIFO networks
 (`PointToPoint.network P`):
 
 1. **Consistent Cuts & Reachable Cut Configurations (`ConsistentCut`, `consistentCut_reordering_reachable`)**:
@@ -284,7 +284,7 @@ private lemma nthNodePos_count (G : Topology Node Edge) (u : Node)
     change A.length = m + 1
     rw [hEqAB, List.length_take, Nat.min_eq_left (Nat.succ_le_of_lt hLen)]
 
-/-- **Consistent-Cut Reachable Reordering Theorem (Lynch §19.1)**:
+/-- **Consistent-Cut Reachable Reordering Theorem (Lynch §19.2.1)**:
 Given any finite execution `ex : FinExec P` (without assuming process determinism) and any
 consistent cut `C : Fin ex.acts.length → Bool`, there exists a causally equivalent reordered
 execution `ex' : FinExec P` such that:

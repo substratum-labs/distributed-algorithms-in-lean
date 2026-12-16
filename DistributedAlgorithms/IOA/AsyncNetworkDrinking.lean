@@ -3,7 +3,7 @@ import Mathlib
 /-!
 # Chapter 20: Network Drinking Philosophers — Chandy–Misra (1984)
 
-Standalone Lean 4 formalization of **Lynch (1996) §20.5**:
+Standalone Lean 4 formalization of **Lynch (1996) §20.2.5**:
 **Chandy & Misra (1984)** Drinking Philosophers with dynamic per-session bottle
 subsets over an arbitrary finite undirected conflict graph `BottleGraph n`,
 layered cleanly over the hygienic dining precedence mechanism.
@@ -1169,7 +1169,7 @@ private lemma dpInv_reach {n : Nat} {G : BottleGraph n} {s : DPConfig n}
   | refl => exact dpInv_init G
   | tail _ hStep ih => obtain ⟨_, hS⟩ := hStep; exact dpInv_step ih hS
 
-/-- **Chandy–Misra (1984) Bottle & Fork Conservation (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Bottle & Fork Conservation (Lynch §20.2.5)**:
     On every conflict edge `{u, v}`, both the bottle token and the bottle-request
     token are strictly conserved with total count `1`. -/
 theorem dp_bottle_conservation {n : Nat} (G : BottleGraph n) {s : DPConfig n}
@@ -1180,7 +1180,7 @@ theorem dp_bottle_conservation {n : Nat} (G : BottleGraph n) {s : DPConfig n}
       countBottle .bottleReq (s.bottleChan u v) + countBottle .bottleReq (s.bottleChan v u) = 1) :=
   ⟨(dpInv_reach hReach).bottle_sum u v hAdj, (dpInv_reach hReach).breq_sum u v hAdj⟩
 
-/-- **Chandy–Misra (1984) Drinking Mutual Exclusion Safety (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Drinking Mutual Exclusion Safety (Lynch §20.2.5)**:
     No two adjacent philosophers simultaneously drink while both needing their
     shared bottle `{u, v}`. -/
 theorem dp_mutex_safety {n : Nat} (G : BottleGraph n) {s : DPConfig n}
@@ -1202,7 +1202,7 @@ def path4Graph : BottleGraph 4 where
   symm u v := by fin_cases u <;> fin_cases v <;> decide
   irrefl u := by fin_cases u <;> decide
 
-/-- **Chandy–Misra (1984) Concurrency Advantage over Dining Philosophers (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Concurrency Advantage over Dining Philosophers (Lynch §20.2.5)**:
     On `path4Graph` (`0 — 1 — 2 — 3`), the adjacent philosophers `1` and `2`
     (`path4Graph.adj 1 2 = true`) can **simultaneously** enter `.drinking` in a
     reachable configuration when `1` needs only `{0, 1}` and `2` needs only
@@ -1413,7 +1413,7 @@ private lemma dp_exists_source {α : Type*} [DecidableEq α] {R : α → α → 
       refine ⟨u, huS, fun v hvS hvu => huMin v ?_ hvu⟩
       exact Finset.mem_filter.mpr ⟨hvS, Relation.TransGen.head hvu hua⟩
 
-/-- **Chandy–Misra (1984) Drinking Philosophers Starvation-Freedom / Liveness (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Drinking Philosophers Starvation-Freedom / Liveness (Lynch §20.2.5)**:
     In every weakly fair execution `r`, every thirsty philosopher eventually enters `.drinking`. -/
 theorem dp_liveness {n : Nat} (G : BottleGraph n) (r : DPFairRun G)
     (i0 : Fin n) (k0 : Nat) (hThirsty0 : (r.state k0).drinkStatus i0 = .thirsty) :

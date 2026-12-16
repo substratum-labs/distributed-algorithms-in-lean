@@ -18,21 +18,14 @@ synchronous and asynchronous networks on the **`s`-Session Problem**:
 2. **Synchronous Upper Bound (`synchronous_s_session_upper_bound`)**:
    A trivial `s`-round synchronous protocol (`syncSessionProtocol`) performs one special action per
    node per round, achieving `s` sessions in `s` rounds (elapsed time `s * d` under round duration `d`).
-3. **Asynchronous Time Lower Bound (`afl83_reordering_exists`, `afl83_s_session_lower_bound`)**:
-   On any symmetric undirected graph `(Fin n, edge)` containing two nodes `u0, v0 : Fin n` at graph
-   distance `≥ D` (`D ≥ 1`), for any asynchronous timed execution `E` in which every message along an
-   edge incurs delay `≥ d` (`d > 0`) and local events at each node are time-ordered:
-   - If all events of `E` occur strictly before time `(s - 1) * D * d`, then there exists a
-     **causal reordering** `perm` of `E` (preserving local event order at every node, send-before-receive
-     for every message, and FIFO delivery order on every directed channel) that contains **fewer than
-     `s` sessions** (`¬ HasSessions ... s perm`).
-   - Consequently, if an asynchronous network algorithm solves the `s`-session problem (so every
-     causal reordering of every valid execution must contain `s` sessions), then in every `d`-delay
-     execution `E` there exists an event with timestamp `≥ (s - 1) * D * d`.
-   - Together with the `s`-round synchronous upper bound, this yields the classic `Ω(D)` multiplicative
-     time separation between synchronous and asynchronous networks (Lynch Theorem 16.9), showing that
-     Synchronizer Beta's `O(D)` per-round overhead cannot be avoided for global-synchronization tasks
-     like the `s`-session problem without paying `Ω(D)` time per session.
+3. **Asynchronous Time Lower Bound** (`afl83_special_event_lower_bound`):
+   Take a symmetric graph with two nodes at distance at least `D ≥ 1`, a positive message delay
+   `d`, and `s ≥ 1`. In a timed execution where each matched message takes at least `d`,
+   if every special action occurs strictly before `(s - 1) * D * d`, the alternating-block sort
+   gives a causal reordering with fewer than `s` sessions. Thus, if every causal reordering
+   contains `s` sessions, some special action occurs at or after the bound.
+   The clock-free FIFO protocol interface and its causal replay proof are in
+   `AsyncSessionProtocolBound`.
 -/
 
 namespace DistributedAlgorithms.Synchronizers.SessionLowerBound
@@ -121,6 +114,59 @@ def HasSessions {n : Nat} {E : Type} (loc : E → Fin n) (isSpecial : E → Bool
 /-- **Monotonicity of `HasSessions` under suffixes / bucket lower bounds**:
 If a trace `seq` is sorted in non-decreasing order of `bucket : E → Nat`, all elements have
 `b ≤ bucket e`, and `u0` events always have even buckets while `v0` events always have odd buckets,
+then `HasSessions s seq` (for `s ≥ 1`) forces a special event in `seq` with `b + s ≤ bucket e`. -/
+lemma hasSessions_special_bucket_lower_bound {n : Nat} {E : Type}
+    (loc : E → Fin n) (isSpecial : E → Bool) (bucket : E → Nat)
+    (u0 v0 : Fin n)
+    (hEven : ∀ e, loc e = u0 → bucket e % 2 = 0)
+    (hOdd : ∀ e, loc e = v0 → bucket e % 2 = 1)
+    {s : Nat} (hs : 1 ≤ s) :
+    ∀ {seq : List E} {b : Nat},
+      seq.Pairwise (fun x y => bucket x ≤ bucket y) →
+      (∀ e ∈ seq, b ≤ bucket e) →
+      HasSessions loc isSpecial s seq →
+      ∃ e ∈ seq, isSpecial e = true ∧ b + s ≤ bucket e := by
+  induction s, hs using Nat.le_induction with
+  | base =>
+    intro seq b _ hGe ⟨pre, suf, hEq, hAll, _⟩
+    obtain ⟨eU, heU, hSpecialU, hLocU⟩ := hAll u0
+    obtain ⟨eV, heV, hSpecialV, hLocV⟩ := hAll v0
+    have hMemU : eU ∈ seq := by rw [hEq]; exact List.mem_append_left suf heU
+    have hMemV : eV ∈ seq := by rw [hEq]; exact List.mem_append_left suf heV
+    have hGeU := hGe eU hMemU
+    have hGeV := hGe eV hMemV
+    have hEvU := hEven eU hLocU
+    have hOdV := hOdd eV hLocV
+    by_cases hU : b + 1 ≤ bucket eU
+    · exact ⟨eU, hMemU, hSpecialU, hU⟩
+    · exact ⟨eV, hMemV, hSpecialV, by omega⟩
+  | succ s' hs' ih =>
+    intro seq b hPair hGe ⟨pre, suf, hEq, hAll, hSuf⟩
+    obtain ⟨eU, heU, hSpecialU, hLocU⟩ := hAll u0
+    obtain ⟨eV, heV, hSpecialV, hLocV⟩ := hAll v0
+    have hMemU : eU ∈ seq := by rw [hEq]; exact List.mem_append_left suf heU
+    have hMemV : eV ∈ seq := by rw [hEq]; exact List.mem_append_left suf heV
+    have hGeU := hGe eU hMemU
+    have hGeV := hGe eV hMemV
+    have hEvU := hEven eU hLocU
+    have hOdV := hOdd eV hLocV
+    have hPreWitness : ∃ e1 ∈ pre, isSpecial e1 = true ∧ b + 1 ≤ bucket e1 := by
+      by_cases hU : b + 1 ≤ bucket eU
+      · exact ⟨eU, heU, hSpecialU, hU⟩
+      · exact ⟨eV, heV, hSpecialV, by omega⟩
+    obtain ⟨e1, he1, _, hb1⟩ := hPreWitness
+    rw [hEq] at hPair
+    have hPairApp := List.pairwise_append.mp hPair
+    have hSufPair : suf.Pairwise (fun x y => bucket x ≤ bucket y) := hPairApp.2.1
+    have hSufGe : ∀ e ∈ suf, b + 1 ≤ bucket e := by
+      intro e he
+      exact hb1.trans (hPairApp.2.2 e1 he1 e he)
+    obtain ⟨e, heSuf, hSpecial, hBound⟩ := ih hSufPair hSufGe hSuf
+    exact ⟨e, by rw [hEq]; exact List.mem_append_right pre heSuf, hSpecial, by omega⟩
+
+/-- **Monotonicity of `HasSessions` under suffixes / bucket lower bounds**:
+If a trace `seq` is sorted in non-decreasing order of `bucket : E → Nat`, all elements have
+`b ≤ bucket e`, and `u0` events always have even buckets while `v0` events always have odd buckets,
 then `HasSessions s seq` (for `s ≥ 1`) forces an element in `seq` with `b + s ≤ bucket e`. -/
 lemma hasSessions_bucket_lower_bound {n : Nat} {E : Type}
     (loc : E → Fin n) (isSpecial : E → Bool) (bucket : E → Nat)
@@ -133,43 +179,10 @@ lemma hasSessions_bucket_lower_bound {n : Nat} {E : Type}
       (∀ e ∈ seq, b ≤ bucket e) →
       HasSessions loc isSpecial s seq →
       ∃ e ∈ seq, b + s ≤ bucket e := by
-  induction s, hs using Nat.le_induction with
-  | base =>
-    intro seq b _ hGe ⟨pre, suf, hEq, hAll, _⟩
-    obtain ⟨eU, heU, _, hLocU⟩ := hAll u0
-    obtain ⟨eV, heV, _, hLocV⟩ := hAll v0
-    have hMemU : eU ∈ seq := by rw [hEq]; exact List.mem_append_left suf heU
-    have hMemV : eV ∈ seq := by rw [hEq]; exact List.mem_append_left suf heV
-    have hGeU := hGe eU hMemU
-    have hGeV := hGe eV hMemV
-    have hEvU := hEven eU hLocU
-    have hOdV := hOdd eV hLocV
-    by_cases hU : b + 1 ≤ bucket eU
-    · exact ⟨eU, hMemU, hU⟩
-    · exact ⟨eV, hMemV, by omega⟩
-  | succ s' hs' ih =>
-    intro seq b hPair hGe ⟨pre, suf, hEq, hAll, hSuf⟩
-    obtain ⟨eU, heU, _, hLocU⟩ := hAll u0
-    obtain ⟨eV, heV, _, hLocV⟩ := hAll v0
-    have hMemU : eU ∈ seq := by rw [hEq]; exact List.mem_append_left suf heU
-    have hMemV : eV ∈ seq := by rw [hEq]; exact List.mem_append_left suf heV
-    have hGeU := hGe eU hMemU
-    have hGeV := hGe eV hMemV
-    have hEvU := hEven eU hLocU
-    have hOdV := hOdd eV hLocV
-    have hPreWitness : ∃ e1 ∈ pre, b + 1 ≤ bucket e1 := by
-      by_cases hU : b + 1 ≤ bucket eU
-      · exact ⟨eU, heU, hU⟩
-      · exact ⟨eV, heV, by omega⟩
-    obtain ⟨e1, he1, hb1⟩ := hPreWitness
-    rw [hEq] at hPair
-    have hPairApp := List.pairwise_append.mp hPair
-    have hSufPair : suf.Pairwise (fun x y => bucket x ≤ bucket y) := hPairApp.2.1
-    have hSufGe : ∀ e ∈ suf, b + 1 ≤ bucket e := by
-      intro e he
-      exact hb1.trans (hPairApp.2.2 e1 he1 e he)
-    obtain ⟨e, heSuf, hBound⟩ := ih hSufPair hSufGe hSuf
-    exact ⟨e, by rw [hEq]; exact List.mem_append_right pre heSuf, by omega⟩
+  intro seq b ord ge sessions
+  obtain ⟨e, mem, _, bound⟩ :=
+    hasSessions_special_bucket_lower_bound loc isSpecial bucket u0 v0 hEven hOdd hs ord ge sessions
+  exact ⟨e, mem, bound⟩
 
 /-! ## §16.6.3 Synchronous Upper Bound (`s` Rounds) -/
 
@@ -449,16 +462,16 @@ private lemma idxOf_lt_of_pairwise {α : Type} [DecidableEq α] {r : α → α �
 /-- **Theorem 16.9 Core Construction (Arjomandi–Fischer–Lynch 1983)**:
 On any symmetric graph `(Fin n, edge)` with two nodes `u0, v0` at distance `≥ D` (`D ≥ 1`),
 for any `d > 0`, `s ≥ 1`, and any `d`-delay execution `E : AsyncTimedExec edge d`:
-if every event in `E` occurs strictly before time `(s - 1) * D * d`, then sorting `E`'s events by
+if every special event in `E` occurs strictly before time `(s - 1) * D * d`, then sorting `E`'s events by
 `(blockIdx, sortKey, index)` produces a valid causal reordering `perm` that has **fewer than `s`
 sessions** (`¬ HasSessions E.loc E.isSpecial s perm`). -/
-theorem afl83_reordering_exists
+theorem afl83_reordering_of_early_special_events
     (hSymm : ∀ u v, edge u v = edge v u)
     (u0 v0 : Fin n) (D : Nat) (hD : 1 ≤ D)
     (hDist : ∀ k < D, ¬ Walk edge k u0 v0)
     (hd : 0 < d) (s : Nat) (hs : 1 ≤ s)
     (E : AsyncTimedExec edge d)
-    (hFast : ∀ i : Fin E.m, E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d) :
+    (hFast : ∀ i : Fin E.m, E.isSpecial i = true → E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d) :
     ∃ perm : List (Fin E.m),
       IsCausalReordering E perm ∧
       ¬ HasSessions E.loc E.isSpecial s perm := by
@@ -590,17 +603,35 @@ theorem afl83_reordering_exists
       omega
     · simp only [hPar, ↓reduceIte, Nat.sub_self, Nat.cast_zero, zero_mul, add_zero, hHi]
       omega
-  obtain ⟨e, _, hBucketGe⟩ :=
-    hasSessions_bucket_lower_bound E.loc E.isSpecial (eventBucket D u0 E) u0 v0 hEvenU hOddV hs
+  obtain ⟨e, _, hSpecial, hBucketGe⟩ :=
+    hasSessions_special_bucket_lower_bound E.loc E.isSpecial (eventBucket D u0 E) u0 v0 hEvenU hOddV hs
       hPairB (fun _ _ => Nat.zero_le _) hSess
-  -- Every event in `E` has `blockIdx < s - 1`, hence `eventBucket ≤ s - 1`, contradicting `s ≤ eventBucket e`!
+  -- Every special event in `E` has `blockIdx < s - 1`, hence `eventBucket ≤ s - 1`, contradicting `s ≤ eventBucket e`!
   have hBlkLt : blockIdx D d (E.time e) < s - 1 :=
-    blockIdx_lt_of_time_lt D d hD hd (hFast e)
+    blockIdx_lt_of_time_lt D d hD hd (hFast e hSpecial)
   have hBucketLe : eventBucket D u0 E e ≤ s - 1 := by
     classical
     unfold eventBucket
     split_ifs <;> omega
   omega
+
+/-- **Theorem 16.9 Core Construction (Arjomandi–Fischer–Lynch 1983)**:
+On any symmetric graph `(Fin n, edge)` with two nodes `u0, v0` at distance `≥ D` (`D ≥ 1`),
+for any `d > 0`, `s ≥ 1`, and any `d`-delay execution `E : AsyncTimedExec edge d`:
+if every event in `E` occurs strictly before time `(s - 1) * D * d`, then sorting `E`'s events by
+`(blockIdx, sortKey, index)` produces a valid causal reordering `perm` that has **fewer than `s`
+sessions** (`¬ HasSessions E.loc E.isSpecial s perm`). -/
+theorem afl83_reordering_exists
+    (hSymm : ∀ u v, edge u v = edge v u)
+    (u0 v0 : Fin n) (D : Nat) (hD : 1 ≤ D)
+    (hDist : ∀ k < D, ¬ Walk edge k u0 v0)
+    (hd : 0 < d) (s : Nat) (hs : 1 ≤ s)
+    (E : AsyncTimedExec edge d)
+    (hFast : ∀ i : Fin E.m, E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d) :
+    ∃ perm : List (Fin E.m),
+      IsCausalReordering E perm ∧
+      ¬ HasSessions E.loc E.isSpecial s perm :=
+  afl83_reordering_of_early_special_events hSymm u0 v0 D hD hDist hd s hs E (fun i _ => hFast i)
 
 /-- **Theorem 16.9 (Arjomandi–Fischer–Lynch 1983, Lynch §16.6)**:
 On any symmetric undirected graph `(Fin n, edge)` containing two nodes `u0, v0` at graph distance
@@ -621,6 +652,24 @@ theorem afl83_s_session_lower_bound
   push Not at hAll
   obtain ⟨perm, hReord, hNoSess⟩ := afl83_reordering_exists hSymm u0 v0 D hD hDist hd s hs E hAll
   exact hNoSess (hSolves perm hReord)
+
+/-- The time bound is attained by a special action. Later communication or silent
+steps cannot substitute for time spent reaching the final special action. -/
+theorem afl83_special_event_lower_bound
+    (hSymm : ∀ u v, edge u v = edge v u)
+    (u0 v0 : Fin n) (D : Nat) (hD : 1 ≤ D)
+    (hDist : ∀ k < D, ¬ Walk edge k u0 v0)
+    (hd : 0 < d) (s : Nat) (hs : 1 ≤ s)
+    (E : AsyncTimedExec edge d)
+    (hSolves : ∀ perm, IsCausalReordering E perm → HasSessions E.loc E.isSpecial s perm) :
+    ∃ i : Fin E.m, E.isSpecial i = true ∧ ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d ≤ E.time i := by
+  by_contra fast
+  have early (i : Fin E.m) (h : E.isSpecial i = true) :
+      E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d :=
+    lt_of_not_ge (fun bound => fast ⟨i, h, bound⟩)
+  obtain ⟨perm, causal, tooFew⟩ :=
+    afl83_reordering_of_early_special_events hSymm u0 v0 D hD hDist hd s hs E early
+  exact tooFew (hSolves perm causal)
 
 end AFL83Proof
 

@@ -1,12 +1,12 @@
 # Chapter 23 · Adding timing information
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Task deadlines, clock translation and timed simulation connect executions to observable timing guarantees.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/23"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-This chapter contributes 59 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 67 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
 [23.1 · MMT timed executions](#section-23-1) · [23.2 · General timed automata](#section-23-2) · [23.3 · Timed invariants and simulations](#section-23-3) · [23.4 · Shared memory and network systems](#section-23-4) · [23.5 · Bibliographic notes](#section-23-5)
 
@@ -14,25 +14,25 @@ This chapter contributes 59 declarations to the shared atlas. [Interactive reade
 
 ## 23.1 · MMT timed executions
 
-An MMT automaton gives each locally controlled task a lower time bound and an optional finite upper bound. An enabled task starts a new timing interval when it becomes enabled or takes one of its own steps and stays enabled. Other actions preserve the start time while the task stays enabled. The lower bound sets the earliest permitted task action. A finite upper bound limits how long the run may leave an enabled task waiting, including when the next action would disable it. [Read the timed step rule](../DistributedAlgorithms/IOA/MMT.lean#L115)
+An MMT automaton gives each locally controlled task a lower time bound and an optional finite upper bound. An enabled task starts a new timing interval when it becomes enabled or takes one of its own steps and stays enabled. Other actions preserve the start time while the task stays enabled. The lower bound sets the earliest permitted task action. A finite upper bound limits how long the run may leave an enabled task waiting, including when the next action would disable it. [Read the timed step rule](../DistributedAlgorithms/IOA/MMT.lean#L114)
 
-An admissible finite run can stop only when each enabled task has an unbounded upper limit. Infinite admissible runs have unbounded elapsed time. A task with a finite upper bound cannot stay enabled indefinitely without acting in such a run. [Check progress from the deadline](../DistributedAlgorithms/IOA/MMT.lean#L543)
+An admissible finite run can stop only when each enabled task has an unbounded upper limit. Infinite admissible runs have unbounded elapsed time. A task with a finite upper bound cannot stay enabled indefinitely without acting in such a run. [Check progress from the deadline](../DistributedAlgorithms/IOA/MMT.lean#L541)
 
-Compatible components keep their own task bounds and share a clock. An action that one component does not participate in leaves its state unchanged, and the time spent waiting still counts toward its enabled tasks’ deadlines. [Inspect the product step](../DistributedAlgorithms/IOA/MMTComposition.lean#L843) [Check projection and pasting on a common schedule](../DistributedAlgorithms/IOA/MMTComposition.lean#L1171)
+Compatible components keep their own task bounds and share a clock. An action that one component does not participate in leaves its state unchanged, and the time spent waiting still counts toward its enabled tasks’ deadlines. [Inspect the product step](../DistributedAlgorithms/IOA/MMTComposition.lean#L839) [Check projection and pasting on a common schedule](../DistributedAlgorithms/IOA/MMTComposition.lean#L1169)
 
-A finite composition can stop admissibly when each component has no enabled finite deadline. [Check admissibility](../DistributedAlgorithms/IOA/MMTComposition.lean#L1228) Hiding an output makes it internal while preserving its task and timing constraints. [Check timed trace hiding](../DistributedAlgorithms/IOA/MMTHiding.lean#L64)
+A finite composition can stop admissibly when each component has no enabled finite deadline. [Check admissibility](../DistributedAlgorithms/IOA/MMTComposition.lean#L1226) Hiding an output makes it internal while preserving its task and timing constraints. [Check timed trace hiding](../DistributedAlgorithms/IOA/MMTHiding.lean#L63)
 
-In the timed FIFO channel, sends append to the queue and all receives share one task with bounds [0, d]. A send to a nonempty queue preserves the current head’s deadline. Receiving that head starts a new interval when another message is queued. In either kind of admissible execution, the first receive following a pending head delivers that occurrence by its deadline. This bounds the head’s wait. Messages still waiting behind it become subject to the bound as they reach the head. [Check an infinite run](../DistributedAlgorithms/IOA/MMTFIFO.lean#L311) [Check a finite run that drains the queue](../DistributedAlgorithms/IOA/MMTFIFO.lean#L433)
+In the timed FIFO channel, sends append to the queue and all receives share one task with bounds [0, d]. A send to a nonempty queue preserves the current head’s deadline. Receiving that head starts a new interval when another message is queued. In either kind of admissible execution, the first receive following a pending head delivers that occurrence by its deadline. This bounds the head’s wait. Messages still waiting behind it become subject to the bound as they reach the head. [Check an infinite run](../DistributedAlgorithms/IOA/MMTFIFO.lean#L307) [Check a finite run that drains the queue](../DistributedAlgorithms/IOA/MMTFIFO.lean#L431)
 
-The one-shot timeout receiver starts active with counter k. A receipt disables it. Without a receipt, each internal decrement takes between ℓ₁ and ℓ₂ time units. At zero, the timeout task can act immediately and must act within ℓ time units. A timeout occurs in the closed interval [kℓ₁, kℓ₂ + ℓ] and has no earlier receipt. A finite admissible run without a receipt reaches a timeout. An infinite run whose receipts all come after the upper deadline must also time out within the window. [Check the timeout window](../DistributedAlgorithms/IOA/MMTTimeout.lean#L637) [Check finite progress](../DistributedAlgorithms/IOA/MMTTimeout.lean#L741) [Check infinite progress](../DistributedAlgorithms/IOA/MMTTimeout.lean#L912)
+The one-shot timeout receiver starts active with counter k. A receipt disables it. Without a receipt, each internal decrement takes between ℓ₁ and ℓ₂ time units. At zero, the timeout task can act immediately and must act within ℓ time units. A timeout occurs in the closed interval [kℓ₁, kℓ₂ + ℓ] and has no earlier receipt. A finite admissible run without a receipt reaches a timeout. An infinite run whose receipts all come after the upper deadline must also time out within the window. [Check the timeout window](../DistributedAlgorithms/IOA/MMTTimeout.lean#L633) [Check finite progress](../DistributedAlgorithms/IOA/MMTTimeout.lean#L739) [Check infinite progress](../DistributedAlgorithms/IOA/MMTTimeout.lean#L909)
 
-The two-task race uses one clock for increment, decrement, and report. A separate interrupt sets the flag by time ℓ. It leaves the main clock unchanged. With main task bounds [ℓ₁, ℓ₂] and ℓ₁ > 0, the interrupt finds at most ℓ/ℓ₁ increments. The main task then counts back to zero and reports by ℓ + ℓ₂ + (ℓ₂/ℓ₁)ℓ. [Check the report deadline](../DistributedAlgorithms/IOA/MMTRace.lean#L814) [Check admissible finite runs](../DistributedAlgorithms/IOA/MMTRace.lean#L837) [Check infinite runs](../DistributedAlgorithms/IOA/MMTRace.lean#L875) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=11).
+The two-task race uses one clock for increment, decrement, and report. A separate interrupt sets the flag by time ℓ. It leaves the main clock unchanged. With main task bounds [ℓ₁, ℓ₂] and ℓ₁ > 0, the interrupt finds at most ℓ/ℓ₁ increments. The main task then counts back to zero and reports by ℓ + ℓ₂ + (ℓ₂/ℓ₁)ℓ. [Check the report deadline](../DistributedAlgorithms/IOA/MMTRace.lean#L812) [Check admissible finite runs](../DistributedAlgorithms/IOA/MMTRace.lean#L835) [Check infinite runs](../DistributedAlgorithms/IOA/MMTRace.lean#L874) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=11).
 
-The heartbeat example composes a sender, a timed FIFO channel, and the one-shot receiver. The sender starts alive or dead and stays in that state. While alive it sends within ℓ time units, and the FIFO delivers its first message within d more. The sender's send bound and the receiver's timeout task upper bound both use ℓ. If kℓ₁ > ℓ + d, the receiver cannot finish counting down before that message disables it. If the sender starts dead, the FIFO stays empty and every admissible finite run reports exactly one timeout by kℓ₂ + ℓ. An infinite run must start with a live sender. [Check live-sender safety](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1378) [Check admissible finite runs](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1411) [Check admissible infinite runs](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1439) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=10).
+The heartbeat example composes a sender, a timed FIFO channel, and the one-shot receiver. The sender starts alive or dead and stays in that state. While alive it sends within ℓ time units, and the FIFO delivers its first message within d more. The sender's send bound and the receiver's timeout task upper bound both use ℓ. If kℓ₁ > ℓ + d, the receiver cannot finish counting down before that message disables it. If the sender starts dead, the FIFO stays empty and every admissible finite run reports exactly one timeout by kℓ₂ + ℓ. An infinite run must start with a live sender. [Check live-sender safety](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1376) [Check admissible finite runs](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1409) [Check admissible infinite runs](../DistributedAlgorithms/IOA/MMTHeartbeat.lean#L1437) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=10).
 
 The timing conventions follow [MIT 6.852J lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=6).
 
-A compatible pair of MMT automata realizes an admissible global trace exactly when each component can realize its projection and the global trace is well-formed. The proof covers executions that can stop and executions whose time diverges. Events at the same time keep their occurrence order. [Project and paste admissible MMT timed traces](../DistributedAlgorithms/IOA/MMTAdmissibleTrace.lean#L596).
+A compatible pair of MMT automata realizes an admissible global trace exactly when each component can realize its projection and the global trace is well-formed. The proof covers executions that can stop and executions whose time diverges. Events at the same time keep their occurrence order. [Project and paste admissible MMT timed traces](../DistributedAlgorithms/IOA/MMTAdmissibleTrace.lean#L592).
 
 <a id="section-23-2"></a>
 
@@ -42,73 +42,73 @@ A general timed automaton has separate discrete and delay transitions. Delay tra
 
 A finite observation records visible actions at their occurrence times and the final elapsed time. An infinite execution is admissible if elapsed time grows without bound. Infinite internal activity at a fixed time does not suffice.
 
-In a binary product, both components take every delay. When a discrete label is absent from one component, that component stutters. Given a common schedule, projecting onto each signature gives component executions and valid component executions paste back together. [Check projection](../DistributedAlgorithms/IOA/GeneralTimed.lean#L184) [Check pasting along the common schedule](../DistributedAlgorithms/IOA/GeneralTimed.lean#L261) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=12).
+In a binary product, both components take every delay. When a discrete label is absent from one component, that component stutters. Given a common schedule, projecting onto each signature gives component executions and valid component executions paste back together. [Check projection](../DistributedAlgorithms/IOA/GeneralTimed.lean#L184) [Check pasting along the common schedule](../DistributedAlgorithms/IOA/GeneralTimed.lean#L259) See [MIT lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=12).
 
-Two compatible automata can divide the same elapsed time into different delays. The proposed finite product observation uses only product-visible actions and has nondecreasing timestamps within its duration. If both component runs start at the same time, reproduce their respective visible projections and reach the common final time, they can be pasted into a product execution with exactly that observation. [Check finite timed trace pasting](../DistributedAlgorithms/IOA/GeneralTimedTrace.lean#L830).
+Two compatible automata can divide the same elapsed time into different delays. The proposed finite product observation uses only product-visible actions and has nondecreasing timestamps within its duration. If both component runs start at the same time, reproduce their respective visible projections and reach the common final time, they can be pasted into a product execution with exactly that observation. [Check finite timed trace pasting](../DistributedAlgorithms/IOA/GeneralTimedTrace.lean#L825).
 
-An admissible observation keeps the ordered list of visible occurrences in each half-open unit interval. These lists preserve order at equal timestamps and can stay empty forever while time advances. For two compatible automata, a well-formed product observation is realizable exactly when both component projections are realizable by admissible runs. The proof cuts actual executions at common times and pastes the resulting fragments before reconstructing a time-divergent product run. [Check admissible timed trace composition](../DistributedAlgorithms/IOA/GeneralTimedAdmissible.lean#L1972).
+An admissible observation keeps the ordered list of visible occurrences in each half-open unit interval. These lists preserve order at equal timestamps and can stay empty forever while time advances. For two compatible automata, a well-formed product observation is realizable exactly when both component projections are realizable by admissible runs. The proof cuts actual executions at common times and pastes the resulting fragments before reconstructing a time-divergent product run. [Check admissible timed trace composition](../DistributedAlgorithms/IOA/GeneralTimedAdmissible.lean#L1968).
 
-The MMT translation represents a task’s earliest firing time and its optional deadline as absolute clock values. When a task starts a new enabled interval, both values move with the interval start. Disabling a task cancels its deadline. Explicit waits preserve the base state and respect every active deadline. A finite MMT execution translates to a general timed execution. Conversely, collecting the discrete steps with their timestamps recovers the finite MMT execution and accounts for any final wait. A quiescent tail can idle without bound exactly when no enabled task has a finite deadline. [Check the translation](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1095) [Check recovery of the MMT execution](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1224) [Check unbounded idling](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1351). With no finite deadline left, the translated run can continue forever by taking waits whose total duration is unbounded. Conversely, an admissible wait-only suffix implies the same condition at the start of the suffix.
+The MMT translation represents a task’s earliest firing time and its optional deadline as absolute clock values. When a task starts a new enabled interval, both values move with the interval start. Disabling a task cancels its deadline. Explicit waits preserve the base state and respect every active deadline. A finite MMT execution translates to a general timed execution. Conversely, collecting the discrete steps with their timestamps recovers the finite MMT execution and accounts for any final wait. A quiescent tail can idle without bound exactly when no enabled task has a finite deadline. [Check the translation](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1095) [Check recovery of the MMT execution](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1222) [Check unbounded idling](../DistributedAlgorithms/IOA/MMTGeneralTimed.lean#L1351). With no finite deadline left, the translated run can continue forever by taking waits whose total duration is unbounded. Conversely, an admissible wait-only suffix implies the same condition at the start of the suffix.
 
-An infinite MMT action stream translates by inserting a positive wait only when time advances. A general timed run with infinitely many discrete actions recovers the same timestamped stream by collecting those actions in order, even across several waits or at the same time. The translation preserves time divergence. [Check the infinite translation](../DistributedAlgorithms/IOA/MMTGeneralTimedInfinite.lean#L450) [Check recovery of the infinite action stream](../DistributedAlgorithms/IOA/MMTGeneralTimedInfinite.lean#L677).
+An infinite MMT action stream translates by inserting a positive wait only when time advances. A general timed run with infinitely many discrete actions recovers the same timestamped stream by collecting those actions in order, even across several waits or at the same time. The translation preserves time divergence. [Check the infinite translation](../DistributedAlgorithms/IOA/MMTGeneralTimedInfinite.lean#L447) [Check recovery of the infinite action stream](../DistributedAlgorithms/IOA/MMTGeneralTimedInfinite.lean#L673).
 
-A general timed FIFO appends each message with an absolute deadline equal to its send time plus the channel bound. Receipt removes the oldest entry. Waiting cannot advance beyond any queued deadline. Time divergence forces each send occurrence to be received by its own deadline, including repeated payloads. [Check the per-message deadline](../DistributedAlgorithms/IOA/GeneralTimedFIFO.lean#L522).
+A general timed FIFO appends each message with an absolute deadline equal to its send time plus the channel bound. Receipt removes the oldest entry. Waiting cannot advance beyond any queued deadline. Time divergence forces each send occurrence to be received by its own deadline, including repeated payloads. [Check the per-message deadline](../DistributedAlgorithms/IOA/GeneralTimedFIFO.lean#L520).
 
-A Zeno sender starts with a send at time zero and places each next send halfway to time 1. The model permits a wait to reach the next deadline, and it has an infinite run with these sends. Every run stays below time 1, so no run is admissible. [Check the absence of admissible runs](../DistributedAlgorithms/IOA/GeneralTimedZeno.lean#L166).
+A Zeno sender starts with a send at time zero and places each next send halfway to time 1. The model permits a wait to reach the next deadline, and it has an infinite run with these sends. Every run stays below time 1, so no run is admissible. [Check the absence of admissible runs](../DistributedAlgorithms/IOA/GeneralTimedZeno.lean#L164).
 
-A finite-task MMT automaton cannot match the timed traces of this FIFO with a positive per-message bound. A short send burst can contain more distinct timestamps than the task clocks and the clock at the end of that burst. Advancing one unrecorded send leaves the MMT configuration there unchanged. The original receive then arrives after the earlier send’s FIFO deadline. The separation uses finite observations and permits internal MMT actions. [Check finite-trace separation](../DistributedAlgorithms/IOA/MMTFIFOExpressiveness.lean#L672).
+A finite-task MMT automaton cannot match the timed traces of this FIFO with a positive per-message bound. A short send burst can contain more distinct timestamps than the task clocks and the clock at the end of that burst. Advancing one unrecorded send leaves the MMT configuration there unchanged. The original receive then arrives after the earlier send’s FIFO deadline. The separation uses finite observations and permits internal MMT actions. [Check finite-trace separation](../DistributedAlgorithms/IOA/MMTFIFOExpressiveness.lean#L670).
 
-Hiding makes chosen outputs internal while keeping the same discrete steps and delays. In a finite observation it removes those occurrences and preserves the final elapsed time. In an admissible trace it removes them from every unit interval, preserving the order and timestamps of the remaining occurrences. [Check finite observations](../DistributedAlgorithms/IOA/GeneralTimedHiding.lean#L45) [Check admissible traces](../DistributedAlgorithms/IOA/GeneralTimedHiding.lean#L99)
+Hiding makes chosen outputs internal while keeping the same discrete steps and delays. In a finite observation it removes those occurrences and preserves the final elapsed time. In an admissible trace it removes them from every unit interval, preserving the order and timestamps of the remaining occurrences. [Check finite observations](../DistributedAlgorithms/IOA/GeneralTimedHiding.lean#L44) [Check admissible traces](../DistributedAlgorithms/IOA/GeneralTimedHiding.lean#L97)
 
-For a compatible pair of MMT automata, one may translate their product or compose their separate clock translations. The two reachable systems agree on the same schedule. The product clock vector splits by task owner, the component clocks share one current time, and a component stays fixed on discrete actions outside its signature. [Check the finite run correspondence](../DistributedAlgorithms/IOA/MMTGeneralTimedComposition.lean#L1024)
+For a compatible pair of MMT automata, one may translate their product or compose their separate clock translations. The two reachable systems agree on the same schedule. The product clock vector splits by task owner, the component clocks share one current time, and a component stays fixed on discrete actions outside its signature. [Check the finite run correspondence](../DistributedAlgorithms/IOA/MMTGeneralTimedComposition.lean#L1023)
 
-A compatible finite family of general timed automata shares every delay and synchronizes on each discrete action in the participating signatures. Projecting an admissible product execution preserves time divergence and removes only actions absent from the component signature. Its visible trace keeps the original timestamps and order. [Project finite-family timed executions and traces](../DistributedAlgorithms/IOA/GeneralTimedFamily.lean#L1045)
+A compatible finite family of general timed automata shares every delay and synchronizes on each discrete action in the participating signatures. Projecting an admissible product execution preserves time divergence and removes only actions absent from the component signature. Its visible trace keeps the original timestamps and order. [Project finite-family timed executions and traces](../DistributedAlgorithms/IOA/GeneralTimedFamily.lean#L1043)
 
-A well-formed timed trace of the family can be assembled from its component projections. For finite traces the projections share a nonnegative ending time, and each component may divide time passage differently. For admissible traces the projections agree on the ordered occurrences in each unit interval, and the assembled execution lets time diverge. [Paste finite timed traces](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L744) · [Paste admissible timed traces](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L772)
+A well-formed timed trace of the family can be assembled from its component projections. For finite traces the projections share a nonnegative ending time, and each component may divide time passage differently. For admissible traces the projections agree on the ordered occurrences in each unit interval, and the assembled execution lets time diverge. [Paste finite timed traces](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L742) · [Paste admissible timed traces](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L770)
 
-For two compatible automata, finite execution pasting also preserves each supplied local state boundary and every internal action occurrence. The product follows the common visible observation and can subdivide a component wait at another component’s event or boundary. [Check finite execution pasting](../DistributedAlgorithms/IOA/GeneralTimedTrace.lean#L768).
+For two compatible automata, finite execution pasting also preserves each supplied local state boundary and every internal action occurrence. The product follows the common visible observation and can subdivide a component wait at another component’s event or boundary. [Check finite execution pasting](../DistributedAlgorithms/IOA/GeneralTimedTrace.lean#L761).
 
-Finite execution pasting extends to any compatible finite family. The product keeps the prescribed start and end states of every component, all its original wait boundaries, and every internal action occurrence. Local waits can be subdivided, and an absent action leaves the component fixed. [Check finite-family execution pasting](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L1077).
+Finite execution pasting extends to any compatible finite family. The product keeps the prescribed start and end states of every component, all its original wait boundaries, and every internal action occurrence. Local waits can be subdivided, and an absent action leaves the component fixed. [Check finite-family execution pasting](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L1070).
 
-Admissible execution pasting extends this correspondence to time-divergent runs. Cutting the runs into linked unit intervals may split a wait across several intervals. Each interval retains the supplied local states and actions, including internal actions at interval boundaries. The pasted execution realizes the common timed trace and lets time diverge. [Check admissible execution pasting](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L1331).
+Admissible execution pasting extends this correspondence to time-divergent runs. Cutting the runs into linked unit intervals may split a wait across several intervals. Each interval retains the supplied local states and actions, including internal actions at interval boundaries. The pasted execution realizes the common timed trace and lets time diverge. [Check admissible execution pasting](../DistributedAlgorithms/IOA/GeneralTimedFamilyPasting.lean#L1324).
 
 <a id="section-23-3"></a>
 
 ## 23.3 · Timed invariants and simulations
 
-A timed invariant holds in every reachable state. To prove one for a general timed automaton, check its initial states, every discrete action, and every allowed positive delay. Induction reaches every state of a finite execution and each indexed state of an infinite execution, including a time-divergent run. [Check preservation for general timed runs](../DistributedAlgorithms/IOA/TimedInvariant.lean#L54).
+A timed invariant holds in every reachable state. To prove one for a general timed automaton, check its initial states, every discrete action, and every allowed positive delay. Induction reaches every state of a finite execution and each indexed state of an infinite execution, including a time-divergent run. [Check preservation for general timed runs](../DistributedAlgorithms/IOA/TimedInvariant.lean#L53).
 
-The MMT formulation keeps the current time and task episode start times in the configuration and checks the bounded timed step. In the two-task race, with interrupt bound ℓ and main task bounds [ℓ₁, ℓ₂] with ℓ₁ > 0, the invariant bounds the time of any report by ℓ + ℓ₂ + (ℓ₂/ℓ₁)ℓ. [Check timed configuration induction](../DistributedAlgorithms/IOA/TimedInvariant.lean#L98) [Check the race report bound](../DistributedAlgorithms/IOA/TimedInvariant.lean#L118).
+The MMT formulation keeps the current time and task episode start times in the configuration and checks the bounded timed step. In the two-task race, with interrupt bound ℓ and main task bounds [ℓ₁, ℓ₂] with ℓ₁ > 0, the invariant bounds the time of any report by ℓ + ℓ₂ + (ℓ₂/ℓ₁)ℓ. [Check timed configuration induction](../DistributedAlgorithms/IOA/TimedInvariant.lean#L96) [Check the race report bound](../DistributedAlgorithms/IOA/TimedInvariant.lean#L116).
 
-A timed forward simulation matches an initial state and replaces every step from related reachable states with a finite fragment. The fragment preserves the ordered visible actions with their timestamps and preserves total elapsed time. This also allows an internal source action to match an empty fragment. The same guarantees extend to finite runs. [Check finite timed observation preservation](../DistributedAlgorithms/IOA/TimedSimulation.lean#L164).
+A timed forward simulation matches an initial state and replaces every step from related reachable states with a finite fragment. The fragment preserves the ordered visible actions with their timestamps and preserves total elapsed time. This also allows an internal source action to match an empty fragment. The same guarantees extend to finite runs. [Check finite timed observation preservation](../DistributedAlgorithms/IOA/TimedSimulation.lean#L162).
 
-For an admissible run, transfer each successive unit interval to a matching target fragment. The boundaries and visible timestamps agree, so these fragments form a time-divergent target run with the same timed trace. [Check admissible timed trace inclusion](../DistributedAlgorithms/IOA/TimedSimulation.lean#L266).
+For an admissible run, transfer each successive unit interval to a matching target fragment. The boundaries and visible timestamps agree, so these fragments form a time-divergent target run with the same timed trace. [Check admissible timed trace inclusion](../DistributedAlgorithms/IOA/TimedSimulation.lean#L265).
 
-In the receive-free timeout example (Lynch Example 23.3.3), a receiver starts with a positive count k. Each internal decrement takes between lo and hi time units. Once the count reaches zero, it can output timeout within grace time units. The specification replaces the countdown with a single timeout in the inclusive window [k × lo, k × hi + grace]. The relation compares the remaining countdown bounds with that window. A decrement leaves the specification state unchanged, and a delay or timeout has a matching step. [Inspect the countdown simulation](../DistributedAlgorithms/IOA/TimedTimeoutSimulation.lean#L593). [Check the timeout trace inclusion](../DistributedAlgorithms/IOA/TimedTimeoutSimulation.lean#L865).
+In the receive-free timeout example (Lynch Example 23.3.3), a receiver starts with a positive count k. Each internal decrement takes between lo and hi time units. Once the count reaches zero, it can output timeout within grace time units. The specification replaces the countdown with a single timeout in the inclusive window [k × lo, k × hi + grace]. The relation compares the remaining countdown bounds with that window. A decrement leaves the specification state unchanged, and a delay or timeout has a matching step. [Inspect the countdown simulation](../DistributedAlgorithms/IOA/TimedTimeoutSimulation.lean#L591). [Check the timeout trace inclusion](../DistributedAlgorithms/IOA/TimedTimeoutSimulation.lean#L864).
 
-In the composed heartbeat example, the pre-receipt invariant bounds the time of an action before the receiver gets its first heartbeat. Under k × lo > u + d, a live sender rules out timeout. Hiding send and receive preserves the task clocks and leaves timeout as the only visible action. An admissible finite execution starting with a dead sender has exactly one visible timeout in [k × lo, k × hi + u]. An admissible infinite execution starts with a live sender. Under k × lo > u + d, all its visible prefixes are empty. [Inspect the pre-receipt invariant](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L199). [Check live-sender traces](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L230). [Check the single bounded timeout](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L257). [Check infinite prefixes](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L294).
+In the composed heartbeat example, the pre-receipt invariant bounds the time of an action before the receiver gets its first heartbeat. Under k × lo > u + d, a live sender rules out timeout. Hiding send and receive preserves the task clocks and leaves timeout as the only visible action. An admissible finite execution starting with a dead sender has exactly one visible timeout in [k × lo, k × hi + u]. An admissible infinite execution starts with a live sender. Under k × lo > u + d, all its visible prefixes are empty. [Inspect the pre-receipt invariant](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L195). [Check live-sender traces](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L228). [Check the single bounded timeout](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L254). [Check infinite prefixes](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L291).
 
 <a id="section-23-4"></a>
 
 ## 23.4 · Shared memory and network systems
 
-Adding bounds to an asynchronous system preserves its states and discrete transitions. In shared memory, an atomic access and the process’s decision use the same process task. An input from a user is outside that task. The bounds measure time from the start of the current enabled episode. [Check the process-step bounds](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L93).
+Adding bounds to an asynchronous system preserves its states and discrete transitions. In shared memory, an atomic access and the process’s decision use the same process task. An input from a user is outside that task. The bounds measure time from the start of the current enabled episode. [Check the process-step bounds](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L91).
 
-A task with a finite deadline and pending work must act or become disabled by that deadline in an admissible execution. Time divergence prevents an infinite run from waiting forever. A finite run may end only after all bounded tasks are disabled. [Check the infinite-run deadline](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L104) [Check the finite-run deadline](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L147)
+A task with a finite deadline and pending work must act or become disabled by that deadline in an admissible execution. Time divergence prevents an infinite run from waiting forever. A finite run may end only after all bounded tasks are disabled. [Check the infinite-run deadline](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L102) [Check the finite-run deadline](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L145)
 
-In a directed FIFO network, endpoint tasks carry process-step bounds and each link has its own delivery task. Sending uses its source process’s timing. Receiving removes the head under the link’s timing, even if unrelated steps or further sends intervene. [Check endpoint timing](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L257) [Check delivery of the pending head](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L359).
+In a directed FIFO network, endpoint tasks carry process-step bounds and each link has its own delivery task. Sending uses its source process’s timing. Receiving removes the head under the link’s timing, even if unrelated steps or further sends intervene. [Check endpoint timing](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L255) [Check delivery of the pending head](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L357).
 
 The link deadline measures waiting at the head. A bound measured from each message’s send time instead uses the timestamped queue in §23.2. In a [checked two-message schedule](../checks/IOAMMTFIFO.lean#L85), the second packet is sent at time 2 and delivered at time 5, although each head waits at most 2 time units. The heartbeat example in §23.1 combines a bounded send task with a bound on delivery of its first message. See [MIT lecture 25 on timed systems](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/f7930f285cf7124c2b2c478eafd0584a_MIT6_852JF09_lec25.pdf#page=3).
 
-An endpoint that receives its stop input can no longer take locally controlled actions. Subsequent inputs remain enabled and leave the stopped endpoint’s local state unchanged. In particular, a stopped destination can still accept delivery of a queued message. Live process tasks use a common interval with a positive lower bound and a finite upper bound. Their ratio gives the timing uncertainty. The FIFO head uses its own link clock. [Check the stop transition](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L315) [Check that stopped processes cannot fire](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L427) [Check the live process interval](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L302).
+An endpoint that receives its stop input can no longer take locally controlled actions. Subsequent inputs remain enabled and leave the stopped endpoint’s local state unchanged. In particular, a stopped destination can still accept delivery of a queued message. Live process tasks use a common interval with a positive lower bound and a finite upper bound. Their ratio gives the timing uncertainty. The FIFO head uses its own link clock. [Check the stop transition](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L313) [Check that stopped processes cannot fire](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L425) [Check the live process interval](../DistributedAlgorithms/IOA/StoppedTimedNetwork.lean#L300).
 
-The per-message transit model uses finitely many endpoints and links, finitely many tasks at each process and nonnegative link delays. The deadline starts at the send. Each queued occurrence keeps its deadline even behind earlier sends. A run in which time diverges must deliver that occurrence by its deadline, even when the destination has stopped. The receive leaves the stopped endpoint’s state unchanged. [Check the transit bound](../DistributedAlgorithms/IOA/StoppedTimedTransit.lean#L942) [Check delivery to a stopped endpoint](../DistributedAlgorithms/IOA/StoppedTimedTransit.lean#L1038).
+The per-message transit model uses finitely many endpoints and links, finitely many tasks at each process and nonnegative link delays. The deadline starts at the send. Each queued occurrence keeps its deadline even behind earlier sends. A run in which time diverges must deliver that occurrence by its deadline, even when the destination has stopped. The receive leaves the stopped endpoint’s state unchanged. [Check the transit bound](../DistributedAlgorithms/IOA/StoppedTimedTransit.lean#L936) [Check delivery to a stopped endpoint](../DistributedAlgorithms/IOA/StoppedTimedTransit.lean#L1035).
 
 <a id="section-23-5"></a>
 
 ## 23.5 · Bibliographic notes
 
-Merritt, Modugno and Tuttle add task timing constraints to I/O automata. Their model includes eventual upper bounds. The automata in §23.1 use one nonnegative lower bound and one positive finite or infinite upper bound per task. The timed step applies an enabled task's upper bound even when the next action disables it. [Time-Constrained Automata](https://www.markrtuttle.com/data/papers/mmt91-concur.pdf) [Timed step rule](../DistributedAlgorithms/IOA/MMT.lean#L115)
+Merritt, Modugno and Tuttle add task timing constraints to I/O automata. Their model includes eventual upper bounds. The automata in §23.1 use one nonnegative lower bound and one positive finite or infinite upper bound per task. The timed step applies an enabled task's upper bound even when the next action disables it. [Time-Constrained Automata](https://www.markrtuttle.com/data/papers/mmt91-concur.pdf) [Timed step rule](../DistributedAlgorithms/IOA/MMT.lean#L114)
 
 Lynch and Attiya encode timing information in automaton states and use mappings to prove quantitative behavior, including a two-process race. Section 23.3 verifies the race bound by invariant induction and uses a forward simulation to map a receive-free countdown to a single timeout window. [Using Mappings to Prove Timing Properties](https://groups.csail.mit.edu/tds/papers/Lynch/podc90.pdf)
 
@@ -272,6 +272,32 @@ theorem paste {A : Automaton S Act} {B : Automaton T Act}
     have step : Step (product A B compat) s event (midL, midR) :=
       (product_step_iff compat event).mpr ⟨valid, stepL, stepR⟩
     exact .cons step (ih (fun a ha => labels a (List.mem_cons_of_mem _ ha)) tailL tailR)
+```
+
+#### project_left
+
+A finite execution of compatible timed components projects to a valid left-component execution.
+
+[Lean source](../DistributedAlgorithms/IOA/GeneralTimed.lean#L184)
+
+```lean
+theorem project_left {A : Automaton S Act} {B : Automaton T Act}
+    (compat : Compatible A B) {s t : S × T} {events : List (Event Act)}
+    (run : Execution (product A B compat) s events t) :
+    Execution A s.1 (project A events) t.1 := by
+  induction run with
+  | nil => exact .nil _
+  | @cons s mid t event events step _ ih =>
+    have h := ((product_step_iff compat event).mp step).2.1
+    cases event with
+    | wait d => exact .cons h ih
+    | act a =>
+      by_cases ha : A.role a = .absent
+      · have eq : mid.1 = s.1 := by simpa [AlignedStep, Participates, ha] using h
+        simpa [project, ha, eq] using ih
+      · have localStep : A.discrete s.1 a mid.1 := by
+          simpa [AlignedStep, Participates, ha] using h
+        simpa [project, ha] using (Execution.cons (event := .act a) localStep ih)
 ```
 
 #### flattenLinked_unitTrace
@@ -1626,6 +1652,57 @@ theorem finiteRun_alive_no_timeout {M : Type} [Nonempty M] {p : Params}
     exact lt_irrefl _ (lt_of_lt_of_le hpol (le_trans hlb hub))
 ```
 
+#### finiteRun_observedTrace_alive
+
+Under the heartbeat policy, an initially live finite run yields an empty observed timed trace.
+
+[Lean source](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L228)
+
+```lean
+/-- Safety on all finite runs of `observedSystem M p`: under `u + d < k * lo`,
+an initially alive run produces an empty observed timed trace. -/
+theorem finiteRun_observedTrace_alive {M : Type} [Nonempty M] {p : Params}
+    (hpol : Policy p)
+    {cfg cfg' : MMT.Config (SystemState M) ((1 + 1) + 2)}
+    {es : List (MMT.TimedAction (Action M))}
+    (hrun : MMT.FiniteRun (observedSystem M p) cfg es cfg')
+    (halive : aliveOf cfg.state = true) :
+    MMT.timedTrace (observedSystem M p) es = [] := by
+  have hrun' : MMT.FiniteRun (system M p) cfg es cfg' :=
+    finiteRun_observedSystem_iff.mp hrun
+  rw [timedTrace_observedSystem]
+  exact filter_isTimeoutBool_eq_nil_of_countTimeout_zero
+    (finiteRun_alive_countTimeout_zero hpol hrun' halive)
+```
+
+#### infiniteAdmissible_observedTrace_empty
+
+Under the heartbeat policy, each finite prefix of an admissible run yields an empty observed timed trace.
+
+[Lean source](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L291)
+
+```lean
+/-- On every infinite admissible run of `observedSystem M p` under policy
+`u + d < k * lo`, every finite prefix has an empty observed timed trace (no
+`timeout` occurs). -/
+theorem infiniteAdmissible_observedTrace_empty {M : Type} [Nonempty M] {p : Params}
+    (hpol : Policy p)
+    (r : MMT.InfiniteRun (observedSystem M p))
+    (hadm : r.Admissible)
+    (m : Nat) :
+    MMT.timedTrace (observedSystem M p) (r.prefixEvents m) = [] := by
+  rcases (MMT.infiniteRun_hideOutputs_iff (system M p) hideHeartbeat
+      (hideHeartbeat_outputs M p) r.cfg r.event).mp ⟨r, rfl, rfl, hadm⟩ with
+    ⟨r', _, hevent, _⟩
+  have halive : aliveOf (r'.cfg 0).state = true := infiniteRun_initially_alive r'
+  have hcnt : countTimeout (r'.prefixEvents m) = 0 :=
+    finiteRun_alive_countTimeout_zero hpol (r'.prefix_finiteRun m) halive
+  have hpre : r.prefixEvents m = r'.prefixEvents m :=
+    prefixEvents_eq_of_event_eq r r' hevent.symm m
+  rw [hpre, timedTrace_observedSystem]
+  exact filter_isTimeoutBool_eq_nil_of_countTimeout_zero hcnt
+```
+
 #### infiniteRun_timeout_iff_dead
 
 A dead sender leaves only the finite countdown, so an infinite admissible run starts alive and contains no timeout.
@@ -1653,6 +1730,45 @@ theorem infiniteRun_timeout_iff_dead {M : Type} [Nonempty M] {p : Params}
       cases hdead
   · intro i hi
     exact False.elim (hno i hi)
+```
+
+#### observed_alive_before_receive_no_timeout
+
+Under the heartbeat policy, a step before the first receive of an initially live execution occurs before the timeout threshold and cannot be a timeout.
+
+[Lean source](../DistributedAlgorithms/IOA/MMTHeartbeatTrace.lean#L195)
+
+```lean
+/-- On any initially alive run of `observedSystem M p` before the first
+`receive`, `AliveNoReceiveInv` holds, the next step occurs at time at most
+`u + d`, and under the strict policy `u + d < k * lo` that step occurs strictly
+before `k * lo` and cannot be `timeout`. -/
+theorem observed_alive_before_receive_no_timeout {M : Type} [Nonempty M] {p : Params}
+    (hpol : Policy p)
+    {cfg cfg₁ cfg₂ : MMT.Config (SystemState M) ((1 + 1) + 2)}
+    {pre : List (MMT.TimedAction (Action M))}
+    {e : MMT.TimedAction (Action M)}
+    (hrun : MMT.FiniteRun (observedSystem M p) cfg pre cfg₁)
+    (halive : aliveOf cfg.state = true)
+    (hno : ∀ x ∈ pre, ¬ isReceive x.action)
+    (hstep : MMT.Step (observedSystem M p) cfg₁ e cfg₂) :
+    AliveNoReceiveInv p cfg₁ ∧
+    e.time ≤ p.u + p.d ∧
+    e.time < (↑p.k : Real) * p.lo ∧
+    e.action ≠ .timeout := by
+  have hrun' : MMT.FiniteRun (system M p) cfg pre cfg₁ :=
+    finiteRun_observedSystem_iff.mp hrun
+  have hstep' : MMT.Step (system M p) cfg₁ e cfg₂ :=
+    (MMT.step_hideOutputs_iff (system M p) hideHeartbeat
+      (hideHeartbeat_outputs M p) cfg₁ cfg₂ e).mp hstep
+  have hinv : AliveNoReceiveInv p cfg₁ :=
+    aliveNoReceiveInv_of_finiteRun hrun' halive hno
+  have hle := aliveNoReceiveInv_step_time_le hinv hstep'
+  have hrun_ext : MMT.FiniteRun (system M p) cfg (pre ++ [e]) cfg₂ :=
+    ⟨hrun'.1, hrun'.2.append (MMT.TimedExecution.single hstep')⟩
+  have hne : e.action ≠ .timeout :=
+    finiteRun_alive_no_timeout hpol hrun_ext halive e (by simp)
+  exact ⟨hinv, hle, lt_of_le_of_lt hle hpol, hne⟩
 ```
 
 #### finiteAdmissible_report_exact_once_bounded
@@ -2014,6 +2130,98 @@ theorem finiteTrace {S T Act : Type}
   exact ⟨t₀, events', t', ⟨hinitB, hexB⟩, hobs⟩
 ```
 
+#### finite_episode_closes
+
+If the final state has no enabled finite task, the enabled task first fires or becomes disabled by its deadline.
+
+[Lean source](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L145)
+
+```lean
+/-- In an admissibly ending finite suffix, an initially enabled bounded task
+likewise has a first event ending the current episode. -/
+theorem finite_episode_closes {M : MMT.Automaton S Act n}
+    {s t : MMT.Config S n} {events : List (MMT.TimedAction Act)}
+    (run : MMT.TimedExecution M s events t)
+    (stop : ¬ MMT.HasEnabledFiniteTask M t.state)
+    (c : Fin n) (u : Real) (bound : M.upper c = some u)
+    (enabled : taskEnabled M s.state c) :
+    ∃ pre e post before after, events = pre ++ e :: post ∧
+      MMT.TimedExecution M s pre before ∧ MMT.Step M before e after ∧
+      MMT.TimedExecution M after post t ∧
+      (M.task e.action = some c ∨ ¬ taskEnabled M after.state c) ∧
+      e.time ≤ s.start c + u ∧ ∀ a ∈ pre, M.task a.action ≠ some c := by
+  classical
+  induction run with
+  | nil s => exact (stop ⟨c, u, enabled, bound⟩).elim
+  | @cons s next t e es step run ih =>
+    by_cases closes : M.task e.action = some c ∨ ¬ taskEnabled M next.state c
+    · exact ⟨[], e, es, s, next, rfl, .nil s, step, run, closes,
+        step.upper_bound c u enabled bound, by simp⟩
+    have stays : taskEnabled M next.state c := by
+      by_contra disabled
+      exact closes (Or.inr disabled)
+    have no_fire : M.task e.action ≠ some c := fun fires => closes (Or.inl fires)
+    have start := step.start_preserved enabled stays no_fire
+    obtain ⟨pre, event, post, before, after, shape, runPre, fire, runPost, done, deadline, clean⟩ := ih stop stays
+    refine ⟨e :: pre, event, post, before, after, congrArg (e :: ·) shape,
+      .cons step runPre, fire, runPost, done, start ▸ deadline, ?_⟩
+    intro a ha
+    rcases List.mem_cons.mp ha with rfl | ha
+    · exact no_fire
+    · exact clean a ha
+```
+
+#### infinite_episode_closes
+
+An enabled task with a finite upper bound first fires or becomes disabled by its deadline in an admissible run.
+
+[Lean source](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L102)
+
+```lean
+/-- The first event ending a bounded task's current episode meets its
+deadline, whether it is a firing or a disabling event. -/
+theorem infinite_episode_closes {M : MMT.Automaton S Act n}
+    (r : MMT.InfiniteRun M) (adm : r.Admissible) (c : Fin n) (u : Real)
+    (bound : M.upper c = some u) (i : Nat)
+    (enabled : taskEnabled M (r.cfg i).state c) :
+    ∃ j ≥ i, (M.task (r.event j).action = some c ∨
+      ¬ taskEnabled M (r.cfg (j + 1)).state c) ∧
+      (r.event j).time ≤ (r.cfg i).start c + u ∧
+      (∀ k, i ≤ k → k < j → M.task (r.event k).action ≠ some c) := by
+  classical
+  let closes (j : Nat) := i ≤ j ∧ (M.task (r.event j).action = some c ∨
+    ¬ taskEnabled M (r.cfg (j + 1)).state c)
+  have exists_close : ∃ j, closes j := by
+    rcases r.eventually_fires_or_disabled adm c u bound i with ⟨j, hij, fires⟩ | ⟨j, hij, disabled⟩
+    · exact ⟨j, hij, Or.inl fires⟩
+    · cases j with
+      | zero =>
+        have eq : i = 0 := Nat.eq_zero_of_le_zero hij
+        exact (disabled (eq ▸ enabled)).elim
+      | succ j =>
+        have lt : i < j + 1 := lt_of_le_of_ne hij (fun eq => disabled (eq ▸ enabled))
+        exact ⟨j, Nat.le_of_lt_succ lt, Or.inr disabled⟩
+  let j := Nat.find exists_close
+  have chosen : closes j := Nat.find_spec exists_close
+  have no_close (k : Nat) (lt : k < j) : ¬ closes k := Nat.find_min exists_close lt
+  have before_enabled (k : Nat) (hik : i ≤ k) (hkj : k ≤ j) :
+      taskEnabled M (r.cfg k).state c := by
+    by_cases eq : i = k
+    · exact eq ▸ enabled
+    cases k with
+    | zero => exact (eq (Nat.eq_zero_of_le_zero hik)).elim
+    | succ k =>
+      have hik' : i ≤ k := Nat.le_of_lt_succ (lt_of_le_of_ne hik eq)
+      by_contra disabled
+      exact no_close k (Nat.lt_of_succ_le hkj) ⟨hik', Or.inr disabled⟩
+  have no_fire (k : Nat) (hik : i ≤ k) (lt : k < j) :
+      M.task (r.event k).action ≠ some c :=
+    fun fires => no_close k lt ⟨hik, Or.inl fires⟩
+  have start := r.start_persist c chosen.1 before_enabled no_fire
+  have deadline := (r.step_ok j).upper_bound c u (before_enabled j chosen.1 le_rfl) bound
+  exact ⟨j, chosen.1, chosen.2, start ▸ deadline, no_fire⟩
+```
+
 #### network_head_deadline
 
 Non-delivery steps preserve the head, so the first event ending the episode delivers that packet.
@@ -2048,6 +2256,35 @@ theorem network_head_deadline (r : MMT.InfiniteRun (timedNetwork P processTasks 
     fun k lo hi recv => past k lo hi ((task_iff _).2 recv)⟩
 ```
 
+#### network_process_step_bounds
+
+An action assigned to a process task obeys that task’s lower and finite upper timestamp bounds in the timed network.
+
+[Lean source](../DistributedAlgorithms/IOA/TimedSystemModels.lean#L255)
+
+```lean
+/-- A process action is bounded by its own task, irrespective of the
+separate deadlines on the channels. -/
+theorem network_process_step_bounds (i : Node) (c : (processTasks i).Task)
+    {s t : MMT.Config NetState n} {event : MMT.TimedAction ActionType}
+    (step : MMT.Step (timedNetwork P processTasks index process link) s event t)
+    (own : (processTasks i).member c event.action) {u : Real} (bound : (process i).upper c = some u) :
+    s.start (index (processTask P processTasks i c)) + (process i).lower c ≤ event.time ∧
+      event.time ≤ s.start (index (processTask P processTasks i c)) + u := by
+  have task := (network_process_task_iff P processTasks index process link i c event.action).2 own
+  have upper : (timedNetwork P processTasks index process link).upper (index (processTask P processTasks i c)) =
+      some u := by
+    change (networkBounds P processTasks process link).upper (index.symm (index (processTask P processTasks i c))) =
+      some u
+    rw [index.symm_apply_apply]
+    exact bound
+  have hit := step.bounds_self task upper
+  change _ + (networkBounds P processTasks process link).lower (index.symm (index (processTask P processTasks i c))) ≤
+    event.time ∧ _ at hit
+  rw [index.symm_apply_apply] at hit
+  exact hit
+```
+
 #### sharedMemory_step_bounds
 
 Both a memory access and a decision use their process’s enabled-episode clock.
@@ -2078,4 +2315,283 @@ theorem source_admissibleTrace_subset_target (p : Params)
     (h : GeneralTimedAdmissible.HasAdmissibleTrace (sourceGTA p) β) :
     GeneralTimedAdmissible.HasAdmissibleTrace (targetGTA p) β :=
   TimedSimulation.admissibleTrace (timeoutSimulation p) h
+```
+
+#### timeoutSimulation
+
+Packages the countdown invariant in a timed simulation between the source and target timeout automata.
+
+[Lean source](../DistributedAlgorithms/IOA/TimedTimeoutSimulation.lean#L591)
+
+```lean
+/-- Forward `TimedSimulation` from `gen(A)` to `gen(B)`, matching `decrement` by
+stuttering and `timeout` / time passage by singleton steps. -/
+def timeoutSimulation (p : Params) : TimedSimulation (sourceGTA p) (targetGTA p) where
+  rel := SimRel p
+  input_iff := by
+    intro a
+    cases a with
+    | decrement => exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+    | timeout => exact Iff.rfl
+  output_iff := by
+    intro a
+    cases a with
+    | decrement => exact ⟨(fun h => by cases h), (fun h => by cases h)⟩
+    | timeout => exact Iff.rfl
+  init := by
+    intro s hs
+    let t : TargetClockState := MMTGeneralTimed.mkInitial (targetMMT p) targetInit
+    have ht : (targetGTA p).initial t :=
+      MMTGeneralTimed.initialState_mkInitial (targetMMT p) rfl
+    refine ⟨t, ht, ?_⟩
+    have hs_st : s.state = ⟨p.k, .active⟩ := hs.1
+    have hs_now : s.now = 0 := hs.2.1
+    have ht_st : t.state = .active := ht.1
+    have ht_now : t.now = 0 := ht.2.1
+    have hen_dec : MMT.taskEnabled (sourceMMT p) s.state decTask := by
+      apply (decTask_enabled_iff p s.state).mpr
+      rw [hs_st]
+      exact ⟨p.k_pos, rfl⟩
+    obtain ⟨hs_fdec, hs_ldec⟩ := hs.2.2.1 decTask hen_dec
+    have hen_spec : MMT.taskEnabled (targetMMT p) t.state specTimeoutTask :=
+      (specTimeoutTask_enabled_iff p t.state).mpr ht_st
+    obtain ⟨ht_fspec, ht_lspec⟩ := ht.2.2.1 specTimeoutTask hen_spec
+    obtain ⟨m, hm⟩ : ∃ m, p.k = m + 1 := by
+      cases hk : p.k with
+      | zero =>
+        have hpos := p.k_pos
+        rw [hk] at hpos
+        exact False.elim (Nat.not_lt_zero 0 hpos)
+      | succ m => exact ⟨m, rfl⟩
+    refine
+      { now_eq := by rw [ht_now, hs_now]
+        status_eq := by rw [ht_st, hs_st]
+        active_pos := by
+          intro _ _
+          have hcnt : s.state.count = m + 1 := by
+            rw [hs_st]
+            exact hm
+          constructor
+          · rw [ht_fspec, hs_fdec, hcnt, succ_sub_one]
+            change (p.k : Real) * p.lo ≤ p.lo + (m : Real) * p.lo
+            rw [hm, natCast_mul_succ]
+            linarith
+          · intro uA uB huA huB
+            rw [hs_ldec] at huA
+            rw [ht_lspec] at huB
+            change some p.hi = some uA at huA
+            change some ((p.k : Real) * p.hi + p.grace) = some uB at huB
+            injection huA with huA'
+            injection huB with huB'
+            rw [hcnt, succ_sub_one, ← huA', ← huB', hm, natCast_mul_succ]
+            linarith
+        active_zero := by
+          intro _ hzero
+          rw [hs_st] at hzero
+          change p.k = 0 at hzero
+          have hpos := p.k_pos
+          rw [hzero] at hpos
+          exact False.elim (Nat.not_lt_zero 0 hpos) }
+  step := by
+    intro s s' t e hrs hrt hrel hstep
+    cases e with
+    | act a =>
+      have hdisc : MMTGeneralTimed.DiscreteStep (sourceMMT p) s a s' := hstep
+      cases sourceTrans_cases hdisc.base_step with
+      | inl hdec =>
+        obtain ⟨n, ha, hs_st, hs'_st⟩ := hdec
+        cases ha
+        refine ⟨[], t, GeneralTimed.Execution.nil t, ?_, rfl⟩
+        have hs_act : s.state.status = .active := by rw [hs_st]
+        have hs_cnt : s.state.count = n + 1 := by rw [hs_st]
+        have hs_pos : 0 < s.state.count := by
+          rw [hs_cnt]
+          exact Nat.zero_lt_succ n
+        have hs'_act : s'.state.status = .active := by rw [hs'_st]
+        have hs'_cnt : s'.state.count = n := by rw [hs'_st]
+        obtain ⟨hf_before, hl_before⟩ := hrel.active_pos hs_act hs_pos
+        rw [hs_cnt, succ_sub_one] at hf_before hl_before
+        have hdec_first : s.first decTask ≤ s.now := hdisc.first_guard decTask rfl
+        obtain ⟨⟨uA, huA⟩, _, _⟩ := source_active_pos_clocks p hrs hs_act hs_pos
+        have hdec_last : s.now ≤ uA := hdisc.last_guard decTask uA huA
+        refine
+          { now_eq := by
+              rw [hdisc.now_eq]
+              exact hrel.now_eq
+            status_eq := by
+              rw [hs'_act, ← hs_act]
+              exact hrel.status_eq
+            active_pos := by
+              intro _ hpos'
+              cases n with
+              | zero =>
+                rw [hs'_cnt] at hpos'
+                exact False.elim (Nat.not_lt_zero 0 hpos')
+              | succ m =>
+                have hen'_dec : MMT.taskEnabled (sourceMMT p) s'.state decTask :=
+                  (decTask_enabled_iff p s'.state).mpr ⟨hpos', hs'_act⟩
+                obtain ⟨hf', hl'⟩ := hdisc.reset decTask hen'_dec (Or.inr rfl)
+                change s'.first decTask = s.now + p.lo at hf'
+                change s'.last decTask = some (s.now + p.hi) at hl'
+                rw [hs'_cnt, succ_sub_one]
+                constructor
+                · rw [natCast_mul_succ] at hf_before
+                  linarith
+                · intro uA' uB huA' huB
+                  rw [hl'] at huA'
+                  injection huA' with huA'_eq
+                  have hle := hl_before uA uB huA huB
+                  rw [natCast_mul_succ] at hle
+                  linarith
+            active_zero := by
+              intro _ hzero'
+              cases n with
+              | succ m =>
+                rw [hs'_cnt] at hzero'
+                cases hzero'
+              | zero =>
+                have hen'_to : MMT.taskEnabled (sourceMMT p) s'.state timeoutTask :=
+                  (timeoutTask_enabled_iff p s'.state).mpr ⟨hzero', hs'_act⟩
+                have hdis_to : ¬ MMT.taskEnabled (sourceMMT p) s.state timeoutTask := by
+                  intro hen
+                  have hz := ((timeoutTask_enabled_iff p s.state).mp hen).1
+                  rw [hs_cnt] at hz
+                  cases hz
+                obtain ⟨hf', hl'⟩ := hdisc.reset timeoutTask hen'_to (Or.inl hdis_to)
+                change s'.first timeoutTask = s.now + 0 at hf'
+                change s'.last timeoutTask = some (s.now + p.grace) at hl'
+                constructor
+                · rw [natCast_mul_zero] at hf_before
+                  linarith
+                · intro uA' uB huA' huB
+                  rw [hl'] at huA'
+                  injection huA' with huA'_eq
+                  have hle := hl_before uA uB huA huB
+                  rw [natCast_mul_zero] at hle
+                  linarith }
+      | inr hto =>
+        obtain ⟨ha, hs_st, hs'_st⟩ := hto
+        cases ha
+        have hs_act : s.state.status = .active := by rw [hs_st]
+        have hs_zero : s.state.count = 0 := by rw [hs_st]
+        have hs'_done : s'.state.status = .done := by rw [hs'_st]
+        have ht_act : t.state = .active := hrel.status_eq.trans hs_act
+        obtain ⟨hf_le, hl_le⟩ := hrel.active_zero hs_act hs_zero
+        have hs_first : s.first timeoutTask ≤ s.now := hdisc.first_guard timeoutTask rfl
+        obtain ⟨⟨uA, huA⟩, _, _⟩ := source_active_zero_clocks p hrs hs_act hs_zero
+        have hs_last : s.now ≤ uA := hdisc.last_guard timeoutTask uA huA
+        let t' : TargetClockState :=
+          { state := .done, now := t.now, first := fun _ => 0, last := fun _ => none }
+        have htstep : MMTGeneralTimed.DiscreteStep (targetMMT p) t .timeout t' :=
+          { base_step := by
+              rw [ht_act]
+              exact TargetTrans.timeout
+            now_eq := rfl
+            first_guard := by
+              intro c _
+              rw [fin1_eq c]
+              linarith [hf_le, hs_first, hrel.now_eq]
+            last_guard := by
+              intro c uB huB
+              rw [fin1_eq c] at huB
+              have hle := hl_le uA uB huA huB
+              linarith [hs_last, hle, hrel.now_eq]
+            reset := by
+              intro c hen' _
+              rw [fin1_eq c] at hen'
+              have hact := (specTimeoutTask_enabled_iff p .done).mp hen'
+              cases hact
+            preserve := by
+              intro c _ hen' _
+              rw [fin1_eq c] at hen'
+              have hact := (specTimeoutTask_enabled_iff p .done).mp hen'
+              cases hact
+            cancel := by
+              intro _ _
+              exact ⟨rfl, rfl⟩ }
+        refine ⟨[.act .timeout], t', MMTGeneralTimed.gtaExecution_single htstep, ?_, rfl⟩
+        exact
+          { now_eq := by
+              change t.now = s'.now
+              rw [hdisc.now_eq]
+              exact hrel.now_eq
+            status_eq := by
+              change Status.done = s'.state.status
+              rw [hs'_done]
+            active_pos := by
+              intro hact _
+              rw [hs'_done] at hact
+              cases hact
+            active_zero := by
+              intro hact _
+              rw [hs'_done] at hact
+              cases hact }
+    | wait d =>
+      have hdelay : MMTGeneralTimed.DelayStep (sourceMMT p) s d s' := hstep
+      let t' : TargetClockState :=
+        { state := t.state, now := t.now + d, first := t.first, last := t.last }
+      have htstep : MMTGeneralTimed.DelayStep (targetMMT p) t d t' :=
+        { pos := hdelay.pos
+          state_eq := rfl
+          now_eq := rfl
+          first_eq := rfl
+          last_eq := rfl
+          last_guard := by
+            intro c uB huB
+            rw [fin1_eq c] at huB
+            cases htst : t.state with
+            | done =>
+              have hinvT := wellTimed_of_reachable (targetMMT p) hrt
+              have hdisT : ¬ MMT.taskEnabled (targetMMT p) t.state specTimeoutTask := by
+                intro hen
+                have hact := (specTimeoutTask_enabled_iff p t.state).mp hen
+                rw [htst] at hact
+                cases hact
+              have hnone := (hinvT.disabled_canon specTimeoutTask hdisT).2
+              rw [hnone] at huB
+              cases huB
+            | active =>
+              have hs_act : s.state.status = .active := hrel.status_eq.symm.trans htst
+              cases hcnt : s.state.count with
+              | zero =>
+                obtain ⟨⟨uA, huA⟩, _, _⟩ := source_active_zero_clocks p hrs hs_act hcnt
+                have hlg := hdelay.last_guard timeoutTask uA huA
+                have hle := (hrel.active_zero hs_act hcnt).2 uA uB huA huB
+                linarith [hrel.now_eq]
+              | succ m =>
+                have hs_pos : 0 < s.state.count := by
+                  rw [hcnt]
+                  exact Nat.zero_lt_succ m
+                obtain ⟨⟨uA, huA⟩, _, _⟩ := source_active_pos_clocks p hrs hs_act hs_pos
+                have hlg := hdelay.last_guard decTask uA huA
+                have hle := (hrel.active_pos hs_act hs_pos).2 uA uB huA huB
+                have hmul : 0 ≤ ((s.state.count - 1 : Nat) : Real) * p.hi :=
+                  natCast_mul_nonneg (s.state.count - 1) (le_of_lt p.hi_pos)
+                linarith [hrel.now_eq, p.grace_pos] }
+      refine ⟨[.wait d], t', MMTGeneralTimed.gtaExecution_single htstep, ?_, rfl⟩
+      exact
+        { now_eq := by
+            change t.now + d = s'.now
+            linarith [hrel.now_eq, hdelay.now_eq]
+          status_eq := by
+            change t.state = s'.state.status
+            rw [hdelay.state_eq]
+            exact hrel.status_eq
+          active_pos := by
+            intro hact hpos
+            rw [hdelay.state_eq] at hact hpos ⊢
+            change t.first specTimeoutTask ≤
+                s'.first decTask + ((s.state.count - 1 : Nat) : Real) * p.lo ∧
+              ∀ uA uB, s'.last decTask = some uA → t.last specTimeoutTask = some uB →
+                uA + ((s.state.count - 1 : Nat) : Real) * p.hi + p.grace ≤ uB
+            rw [hdelay.first_eq, hdelay.last_eq]
+            exact hrel.active_pos hact hpos
+          active_zero := by
+            intro hact hzero
+            rw [hdelay.state_eq] at hact hzero
+            change t.first specTimeoutTask ≤ s'.first timeoutTask ∧
+              ∀ uA uB, s'.last timeoutTask = some uA → t.last specTimeoutTask = some uB →
+                uA ≤ uB
+            rw [hdelay.first_eq, hdelay.last_eq]
+            exact hrel.active_zero hact hzero }
 ```

@@ -1,64 +1,70 @@
 # Chapter 17 · Relating memory and message passing
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
-Network-to-shared-memory SWSR channel-log bisimulation, reliable home-node atomic register (unconditional linearizability, wait-free liveness, ≤ 2 messages/op, 3ℓ + 2d round-trip time), sharp n ≤ 2f majority partition impossibility (SWSR and MWMR), Attiya–Bar-Noy–Dolev SWMR and MWMR fault-tolerant atomic registers (end-to-end linearizability, O(n) messages, wait-free f < n/2 liveness, and n-independent O(ℓ + d) parallel timing), and asynchronous network FLP impossibility by simulation transfer.
+Reliable home-node registers and majority-quorum SWMR and MWMR registers with linearizability, progress and message bounds. Timing uses explicit outbox and wire caps. A half-population partition rules out atomic register emulation. The reverse simulation uses SWSR channel logs for point-to-point FIFO networks and transfers the consensus impossibility.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/17"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 26 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
-[17.1 · Simulating a network in shared memory](#section-17-1) · [17.2 · Simulating shared memory in a reliable network](#section-17-2) · [17.3.1 · Majority partition impossibility (n ≤ 2f)](#section-17-3) · [17.3.2 · Attiya–Bar-Noy–Dolev SWMR atomic register](#section-17-4) · [17.3.3 · Attiya–Bar-Noy–Dolev MWMR atomic register](#section-17-5) · [17.4 · Transferring consensus impossibility and safety](#section-17-6) · [17.5 · Bibliographic notes and scope boundaries](#section-17-7)
-
-<a id="section-17-1"></a>
-
-## 17.1 · Simulating a network in shared memory
-
-Any asynchronous point-to-point FIFO network can be simulated in read/write shared memory by assigning each directed channel (src, dst) an append-only log stored in a single-writer single-reader (SWSR) register together with a local delivery cursor at dst. The simulation obeys strict SWSR access discipline and yields an exact Word-level trace equivalence preserving invocations, responses, and stopping failures. [Check SWSR discipline](../DistributedAlgorithms/IOA/AsyncNetToSharedMem.lean#L137) [Prove trace equivalence](../DistributedAlgorithms/IOA/AsyncNetToSharedMem.lean#L581)
+[§17.1.2 · Reliable home-node register](#section-17-2) · [§17.1.3 · Fault-tolerant SWMR atomic register](#section-17-4) · [§17.1.3 · Multiwriter ABD extension](#section-17-5) · [§17.1.4 · Majority partition impossibility (n ≤ 2f)](#section-17-3) · [§17.2.1 · Point-to-point networks over shared registers](#section-17-1) · [§17.2.2 · Broadcast simulation](#section-17-8) · [§17.2.3 · Transferring consensus impossibility](#section-17-6) · [§17.3–17.4 · Sources and exercises](#section-17-7)
 
 <a id="section-17-2"></a>
 
-## 17.2 · Simulating shared memory in a reliable network
+## §17.1.2 · Reliable home-node register
 
-In a reliable network, a single designated home node can serialize all read and write requests for an atomic register. Every client keeps at most one request in flight, so every directed FIFO channel holds at most one packet, each operation sends at most two messages, and every completed well-formed execution is unconditionally linearizable. [Bound channel occupancy](../DistributedAlgorithms/IOA/AsyncHomeNodeRegister.lean#L956) [Bound message count](../DistributedAlgorithms/IOA/AsyncHomeNodeRegister.lean#L1093) [Prove linearizability](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L1509)
+In a reliable network, a single designated home node can serialize all read and write requests for an atomic register. Every client keeps at most one request in flight, so every directed FIFO channel holds at most one packet, each operation sends at most two messages, and every completed well-formed execution is unconditionally linearizable. [Bound channel occupancy](../DistributedAlgorithms/IOA/AsyncHomeNodeRegister.lean#L954) [Bound message count](../DistributedAlgorithms/IOA/AsyncHomeNodeRegister.lean#L1090) [Prove linearizability](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L1505)
 
-Under weak fairness, every active operation eventually responds, and because channel depth is at most one, every round trip completes within 3ℓ + 2d elapsed time with zero head-of-line queuing delay. [Prove wait-free liveness](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2328) [Prove 3ℓ + 2d latency](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2372)
-
-<a id="section-17-3"></a>
-
-## 17.3.1 · Majority partition impossibility (n ≤ 2f)
-
-Once processes can suffer unannounced stopping failures, no asynchronous network protocol can implement an atomic read/write register unless a strict majority of processes survive (n > 2f). Whenever n ≤ 2f, partitioning the network into two groups of size at most f lets us strip silent stop events and glue independent solo executions into a single admissible execution that violates register atomicity, for both SWSR and MWMR specifications. [Strip silent stops](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L382) [Glue split-brain runs](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L620) [Prove SWSR impossibility](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L901) [Prove MWMR impossibility](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L991)
+Under weak fairness, every active operation eventually responds, and because channel depth is at most one, every round trip completes within 3ℓ + 2d elapsed time with zero head-of-line queuing delay. [Prove wait-free liveness](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2324) [Prove 3ℓ + 2d latency](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2366)
 
 <a id="section-17-4"></a>
 
-## 17.3.2 · Attiya–Bar-Noy–Dolev SWMR atomic register
+## §17.1.3 · Fault-tolerant SWMR atomic register
 
-When a strict majority survives (f < n / 2), the Attiya–Bar-Noy–Dolev (ABD) SWMR algorithm implements a wait-free atomic register using one write phase (≤ 2n messages) and a two-phase query-plus-write-back read (≤ 4n messages). Replica tags are monotonically non-decreasing, a single execution-wide tag-to-value map governs all replicas, phases, outboxes, and wires, and every completed well-formed execution prefix is unconditionally linearizable via operational certificate extraction. [Prove global tag-value map](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L273) [Prove SWMR linearizability](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L1624) [Bound SWMR messages](../DistributedAlgorithms/IOA/AsyncABDSWMR.lean#L1175)
+When a strict majority survives (f < n / 2), the Attiya–Bar-Noy–Dolev (ABD) SWMR algorithm implements a wait-free atomic register using one write phase (≤ 2n messages) and a two-phase query-plus-write-back read (≤ 4n messages). Replica tags are monotonically non-decreasing, a single execution-wide tag-to-value map governs all replicas, phases, outboxes, and wires, and every completed well-formed execution prefix is unconditionally linearizable via operational certificate extraction. [Prove global tag-value map](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L269) [Prove SWMR linearizability](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L1622) [Bound SWMR messages](../DistributedAlgorithms/IOA/AsyncABDSWMR.lean#L1172)
 
-Under weak fairness and any surviving strict majority Alive (n < 2 · |Alive|), every active operation at a surviving process eventually responds, and parallel quorum completion yields n-independent elapsed-time bounds of 2ℓ + 2d_wire + d_outbox for writes and 3ℓ + 4d_wire + 2d_outbox for reads. [Prove SWMR wait-freedom](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L3728) [Bound SWMR write time](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L4315) [Bound SWMR read time](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L4343)
+Under weak fairness and any surviving strict majority Alive (n < 2 · |Alive|), every active operation at a surviving process eventually responds, and parallel quorum completion yields n-independent elapsed-time bounds of 2ℓ + 2d_wire + d_outbox for writes and 3ℓ + 4d_wire + 2d_outbox for reads. [Prove SWMR wait-freedom](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L3724) [Bound SWMR write time](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L4312) [Bound SWMR read time](../DistributedAlgorithms/IOA/AsyncABDSWMREndToEnd.lean#L4340)
 
 <a id="section-17-5"></a>
 
-## 17.3.3 · Attiya–Bar-Noy–Dolev MWMR atomic register
+## §17.1.3 · Multiwriter ABD extension
 
-Extending ABD to multiple writers replaces integer tags with lexicographically ordered (seq, pid) pairs and adds a query phase before each write (≤ 4n messages per operation). Every write mints a globally unique lexicographic tag, a single execution-wide tag-to-value map holds everywhere, every ready value propagates to all later majorities, and every completed well-formed execution prefix is unconditionally linearizable. [Prove unique minted tags](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L955) [Prove value uniqueness & propagation](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L1383) [Prove MWMR linearizability](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L1628) [Bound MWMR messages](../DistributedAlgorithms/IOA/AsyncABDMWMR.lean#L938)
+Extending ABD to multiple writers replaces integer tags with lexicographically ordered (seq, pid) pairs and adds a query phase before each write (≤ 4n messages per operation). Every write mints a globally unique lexicographic tag, a single execution-wide tag-to-value map holds everywhere, every ready value propagates to all later majorities, and every completed well-formed execution prefix is unconditionally linearizable. [Prove unique minted tags](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L951) [Prove value uniqueness & propagation](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L1377) [Prove MWMR linearizability](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L1623) [Bound MWMR messages](../DistributedAlgorithms/IOA/AsyncABDMWMR.lean#L936)
 
-Under weak fairness and n < 2 · |Alive|, every active MWMR read or write at a surviving process eventually responds, and completes within the n-independent parallel elapsed-time bound 3ℓ + 4d_wire + 2d_outbox. [Prove MWMR wait-freedom](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L3593) [Bound MWMR op time](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L4204)
+Under weak fairness and n < 2 · |Alive|, every active MWMR read or write at a surviving process eventually responds, and completes within the n-independent parallel elapsed-time bound 3ℓ + 4d_wire + 2d_outbox. [Prove MWMR wait-freedom](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L3589) [Bound MWMR op time](../DistributedAlgorithms/IOA/AsyncABDMWMREndToEnd.lean#L4200)
+
+<a id="section-17-3"></a>
+
+## §17.1.4 · Majority partition impossibility (n ≤ 2f)
+
+Once processes can suffer unannounced stopping failures, no asynchronous network protocol can implement an atomic read/write register unless a strict majority of processes survive (n > 2f). Whenever n ≤ 2f, partitioning the network into two groups of size at most f lets us strip silent stop events and glue independent solo executions into a single admissible execution that violates register atomicity, for both SWSR and MWMR specifications. [Strip silent stops](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L378) [Glue split-brain runs](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L620) [Prove SWSR impossibility](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L897) [Prove MWMR impossibility](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L988)
+
+<a id="section-17-1"></a>
+
+## §17.2.1 · Point-to-point networks over shared registers
+
+Any asynchronous point-to-point FIFO network can be simulated in read/write shared memory by assigning each directed channel (src, dst) an append-only log stored in a single-writer single-reader (SWSR) register together with a local delivery cursor at dst. The simulation obeys strict SWSR access discipline and yields an exact Word-level trace equivalence preserving invocations, responses, and stopping failures. [Check SWSR discipline](../DistributedAlgorithms/IOA/AsyncNetToSharedMem.lean#L134) [Prove trace equivalence](../DistributedAlgorithms/IOA/AsyncNetToSharedMem.lean#L576)
+
+<a id="section-17-8"></a>
+
+## §17.2.2 · Broadcast simulation
+
+The implemented compiler in §17.2.1 handles point-to-point FIFO channels. The separate broadcast-system simulation is deferred.
 
 <a id="section-17-6"></a>
 
-## 17.4 · Transferring consensus impossibility and safety
+## §17.2.3 · Transferring consensus impossibility
 
-Compiling any deterministic asynchronous FIFO network consensus protocol via the §17.1 SWSR channel-log simulation yields a read/write shared-memory protocol that preserves configurations and decisions in lockstep. Composing this compiler with Chapter 12’s single-failure read/write impossibility immediately establishes asynchronous network FLP impossibility, while sequential register safety predicates transfer axiom-free across any linearizable register implementation. [Prove lockstep simulation](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L375) [Prove network FLP impossibility](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L466) [Lift sequential safety](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L514)
+Compiling any deterministic asynchronous FIFO network consensus protocol via the §17.2.1 SWSR channel-log simulation yields a read/write shared-memory protocol that preserves configurations and decisions in lockstep. Composing this compiler with Chapter 12’s single-failure read/write impossibility immediately establishes asynchronous network FLP impossibility, while sequential register safety predicates transfer axiom-free across any linearizable register implementation. [Prove lockstep simulation](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L373) [Prove network FLP impossibility](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L461) [Lift sequential safety](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L508)
 
 <a id="section-17-7"></a>
 
-## 17.5 · Bibliographic notes and scope boundaries
+## §17.3–17.4 · Sources and exercises
 
 The threshold n > 2f and the SWMR/MWMR majority-quorum algorithms originate with Attiya, Bar-Noy, and Dolev (1995; PODC 1990), later extended to dynamic reconfigurable quorums by Lynch and Shvartsman (1997). Asynchronous network consensus impossibility is due to Fischer, Lynch, and Paterson (1985), here derived through Loui and Abu-Amara’s (1987) shared-memory impossibility (Chapter 12) and Herlihy–Wing (1990) linearizability (Chapter 13), following Lynch (1996), Chapter 17.
 
-Explicit modeling boundaries: §17.1 and §17.4 use unbounded append-only channel logs; §17.2 requires a reliable home node; ABD timing theorems state WireDeliveryCap and OutboxDrainCap explicitly as per-message queue latency hypotheses; and standalone exercises (§17.6) are deferred.
+Explicit modeling boundaries: §§17.2.1 and 17.2.3 use unbounded append-only channel logs. §17.1.2 requires a reliable home node. ABD timing uses WireDeliveryCap and OutboxDrainCap as per-message queue latency hypotheses. Standalone exercises (§17.4) are deferred.
 
 ## Supporting definitions and lemmas
 
@@ -579,7 +585,7 @@ Proves every MWMR ABD read or write sends at most 4n messages across its query a
 [Lean source](../DistributedAlgorithms/IOA/AsyncABDMWMR.lean#L936)
 
 ```lean
-/-- **§17.3.3 MWMR Message Complexity (`≤ 4n` messages per operation)**:
+/-- **§17.1.3 MWMR Message Complexity (`≤ 4n` messages per operation)**:
 Unconditionally, `sendCount r N ≤ 4 * n * invokeCount r N`. -/
 theorem abd_mwmr_sends_bound {n : Nat} {Val : Type} {hn : 0 < n} {v0 : Val}
     {r : Path (MWConfig n Val) (MWAct n Val)}
@@ -1785,7 +1791,7 @@ Proves every SWMR ABD write sends at most 2n messages and every SWMR ABD read se
 [Lean source](../DistributedAlgorithms/IOA/AsyncABDSWMR.lean#L1172)
 
 ```lean
-/-- **§17.3.2 Message Complexity Bound (`≤ 2n` per write, `≤ 4n` per read)**:
+/-- **§17.1.3 Message Complexity Bound (`≤ 2n` per write, `≤ 4n` per read)**:
 Unconditionally (even with arbitrary stopping failures and no fairness),
 `sendCount r N ≤ 2 * n * writeInvokeCount writer r N + 4 * n * readInvokeCount r N`! -/
 theorem abd_swmr_sends_bound {n : Nat} {Val : Type} {v0 : Val} {writer : Fin n}
@@ -2101,7 +2107,7 @@ Derives the Fischer–Lynch–Paterson 1-failure asynchronous consensus impossib
 [Lean source](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L461)
 
 ```lean
-/-- **§17.4.1 Asynchronous Network FLP Impossibility Theorem (Lynch §17.4 / FLP 1985)**:
+/-- **Asynchronous Network FLP Impossibility Theorem (Lynch §17.2.3 / FLP 1985)**:
 For `n ≥ 2`, NO deterministic asynchronous point-to-point FIFO network protocol solves binary
 consensus tolerating even a single stopping failure (`NetOneStopConsensus`), proved by compiling
 the network protocol to SWSR atomic registers via `compileNetToSM` and invoking Chapter 12's
@@ -2167,11 +2173,11 @@ Lifts any sequential register safety predicate across an arbitrary linearizable 
 [Lean source](../DistributedAlgorithms/IOA/AsyncFLPTransfer.lean#L508)
 
 ```lean
-/-- **§17.4.2 Shared-Memory-to-Network Safety Transfer**:
+/-- **Shared-Memory-to-Network Safety Transfer**:
 Given any shared-memory safety property `Safe : List (Input Val × Output Val) → Prop`
 that holds on all valid sequential executions of an atomic register initialized at `v0` (`ValidRegSeq`),
-ANY linearizable network implementation of that register (such as §17.2 Home-Node in reliable
-networks or §17.3.3 MWMR ABD for `n > 2f`) automatically satisfies `Safe` on the linearized
+ANY linearizable network implementation of that register (such as §17.1.2 Home-Node in reliable
+networks or §17.1.3 MWMR ABD for `n > 2f`) automatically satisfies `Safe` on the linearized
 trace of every network execution! -/
 theorem sm_to_net_safety_transfer {Val : Type} {v0 : Val}
     {Safe : List (Input Val × Output Val) → Prop}
@@ -2200,7 +2206,7 @@ Proves that under weak fairness, every active read or write operation in the rel
 [Lean source](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2324)
 
 ```lean
-/-- **§17.2 Wait-Free Liveness**:
+/-- **§17.1.2 Wait-Free Liveness**:
 under weak fairness (`r.IsFairExecution (tasks v0 home)`) and `NoStops r`, whenever client `i`
 has an active invocation at step `k0` (`phase = .sending inp`), client `i` eventually emits
 `.respond i out` at some step `k ≥ k0`. -/
@@ -2250,7 +2256,7 @@ Constructs an explicit linearization witness for every completed well-formed pre
 [Lean source](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L1505)
 
 ```lean
-/-- **§17.2 Flagship Atomicity / Linearizability Theorem**:
+/-- **§17.1.2 Flagship Atomicity / Linearizability Theorem**:
 for every finite prefix `N` of every well-formed execution `r` of `HomeNode.network v0 home`
 (unconditionally — no fairness and no `NoStops` required!), `prefixHistory r N` admits an
 `AtomicHistory.IntervalWitness` and an `AtomicHistory.Linearization registerStep v0`. -/
@@ -2277,7 +2283,7 @@ Proves every operation in the reliable home-node register completes within 3ℓ 
 [Lean source](../DistributedAlgorithms/IOA/AsyncHomeNodeRegisterCorrectness.lean#L2366)
 
 ```lean
-/-- **§17.2 Concrete Round-Trip Elapsed-Time Bound (`3ℓ + 2d`)**:
+/-- **§17.1.2 Concrete Round-Trip Elapsed-Time Bound (`3ℓ + 2d`)**:
 under any admissible timed schedule with local task deadlines `≤ ell`, concrete FIFO channel
 delivery caps `≤ d_wire`, and `NoStops r`:
 whenever client `i` has an active invocation at step `k0` (`phase = .sending inp`), client `i`
@@ -2351,7 +2357,7 @@ Proves total network sends in any prefix of the reliable home-node register neve
 [Lean source](../DistributedAlgorithms/IOA/AsyncHomeNodeRegister.lean#L1090)
 
 ```lean
-/-- **§17.2 Exact Message Complexity**:
+/-- **§17.1.2 Exact Message Complexity**:
 in every prefix `N` of every execution of `HomeNode.network` (unconditionally, without fairness
 or `NoStops`), total network sends are at most `2 * invokeCount r N`. -/
 theorem homeNode_sends_le_two_mul_invokes {n : Nat} {Val : Type} {v0 : Val} {home : Fin n}
@@ -2775,7 +2781,7 @@ Proves exact Word-level external trace equivalence between a point-to-point FIFO
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetToSharedMem.lean#L576)
 
 ```lean
-/-- **Exact Trace Equivalence (Lynch §17.1)**:
+/-- **Exact Trace Equivalence (Lynch §17.2.1)**:
 a (finite or infinite) action word `trace` is the action sequence of an execution of
 `PointToPoint.network P` if and only if it is the action sequence of an execution of the SWSR
 shared-memory automaton `smAutomaton P` (preserving all external invocations, responses, and
@@ -2845,7 +2851,7 @@ Proves Lynch Theorem 17.5: no asynchronous network protocol with n ≤ 2f can im
 [Lean source](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L988)
 
 ```lean
-/-- **§17.3.1 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — General MWMR Form)**:
+/-- **§17.1.4 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — General MWMR Form)**:
 For `n ≥ 2`, `n ≤ 2 * f`, and `v0 ≠ v1`, no asynchronous point-to-point network protocol on `Fin n`
 can implement an `f`-resilient wait-free MWMR atomic register. -/
 theorem majority_partition_impossibility {n f : Nat} {State : Fin n → Type} {M Val Local : Type}
@@ -2942,7 +2948,7 @@ Proves no asynchronous network protocol with n ≤ 2f can implement a single-wri
 [Lean source](../DistributedAlgorithms/IOA/AsyncRegisterPartitionBound.lean#L897)
 
 ```lean
-/-- **§17.3.1 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — SWSR Form)**:
+/-- **§17.1.4 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — SWSR Form)**:
 For `n ≥ 2`, `n ≤ 2 * f`, `v0 ≠ v1`, and distinct writer/reader `w ≠ rd`, NO asynchronous
 point-to-point network protocol on `Fin n` can implement an `f`-resilient wait-free atomic
 register! -/

@@ -1,48 +1,925 @@
 # Chapter 20 · Allocating resources over a network
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
-Le Lann (1977) ring-token mutual exclusion (token conservation, safety, weak-fairness lockout-freedom), Ricart–Agrawala (1981) 2(n − 1) distributed mutual exclusion (Lamport timestamps with process-ID tie-breaking, safety, exact ≤ 2(n − 1) messages per entry, weak-fairness lockout-freedom), Chandy–Misra (1984) Hygienic Dining Philosophers over arbitrary finite undirected conflict graphs (per-edge fork and request conservation, mutual exclusion safety, dynamic acyclic precedence tournament, weak-fairness starvation-freedom), and Chandy–Misra (1984) Drinking Philosophers with dynamic per-session bottle subsets (bottle conservation, per-bottle exclusion safety, explicit path4Graph adjacent-node concurrency witness, and weak-fairness starvation-freedom).
+Ring-token, Lamport and Ricart–Agrawala mutual exclusion, with attempt-based prefix counts for the two logical-time protocols and exact counts at their stated boundaries. General allocation includes a FIFO manager protocol over a given coloring, Hygienic Dining Philosophers and dynamic bottle requests.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/20"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-This chapter contributes 14 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 24 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
-[20.1 · Ring-token mutual exclusion (Le Lann, 1977)](#section-20-1) · [20.2 · Ricart–Agrawala 2(n − 1) distributed mutual exclusion (1981)](#section-20-2) · [20.3 · Hygienic Dining Philosophers (Chandy–Misra, 1984)](#section-20-3) · [20.4 · Drinking Philosophers and concurrency advantage (Chandy–Misra, 1984)](#section-20-4) · [20.5 · Bibliographic notes and scope boundaries](#section-20-5)
+[§20.1.1–20.1.2 · Mutual exclusion and register simulation](#section-20-7) · [§20.1.3 · Ring-token mutual exclusion](#section-20-1) · [§20.1.4 · Lamport’s logical-time mutual exclusion](#section-20-8) · [§20.1.5 · Ricart–Agrawala mutual exclusion](#section-20-2) · [§20.2.1–20.2.2 · Resource allocation with a given coloring](#section-20-3) · [§20.2.3 · Logical time for general resource allocation](#section-20-9) · [§20.2.4 · Hygienic Dining Philosophers](#section-20-4) · [§20.2.5 · Drinking Philosophers and concurrency](#section-20-5) · [§20.3–20.4 · Sources and exercises](#section-20-6)
+
+<a id="section-20-7"></a>
+
+## §20.1.1–20.1.2 · Mutual exclusion and register simulation
+
+The protocol results below give exclusive access and fair progress under their stated assumptions. [Chapter 17](chapter-17.en.md#section-17-2) verifies register implementations separately. Composition with a shared-memory mutex algorithm is deferred.
 
 <a id="section-20-1"></a>
 
-## 20.1 · Ring-token mutual exclusion (Le Lann, 1977)
+## §20.1.3 · Ring-token mutual exclusion
 
-In an asynchronous unidirectional ring of n ≥ 1 processes, a single conserved privilege token circulates around the ring: an idle holder forwards the token clockwise, a trying holder retains it to enter the critical section, and upon exit forwards it onward. Exact token conservation across all nodes and ring links immediately yields mutual exclusion safety, while weak fairness of delivery, forwarding, entry, and exit guarantees lockout-freedom by induction on clockwise ring distance to any trying process. [Check token conservation](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L269) [Prove ring safety](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L276) [Prove ring liveness](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L316)
+In an asynchronous unidirectional ring of n ≥ 1 processes, a single conserved privilege token circulates around the ring: an idle holder forwards the token clockwise, a trying holder retains it to enter the critical section, and upon exit forwards it onward. Exact token conservation across all nodes and ring links immediately yields mutual exclusion safety, while weak fairness of delivery, forwarding, entry, and exit guarantees lockout-freedom by induction on clockwise ring distance to any trying process. [Check token conservation](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L266) [Prove ring safety](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L274) [Prove ring liveness](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L313)
+
+<a id="section-20-8"></a>
+
+## §20.1.4 · Lamport’s logical-time mutual exclusion
+
+Lamport’s distributed mutual exclusion algorithm orders requests using the [logical clocks from Chapter 18](chapter-18.en.md#section-18-2). At most one process occupies the critical section, and under weak fairness every trying process eventually enters. Every prefix sends at most 3(n − 1) messages per effective invocation that starts a new attempt. Requests and acknowledgments consume two broadcasts’ worth of sends per attempt, and the release consumes another on exit. The conservation law tracks queued sends and acknowledgments still owed. At a cut with all processes idle and all outboxes and channels empty, the prefix has exactly 3(n − 1) wire sends per completed request–entry–exit cycle. [Prove mutual exclusion](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1248) [Bound prefix sends](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1633) [Track pending sends](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1647) [Count sends for drained cycles](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1697) [Prove lockout-freedom](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L2731)
 
 <a id="section-20-2"></a>
 
-## 20.2 · Ricart–Agrawala 2(n − 1) distributed mutual exclusion (1981)
+## §20.1.5 · Ricart–Agrawala mutual exclusion
 
-Ricart and Agrawala reduce Lamport’s 3(n − 1) distributed mutual exclusion protocol to 2(n − 1) messages per critical-section entry by eliminating explicit RELEASE broadcasts: a trying process broadcasts timestamped REQUEST messages to its n − 1 peers, and each recipient either replies immediately or defers the reply until exiting its own higher-priority critical section under the strict total order (reqTS, id). Exact per-pair message balance establishes mutual exclusion safety, bounds total request and reply sends by 2(n − 1) · numTries in every reachable state, and guarantees weak-fairness lockout-freedom once all peer Lamport clocks advance past the requester’s timestamp. [Prove RA safety](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1302) [Bound RA messages](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1317) [Prove RA liveness](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1377)
+Ricart and Agrawala eliminate explicit RELEASE broadcasts. A process beginning an attempt sends one timestamped REQUEST to each of its n − 1 peers. A peer replies on receipt or defers the reply until it exits its own critical section, according to the request order (timestamp, process ID). Every prefix has at most 2(n − 1) sends per attempt. A reply still owed for an undelivered request or deferred reply makes up the difference. At a boundary where no process is trying, every attempt has entered and total sends equal 2(n − 1) times the number of actual entry actions. Weak fairness gives lockout-freedom. [Prove RA safety](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1300) [Bound prefix sends](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1314) [Track unsent replies](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1336) [Count sends for completed entries](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1497) [Prove RA liveness](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1568)
 
 <a id="section-20-3"></a>
 
-## 20.3 · Hygienic Dining Philosophers (Chandy–Misra, 1984)
+## §20.2.1–20.2.2 · Resource allocation with a given coloring
 
-Over an arbitrary finite undirected conflict graph G with asynchronous FIFO neighbor channels, Chandy and Misra’s hygienic algorithm maintains one conserved fork and one conserved request token per conflict edge. Forks arrive clean, turn dirty on exiting eating, and a philosopher must yield a dirty requested fork rather than eat with it. The induced hygienic precedence tournament cmPrec G s starts acyclic and remains strictly acyclic at every step (entering eating makes a node a pure source; exiting makes it a pure sink), ensuring both adjacent mutual exclusion and weak-fairness starvation-freedom via a minimal forever-hungry source. [Check fork conservation](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L869) [Prove dining safety](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L879) [Verify acyclic precedence](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L891) [Prove dining liveness](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L962)
+Clients request their fixed finite resource needs in increasing order of a given proper coloring. Each resource has a separate manager that serves requests in receipt order. Requests, grants, returns, and acknowledgments cross reliable asynchronous links. Flow control prevents a send from overwriting a message. Lean proves that clients with a shared need cannot be in their critical regions together, every invocation in a fair execution reaches an observable entry, and every exit in a fair execution reaches observable cleanup. Progress uses reliable delivery, weak fairness of local actions, and eventual user exit. The formalization uses client-directed acquisition and acknowledged returns over dedicated links. Lynch’s paper describes manager-to-manager request forwarding and also analyzes elapsed response time under quantitative timing assumptions. Those forwarding and time bounds remain outside this model. [Verify resource exclusion](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L1181) [Prove eventual entry](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L2467) [Inspect FIFO service](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L1248) [Lynch’s resource allocation paper](https://groups.csail.mit.edu/tds/papers/Lynch/jcss81.pdf#page=13)
+
+<a id="section-20-9"></a>
+
+## §20.2.3 · Logical time for general resource allocation
+
+The single-resource Lamport and Ricart–Agrawala algorithms are verified above. General allocation by logical time remains deferred.
 
 <a id="section-20-4"></a>
 
-## 20.4 · Drinking Philosophers and concurrency advantage (Chandy–Misra, 1984)
+## §20.2.4 · Hygienic Dining Philosophers
 
-Drinking Philosophers generalizes Dining Philosophers by letting each thirsty philosopher request an arbitrary dynamic subset of its incident bottles per session, layered over the hygienic dining precedence relation dpPrec G s to break contention on shared bottles without forbidding disjoint sessions. Bottle conservation guarantees per-bottle mutual exclusion, an explicit 8-step reachable execution on the 4-node path 0 — 1 — 2 — 3 witnesses adjacent philosophers 1 and 2 drinking simultaneously on disjoint non-empty needs ({0, 1} vs. {2, 3}), and weak fairness guarantees that every thirsty philosopher eventually enters drinking. [Check bottle conservation](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1175) [Prove drinking safety](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1186) [Witness concurrency advantage](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1211) [Prove drinking liveness](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1418)
+Over an arbitrary finite undirected conflict graph G with asynchronous FIFO neighbor channels, Chandy and Misra’s hygienic algorithm maintains one conserved fork and one conserved request token per conflict edge. Forks arrive clean, turn dirty on exiting eating, and a philosopher must yield a dirty requested fork rather than eat with it. The induced hygienic precedence tournament cmPrec G s starts acyclic and remains strictly acyclic at every step (entering eating makes a node a pure source; exiting makes it a pure sink), ensuring both adjacent mutual exclusion and weak-fairness starvation-freedom via a minimal forever-hungry source. [Check fork conservation](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L866) [Prove dining safety](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L877) [Verify acyclic precedence](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L888) [Prove dining liveness](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L960)
 
 <a id="section-20-5"></a>
 
-## 20.5 · Bibliographic notes and scope boundaries
+## §20.2.5 · Drinking Philosophers and concurrency
+
+Drinking Philosophers generalizes Dining Philosophers by letting each thirsty philosopher request an arbitrary dynamic subset of its incident bottles per session, layered over the hygienic dining precedence relation dpPrec G s to break contention on shared bottles without forbidding disjoint sessions. Bottle conservation guarantees per-bottle mutual exclusion, an explicit 8-step reachable execution on the 4-node path 0 — 1 — 2 — 3 witnesses adjacent philosophers 1 and 2 drinking simultaneously on disjoint non-empty needs ({0, 1} vs. {2, 3}), and weak fairness guarantees that every thirsty philosopher eventually enters drinking. [Check bottle conservation](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1172) [Prove drinking safety](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1183) [Witness concurrency advantage](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1205) [Prove drinking liveness](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1416)
+
+<a id="section-20-6"></a>
+
+## §20.3–20.4 · Sources and exercises
 
 Circulating-token mutual exclusion on a logical ring originates with Le Lann (1977), and 2(n − 1) timestamped distributed mutual exclusion is due to Ricart and Agrawala (1981); Raymond (1989) introduced tree-based O(log n) amortized token mutual exclusion. Hygienic Dining Philosophers and Drinking Philosophers over arbitrary conflict graphs originate with Chandy and Misra (1984), while Awerbuch and Saks (1990) achieved polynomial worst-case response time. All results follow Lynch (1996), Chapter 20.
 
-Explicit modeling boundaries: Raymond’s tree-based token protocol, Awerbuch–Saks polynomial-response-time dining, timed response-time bounds under bounded channel delay, and standalone exercises (§20.7) are deferred.
+Explicit modeling boundaries: Raymond’s tree-based token protocol, Awerbuch–Saks polynomial-response-time dining, timed response-time bounds under bounded channel delay, and standalone exercises (§20.4) are deferred.
 
 ## Supporting definitions and lemmas
+
+#### eventual_entry_of_invoke
+
+Color-ordered acquisition and FIFO service give each actual request eventual entry under the stated fairness conditions.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L2467)
+
+```lean
+/-- **Progress Theorem 1 (Eventual Entry / Lockout-Freedom)**:
+In every fair execution, every actual `invoke i` action at time `t` is eventually followed
+by an actual `enter i` action at some `t' > t`, transitioning client `i` into `.critical`. -/
+theorem eventual_entry_of_invoke (hFair : FairExecution exec)
+    {i : Fin n} {t : Nat} (hinv : exec.act t = .invoke i) :
+    ∃ t' > t, exec.act t' = .enter i ∧ (exec.state (t' + 1)).phase i = .critical := by
+  have hst := (exec.valid t).2
+  rw [hinv] at hst
+  have hph1 : (exec.state (t + 1)).phase i = .acquiring 0 := by
+    rw [hst]; simp [applyAction]
+  have hAll := (color_induction hFair k).2
+  have hQueueAll : ∀ r', True → ∀ (j : Fin n) (m t₀ : Nat),
+      j ∈ (exec.state t₀).mgrQueue r' →
+      (exec.state t₀).phase j = .waitGrant m →
+      (ord.list j)[m]? = some r' →
+      ∃ t' ≥ t₀, (exec.state t').phase j = .acquiring (m + 1) := by
+    intro r' _
+    exact hAll r' (Nat.sub_le k (color r').val)
+  obtain ⟨t₁, ht₁, hphEnd⟩ :=
+    eventually_acquiring_end hFair hQueueAll (ord.list i).length 0 (t + 1)
+      (Nat.zero_add _) hph1 (fun _ _ _ _ => trivial)
+  obtain ⟨t₂, ht₂, hact, hcrit⟩ := eventually_enter hFair hphEnd
+  exact ⟨t₂, by omega, hact, hcrit⟩
+```
+
+#### mutual_exclusion
+
+Clients with a common required resource cannot both occupy their critical regions.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L1181)
+
+```lean
+/-- Mutual exclusion: two distinct clients sharing any needed resource can never be in
+their critical sections simultaneously. -/
+theorem mutual_exclusion {s : State n R} (hReach : Reachable ord s)
+    {i j : Fin n} {r : R} (hri : r ∈ needs i) (hrj : r ∈ needs j)
+    (hi : s.phase i = .critical) (hj : s.phase j = .critical) : i = j :=
+  held_exclusive hReach
+    (no_premature_enter hReach hi hri).1
+    (no_premature_enter hReach hj hrj).1
+```
+
+#### step_hasPrefix
+
+Resource managers serve waiting acquisitions in queue order.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkColoring.lean#L1248)
+
+```lean
+/-- FIFO no-overtaking step lemma: if `h :: p'` precedes `j` in `mgrQueue r`, then any
+single legal step either pops `h` via `recvRel r h` (shrinking the prefix to `p'`) or
+leaves the prefix `h :: p'` ahead of `j` completely unchanged (later arrivals append at
+the back and cannot overtake `j`). -/
+theorem step_hasPrefix {s s' : State n R} {a : Action n R} {r : R}
+    {h j : Fin n} {p' : List (Fin n)}
+    (hStep : Step ord s a s') (hp : HasPrefix (s.mgrQueue r) (h :: p') j) :
+    (a = .recvRel r h ∧ HasPrefix (s'.mgrQueue r) p' j) ∨
+    HasPrefix (s'.mgrQueue r) (h :: p') j := by
+  rcases hStep with ⟨hEn, rfl⟩
+  rcases hp with ⟨suf, hq⟩
+  cases a with
+  | recvReq r' x =>
+    by_cases hr : r' = r
+    · subst hr
+      right
+      refine ⟨suf ++ [x], ?_⟩
+      simp [applyAction, hq, List.append_assoc]
+    · right
+      refine ⟨suf, ?_⟩
+      simp [applyAction, Ne.symm hr, hq]
+  | recvRel r' x =>
+    by_cases hr : r' = r
+    · subst hr
+      have hx : x = h := by
+        have hhd := hEn.2.1
+        rw [hq] at hhd
+        simp at hhd
+        exact hhd.symm
+      subst hx
+      left
+      refine ⟨rfl, suf, ?_⟩
+      simp [applyAction, hq]
+    · right
+      refine ⟨suf, ?_⟩
+      simp [applyAction, Ne.symm hr, hq]
+  | sendReq i r' | recvGrant i r' =>
+    refine Or.inr ⟨suf, ?_⟩
+    simp only [applyAction]
+    split <;> exact hq
+  | invoke _ | sendGrant _ _ | enter _ | exit _ | sendRel _ _
+  | sendAck _ _ | recvAck _ _ | complete _ | idle =>
+    exact Or.inr ⟨suf, hq⟩
+```
+
+#### lamport_mutex_eventually_enters
+
+Proves under weak fairness that every process entering the trying region eventually enters the critical section.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L2731)
+
+```lean
+/-- **Lamport Mutual Exclusion Lockout-Freedom (Liveness, Lamport 1978; Lynch §20.1.4)**:
+In any weakly fair execution `fair : r.IsFairExecution (tasks n)`, whenever process `i` is in
+`.trying` at step `k0`, there exists `k ≥ k0` at which process `i` is in `.critical`. -/
+theorem lamport_mutex_eventually_enters {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (fair : r.IsFairExecution (tasks n)) {k0 : Nat} {i : Fin n}
+    (hTry0 : (node (r.stateAt k0) i).phase = .trying) :
+    ∃ k ≥ k0, (node (r.stateAt k) i).phase = .critical := by
+  classical
+  have hMy0Ex : ∃ ri, (node (r.stateAt k0) i).myReq = some ri := by
+    cases h : (node (r.stateAt k0) i).myReq with
+    | none => have := ((lamport_mutex_active_invariant fair.1 k0).1 i).1.mpr h; rw [hTry0] at this; cases this
+    | some ri => exact ⟨ri, rfl⟩
+  obtain ⟨ri, hMy0⟩ := hMy0Ex
+  have hOrgI : ri.origin = i := ((lamport_mutex_active_invariant fair.1 k0).1 i).2 ri hMy0 |>.1
+  -- Step 1: Wait until `i` either enters `.critical` or receives `lastSeen_i p > ri.ts` from every `p ≠ i`!
+  obtain ⟨kStab, hkStab, hRes⟩ := fair_eventually_acked fair hTry0 hMy0
+  rcases hRes with hCrit | ⟨hTryS, hMyS, hAckS⟩
+  · exact ⟨kStab, hkStab, hCrit⟩
+  -- For all `m ≥ kStab`, every `p ≠ i` has `clock_p ≥ lastSeen_i p > ri.ts`!
+  have hClkGt : ∀ m ≥ kStab, ∀ p : Fin n, p ≠ i → ri.ts < (node (r.stateAt m) p).clock := by
+    intro m hm p hpi
+    have h1 := hAckS p hpi
+    have h2 := (lamport_mutex_fifo_monotone fair.1 kStab p i hpi).1
+    have h3 := mutex_clock_le_of_le fair.1 p hm
+    omega
+  -- Finite universe of all `ReqId n` with `ts ≤ ri.ts` and `reqLt r' ri`:
+  let univReqs : Finset (ReqId n) :=
+    ((Finset.range (ri.ts + 1)).product Finset.univ).image (fun p => ⟨p.1, p.2⟩)
+  let remReqs : Nat → Finset (ReqId n) := fun m =>
+    univReqs.filter (fun req => reqLt req ri ∧ ReqPresent (r.stateAt m) req)
+  have hMemUniv : ∀ req : ReqId n, reqLt req ri → req ∈ univReqs := by
+    intro req hlt
+    exact Finset.mem_image.mpr ⟨(req.ts, req.origin),
+      Finset.mem_product.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le (reqLt_ts_le hlt)), Finset.mem_univ _⟩,
+      by cases req; rfl⟩
+  -- Key monotonicity: while `i` has not entered `.critical` (so `phase_i = .trying`, `myReq_i = some ri`),
+  -- NO new request with `reqLt req ri` can EVER become present (`remReqs (m + 1) ⊆ remReqs m`)!
+  have hRemMono : ∀ m ≥ kStab,
+      (node (r.stateAt m) i).phase = .trying → (node (r.stateAt m) i).myReq = some ri →
+      remReqs (m + 1) ⊆ remReqs m := by
+    intro m hm hTryM hMyM req hIn
+    simp only [remReqs, Finset.mem_filter] at hIn ⊢
+    refine ⟨hIn.1, hIn.2.1, ?_⟩
+    have hPres1 := hIn.2.2
+    have hMB := lamport_mutex_msg_bound fair.1 m
+    cases hEv : r.events.get? m with
+    | none => simpa [ReqPresent, Path.stateAt, hEv] using hPres1
+    | some pair =>
+      rcases pair with ⟨a, cfg'⟩
+      simp only [ReqPresent, Path.stateAt, hEv] at hPres1
+      cases a with
+      | invoke u x =>
+        cases x
+        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
+        rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
+        · simp [role, PointToPoint.control, listener] at hAbs
+        · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m) v := fun v hv => by
+            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
+            · exact hEq
+            · exact absurd hV.symm hv
+          by_cases hId : (node (r.stateAt m) u).phase = .idle
+          · simp only [hId, ↓reduceIte] at hU
+            have hui : u ≠ i := by intro h; subst h; rw [hTryM] at hId; cases hId
+            have hNewNe : req ≠ ⟨(node (r.stateAt m) u).clock + 1, u⟩ := by
+              intro hEq; have := hClkGt m hm u hui; have := reqLt_ts_le hIn.2.1; rw [hEq] at this; dsimp only at this; omega
+            rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+            · left
+              by_cases ho : req.origin = u
+              · rw [ho, hU] at hMy; injection hMy with hEq; exact absurd hEq.symm hNewNe
+              · rw [hOther _ ho] at hMy; exact hMy
+            · right; left; refine ⟨q, ?_⟩
+              by_cases hq : q = u
+              · subst hq; rw [hU] at hP; dsimp only at hP
+                rcases List.mem_append.mp hP with hOld | hNew
+                · exact hOld
+                · exact absurd (List.mem_singleton.mp hNew) hNewNe
+              · rw [hOther _ hq] at hP; exact hP
+            · right; right; refine ⟨q, ?_⟩
+              rw [hW] at hQ
+              by_cases ho : req.origin = u
+              · rw [ho, hU] at hQ; dsimp only at hQ
+                by_cases hq : q = u
+                · simp only [hq, ↓reduceIte] at hQ; rw [ho, hq]; exact hQ
+                · simp only [hq, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton] at hQ
+                  rcases hQ with hOld | hNew
+                  · rw [ho]; exact List.mem_append.mpr hOld
+                  · injection hNew with hEq; exact absurd hEq hNewNe
+              · rw [hOther _ ho] at hQ; exact hQ
+          · simp only [hId, ↓reduceIte] at hU
+            have hAll : ∀ v, node cfg' v = node (r.stateAt m) v := fun v => by
+              by_cases hv : v = u
+              · subst hv; exact hU
+              · exact hOther v hv
+            simpa [ReqPresent, hAll, hW] using hPres1
+      | respond u y =>
+        cases y
+        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
+        have hPres : ∀ v, (node cfg' v).myReq = (node (r.stateAt m) v).myReq ∧
+            (node cfg' v).pending = (node (r.stateAt m) v).pending ∧
+            (node cfg' v).outbox = (node (r.stateAt m) v).outbox := fun v => by
+          rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
+          · rw [hEq]; exact ⟨rfl, rfl, rfl⟩
+          · rw [hU]; exact ⟨rfl, rfl, rfl⟩
+        rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+        · exact Or.inl (by rw [(hPres _).1] at hMy; exact hMy)
+        · exact Or.inr (Or.inl ⟨q, by rw [(hPres q).2.1] at hP; exact hP⟩)
+        · exact Or.inr (Or.inr ⟨q, by rw [hW, (hPres _).2.2] at hQ; exact hQ⟩)
+      | stop _ =>
+        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
+        have hN : ∀ v, node cfg' v = node (r.stateAt m) v := fun v => by
+          rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, hU⟩ <;> assumption
+        simpa [ReqPresent, hN, hW] using hPres1
+      | internal u d =>
+        cases d
+        have hW := fun e => wire_unchanged_of_exec fair.1 hEv (e := e) (fun _ h => by cases h) (fun _ h => by cases h)
+        rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, hU⟩
+        · simp [role, PointToPoint.control] at hAbs
+        · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m) v := fun v hv => by
+            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
+            · exact hEq
+            · exact absurd hV.symm hv
+          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+          · left
+            by_cases ho : req.origin = u
+            · rw [ho, hU] at hMy; cases hMy
+            · rw [hOther _ ho] at hMy; exact hMy
+          · right; left; refine ⟨q, ?_⟩
+            by_cases hq : q = u
+            · subst hq; rw [hU] at hP; exact (List.mem_filter.mp hP).1
+            · rw [hOther _ hq] at hP; exact hP
+          · right; right; refine ⟨q, ?_⟩
+            rw [hW] at hQ
+            by_cases ho : req.origin = u
+            · rw [ho, hU] at hQ; dsimp only at hQ
+              by_cases hq : q = u
+              · simp only [hq, ↓reduceIte] at hQ; rw [ho, hq]; exact hQ
+              · simp only [hq, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton] at hQ
+                rcases hQ with hOld | hNew
+                · rw [ho]; exact List.mem_append.mpr hOld
+                · cases hNew
+            · rw [hOther _ ho] at hQ; exact hQ
+      | send e ms =>
+        have hW := wire_send_of_exec fair.1 hEv
+        rcases node_step_of_exec fair.1 hEv e.1 with ⟨hAbs, _⟩ | ⟨_, _, rest, hOB, hU⟩
+        · simp [role, PointToPoint.control, completeTopo] at hAbs
+        · have hOtherN : ∀ v, v ≠ e.1 → node cfg' v = node (r.stateAt m) v := fun v hv => by
+            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hS, _⟩
+            · exact hEq
+            · exact absurd hS.symm hv
+          have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m) d := fun d hd =>
+            wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => hd (by injection h with h1; exact h1.symm)) (fun _ h => by cases h)
+          have hQEq : ∀ s d, wire cfg' (s, d) ++ (node cfg' s).outbox d =
+              wire (r.stateAt m) (s, d) ++ (node (r.stateAt m) s).outbox d := by
+            intro s d
+            by_cases hsd : (s, d) = e
+            · rcases e with ⟨es, ed⟩; injection hsd with h1 h2; subst h1; subst h2
+              rw [hW, hU]; dsimp only; rw [Function.update_self, hOB, List.append_assoc]; rfl
+            · rw [hOtherW _ hsd]
+              by_cases hs : s = e.1
+              · subst hs; have hd : d ≠ e.2 := fun h => hsd (Prod.ext rfl h)
+                rw [hU]; dsimp only; rw [Function.update_of_ne hd]
+              · rw [hOtherN _ hs]
+          have hPres : ∀ v, (node cfg' v).myReq = (node (r.stateAt m) v).myReq ∧
+              (node cfg' v).pending = (node (r.stateAt m) v).pending := fun v => by
+            by_cases hv : v = e.1
+            · subst hv; rw [hU]; exact ⟨rfl, rfl⟩
+            · rw [hOtherN _ hv]; exact ⟨rfl, rfl⟩
+          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+          · exact Or.inl (by rw [(hPres _).1] at hMy; exact hMy)
+          · exact Or.inr (Or.inl ⟨q, by rw [(hPres q).2] at hP; exact hP⟩)
+          · exact Or.inr (Or.inr ⟨q, by rw [hQEq] at hQ; exact hQ⟩)
+      | receive e ms =>
+        have hW := wire_recv_of_exec fair.1 hEv
+        rcases node_step_of_exec fair.1 hEv e.2 with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
+        · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
+        · have hOtherN : ∀ v, v ≠ e.2 → node cfg' v = node (r.stateAt m) v := fun v hv => by
+            rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hD, _⟩
+            · exact hEq
+            · exact absurd hD.symm hv
+          have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m) d := fun d hd =>
+            wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => by cases h) (fun _ h => hd (by injection h with h1; exact h1.symm))
+          have hInE : ms ∈ wire (r.stateAt m) e ++ (node (r.stateAt m) e.1).outbox e.2 := by
+            rw [hW]; exact List.mem_cons_self
+          have hEM := hMB.1 e.1 e.2 ms hInE
+          rcases hPres1 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+          · left
+            by_cases ho : req.origin = e.2
+            · rw [ho] at hMy; cases ms <;> (rw [hU] at hMy; exact ho ▸ hMy)
+            · rw [hOtherN _ ho] at hMy; exact hMy
+          · by_cases hq : q = e.2
+            · subst hq
+              cases ms with
+              | req req0 =>
+                rw [hU] at hP; dsimp only at hP
+                rcases List.mem_append.mp hP with hOld | hNew
+                · exact Or.inr (Or.inl ⟨e.2, hOld⟩)
+                · rw [List.mem_singleton.mp hNew]
+                  exact Or.inr (Or.inr ⟨e.2, by rw [hEM.2.1, show (e.1, e.2) = e from Prod.eta e, hW, List.cons_append]; exact List.mem_cons_self⟩)
+              | ack _ => rw [hU] at hP; exact Or.inr (Or.inl ⟨e.2, hP⟩)
+              | rel _ _ => rw [hU] at hP; exact Or.inr (Or.inl ⟨e.2, (List.mem_filter.mp hP).1⟩)
+            · rw [hOtherN _ hq] at hP; exact Or.inr (Or.inl ⟨q, hP⟩)
+          · right; right; refine ⟨q, ?_⟩
+            rcases List.mem_append.mp hQ with hWr | hOB
+            · apply List.mem_append_left
+              by_cases heq : (req.origin, q) = e
+              · rw [heq, hW]; exact List.mem_cons_of_mem _ (heq ▸ hWr)
+              · rw [hOtherW _ heq] at hWr; exact hWr
+            · apply List.mem_append_right
+              by_cases ho : req.origin = e.2
+              · rw [ho] at hOB
+                cases ms with
+                | req _ =>
+                  rw [hU] at hOB; dsimp only at hOB
+                  by_cases hq1 : q = e.1
+                  · subst hq1; rw [Function.update_self, List.mem_append, List.mem_singleton] at hOB
+                    rcases hOB with hOld | hEqM
+                    · exact ho ▸ hOld
+                    · cases hEqM
+                  · rw [Function.update_of_ne hq1] at hOB; exact ho ▸ hOB
+                | ack _ => rw [hU] at hOB; exact ho ▸ hOB
+                | rel _ _ => rw [hU] at hOB; exact ho ▸ hOB
+              · rw [hOtherN _ ho] at hOB; exact hOB
+  -- Step 2: Strong induction on `(remReqs k).card`!
+  have hDesc : ∀ d : Nat, ∀ k ≥ kStab, (remReqs k).card ≤ d →
+      (node (r.stateAt k) i).phase = .trying → (node (r.stateAt k) i).myReq = some ri →
+      ∃ k' ≥ k, (node (r.stateAt k') i).phase = .critical := by
+    intro d
+    induction d with
+    | zero =>
+      intro k hk hCard hTryK hMyK
+      -- `remReqs k = ∅`, so while `i` stays in `.trying`, `remReqs m = ∅` and `respond i ()` is enabled!
+      have hAdv := fair_stage_advance fair ⟨.inl i, .inr ()⟩
+        (fun m => k ≤ m ∧ (node (r.stateAt m) i).phase = .trying ∧ (node (r.stateAt m) i).myReq = some ri ∧ (remReqs m).card = 0)
+        (fun m => (node (r.stateAt m) i).phase = .critical)
+        ⟨le_rfl, hTryK, hMyK, Nat.eq_zero_of_le_zero hCard⟩
+        (by
+          intro m _ ⟨hkm, hTryM, hMyM, hC0⟩
+          have hSub := hRemMono m (le_trans hk hkm) hTryM hMyM
+          have hC1 : (remReqs (m + 1)).card = 0 := Nat.eq_zero_of_le_zero (by have := Finset.card_le_card hSub; omega)
+          cases hEv : r.events.get? m with
+          | none => left; refine ⟨Nat.le_succ_of_le hkm, ?_, ?_, hC1⟩ <;> simpa [Path.stateAt, hEv]
+          | some pair =>
+            rcases pair with ⟨a, cfg'⟩
+            simp only [Path.stateAt, hEv]
+            rcases node_step_of_exec fair.1 hEv i with ⟨_, hEq⟩ | ⟨_, hSt⟩
+            · left; exact ⟨Nat.le_succ_of_le hkm, by rw [hEq]; exact hTryM, by rw [hEq]; exact hMyM, hC1⟩
+            · cases a with
+              | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m) i).phase ≠ .idle := (by rw [hTryM]; decide); simp only [hNeIdle, ↓reduceIte] at hU; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
+              | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; right; rw [hU]
+              | stop _ => obtain ⟨_, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
+              | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [hTryM] at hC; cases hC
+              | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩
+              | receive _ ms => obtain ⟨_, hU⟩ := hSt; left; cases ms <;> exact ⟨Nat.le_succ_of_le hkm, by rw [hU]; exact hTryM, by rw [hU]; exact hMyM, hC1⟩)
+        (by
+          intro m _ ⟨hkm, hTryM, hMyM, hC0⟩
+          have hAckM : IsAcked i (node (r.stateAt m) i) ri := fun p hpi =>
+            Nat.lt_of_lt_of_le (hAckS p hpi) (mutex_lastSeen_monotone fair.1 i p (le_trans hk hkm))
+          have hMinM : IsMinPending (node (r.stateAt m) i) ri := by
+            intro r' hr' hne
+            rcases reqLt_trichotomy ri r' with hlt | rfl | hgt
+            · exact hlt
+            · exact absurd rfl hne
+            · exfalso
+              have hMem : r' ∈ remReqs m := by
+                simp only [remReqs, Finset.mem_filter]
+                exact ⟨hMemUniv r' hgt, hgt, Or.inr (Or.inl ⟨i, hr'⟩)⟩
+              have hPos := Finset.card_pos.mpr ⟨r', hMem⟩
+              omega
+          exact enter_enabled (r.stateAt m) i ri hTryM hMyM hOrgI hAckM hMinM)
+        (by
+          intro m _ a cfg' _ hEv hMem
+          cases a with
+          | respond u y =>
+            cases y; have hu : u = i := hMem; rcases hu.symm with rfl
+            rcases node_step_of_exec fair.1 hEv i with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
+            · simp [role, PointToPoint.control] at hAbs
+            · simp only [Path.stateAt, hEv]; rw [hU]
+          | _ => cases hMem)
+      exact hAdv
+    | succ d ih =>
+      intro k hk hCard hTryK hMyK
+      by_cases hEmpty : (remReqs k).card = 0
+      · -- Already 0, recurse via `ih` with `0 ≤ d`!
+        exact ih k hk (by omega) hTryK hMyK
+      · -- `remReqs k` is nonempty! Pick its `reqLt`-minimum element `rStar`!
+        have hNonempty : (remReqs k).Nonempty := Finset.card_pos.mp (Nat.pos_of_ne_zero hEmpty)
+        let score : ReqId n → Nat := fun x => x.ts * n + x.origin.1
+        obtain ⟨rStar, hStarMem, hStarMin⟩ := Finset.exists_min_image (remReqs k) score hNonempty
+        have hStarLtI : reqLt rStar ri := (Finset.mem_filter.mp hStarMem).2.1
+        let pStar := rStar.origin
+        -- Helper: if `i` enters `.critical` at any step `m ≥ k`, we are done!
+        by_cases hCritAny : ∃ kc ≥ k, (node (r.stateAt kc) i).phase = .critical
+        · exact hCritAny
+        -- Otherwise, `i` stays in `.trying` with `myReq = some ri` for all `m ≥ k`, so `remReqs` is monotone non-increasing!
+        have hStayI : ∀ m ≥ k, (node (r.stateAt m) i).phase = .trying ∧ (node (r.stateAt m) i).myReq = some ri := by
+          intro m hm
+          induction m, hm using Nat.le_induction with
+          | base => exact ⟨hTryK, hMyK⟩
+          | succ m' hm' ihS =>
+            cases hEv : r.events.get? m' with
+            | none => simpa [Path.stateAt, hEv] using ihS
+            | some pair =>
+              rcases pair with ⟨a, cfg'⟩
+              simp only [Path.stateAt, hEv]
+              rcases node_step_of_exec fair.1 hEv i with ⟨_, hEq⟩ | ⟨_, hSt⟩
+              · rw [hEq]; exact ihS
+              · cases a with
+                | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m') i).phase ≠ .idle := (by rw [ihS.1]; decide); simp only [hNeIdle, ↓reduceIte] at hU; rw [hU]; exact ihS
+                | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; exfalso; exact hCritAny ⟨m' + 1, Nat.le_succ_of_le hm', by simp only [Path.stateAt, hEv]; rw [hU]⟩
+                | stop _ => obtain ⟨_, hU⟩ := hSt; rw [hU]; exact ihS
+                | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [ihS.1] at hC; cases hC
+                | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; rw [hU]; exact ihS
+                | receive _ ms => obtain ⟨_, hU⟩ := hSt; cases ms <;> (rw [hU]; exact ihS)
+        have hRemSub : ∀ m ≥ k, remReqs m ⊆ remReqs k := by
+          intro m hm
+          induction m, hm using Nat.le_induction with
+          | base => exact Finset.Subset.rfl
+          | succ m' hm' ihSub =>
+            exact Finset.Subset.trans (hRemMono m' (le_trans hk hm') (hStayI m' hm').1 (hStayI m' hm').2) ihSub
+        -- Minimality of `rStar`: at ANY `m ≥ k`, NO `r' ∈ pending_{pStar}` can satisfy `reqLt r' rStar`!
+        have hStarIsMinPending : ∀ m ≥ k, IsMinPending (node (r.stateAt m) pStar) rStar := by
+          intro m hm r' hr' hne
+          rcases reqLt_trichotomy rStar r' with hlt | rfl | hgt
+          · exact hlt
+          · exact absurd rfl hne
+          · exfalso
+            have hltI : reqLt r' ri := reqLt_trans hgt hStarLtI
+            have hInM : r' ∈ remReqs m := by
+              simp only [remReqs, Finset.mem_filter]
+              exact ⟨hMemUniv r' hltI, hltI, Or.inr (Or.inl ⟨pStar, hr'⟩)⟩
+            have hSc := hStarMin r' (hRemSub m hm hInM)
+            rcases hgt with hltTs | ⟨hEqTs, hLtOrg⟩
+            · have h1 : r'.ts * n + r'.origin.1 < (r'.ts + 1) * n := by
+                rw [Nat.add_mul, Nat.one_mul]; exact Nat.add_lt_add_left r'.origin.2 _
+              have h2 : (r'.ts + 1) * n ≤ rStar.ts * n := Nat.mul_le_mul_right n (Nat.succ_le_of_lt hltTs)
+              dsimp only [score] at hSc; omega
+            · dsimp only [score] at hSc; rw [hEqTs] at hSc; omega
+        -- Step A: Show there exists `kRel ≥ k` at which `(node (r.stateAt kRel) pStar).myReq ≠ some rStar`!
+        have hEventuallyNotMy : ∃ kRel ≥ k, (node (r.stateAt kRel) pStar).myReq ≠ some rStar := by
+          by_cases hMyS : (node (r.stateAt k) pStar).myReq = some rStar
+          · -- `pStar` is currently holding `rStar` (either `.trying` or `.critical`)!
+            have hPhaseNotIdle : (node (r.stateAt k) pStar).phase ≠ .idle := by
+              intro hId; have := ((lamport_mutex_active_invariant fair.1 k).1 pStar).1.mp hId; rw [hMyS] at this; cases this
+            cases hPh : (node (r.stateAt k) pStar).phase with
+            | idle => exact absurd hPh hPhaseNotIdle
+            | critical => exact fair_critical_eventually_exits fair hPh hMyS
+            | trying =>
+              obtain ⟨kAck, hkAck, hResP⟩ := fair_eventually_acked fair hPh hMyS
+              rcases hResP with hCritP | ⟨hTryP, hMyP, hAckP⟩
+              · -- `pStar` entered `.critical` at `kAck`! Check if `myReq` is still `some rStar`:
+                by_cases hStill : (node (r.stateAt kAck) pStar).myReq = some rStar
+                · obtain ⟨kRel, hkRel, hNe⟩ := fair_critical_eventually_exits fair hCritP hStill
+                  exact ⟨kRel, le_trans hkAck hkRel, hNe⟩
+                · exact ⟨kAck, hkAck, hStill⟩
+              · -- `pStar` is acked AND `rStar` is `IsMinPending` for all `m ≥ kAck`, so `respond pStar ()` fires!
+                have hEnterP := fair_stage_advance fair ⟨.inl pStar, .inr ()⟩
+                  (fun m => kAck ≤ m ∧ (node (r.stateAt m) pStar).phase = .trying ∧ (node (r.stateAt m) pStar).myReq = some rStar)
+                  (fun m => (node (r.stateAt m) pStar).phase = .critical ∨ (node (r.stateAt m) pStar).myReq ≠ some rStar)
+                  ⟨le_rfl, hTryP, hMyP⟩
+                  (by
+                    intro m _ ⟨hmA, hT, hM⟩
+                    cases hEv : r.events.get? m with
+                    | none => left; refine ⟨Nat.le_succ_of_le hmA, ?_, ?_⟩ <;> simpa [Path.stateAt, hEv]
+                    | some pair =>
+                      rcases pair with ⟨a, cfg'⟩
+                      simp only [Path.stateAt, hEv]
+                      rcases node_step_of_exec fair.1 hEv pStar with ⟨_, hEq⟩ | ⟨_, hSt⟩
+                      · left; exact ⟨Nat.le_succ_of_le hmA, by rw [hEq]; exact hT, by rw [hEq]; exact hM⟩
+                      · cases a with
+                        | invoke _ u => cases u; obtain ⟨_, hU⟩ := hSt; have hNeIdle : (node (r.stateAt m) pStar).phase ≠ .idle := (by rw [hT]; decide); simp only [hNeIdle, ↓reduceIte] at hU; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
+                        | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; right; left; rw [hU]
+                        | stop _ => obtain ⟨_, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
+                        | internal _ u => cases u; obtain ⟨_, hC, _⟩ := hSt; rw [hT] at hC; cases hC
+                        | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; left; exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩
+                        | receive _ ms => obtain ⟨_, hU⟩ := hSt; left; cases ms <;> exact ⟨Nat.le_succ_of_le hmA, by rw [hU]; exact hT, by rw [hU]; exact hM⟩)
+                  (fun m _ ⟨hmA, hT, hM⟩ =>
+                    enter_enabled (r.stateAt m) pStar rStar hT hM rfl
+                      (fun q hqp => Nat.lt_of_lt_of_le (hAckP q hqp) (mutex_lastSeen_monotone fair.1 pStar q hmA))
+                      (hStarIsMinPending m (le_trans hkAck hmA)))
+                  (by
+                    intro m _ a cfg' _ hEv hMem
+                    cases a with
+                    | respond u y =>
+                      cases y; have hu : u = pStar := hMem; rcases hu.symm with rfl
+                      rcases node_step_of_exec fair.1 hEv pStar with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
+                      · simp [role, PointToPoint.control] at hAbs
+                      · left; simp only [Path.stateAt, hEv]; rw [hU]
+                    | _ => cases hMem)
+                obtain ⟨kC, hkC, hCritP | hNeP⟩ := hEnterP
+                · by_cases hStill : (node (r.stateAt kC) pStar).myReq = some rStar
+                  · obtain ⟨kRel, hkRel, hNe⟩ := fair_critical_eventually_exits fair hCritP hStill
+                    exact ⟨kRel, le_trans hkAck (le_trans hkC hkRel), hNe⟩
+                  · exact ⟨kC, le_trans hkAck hkC, hStill⟩
+                · exact ⟨kC, le_trans hkAck hkC, hNeP⟩
+          · exact ⟨k, le_rfl, hMyS⟩
+        -- Step B: Once `(node (r.stateAt kRel) pStar).myReq ≠ some rStar`, `rStar` can NEVER become `myReq` again
+        -- (since `clock_{pStar} ≥ rStar.ts`), AND by `RelCleanInv`, for every `q ≠ pStar`, if `.req rStar` or `rStar ∈ pending_q`
+        -- is still present, there is a `.rel t rStar` in `wire (pStar, q) ++ outbox_{pStar} q` which weak fairness delivers,
+        -- completely erasing `rStar` from `q`!
+        obtain ⟨kRel, hkRel, hNotMy⟩ := hEventuallyNotMy
+        have hNotMyForever : ∀ m ≥ kRel, (node (r.stateAt m) pStar).myReq ≠ some rStar := by
+          intro m hm
+          induction m, hm using Nat.le_induction with
+          | base => exact hNotMy
+          | succ m' hm' ihN =>
+            cases hEv : r.events.get? m' with
+            | none => simpa [Path.stateAt, hEv] using ihN
+            | some pair =>
+              rcases pair with ⟨a, cfg'⟩
+              simp only [Path.stateAt, hEv]
+              rcases node_step_of_exec fair.1 hEv pStar with ⟨_, hEq⟩ | ⟨_, hSt⟩
+              · rw [hEq]; exact ihN
+              · cases a with
+                | invoke _ u =>
+                  cases u; obtain ⟨_, hU⟩ := hSt
+                  split_ifs at hU with hId
+                  · rw [hU]; dsimp only; intro hEq; injection hEq with hEqR
+                    have hMBk := lamport_mutex_msg_bound fair.1 k
+                    have hClkLe : rStar.ts ≤ (node (r.stateAt k) pStar).clock := by
+                      rcases (Finset.mem_filter.mp hStarMem).2.2 with hM | ⟨q, hP⟩ | ⟨q, hQ⟩
+                      · exact (hMBk.2.2 pStar rStar hM).2
+                      · exact hMBk.2.1 q rStar hP
+                      · exact (hMBk.1 pStar q (.req rStar) hQ).2.2
+                    have hMono := mutex_clock_le_of_le fair.1 pStar (le_trans hkRel hm')
+                    have hTs : (node (r.stateAt m') pStar).clock + 1 = rStar.ts := congrArg ReqId.ts hEqR
+                    omega
+                  · rw [hU]; exact ihN
+                | respond _ u => cases u; obtain ⟨_, _, _, _, _, _, _, hU⟩ := hSt; rw [hU]; exact ihN
+                | stop _ => obtain ⟨_, hU⟩ := hSt; rw [hU]; exact ihN
+                | internal _ u => cases u; obtain ⟨_, _, _, _, _, hU⟩ := hSt; rw [hU]; simp
+                | send _ _ => obtain ⟨_, _, _, hU⟩ := hSt; rw [hU]; exact ihN
+                | receive _ ms => obtain ⟨_, hU⟩ := hSt; cases ms <;> (rw [hU]; exact ihN)
+        -- For every `q ≠ pStar`, eventually `rStar ∉ pending_q ∧ .req rStar ∉ wire (pStar, q) ++ outbox_{pStar} q` (and stays gone forever!):
+        have hCleanPeer : ∀ q : Fin n, q ≠ pStar → ∃ kq ≥ kRel,
+            ∀ m ≥ kq, rStar ∉ (node (r.stateAt m) q).pending ∧
+              .req rStar ∉ wire (r.stateAt m) (pStar, q) ++ (node (r.stateAt m) pStar).outbox q := by
+          intro q hqp
+          -- First show: once BOTH are false at some `m0 ≥ kRel`, they stay false forever!
+          have hStayGone : ∀ m0 ≥ kRel,
+              (rStar ∉ (node (r.stateAt m0) q).pending ∧
+               .req rStar ∉ wire (r.stateAt m0) (pStar, q) ++ (node (r.stateAt m0) pStar).outbox q) →
+              ∀ m ≥ m0, rStar ∉ (node (r.stateAt m) q).pending ∧
+                .req rStar ∉ wire (r.stateAt m) (pStar, q) ++ (node (r.stateAt m) pStar).outbox q := by
+            intro m0 hm0 hGone0 m hm
+            induction m, hm using Nat.le_induction with
+            | base => exact hGone0
+            | succ m' hm' ihG =>
+              have hMBm := lamport_mutex_msg_bound fair.1 m'
+              have hNotMyM' := hNotMyForever (m' + 1) (le_trans hm0 (Nat.le_succ_of_le hm'))
+              cases hEv : r.events.get? m' with
+              | none => simpa [Path.stateAt, hEv] using ihG
+              | some pair =>
+                rcases pair with ⟨a, cfg'⟩
+                simp only [Path.stateAt, hEv] at hNotMyM' ⊢
+                cases a with
+                | invoke u x =>
+                  cases x
+                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
+                  rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
+                  · simp [role, PointToPoint.control, listener] at hAbs
+                  · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m') v := fun v hv => by
+                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
+                      · exact hEq
+                      · exact absurd hV.symm hv
+                    by_cases hId : (node (r.stateAt m') u).phase = .idle
+                    · simp only [hId, ↓reduceIte] at hU
+                      constructor
+                      · by_cases hqu : q = u
+                        · subst hqu; rw [hU]; dsimp only; rw [List.mem_append, List.mem_singleton]
+                          rintro (hOld | hEq)
+                          · exact ihG.1 hOld
+                          · exact hqp (congrArg ReqId.origin hEq).symm
+                        · rw [hOther _ hqu]; exact ihG.1
+                      · rw [hW]
+                        by_cases hpu : pStar = u
+                        · rw [hpu, hU]; dsimp only
+                          simp only [hpu ▸ hqp, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton]
+                          rintro (hOld | hEqM)
+                          · exact ihG.2 (by rw [hpu]; exact List.mem_append.mpr hOld)
+                          · injection hEqM with hEqR; exact hNotMyM' (by rw [hpu, hU, hEqR])
+                        · rw [hOther _ hpu]; exact ihG.2
+                    · simp only [hId, ↓reduceIte] at hU
+                      have hAll : ∀ v, node cfg' v = node (r.stateAt m') v := fun v => by
+                        by_cases hv : v = u
+                        · subst hv; exact hU
+                        · exact hOther v hv
+                      simpa [hAll, hW] using ihG
+                | respond u y =>
+                  cases y
+                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
+                  have hPres : ∀ v, (node cfg' v).pending = (node (r.stateAt m') v).pending ∧
+                      (node cfg' v).outbox = (node (r.stateAt m') v).outbox := fun v => by
+                    rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, _, _, _, _, _, _, hU⟩
+                    · rw [hEq]; exact ⟨rfl, rfl⟩
+                    · rw [hU]; exact ⟨rfl, rfl⟩
+                  rw [(hPres q).1, (hPres pStar).2, hW]; exact ihG
+                | stop _ =>
+                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
+                  have hN : ∀ v, node cfg' v = node (r.stateAt m') v := fun v => by
+                    rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, _, hU⟩ <;> assumption
+                  simpa [hN, hW] using ihG
+                | internal u d =>
+                  cases d
+                  have hW := wire_unchanged_of_exec fair.1 hEv (e := (pStar, q)) (fun _ h => by cases h) (fun _ h => by cases h)
+                  rcases node_step_of_exec fair.1 hEv u with ⟨hAbs, _⟩ | ⟨_, _, _, _, _, _, hU⟩
+                  · simp [role, PointToPoint.control] at hAbs
+                  · have hOther : ∀ v, v ≠ u → node cfg' v = node (r.stateAt m') v := fun v hv => by
+                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hV, _⟩
+                      · exact hEq
+                      · exact absurd hV.symm hv
+                    constructor
+                    · by_cases hqu : q = u
+                      · subst hqu; rw [hU]; dsimp only; rw [List.mem_filter]; intro h; exact ihG.1 h.1
+                      · rw [hOther _ hqu]; exact ihG.1
+                    · rw [hW]
+                      by_cases hpu : pStar = u
+                      · rw [hpu, hU]; dsimp only
+                        simp only [hpu ▸ hqp, ↓reduceIte, ← List.append_assoc, List.mem_append, List.mem_singleton]
+                        rintro (hOld | hEqM)
+                        · exact ihG.2 (by rw [hpu]; exact List.mem_append.mpr hOld)
+                        · cases hEqM
+                      · rw [hOther _ hpu]; exact ihG.2
+                | send e ms =>
+                  have hW := wire_send_of_exec fair.1 hEv
+                  rcases node_step_of_exec fair.1 hEv e.1 with ⟨hAbs, _⟩ | ⟨_, _, rest, hOB, hU⟩
+                  · simp [role, PointToPoint.control, completeTopo] at hAbs
+                  · have hOtherN : ∀ v, v ≠ e.1 → node cfg' v = node (r.stateAt m') v := fun v hv => by
+                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hS, _⟩
+                      · exact hEq
+                      · exact absurd hS.symm hv
+                    have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m') d := fun d hd =>
+                      wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => hd (by injection h with h1; exact h1.symm)) (fun _ h => by cases h)
+                    constructor
+                    · by_cases hq1 : q = e.1
+                      · subst hq1; rw [hU]; exact ihG.1
+                      · rw [hOtherN _ hq1]; exact ihG.1
+                    · by_cases heq : (pStar, q) = e
+                      · rcases e with ⟨es, ed⟩; injection heq with h1 h2; subst h2
+                        rw [h1, hW, hU]; dsimp only; rw [Function.update_self]
+                        rw [h1, hOB] at ihG
+                        rw [List.append_assoc]; exact ihG.2
+                      · rw [hOtherW _ heq]
+                        by_cases hp1 : pStar = e.1
+                        · have hq2 : q ≠ e.2 := fun h => heq (Prod.ext hp1 h)
+                          rw [hp1, hU]; dsimp only; rw [Function.update_of_ne hq2]; rw [← hp1]; exact ihG.2
+                        · rw [hOtherN _ hp1]; exact ihG.2
+                | receive e ms =>
+                  have hW := wire_recv_of_exec fair.1 hEv
+                  rcases node_step_of_exec fair.1 hEv e.2 with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
+                  · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
+                  · have hOtherN : ∀ v, v ≠ e.2 → node cfg' v = node (r.stateAt m') v := fun v hv => by
+                      rcases node_step_of_exec fair.1 hEv v with ⟨_, hEq⟩ | ⟨_, hD, _⟩
+                      · exact hEq
+                      · exact absurd hD.symm hv
+                    have hOtherW : ∀ d, d ≠ e → wire cfg' d = wire (r.stateAt m') d := fun d hd =>
+                      wire_unchanged_of_exec fair.1 hEv (e := d) (fun _ h => by cases h) (fun _ h => hd (by injection h with h1; exact h1.symm))
+                    have hEM := hMBm.1 e.1 e.2 ms (by rw [hW]; exact List.mem_cons_self)
+                    constructor
+                    · by_cases hq2 : q = e.2
+                      · subst hq2
+                        cases ms with
+                        | req req0 =>
+                          rw [hU]; dsimp only; rw [List.mem_append, List.mem_singleton]
+                          rintro (hOld | rfl)
+                          · exact ihG.1 hOld
+                          · have heq : (pStar, e.2) = e := Prod.ext hEM.2.1 rfl
+                            exact ihG.2 (List.mem_append_left _ (by rw [heq, hW]; exact List.mem_cons_self))
+                        | ack _ => rw [hU]; exact ihG.1
+                        | rel _ _ => rw [hU]; dsimp only; rw [List.mem_filter]; intro h; exact ihG.1 h.1
+                      · rw [hOtherN _ hq2]; exact ihG.1
+                    · intro hIn
+                      rcases List.mem_append.mp hIn with hWr | hOB
+                      · apply ihG.2; apply List.mem_append_left
+                        by_cases heq : (pStar, q) = e
+                        · rw [heq, hW]; exact List.mem_cons_of_mem _ (heq ▸ hWr)
+                        · rw [hOtherW _ heq] at hWr; exact hWr
+                      · apply ihG.2; apply List.mem_append_right
+                        by_cases hp2 : pStar = e.2
+                        · rw [hp2] at hOB ⊢; cases ms with
+                          | req _ =>
+                            rw [hU] at hOB; dsimp only at hOB
+                            by_cases hq1 : q = e.1
+                            · subst hq1; rw [Function.update_self, List.mem_append, List.mem_singleton] at hOB
+                              rcases hOB with hOld | hEqM
+                              · exact hOld
+                              · cases hEqM
+                            · rw [Function.update_of_ne hq1] at hOB; exact hOB
+                          | ack _ => rw [hU] at hOB; exact hOB
+                          | rel _ _ => rw [hU] at hOB; exact hOB
+                        · rw [hOtherN _ hp2] at hOB; exact hOB
+          -- Now check at `kRel`: either already gone, or by `RelCleanInv` there is `.rel t rStar` in `wire (pStar, q) ++ outbox_{pStar} q`!
+          by_cases hGone : rStar ∉ (node (r.stateAt kRel) q).pending ∧
+              .req rStar ∉ wire (r.stateAt kRel) (pStar, q) ++ (node (r.stateAt kRel) pStar).outbox q
+          · exact ⟨kRel, le_rfl, hStayGone kRel le_rfl hGone⟩
+          · have hSome : .req rStar ∈ wire (r.stateAt kRel) (pStar, q) ++ (node (r.stateAt kRel) pStar).outbox q ∨
+                rStar ∈ (node (r.stateAt kRel) q).pending := by tauto
+            obtain ⟨t, ht⟩ := (lamport_mutex_rel_clean_invariant fair.1 kRel pStar rStar rfl hNotMy).2 q hqp hSome
+            have hDeliv : ∃ kD ≥ kRel, ∃ cfgD, r.events.get? kD = some (.receive (pStar, q) (.rel t rStar), cfgD) := by
+              rcases List.mem_append.mp ht with hWr | hOB
+              · exact fair_wire_delivers_mem fair hWr
+              · exact fair_outbox_delivers_mem fair hOB
+            obtain ⟨kD, hkD, cfgD, hEvD⟩ := hDeliv
+            -- Immediately after `kD`, `rStar ∉ pending_q` AND `.req rStar ∉ wire (pStar, q) ++ outbox_{pStar} q`!
+            have hGoneD : rStar ∉ (node (r.stateAt (kD + 1)) q).pending ∧
+                .req rStar ∉ wire (r.stateAt (kD + 1)) (pStar, q) ++ (node (r.stateAt (kD + 1)) pStar).outbox q := by
+              simp only [Path.stateAt, hEvD]
+              have hW := wire_recv_of_exec fair.1 hEvD
+              rcases node_step_of_exec fair.1 hEvD q with ⟨hAbs, _⟩ | ⟨_, _, hU⟩
+              · simp [role, PointToPoint.control, listener, completeTopo] at hAbs
+              · have hEqP : node cfgD pStar = node (r.stateAt kD) pStar := by
+                  rcases node_step_of_exec fair.1 hEvD pStar with ⟨_, hEq⟩ | ⟨_, hD, _⟩
+                  · exact hEq
+                  · exact absurd hD hqp
+                constructor
+                · rw [hU]; dsimp only; rw [List.mem_filter]; simp
+                · rw [hEqP]; intro hIn
+                  have hPW := (lamport_mutex_fifo_monotone fair.1 kD pStar q hqp.symm).2.2
+                  rw [hW, List.cons_append, List.pairwise_cons] at hPW
+                  have hGt : t < rStar.ts := hPW.1 (.req rStar) hIn
+                  have hLt : rStar.ts < t := (lamport_mutex_msg_bound fair.1 kD).1 pStar q (.rel t rStar) (by rw [hW]; exact List.mem_cons_self) |>.2.2.1
+                  omega
+            exact ⟨kD + 1, Nat.le_succ_of_le hkD, hStayGone (kD + 1) (Nat.le_succ_of_le hkD) hGoneD⟩
+        -- Take max `kDone` over all `q ≠ pStar`!
+        let f : Fin n → Nat := fun q => if h : q ≠ pStar then (hCleanPeer q h).choose else kRel
+        let kDone := Finset.univ.sup f ⊔ kRel
+        have hkDoneGe : kRel ≤ kDone := le_sup_right
+        have hStarGone : rStar ∉ remReqs kDone := by
+          simp only [remReqs, Finset.mem_filter]; intro h
+          rcases h.2.2 with hMy | ⟨q, hP⟩ | ⟨q, hQ⟩
+          · exact hNotMyForever kDone hkDoneGe hMy
+          · by_cases hqp : q = pStar
+            · subst hqp; exact (lamport_mutex_rel_clean_invariant fair.1 kDone pStar rStar rfl (hNotMyForever kDone hkDoneGe)).1 hP
+            · have hLe : f q ≤ kDone := le_trans (Finset.le_sup (Finset.mem_univ q)) le_sup_left
+              have hfq : f q = (hCleanPeer q hqp).choose := by simp [f, hqp]
+              rw [hfq] at hLe
+              exact ((hCleanPeer q hqp).choose_spec.2 kDone hLe).1 hP
+          · by_cases hqp : q = pStar
+            · subst hqp
+              have hMBd := lamport_mutex_msg_bound fair.1 kDone
+              exact (hMBd.1 pStar pStar (.req rStar) hQ).1 rfl
+            · have hLe : f q ≤ kDone := le_trans (Finset.le_sup (Finset.mem_univ q)) le_sup_left
+              have hfq : f q = (hCleanPeer q hqp).choose := by simp [f, hqp]
+              rw [hfq] at hLe
+              exact ((hCleanPeer q hqp).choose_spec.2 kDone hLe).2 hQ
+        have hSubDone : remReqs kDone ⊂ remReqs k :=
+          Finset.ssubset_iff_subset_ne.mpr ⟨hRemSub kDone (le_trans hkRel hkDoneGe), fun hEq => hStarGone (hEq ▸ hStarMem)⟩
+        have hCardLt : (remReqs kDone).card < (remReqs k).card := Finset.card_lt_card hSubDone
+        obtain ⟨k', hk'Ge, hC'⟩ := ih kDone (le_trans hk (le_trans hkRel hkDoneGe)) (by omega)
+          (hStayI kDone (le_trans hkRel hkDoneGe)).1 (hStayI kDone (le_trans hkRel hkDoneGe)).2
+        exact ⟨k', le_trans (le_trans hkRel hkDoneGe) hk'Ge, hC'⟩
+  obtain ⟨k', hk'Ge, hC'⟩ := hDesc (remReqs kStab).card kStab le_rfl le_rfl hTryS hMyS
+  exact ⟨k', le_trans hkStab hk'Ge, hC'⟩
+```
+
+#### lamport_mutex_message_accounting
+
+Adds the messages still queued for sending and the acknowledgments still owed for unreceived requests to the observed wire sends. The resulting total allocates two peer broadcasts per attempt and one per exit.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1647)
+
+```lean
+/-- Exact message conservation for Lamport mutual exclusion:
+    `sentMsgs + outboxTotal + reqInFlight = (n - 1) * (2 * numEntries + numExits)`. -/
+theorem lamport_mutex_message_accounting {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) (k : Nat) :
+    sentMsgs r k + outboxTotal (r.stateAt k) + reqInFlight (r.stateAt k) =
+      (n - 1) * (2 * numEntries r k + numExits r k) := by
+  obtain ⟨_, h2, h3⟩ := mutex_message_conservation hExec k
+  have hMul : (n - 1) * (2 * numEntries r k + numExits r k) =
+      (n - 1) * numEntries r k + (n - 1) * numEntries r k + (n - 1) * numExits r k := by ring
+  omega
+```
+
+#### lamport_mutex_messages_at_drained_cut
+
+At a cut with every process idle and all outboxes and wires empty, every effective attempt has exited. The prefix has exactly 3(n − 1) wire sends per exit.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1697)
+
+```lean
+/-- Exact `3 * (n - 1)` sent-message cost per completed critical-section exit at a drained cut. -/
+theorem lamport_mutex_messages_at_drained_cut {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) {k : Nat} (hDr : IsDrained (r.stateAt k)) :
+    sentMsgs r k = 3 * (n - 1) * numExits r k := by
+  have hCons := lamport_mutex_message_accounting hExec k
+  have hEq := lamport_mutex_drained_entries_eq_exits hExec hDr
+  have hOut := outboxTotal_eq_zero_of_drained hDr
+  have hReq := reqInFlight_eq_zero_of_drained hDr
+  have hMul : 3 * (n - 1) * numExits r k = (n - 1) * (2 * numExits r k + numExits r k) := by ring
+  rw [hEq] at hCons
+  omega
+```
+
+#### lamport_mutex_messages_bound
+
+Every prefix has at most 3(n − 1) wire sends per effective idle-to-trying invocation in that prefix. A request can be sent before any process enters.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1633)
+
+```lean
+/-- **Lamport Mutual Exclusion Message Complexity Bound (Lamport 1978; Lynch §20.1.4)**:
+Across any `k`-step prefix of any execution of `LamportMutex.network n`, the total number of
+sent messages is at most `3 * (n - 1) * numEntries r k`, charged to effective attempts. -/
+theorem lamport_mutex_messages_bound {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) (k : Nat) :
+    sentMsgs r k ≤ 3 * (n - 1) * numEntries r k := by
+  obtain ⟨h1, h2, h3⟩ := mutex_message_conservation hExec k
+  have hExLe : numExits r k ≤ numEntries r k := by omega
+  have hRecLe : numRecvReqs r k ≤ (n - 1) * numEntries r k := by omega
+  have hMulLe : (n - 1) * numExits r k ≤ (n - 1) * numEntries r k := Nat.mul_le_mul_left (n - 1) hExLe
+  have hSum : 3 * (n - 1) * numEntries r k =
+      (n - 1) * numEntries r k + (n - 1) * numEntries r k + (n - 1) * numEntries r k := by ring
+  omega
+```
+
+#### lamport_mutex_safety
+
+Proves that no two distinct processes can simultaneously hold the critical section in any reachable state.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncLamportMutex.lean#L1248)
+
+```lean
+/-- **Lamport Mutual Exclusion Safety Theorem (Lamport 1978; Lynch §20.1.4)**:
+At every step `k` of any execution of `LamportMutex.network n`, at most one process is in `.critical`. -/
+theorem lamport_mutex_safety {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) (k : Nat) {i j : Fin n}
+    (hi : (node (r.stateAt k) i).phase = .critical)
+    (hj : (node (r.stateAt k) j).phase = .critical) :
+    i = j := by
+  by_contra hne
+  obtain ⟨h1, h2⟩ := lamport_mutex_active_invariant hExec k
+  have hMyI : ∃ ri, (node (r.stateAt k) i).myReq = some ri := by
+    cases h : (node (r.stateAt k) i).myReq with
+    | none => have := (h1 i).1.mpr h; rw [hi] at this; cases this
+    | some ri => exact ⟨ri, rfl⟩
+  have hMyJ : ∃ rj, (node (r.stateAt k) j).myReq = some rj := by
+    cases h : (node (r.stateAt k) j).myReq with
+    | none => have := (h1 j).1.mpr h; rw [hj] at this; cases this
+    | some rj => exact ⟨rj, rfl⟩
+  obtain ⟨ri, hRi⟩ := hMyI
+  obtain ⟨rj, hRj⟩ := hMyJ
+  exact reqLt_asymm ((h2 i ri hi hRi).2 j (Ne.symm hne) rj hRj)
+    ((h2 j rj hj hRj).2 i hne ri hRi)
+```
 
 #### cm_fork_conservation
 
@@ -51,7 +928,7 @@ On every conflict edge {u, v}, both the fork token and the request token have ex
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L866)
 
 ```lean
-/-- **Chandy–Misra (1984) Fork & Request Token Conservation (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Fork & Request Token Conservation (Lynch §20.2.4)**:
     On every conflict edge `{u, v}`, the total count of forks (and separately of
     request tokens) held at endpoints or in transit on the channels equals `1`. -/
 theorem cm_fork_conservation {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
@@ -70,7 +947,7 @@ Under weak fairness, any minimal forever-hungry source in the acyclic precedence
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L960)
 
 ```lean
-/-- **Chandy–Misra (1984) Starvation-Freedom / Liveness (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Starvation-Freedom / Liveness (Lynch §20.2.4)**:
     In every weakly fair execution `r`, every hungry philosopher eventually enters `.eating`. -/
 theorem cm_liveness {n : Nat} (G : ConflictGraph n) (r : CMFairRun G)
     (i0 : Fin n) (k0 : Nat) (hHung0 : (r.state k0).status i0 = .hungry) :
@@ -748,7 +1625,7 @@ Every eating philosopher holds all incident forks, so no two adjacent philosophe
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L877)
 
 ```lean
-/-- **Chandy–Misra (1984) Mutual Exclusion Safety (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Mutual Exclusion Safety (Lynch §20.2.4)**:
     In every reachable configuration, no two adjacent philosophers eat simultaneously. -/
 theorem cm_mutex_safety {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
     (hReach : CMReach G s) {u v : Fin n} (hAdj : G.adj u v = true)
@@ -767,7 +1644,7 @@ The hygienic precedence orientation cmPrec G s starts acyclic and remains strict
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDining.lean#L888)
 
 ```lean
-/-- **Chandy–Misra (1984) Acyclic Precedence Graph Invariant (Lynch §20.4)**:
+/-- **Chandy–Misra (1984) Acyclic Precedence Graph Invariant (Lynch §20.2.4)**:
     In every reachable configuration, the hygienic precedence graph `cmPrec G s`
     has no directed cycle. -/
 theorem cm_precedence_acyclic {n : Nat} (G : ConflictGraph n) {s : CMConfig n}
@@ -783,7 +1660,7 @@ On every conflict edge {u, v}, both the bottle token and bottle-request token ar
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1172)
 
 ```lean
-/-- **Chandy–Misra (1984) Bottle & Fork Conservation (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Bottle & Fork Conservation (Lynch §20.2.5)**:
     On every conflict edge `{u, v}`, both the bottle token and the bottle-request
     token are strictly conserved with total count `1`. -/
 theorem dp_bottle_conservation {n : Nat} (G : BottleGraph n) {s : DPConfig n}
@@ -802,7 +1679,7 @@ Explicit 8-step reachable execution on the 4-node path graph 0 — 1 — 2 — 3
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1205)
 
 ```lean
-/-- **Chandy–Misra (1984) Concurrency Advantage over Dining Philosophers (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Concurrency Advantage over Dining Philosophers (Lynch §20.2.5)**:
     On `path4Graph` (`0 — 1 — 2 — 3`), the adjacent philosophers `1` and `2`
     (`path4Graph.adj 1 2 = true`) can **simultaneously** enter `.drinking` in a
     reachable configuration when `1` needs only `{0, 1}` and `2` needs only
@@ -932,7 +1809,7 @@ Under weak fairness, the underlying hygienic dining precedence guarantees that e
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1416)
 
 ```lean
-/-- **Chandy–Misra (1984) Drinking Philosophers Starvation-Freedom / Liveness (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Drinking Philosophers Starvation-Freedom / Liveness (Lynch §20.2.5)**:
     In every weakly fair execution `r`, every thirsty philosopher eventually enters `.drinking`. -/
 theorem dp_liveness {n : Nat} (G : BottleGraph n) (r : DPFairRun G)
     (i0 : Fin n) (k0 : Nat) (hThirsty0 : (r.state k0).drinkStatus i0 = .thirsty) :
@@ -2092,7 +2969,7 @@ No two adjacent philosophers simultaneously drink while both needing their share
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkDrinking.lean#L1183)
 
 ```lean
-/-- **Chandy–Misra (1984) Drinking Mutual Exclusion Safety (Lynch §20.5)**:
+/-- **Chandy–Misra (1984) Drinking Mutual Exclusion Safety (Lynch §20.2.5)**:
     No two adjacent philosophers simultaneously drink while both needing their
     shared bottle `{u, v}`. -/
 theorem dp_mutex_safety {n : Nat} (G : BottleGraph n) {s : DPConfig n}
@@ -2106,16 +2983,36 @@ theorem dp_mutex_safety {n : Nat} (G : BottleGraph n) {s : DPConfig n}
   simp [hBu, hBv] at hSum; omega
 ```
 
+#### ra_message_accounting
+
+Adds one unsent reply for each undelivered request or deferred reply to the observed sends. The total is exactly 2(n − 1) per attempt.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1336)
+
+```lean
+/-- Exact message conservation for Ricart–Agrawala (1981):
+    `reqSends + replySends + raPendingReplies = 2 * (n - 1) * numTries`. -/
+theorem ra_message_accounting {n : Nat} {s : RAConfig n} (hReach : RAReach n s) :
+    raTotalSends s + raPendingReplies s = 2 * (n - 1) * s.numTries := by
+  have hInv := raInv_reach hReach
+  have hReq := hInv.req_count
+  have hRep : s.replySends + raPendingReplies s = s.reqSends := hInv.reply_balance
+  have hTwo : 2 * (n - 1) * s.numTries = (n - 1) * s.numTries + (n - 1) * s.numTries := by ring
+  unfold raTotalSends
+  omega
+```
+
 #### ra_message_complexity
 
-Proves reqSends = (n − 1) · numTries, replySends ≤ reqSends, and reqSends + replySends ≤ 2(n − 1) · numTries in every reachable configuration.
+Every prefix has exactly (n − 1) request sends per attempt and at most as many reply sends. An attempt may send requests before it enters.
 
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1314)
 
 ```lean
-/-- **Ricart–Agrawala (1981) `2(n − 1)` Message Complexity (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) `2(n − 1)` Message Complexity (Lynch §20.1.5)**:
     In every reachable configuration, `reqSends = (n - 1) * numTries`,
-    `replySends ≤ reqSends`, and `reqSends + replySends ≤ 2 * (n - 1) * numTries`. -/
+    `replySends ≤ reqSends`, and `reqSends + replySends ≤ 2 * (n - 1) * numTries`.
+    The denominator counts attempts, including those still waiting to enter. -/
 theorem ra_message_complexity {n : Nat} {s : RAConfig n} (hReach : RAReach n s) :
     s.reqSends = (n - 1) * s.numTries ∧
     s.replySends ≤ s.reqSends ∧
@@ -2127,14 +3024,36 @@ theorem ra_message_complexity {n : Nat} {s : RAConfig n} (hReach : RAReach n s) 
   refine ⟨h1, by omega, by omega⟩
 ```
 
+#### ra_messages_at_completed_entries
+
+Counts actual entry actions in a legal initialized history. If nobody is still trying, all attempts have entered and total sends are exactly 2(n − 1) per entry.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1497)
+
+```lean
+/-- **Ricart–Agrawala (1981) Exact `2 * (n - 1)` Messages per Completed Entry**:
+    When no attempts remain in `.trying`, total messages sent equal exactly
+    `2 * (n - 1) * raEnterCritCount as`. -/
+theorem ra_messages_at_completed_entries {n : Nat} {s : RAConfig n} {as : List (RAAction n)}
+    (hSteps : RASteps n (raInit n) as s)
+    (hNoTrying : ∀ i : Fin n, s.status i ≠ .trying) :
+    raTotalSends s = 2 * (n - 1) * raEnterCritCount as := by
+  have hReach : RAReach n s := hSteps.to_raReach
+  have hCons := ra_message_accounting hReach
+  have hPend := ra_pendingReplies_eq_zero_of_no_trying hReach hNoTrying
+  have hEntries := ra_entries_eq_tries_of_no_trying hSteps hNoTrying
+  rw [hEntries]
+  omega
+```
+
 #### ra_mutex_liveness
 
 Once a trying process’s request is delivered to all peers, their Lamport clocks strictly exceed its timestamp, bounding the set of higher-priority contenders and guaranteeing eventual critical-section entry.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1374)
+[Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1568)
 
 ```lean
-/-- **Ricart–Agrawala (1981) Mutual Exclusion Liveness (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) Mutual Exclusion Liveness (Lynch §20.1.5)**:
     In any weakly fair run `r`, every process `i0` in `.trying` at step `k0`
     eventually enters `.crit` (lockout-freedom). -/
 theorem ra_mutex_liveness {n : Nat} (r : RAFairRun n)
@@ -2756,7 +3675,7 @@ Strict total ordering on (reqTS, id) with priority exclusion prevents any two di
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L1300)
 
 ```lean
-/-- **Ricart–Agrawala (1981) Mutual Exclusion Safety (Lynch §20.2.2)**:
+/-- **Ricart–Agrawala (1981) Mutual Exclusion Safety (Lynch §20.1.5)**:
     In every reachable configuration, at most one process is in `.crit`. -/
 theorem ra_mutex_safety {n : Nat} {s : RAConfig n} (hReach : RAReach n s)
     {i j : Fin n} (hi : s.status i = .crit) (hj : s.status j = .crit) : i = j := by
@@ -2778,7 +3697,7 @@ Under weak fairness of delivery, forwarding, entry, and exit, every trying proce
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L313)
 
 ```lean
-/-- **Le Lann (1977) Ring-Token Mutual Exclusion Liveness (Lynch §20.2.1)**:
+/-- **Le Lann (1977) Ring-Token Mutual Exclusion Liveness (Lynch §20.1.3)**:
     In any weakly fair run `r`, every process `i0` in `.trying` at step `k0`
     eventually enters `.crit` (lockout-freedom). -/
 theorem ring_mutex_liveness {n : Nat} [NeZero n] (r : RingFairRun n)
@@ -3112,7 +4031,7 @@ At most one process is in the critical section in any reachable configuration.
 [Lean source](../DistributedAlgorithms/IOA/AsyncNetworkMutex.lean#L274)
 
 ```lean
-/-- **Le Lann (1977) Ring-Token Mutual Exclusion Safety (Lynch §20.2.1)**:
+/-- **Le Lann (1977) Ring-Token Mutual Exclusion Safety (Lynch §20.1.3)**:
     In every reachable configuration, at most one process is in `.crit`. -/
 theorem ring_mutex_safety {n : Nat} [NeZero n] {s : RingConfig n}
     (hReach : RingReach n s) {i j : Fin n}

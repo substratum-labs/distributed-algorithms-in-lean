@@ -7,10 +7,10 @@ import DistributedAlgorithms.SharedMemory.AtomicHistory
 import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
 
 /-!
-# Chapter 17 — §17.3.3 Attiya–Bar-Noy–Dolev (1995) MWMR Atomic Register (`n > 2f`)
+# Chapter 17 — §17.1.3 Attiya–Bar-Noy–Dolev (1995) MWMR Atomic Register (`n > 2f`)
 
 Executable `PointToPoint.network` I/O automaton implementing the fault-tolerant multi-writer
-multi-reader (MWMR) atomic register of Attiya, Bar-Noy, and Dolev (J. ACM 1995) / Lynch §17.3.3
+multi-reader (MWMR) atomic register of Attiya, Bar-Noy, and Dolev (J. ACM 1995) / Lynch §17.1.3
 on a complete asynchronous network of `n` processes tolerating `f < n / 2` stopping failures.
 
 ## Protocol (2 Communication Phases per Read and per Write, `≤ 4n` Messages/Op)
@@ -62,7 +62,7 @@ def completeTopo (n : Nat) : Topology (Fin n) (Fin n × Fin n) where
   source := Prod.fst
   target := Prod.snd
 
-/-! ## §17.3.3.1 Lexicographic Tags `(seq, pid)` -/
+/-! ## §17.1.3.1 Lexicographic Tags `(seq, pid)` -/
 
 /-- Lexicographic tag: `seq = 0` represents the initial value `v0`; writes use `seq ≥ 1`. -/
 abbrev Tag (n : Nat) := Nat × Fin n
@@ -120,7 +120,7 @@ lemma tagLe_of_not_tagLt {n : Nat} {a b : Tag n} (h : ¬ TagLt b a) : TagLe a b 
 lemma tagLt_of_seq_lt {n : Nat} {a b : Tag n} (h : a.1 < b.1) : TagLt a b :=
   Or.inl h
 
-/-! ## §17.3.3.2 Executable MWMR ABD `PointToPoint.network` IOA -/
+/-! ## §17.1.3.2 Executable MWMR ABD `PointToPoint.network` IOA -/
 
 /-- Messages of the MWMR ABD protocol. `writeAck` carries the acknowledged tag `t` so the
 quorum-tag invariant is directly checkable on wires and outboxes. -/
@@ -349,7 +349,7 @@ def endpoints {n : Nat} {Val : Type} (hn : 0 < n) (v0 : Val) :
 noncomputable def network {n : Nat} {Val : Type} (hn : 0 < n) (v0 : Val) :=
   PointToPoint.network (endpoints hn v0)
 
-/-! ## §17.3.3.3 Replica Tag Monotonicity & Operational Quorum-Tag Invariant -/
+/-! ## §17.1.3.3 Replica Tag Monotonicity & Operational Quorum-Tag Invariant -/
 
 /-- **Replica Tag Monotonicity**: every replica's lexicographic `tag` is monotonically
 non-decreasing in `TagLe` across all steps of `ABDMWMR.network hn v0`. -/
@@ -764,7 +764,7 @@ theorem abd_mwmr_quorum_invariant {n : Nat} {Val : Type} {hn : 0 < n} {v0 : Val}
               (by rw [hNodeSame i (by simp [PointToPoint.role, PointToPoint.control, listener, completeTopo, Ne.symm hi])])
               (ih.phaseAck i)
 
-/-- **§17.3.3 Quorum Tag Propagation Theorem**:
+/-- **§17.1.3 Quorum Tag Propagation Theorem**:
 Whenever ANY operation (read or write) at node `i` reaches `.ready out opTag quorum` at step `k`,
 for EVERY later step `k' ≥ k` and EVERY strict majority `Q2` (`n < 2 * Q2.card`), there exists
 a replica `j ∈ Q2` whose tag at step `k'` is at least `opTag` (`TagLe opTag (node (r.stateAt k') j).tag`)! -/
@@ -788,7 +788,7 @@ theorem abd_mwmr_quorum_propagation {n : Nat} {Val : Type} {hn : 0 < n} {v0 : Va
   obtain ⟨j, hj1, hj2⟩ := hInter
   exact ⟨j, hj2, tagLe_trans (hAll1 j hj1) (abd_mwmr_tag_monotone hExec hle j)⟩
 
-/-! ## §17.3.3.4 MWMR Lexicographic Tag Certificate → Linearizability -/
+/-! ## §17.1.3.4 MWMR Lexicographic Tag Certificate → Linearizability -/
 
 /-- MWMR ABD tag certificate using lexicographic `Tag n := Nat × Fin n`:
 - Every write has `seq > 0` and pairwise distinct tags (either distinct `seq` or distinct writer `pid`).
@@ -813,7 +813,7 @@ structure MWMRTagCertificate {n : Nat} {Val : Type} (v0 : Val)
     RealTime h (ops.get b) (ops.get a) →
     TagLe (opTag b) (opTag a) ∧ (∀ v, (ops.get a).input = .write v → TagLt (opTag b) (opTag a))
 
-/-- **§17.3.3 MWMR Linearizability Reduction**:
+/-- **§17.1.3 MWMR Linearizability Reduction**:
 Any completed history admitting an `MWMRTagCertificate` satisfies Chapter 13's `RegisterCriterion`
 and hence admits an `AtomicHistory.Linearization registerStep v0` via
 `RegisterPrecedence.atomic_register_criterion_sufficient`! -/
@@ -892,7 +892,7 @@ theorem abd_mwmr_tagCertificate_linearizable {n : Nat} {Val : Type} {v0 : Val}
   }
   exact atomic_register_criterion_sufficient hCrit
 
-/-! ## §17.3.3.5 Message Complexity (`≤ 4n` per Read or Write) -/
+/-! ## §17.1.3.5 Message Complexity (`≤ 4n` per Read or Write) -/
 
 def sendCount {n : Nat} {Val : Type} (r : Path (MWConfig n Val) (MWAct n Val)) : Nat → Nat
   | 0 => 0
@@ -933,7 +933,7 @@ private lemma sum_update_single {α : Type} [DecidableEq α] [Fintype α]
     Finset.sum_congr rfl (fun x hx => hRest x (Finset.mem_erase.mp hx).1)
   omega
 
-/-- **§17.3.3 MWMR Message Complexity (`≤ 4n` messages per operation)**:
+/-- **§17.1.3 MWMR Message Complexity (`≤ 4n` messages per operation)**:
 Unconditionally, `sendCount r N ≤ 4 * n * invokeCount r N`. -/
 theorem abd_mwmr_sends_bound {n : Nat} {Val : Type} {hn : 0 < n} {v0 : Val}
     {r : Path (MWConfig n Val) (MWAct n Val)}

@@ -1,6 +1,6 @@
 # Chapter 25 · Agreement using timing bounds
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Compare timed crash consensus, one-stop impossibility with only one timing bound, and consensus under eventual timing bounds.
 
@@ -66,7 +66,7 @@ When all processes start together, with at most f stopping failures and 1 ≤ f 
 
 The first part joins opposite unanimous inputs by a chain of timed prefixes, using at most f − 1 failures. A single changed delivery or interrupted send affects only one local observer at a chain edge. If those prefixes do not already have opposite fast outcomes along an edge, a bivalent prefix must exist. One fast computation tick at a time, extend it to a last bivalent prefix. Mixing the next tick's delivery choices one receiver at a time then finds adjacent prefixes with opposite outcomes.
 
-The remaining failure makes the two executions look the same to a shared surviving process. That process's slow steps may take b time units each. Compress the suffix to fast steps spaced by a, keeping the original delivery order. A decision strictly before the slow timeout would then occur before any additional packet sent at the cut must be delivered. Both fast continuations would contain the same decision, contradicting their opposite outcomes. This is the timing-uncertainty term in the lower bound of [Attiya, Dwork, Lynch, and Stockmeyer, §6](Attiya, Dwork, Lynch, and Stockmeyer, §6).
+The remaining failure makes the two executions look the same to a shared surviving process. That process's slow steps may take b time units each. Compress the suffix to fast steps spaced by a, keeping the original delivery order. A decision strictly before the slow timeout would then occur before any additional packet sent at the cut must be delivered. Both fast continuations would contain the same decision, contradicting their opposite outcomes. This is the timing-uncertainty term in the lower bound of [Attiya, Dwork, Lynch, and Stockmeyer, §6](https://groups.csail.mit.edu/tds/papers/Lynch/jacm94-bounds.pdf).
 
 <a id="section-25-8"></a>
 

@@ -1,6 +1,6 @@
 # Chapter 2 · A network running in rounds
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Separate sending, delivery and state updates, then define the cost of a round.
 

@@ -5,12 +5,12 @@ import Mathlib.Tactic
 import DistributedAlgorithms.IOA.PointToPoint
 
 /-!
-# Chapter 19 — §§19.4b–19.5 Termination Detection Algorithms
+# Chapter 19 — §19.1 and companion Termination Detection Algorithms
 
 This module formalizes two classical asynchronous termination-detection algorithms
-covered in Lynch (1996) Chapter 19 (§§19.4b–19.5):
+for the Chapter 19 reader, including the Safra companion protocol:
 
-1. **Dijkstra–Scholten (1980) Diffusing-Computation Termination Detection (§19.4b)**:
+1. **Dijkstra–Scholten (1980) Diffusing-Computation Termination Detection (§19.1.2)**:
    - Over an arbitrary finite directed topology `G : Topology Node Edge` with a
      distinguished environment/root `root : Node`.
    - Each directed edge `e` carries a FIFO basic-message channel `basicWire e : List M`
@@ -26,7 +26,7 @@ covered in Lynch (1996) Chapter 19 (§§19.4b–19.5):
      root-detect, once the computation becomes basic-quiescent, `root` eventually
      detects termination (proved via a strict well-founded potential function `Φ`).
 
-2. **Dijkstra–Feijen–van Gasteren (1983) / Safra (EWD998) Ring-Token Termination Detection (§19.5)**:
+2. **Dijkstra–Feijen–van Gasteren (1983) / Safra (EWD998) Ring-Token Termination Detection (companion)**:
    - Over a ring of `n` processes (`Fin n`, `[NeZero n]`) with arbitrary asynchronous
      (even non-FIFO) basic-message delivery modeled by per-target in-flight message
      counts `wires : Fin n → Nat`.
@@ -665,7 +665,7 @@ theorem ds_parent_tree_invariant [Fintype Node] [Fintype Edge]
   have hInv := dsInv_reach hReach
   exact ⟨hInv.root_no_parent, hInv.tree_cover, hInv.parent_acyclic⟩
 
-/-- **Dijkstra–Scholten Termination Safety (Lynch §19.4b)**:
+/-- **Dijkstra–Scholten Termination Safety (Lynch §19.1.2)**:
     Whenever `root` sets `detected = true` in a reachable configuration, the
     diffusing computation is globally quiescent: every node is passive and every
     basic-message channel is empty. -/
@@ -774,7 +774,7 @@ private lemma dsPotential_step_quiescent [Fintype Edge]
   | detect _ _ =>
     exact ⟨le_rfl, fun ⟨_, h⟩ => by rcases h with h1 | h1 <;> cases h1⟩
 
-/-- **Dijkstra–Scholten Termination Liveness (Lynch §19.4b)**:
+/-- **Dijkstra–Scholten Termination Liveness (Lynch §19.1.2)**:
     In any weakly fair run `r`, once the underlying diffusing computation is
     basic-quiescent at step `k0` (all nodes passive and all basic wires empty),
     `root` eventually sets `detected = true`. -/
@@ -1357,7 +1357,7 @@ theorem safra_ewd998_invariant {n : Nat} [NeZero n] {initActive : Fin n → Bool
     SafraEWD998 s :=
   (safraInv_reach hReach).ewd998
 
-/-- **Safra (EWD998) Termination Safety (Lynch §19.5)**:
+/-- **Safra (EWD998) Termination Safety**:
     Whenever node `0` sets `detected = true` in a reachable configuration,
     every node is passive and zero basic messages are in flight. -/
 theorem safra_termination_safety {n : Nat} [NeZero n] {initActive : Fin n → Bool} {s : SafraConfig n}
@@ -1399,7 +1399,7 @@ private lemma safra_quiescent_stable {n : Nat} [NeZero n] {s s' : SafraConfig n}
   | forwardToken _ _ _ _ _ => exact ⟨hPass, hEmpty⟩
   | finishProbe _ _ _ => exact ⟨hPass, hEmpty⟩
 
-/-- **Safra (EWD998) Termination Liveness (Lynch §19.5)**:
+/-- **Safra (EWD998) Termination Liveness**:
     In any weakly fair run `r`, once the underlying computation becomes globally
     quiescent at step `k0`, node `0` eventually sets `detected = true`
     (completing any in-progress tainted probe, whitening all nodes on Pass 1,

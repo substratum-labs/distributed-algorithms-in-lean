@@ -61,6 +61,17 @@ theorem eq_of_reachable_of_completedLevels_zero {n i x}
       have pos := completedLevels_pos_of_adj adj
       omega
 
+omit [DecidableEq Node] in
+/-- In a spanning completed component with more than one process,
+every process has positive completed rank. -/
+theorem completedLevels_pos_of_preconnected [Nontrivial Node] {n}
+    (span : (CompletedJoinGraph W r n).Preconnected) (i : Node) :
+    0 < completedLevels W r n i := by
+  obtain ⟨j, different⟩ := exists_ne i
+  by_contra! nonpositive
+  exact different (eq_of_reachable_of_completedLevels_zero
+    (Nat.eq_zero_of_le_zero nonpositive) (span i j))
+
 private theorem wake_of_awake (ports : List Port) (w : Port → Nat) {s : State Port}
     (h : s.phase ≠ .asleep) : wake ports w s = s := by
   unfold wake

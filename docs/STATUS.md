@@ -1,6 +1,6 @@
 # Coverage and verification
 
-All 25 chapters in Nancy A. Lynch’s *Distributed Algorithms* have passed the core-result acceptance checks on the main branch. Version 0.1.0 records the earlier Chapter 12 milestone.
+The companion formalizes selected results from all 25 chapters in Nancy A. Lynch’s *Distributed Algorithms*. See the [coverage map](coverage.en.md) for source evidence, assumptions, variants and deferred material. Version 0.1.0 records the earlier Chapter 12 milestone.
 
 | Chapters | Scope on the main branch |
 | :--- | :--- |

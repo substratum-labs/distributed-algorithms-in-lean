@@ -4,7 +4,7 @@ import DistributedAlgorithms.IOA.PointToPoint
 import DistributedAlgorithms.IOA.TaskPartition
 
 /-!
-# Chapter 18 — §18.2b Lamport Replicated State Machine (Totally Ordered Broadcast)
+# Chapter 18 — §18.3.3 Lamport Replicated State Machine (Totally Ordered Broadcast)
 
 Formalizes Lamport's (1978) logical-clock Replicated State Machine (RSM) / totally ordered
 broadcast over an asynchronous point-to-point FIFO network (`completeTopo n`):

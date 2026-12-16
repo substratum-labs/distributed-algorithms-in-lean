@@ -1,7 +1,7 @@
 import DistributedAlgorithms.IOA.AsyncHomeNodeRegister
 
 /-!
-# Chapter 17 — §17.2 Home-Node Atomic Register: Linearizability, Liveness & Round-Trip Time
+# Chapter 17 — §17.1.2 Home-Node Atomic Register: Linearizability, Liveness & Round-Trip Time
 
 Companion correctness module for `AsyncHomeNodeRegister.lean`:
 1. **Unconditional Atomicity / Linearizability (`homeNode_linearizable`)**:
@@ -29,7 +29,7 @@ open DistributedAlgorithms.SharedMemory.RegisterPrecedence
 abbrev HistEvent (Val : Type) :=
   DistributedAlgorithms.SharedMemory.AtomicHistory.Event (RegInput Val) (RegOutput Val)
 
-/-! ## §17.2.1 Unconditional Atomicity / Linearizability -/
+/-! ## Unconditional Atomicity / Linearizability -/
 
 /-- External register history event emitted at step `k` of a `HomeNode` execution. -/
 def historyAt {n : Nat} {Val : Type} (r : Path (HomeConfig n Val) (HomeAct n Val)) (k : Nat) :
@@ -1502,7 +1502,7 @@ private lemma build_linState {n : Nat} {Val : Type} {v0 : Val} {home : Fin n}
                 · right; right; exact ⟨by rw [← hSameI]; exact h3.1, hNoReqBack i h3.2.1, by rw [← hOutEq i]; exact h3.2.2.1, by rw [← hW2]; exact h3.2.2.2⟩
           }⟩
 
-/-- **§17.2 Flagship Atomicity / Linearizability Theorem**:
+/-- **§17.1.2 Flagship Atomicity / Linearizability Theorem**:
 for every finite prefix `N` of every well-formed execution `r` of `HomeNode.network v0 home`
 (unconditionally — no fairness and no `NoStops` required!), `prefixHistory r N` admits an
 `AtomicHistory.IntervalWitness` and an `AtomicHistory.Linearization registerStep v0`. -/
@@ -1521,7 +1521,7 @@ theorem homeNode_linearizable {n : Nat} {Val : Type} {v0 : Val} {home : Fin n}
      ⟨S.inWindow, S.ordered⟩⟩
   exact ⟨S.pts.map Prod.fst, interval_sound hIW⟩
 
-/-! ## §17.2.2 Generic Stage Advancement, Wait-Free Liveness & `3ℓ + 2d` Round-Trip Time -/
+/-! ## Generic Stage Advancement, Wait-Free Liveness & `3ℓ + 2d` Round-Trip Time -/
 
 private lemma unstopped_of_noStops {n : Nat} {Val : Type} {v0 : Val} {home : Fin n}
     {r : Path (HomeConfig n Val) (HomeAct n Val)}
@@ -2321,7 +2321,7 @@ private lemma homeNode_five_stage_witness {n : Nat} {Val : Type} {v0 : Val} {hom
       subst hEq; exact ⟨cfg', hEv⟩
     | _ => cases hMem
 
-/-- **§17.2 Wait-Free Liveness**:
+/-- **§17.1.2 Wait-Free Liveness**:
 under weak fairness (`r.IsFairExecution (tasks v0 home)`) and `NoStops r`, whenever client `i`
 has an active invocation at step `k0` (`phase = .sending inp`), client `i` eventually emits
 `.respond i out` at some step `k ≥ k0`. -/
@@ -2363,7 +2363,7 @@ theorem homeNode_eventually_responds {n : Nat} {Val : Type} {v0 : Val} {home : F
   obtain ⟨k, hk4, _, cfg', hEv⟩ := hS5
   exact ⟨k, hk01.trans (hk12.trans (hk23.trans (hk34.trans hk4))), out, cfg', hEv⟩
 
-/-- **§17.2 Concrete Round-Trip Elapsed-Time Bound (`3ℓ + 2d`)**:
+/-- **§17.1.2 Concrete Round-Trip Elapsed-Time Bound (`3ℓ + 2d`)**:
 under any admissible timed schedule with local task deadlines `≤ ell`, concrete FIFO channel
 delivery caps `≤ d_wire`, and `NoStops r`:
 whenever client `i` has an active invocation at step `k0` (`phase = .sending inp`), client `i`

@@ -5,7 +5,7 @@ import DistributedAlgorithms.SharedMemory.AtomicHistory
 import DistributedAlgorithms.SharedMemory.RegisterPrecedence.FinitePrecedence
 
 /-!
-# Chapter 17 — §17.3.1 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5)
+# Chapter 17 — §17.1.4 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5)
 
 No asynchronous point-to-point network protocol on `n ≥ 2` processes tolerating `f` stopping
 failures with `n ≤ 2 * f` can implement even a single-writer single-reader (SWSR) wait-free
@@ -63,7 +63,7 @@ abbrev NetAct (n : Nat) (M Val Local : Type) :=
 abbrev NetConfig (n : Nat) (State : Fin n → Type) (M : Type) :=
   (c : Component (Fin n) (Fin n × Fin n)) → LocalState State M c
 
-/-! ## §17.3.1.1 Finite Executions of `PointToPoint.network P` -/
+/-! ## Finite Executions of `PointToPoint.network P` -/
 
 /-- Step validity for a list of `(action, nextState)` pairs starting at `s`. -/
 def ValidSteps {n : Nat} {State : Fin n → Type} {M Val Local : Type}
@@ -155,7 +155,7 @@ def NoStopsList {n : Nat} {State : Fin n → Type} {M Val Local : Type}
     (steps : List (NetAct n M Val Local × NetConfig n State M)) : Prop :=
   ∀ p ∈ steps, ∀ i : Fin n, p.1 ≠ .stop i
 
-/-! ## §17.3.1.2 External Register History Extraction -/
+/-! ## External Register History Extraction -/
 
 /-- Advance per-process operation sequence numbers after a list of steps (incrementing on `.respond`). -/
 def seqAfter {n : Nat} {State : Fin n → Type} {M Val Local : Type}
@@ -201,7 +201,7 @@ private lemma historyOfSteps_map_state {n : Nat} {State : Fin n → Type} {M Val
     rcases hd with ⟨a, s'⟩
     cases a <;> simp [historyOfSteps, ih]
 
-/-! ## §17.3.1.3 Silent Sets & Stop-Stripping Indistinguishability -/
+/-! ## Silent Sets & Stop-Stripping Indistinguishability -/
 
 /-- Action `a` is silent on `Q`: no node in `Q` sends, receives, invokes, responds, or takes
 an internal step; only `.stop q` (`q ∈ Q`) may mention a node of `Q`. -/
@@ -397,7 +397,7 @@ theorem strip_stops_on_silent {n : Nat} {State : Fin n → Type} {M Val Local : 
   rw [hEq] at hAct
   exact hAct
 
-/-! ## §17.3.1.4 Partition Gluing (`eP ++ eQ`) -/
+/-! ## Partition Gluing (`eP ++ eQ`) -/
 
 /-- Combine a `Pset`-configuration `sP` with a `Qset`-configuration `sQ`:
 nodes in `Qset` and FIFO channels `(q, _)` sourced in `Qset` come from `sQ`;
@@ -654,7 +654,7 @@ theorem partition_glue {n : Nat} {State : Fin n → Type} {M Val Local : Type}
     have hiQ : i ∈ Qset := by rcases hCover i with hp | hq; exact absurd hp hiNotP; exact hq
     exact seqAfter_activeOutside Qset (fun _ => 0) hActP i hiQ
 
-/-! ## §17.3.1.5 Linearizability Contradiction Lemmas -/
+/-! ## Linearizability Contradiction Lemmas -/
 
 /-- If `Replay registerStep s ops` runs over a list of operations none of which is a `.write`,
 then every `.read` in `ops` returns `.value s` and the state remains `s`. -/
@@ -837,7 +837,7 @@ lemma write_then_read_returns_v1 {Val : Type} {v0 v1 out : Val}
   have hEq : Output.value out = Output.value v1 := hROut.symm.trans hOutV1
   injection hEq
 
-/-! ## §17.3.1.6 Main Impossibility Theorem (`n ≤ 2f`, Lynch Theorem 17.5) -/
+/-! ## Main Impossibility Theorem (`n ≤ 2f`, Lynch Theorem 17.5) -/
 
 /-- Specification of an `f`-resilient wait-free atomic register protocol `P` on `n` processes
 (even for a single fixed writer `w` and a single fixed reader `rd`):
@@ -894,7 +894,7 @@ private lemma wellFormed_four_event_history {n : Nat} {Val : Type} {w rd : Fin n
     fin_cases i1 <;> fin_cases i2 <;> simp [Event.isInvocation, Event.key] at hLt hI1 hI2 hProc
     exact absurd hProc hNeVal
 
-/-- **§17.3.1 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — SWSR Form)**:
+/-- **§17.1.4 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — SWSR Form)**:
 For `n ≥ 2`, `n ≤ 2 * f`, `v0 ≠ v1`, and distinct writer/reader `w ≠ rd`, NO asynchronous
 point-to-point network protocol on `Fin n` can implement an `f`-resilient wait-free atomic
 register! -/
@@ -985,7 +985,7 @@ theorem swsr_partition_impossibility {n f : Nat} {State : Fin n → Type} {M Val
       hLinPQ'
   exact hNeVal (hOutV0.symm.trans hOutV1)
 
-/-- **§17.3.1 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — General MWMR Form)**:
+/-- **§17.1.4 Majority Partition Impossibility (`n ≤ 2f`, Lynch Theorem 17.5 — General MWMR Form)**:
 For `n ≥ 2`, `n ≤ 2 * f`, and `v0 ≠ v1`, no asynchronous point-to-point network protocol on `Fin n`
 can implement an `f`-resilient wait-free MWMR atomic register. -/
 theorem majority_partition_impossibility {n f : Nat} {State : Fin n → Type} {M Val Local : Type}

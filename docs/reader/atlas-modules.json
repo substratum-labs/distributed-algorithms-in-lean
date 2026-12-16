@@ -2029,7 +2029,11 @@
   },
   "DistributedAlgorithms.IOA.AsyncGHSNoQuietFrontierGlobal": {
     "chapter": 15,
-    "label": "GHS fair MST convergence and core-leader election"
+    "label": "GHS fair MST convergence and logical core"
+  },
+  "DistributedAlgorithms.IOA.AsyncGHSObservableElection": {
+    "chapter": 15,
+    "label": "GHS observable election and notification"
   },
   "DistributedAlgorithms.IOA.AsyncGHSFullMessageBoundGlobal": {
     "chapter": 15,
@@ -2075,6 +2079,14 @@
     "chapter": 16,
     "label": "Synchronizer applications (FloodMax, BFS, polynomial Bellman–Ford, tree broadcast)"
   },
+  "DistributedAlgorithms.IOA.AsyncSyncMIS": {
+    "chapter": 16,
+    "label": "Randomized maximal independent set on an asynchronous FIFO network"
+  },
+  "DistributedAlgorithms.IOA.AsyncSessionProtocolBound": {
+    "chapter": 16,
+    "label": "Clock-free FIFO protocol replay and the s-session special-action bound"
+  },
   "DistributedAlgorithms.IOA.AsyncSessionLowerBound": {
     "chapter": 16,
     "label": "Arjomandi–Fischer–Lynch s-session asynchronous time lower bound"
@@ -2115,6 +2127,10 @@
     "chapter": 17,
     "label": "Asynchronous network FLP impossibility and linearizable safety transfer"
   },
+  "DistributedAlgorithms.IOA.AsyncBanking": {
+    "chapter": 18,
+    "label": "FIFO banking audit at a logical cutoff"
+  },
   "DistributedAlgorithms.IOA.AsyncLamportClocks": {
     "chapter": 18,
     "label": "Happened-before, causal reordering (Lynch Thm 18.1), and Lamport logical clocks"
@@ -2132,8 +2148,8 @@
     "label": "Welch / Neiger–Toueg clock-aligned real-time simulation and internal property transfer"
   },
   "DistributedAlgorithms.IOA.AsyncLamportMutex": {
-    "chapter": 18,
-    "label": "Lamport distributed mutual exclusion: safety, 3(n − 1) messages/entry, and lockout-freedom"
+    "chapter": 20,
+    "label": "Lamport distributed mutual exclusion: safety, attempt-based send bounds, and lockout-freedom"
   },
   "DistributedAlgorithms.IOA.AsyncChandyLamport": {
     "chapter": 19,
@@ -2146,6 +2162,10 @@
   "DistributedAlgorithms.IOA.AsyncTerminationDetection": {
     "chapter": 19,
     "label": "Dijkstra–Scholten diffusing-computation and Safra (EWD998) ring-token termination detection"
+  },
+  "DistributedAlgorithms.IOA.AsyncNetworkColoring": {
+    "chapter": 20,
+    "label": "FIFO network resource coloring"
   },
   "DistributedAlgorithms.IOA.AsyncNetworkMutex": {
     "chapter": 20,

@@ -11,7 +11,7 @@ Chandy–Lamport snapshot algorithm in `AsyncChandyLamport`:
      `PointToPoint.network P` that is preserved by every valid transition.
    - `stableProperty_preserved_finExec`: stability persists along any
      suffix of a finite execution `FinExec P`.
-   - `chandyLamport_stable_property_detection` (Lynch §19.3):
+   - `chandyLamport_stable_property_detection` (Lynch §19.2.3):
      For any completed Chandy–Lamport snapshot execution `ex` with recorded
      snapshot configuration `S* = clRecordedConfig ex`, ANY pre-snapshot
      initiation index `tInit` (where `∀ u, (ex.nodeAt tInit u).snapped = false`),
@@ -837,7 +837,7 @@ private lemma stableProperty_cut_from_prefix
       exact hEqW.trans (hCutWireEq e).symm
   exact hCfgEq ▸ hQEnd
 
-/-- **Lynch §19.3 — Chandy–Lamport Stable Property Detection**:
+/-- **Lynch §19.2.3 — Chandy–Lamport Stable Property Detection**:
     Let `ex` be any finite execution of the Chandy–Lamport snapshot
     algorithm over base system `P` in which all nodes have snapped and
     all channels have delivered their markers, and let `tInit` be ANY

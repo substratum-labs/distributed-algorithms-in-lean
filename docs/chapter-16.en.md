@@ -1,12 +1,12 @@
 # Chapter 16 · Simulating rounds
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
-Local synchronizer (O(|E|) messages/round, FIFO queue bound ≤ 2, O(R(ℓ + d)) time), Safe Synchronizer architecture (2 × synchronous messages, modular Safe Controller), Awerbuch’s Alpha, Beta, and Gamma synchronizers (with Cluster Decomposition Theorem), applications (FloodMax, BFS, polynomial-message asynchronous Bellman–Ford, tree registration and D-round tree broadcast), and the Arjomandi–Fischer–Lynch Ω((s − 1) D d) asynchronous s-session time lower bound.
+Local synchronizer (O(|E|) messages/round, FIFO queue bound ≤ 2, O(R(ℓ + d)) time), Safe Synchronizer architecture (2 × synchronous messages, modular Safe Controller), Awerbuch’s Alpha, Beta, and Gamma synchronizers (with Cluster Decomposition Theorem), applications (FloodMax, BFS, polynomial-message asynchronous Bellman–Ford, tree registration, D-round tree broadcast and randomized maximal independent set), and the Arjomandi–Fischer–Lynch asynchronous s-session lower bound via causal replay.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/16"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
-This chapter contributes 39 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
+This chapter contributes 45 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
 [16.1 · Synchronizer specification](#section-16-1) · [16.2 · The local synchronizer](#section-16-2) · [16.3 · The safe synchronizer](#section-16-3) · [16.4 · Synchronizers Alpha, Beta, and Gamma](#section-16-4) · [16.5 · Applications of synchronizers](#section-16-5) · [16.6 · Lower bound on asynchronous session time](#section-16-6) · [16.7 · Bibliographic notes and boundaries](#section-16-7)
 
@@ -14,49 +14,51 @@ This chapter contributes 39 declarations to the shared atlas. [Interactive reade
 
 ## 16.1 · Synchronizer specification
 
-A synchronizer runs a synchronous network protocol on top of an asynchronous point-to-point FIFO network so that every process steps through the exact sequence of synchronous states produced by round-by-round execution. The specification pairs the synchronous protocol state machine with a simulation relation over asynchronous executions, requiring both prefix safety (every reached round matches the synchronous run) and liveness (every node reaches every round). [Inspect the simulation contract](../DistributedAlgorithms/IOA/AsyncSyncSpec.lean#L37)
+A synchronizer runs a synchronous network protocol on top of an asynchronous point-to-point FIFO network so that every process steps through the exact sequence of synchronous states produced by round-by-round execution. The specification pairs the synchronous protocol state machine with a simulation relation over asynchronous executions, requiring both prefix safety (every reached round matches the synchronous run) and liveness (every node reaches every round). [Inspect the simulation contract](../DistributedAlgorithms/IOA/AsyncSyncSpec.lean#L33)
 
 <a id="section-16-2"></a>
 
 ## 16.2 · The local synchronizer
 
-The local synchronizer sends one explicit round packet (carrying either a message or a null placeholder) along every directed edge in every round, advancing a node to round r + 1 once it has received round-r packets from all in-neighbors. Prefix safety holds unconditionally without fairness or stop-freedom assumptions, and adjacent nodes on symmetric graphs never differ by more than one round. [Prove prefix safety](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L473) [Bound neighbor round gap](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L479)
+The local synchronizer sends one explicit round packet (carrying either a message or a null placeholder) along every directed edge in every round, advancing a node to round r + 1 once it has received round-r packets from all in-neighbors. Prefix safety holds unconditionally without fairness or stop-freedom assumptions, and adjacent nodes on symmetric graphs never differ by more than one round. [Prove prefix safety](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L471) [Bound neighbor round gap](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L478)
 
-Because neighbor rounds differ by at most one, every directed FIFO channel holds at most two in-flight packets at any time, total sends up to a global round R equal R · |E|, weak fairness guarantees every node reaches every round, and parallel round progression completes R rounds within time O(R(ℓ + d)) directly under per-channel FIFO delivery caps. [Count exact round traffic](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L531) [Bound FIFO queue occupancy](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L674) [Prove full simulation](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L1032) [Prove parallel round timing](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L1547)
+Because neighbor rounds differ by at most one, every directed FIFO channel holds at most two in-flight packets at any time, total sends up to a global round R equal R · |E|, weak fairness guarantees every node reaches every round, and parallel round progression completes R rounds within time O(R(ℓ + d)) directly under per-channel FIFO delivery caps. [Count exact round traffic](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L528) [Bound FIFO queue occupancy](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L672) [Prove full simulation](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L1030) [Prove parallel round timing](../DistributedAlgorithms/IOA/AsyncLocalSyncCorrectness.lean#L1543)
 
 <a id="section-16-3"></a>
 
 ## 16.3 · The safe synchronizer
 
-To eliminate null placeholder traffic on silent edges, the safe synchronizer splits synchronization into an acknowledgment front-end and a modular safe controller. Each application message triggers one acknowledgment back to its sender; once a node has received acknowledgments for all round-r messages it actually sent, it declares itself safe for round r and waits for the controller to issue go(v, r) after all in-neighbors are safe. [Inspect controller soundness](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L312) [Inspect controller liveness](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L320) [Inspect controller latency](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L329)
+To eliminate null placeholder traffic on silent edges, the safe synchronizer splits synchronization into an acknowledgment front-end and a modular safe controller. Each application message triggers one acknowledgment back to its sender; once a node has received acknowledgments for all round-r messages it actually sent, it declares itself safe for round r and waits for the controller to issue go(v, r) after all in-neighbors are safe. [Inspect controller soundness](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L310) [Inspect controller liveness](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L318) [Inspect controller latency](../DistributedAlgorithms/IOA/AsyncSafeSyncModel.lean#L326)
 
-Any sound controller guarantees unconditional prefix safety and caps combined application plus acknowledgment sends at twice the synchronous protocol message count; any live and timed controller with latency T_ctrl yields full simulation and parallel round completion within time 0 + R · (4ℓ + 2·wireD + T_ctrl). [Prove safe prefix safety](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L532) [Bound app and ack traffic](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L1199) [Prove safe simulation](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L1768) [Prove safe round timing](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L2130)
+Any sound controller guarantees unconditional prefix safety and caps combined application plus acknowledgment sends at twice the synchronous protocol message count; any live and timed controller with latency T_ctrl yields full simulation and parallel round completion within time 0 + R · (4ℓ + 2·wireD + T_ctrl). [Prove safe prefix safety](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L530) [Bound app and ack traffic](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L1196) [Prove safe simulation](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L1766) [Prove safe round timing](../DistributedAlgorithms/IOA/AsyncSafeSyncCorrectness.lean#L2127)
 
 <a id="section-16-4"></a>
 
 ## 16.4 · Synchronizers Alpha, Beta, and Gamma
 
-Synchronizer Alpha notifies every neighbor directly upon becoming safe, achieving O(ℓ + d) controller latency at the cost of R · |E| synchronization messages across R rounds. [Prove Alpha soundness](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L364) [Bound Alpha messages](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L376) [Prove Alpha liveness](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L600) [Bound Alpha latency](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L694)
+Synchronizer Alpha notifies every neighbor directly upon becoming safe, achieving O(ℓ + d) controller latency at the cost of R · |E| synchronization messages across R rounds. [Prove Alpha soundness](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L361) [Bound Alpha messages](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L373) [Prove Alpha liveness](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L598) [Bound Alpha latency](../DistributedAlgorithms/IOA/AsyncSyncAlpha.lean#L691)
 
-Synchronizer Beta converges safe notifications up a rooted spanning tree of height H and broadcasts pulse authorizations back down, reducing synchronization traffic to R · 2(n − 1) messages while increasing controller latency to (2H + 1)ℓ + 2H·wireD. [Prove Beta soundness](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L572) [Bound Beta messages](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L589) [Prove Beta liveness](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L971) [Bound Beta latency](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L1138)
+Synchronizer Beta converges safe notifications up a rooted spanning tree of height H and broadcasts pulse authorizations back down, reducing synchronization traffic to R · 2(n − 1) messages while increasing controller latency to (2H + 1)ℓ + 2H·wireD. [Prove Beta soundness](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L569) [Bound Beta messages](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L586) [Prove Beta liveness](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L969) [Bound Beta latency](../DistributedAlgorithms/IOA/AsyncSyncBeta.lean#L1135)
 
-Synchronizer Gamma interpolates smoothly between Alpha and Beta using Awerbuch’s Cluster Decomposition Theorem: for any parameter k ≥ 2, the graph partitions into clusters with intra-cluster spanning-tree height at most log_k n and at most (k − 1)n adjacent cluster pairs. Running Beta inside clusters and Alpha across preferred inter-cluster edges achieves R · (2k + 2)n synchronization messages and (4·log_k n + 2)ℓ + (4·log_k n + 1)·wireD controller latency. [Prove cluster decomposition](../DistributedAlgorithms/IOA/AsyncSyncGammaCluster.lean#L441) [Prove Gamma soundness](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L921) [Bound Gamma messages](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L956) [Prove Gamma liveness](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L1800) [Bound Gamma latency](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L2041)
+Synchronizer Gamma interpolates smoothly between Alpha and Beta using Awerbuch’s Cluster Decomposition Theorem: for any parameter k ≥ 2, the graph partitions into clusters with intra-cluster spanning-tree height at most log_k n and at most (k − 1)n adjacent cluster pairs. Running Beta inside clusters and Alpha across preferred inter-cluster edges achieves R · (2k + 2)n synchronization messages and (4·log_k n + 2)ℓ + (4·log_k n + 1)·wireD controller latency. [Prove cluster decomposition](../DistributedAlgorithms/IOA/AsyncSyncGammaCluster.lean#L437) [Prove Gamma soundness](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L918) [Bound Gamma messages](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L952) [Prove Gamma liveness](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L1798) [Bound Gamma latency](../DistributedAlgorithms/IOA/AsyncSyncGamma.lean#L2037)
 
 <a id="section-16-5"></a>
 
 ## 16.5 · Applications of synchronizers
 
-Lifting synchronous network protocols through LocalSync and SafeSync directly transfers round-based correctness and complexity to asynchronous networks. FloodMax disseminates the maximum identifier in D simulated rounds over strong-diameter-D graphs, and Chapter 4’s synchronous BFS protocol discovers exact shortest-path parents for every vertex at distance d + 1 in d + 1 simulated rounds. [Prove FloodMax correctness](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L118) [Lift FloodMax via LocalSync](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L131) [Lift BFS via SafeSync](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L230)
+Lifting synchronous network protocols through LocalSync and SafeSync directly transfers round-based correctness and complexity to asynchronous networks. FloodMax disseminates the maximum identifier in D simulated rounds over strong-diameter-D graphs, and Chapter 4’s synchronous BFS protocol discovers exact shortest-path parents for every vertex at distance d + 1 in d + 1 simulated rounds. [Prove FloodMax correctness](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L116) [Lift FloodMax via LocalSync](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L127) [Lift BFS via SafeSync](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L227)
 
-For weighted shortest paths, running synchronous Bellman–Ford for n − 1 rounds under LocalSync eliminates the exponential message blowup of unsynchronized asynchronous Bellman–Ford, capping total traffic at (n − 1)|E| while preserving both optimality over all weighted walks and conditional walk witnesses. Finally, SafeSync lifts both the 1-round child-registration stage and a full D-round tree broadcast protocol with traffic bounded by twice the synchronous message count. [Prove synchronous Bellman–Ford](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L546) [Lift polynomial Bellman–Ford](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L562) [Lift 1-round tree registration](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L649) [Lift D-round tree broadcast](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L901)
+For weighted shortest paths, running synchronous Bellman–Ford for n − 1 rounds under LocalSync eliminates the exponential message blowup of unsynchronized asynchronous Bellman–Ford, capping total traffic at (n − 1)|E| while preserving both optimality over all weighted walks and conditional walk witnesses. Finally, SafeSync lifts both the 1-round child-registration stage and a full D-round tree broadcast protocol with traffic bounded by twice the synchronous message count. [Prove synchronous Bellman–Ford](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L542) [Lift polynomial Bellman–Ford](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L557) [Lift 1-round tree registration](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L643) [Lift D-round tree broadcast](../DistributedAlgorithms/IOA/AsyncSyncApplications.lean#L895)
+
+For §16.5.5, LocalSync runs the three-round Luby MIS protocol over reliable FIFO links on a finite undirected loopless graph. Each process uses its own realized priority tape. At any execution prefix, even when local rounds differ, the selected vertices form an independent set. Under independent uniform priorities, with probability one every stop-free weakly fair schedule eventually has a common cut where all local decisions form a maximal independent set. The synchronizer keeps exchanging round packets after a local decision. The timed theorem assumes finite send, delivery and advance bounds and turns a successful simulated round into an elapsed deadline. [Verify prefix independence](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L260) [Transfer almost-sure MIS](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L399) [Translate round bounds into time](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L420)
 
 <a id="section-16-6"></a>
 
 ## 16.6 · Lower bound on asynchronous session time
 
-The s-session problem asks for a trace partitionable into s consecutive segments, each containing at least one special action from every node. Synchronously, s rounds (time s · d) suffice trivially. [Inspect HasSessions](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L113) [Prove synchronous upper bound](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L201)
+An s-session trace has s consecutive segments, each containing at least one special action from every node. Synchronously, s rounds of duration d suffice. [Inspect the session specification](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L103) [Prove the synchronous upper bound](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L212)
 
-Following Arjomandi, Fischer, and Lynch (1983), on any symmetric network with two nodes u0 and v0 at distance at least D ≥ 1, any asynchronous execution with message delay at least d whose events all occur strictly before (s − 1) D d admits a valid causal reordering (preserving local node order, send-before-receive, and FIFO channel order) with fewer than s sessions. The proof partitions timestamps into blocks of width D · d and sorts each block by alternating capped-distance keys so that u0 events always land in even buckets and v0 events in odd buckets. Consequently, any asynchronous algorithm solving the s-session problem must take time at least (s − 1) D d. [Prove FIFO preservation](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L270) [Construct the reordering](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L455) [Prove the AFL83 lower bound](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L612)
+In the clock-free FIFO model, every causal permutation of a legal complete execution preserves each process's local actions, every matched payload, and FIFO order. The replay can be timed with zero message delays, which belong to the admissible interval [0,d]. If every legal complete schedule meets the specification and a legal complete execution is timed with every delivery taking exactly d, that execution contains a special action at or after (s − 1) D d, where D is a lower bound on the distance between two nodes. The alternating-block proof tracks the special actions, so later nonspecial work cannot account for the lower bound. [Replay every causal permutation](../DistributedAlgorithms/IOA/AsyncSessionProtocolBound.lean#L315) [Derive the protocol-level lower bound](../DistributedAlgorithms/IOA/AsyncSessionProtocolBound.lean#L389) [Bound the time of a special action](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L656)
 
 <a id="section-16-7"></a>
 
@@ -722,6 +724,87 @@ theorem floodMax_correct {n : Nat} (edge : Fin n → Fin n → Bool) (uid : Fin 
   refine Finset.sup_le fun u _ => ?_
   obtain ⟨d, hdLe, hw⟩ := hDiam u v
   exact (floodMax_walk_ge edge uid hw).trans (floodMax_mono edge uid v (hdLe.trans ht))
+```
+
+#### almost_sure_async_maximal_independent_set
+
+Almost every independent uniform local priority tape yields a finite cut with complete MIS decisions in every stop-free weakly fair FIFO execution.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L399)
+
+```lean
+/-- Almost-sure correctness with genuine schedule quantification inside `∀ᵐ`:
+for almost every priority tape, every weakly fair nonstopping `LocalSync` schedule reaches
+a finite common physical cut `K` from which onward decisions agree with a synchronous MIS
+(with no physical-time probability claim). -/
+theorem almost_sure_async_maximal_independent_set {n : Nat}
+    {edge : Fin n → Fin n → Bool} (hG : SyncLubyMIS.UndirectedLoopless edge) :
+    ∀ᵐ tape ∂SyncLubyMIS.uniformPriorityTape n,
+      ∀ (r : AsyncPath edge),
+        r.IsFairExecution (asyncTasks edge tape) →
+        LocalSync.NoStops r →
+        ∃ K : Nat, ∀ k ≥ K,
+          (∀ v : Fin n, asyncDecision (r.stateAt k) v ≠ none) ∧
+          SyncLubyMIS.IsMaximalIndependentSet edge (asyncSelected (r.stateAt k)) ∧
+          ∃ m : Nat, ∀ v : Fin n,
+            asyncDecision (r.stateAt k) v = SyncLubyMIS.decision edge tape (3 * m) v :=
+  (SyncLubyMIS.almost_sure_maximal_independent_set hG).mono fun tape htape => by
+    obtain ⟨m, hdec, _⟩ := htape
+    intro r fair noStops
+    obtain ⟨K, hK⟩ := async_mis_of_sync_success hG fair noStops (3 * m) hdec
+    exact ⟨K, fun k hk => ⟨(hK k hk).2.1, (hK k hk).2.2, ⟨m, (hK k hk).1⟩⟩⟩
+```
+
+#### asyncDecision_independent
+
+Adjacent nodes cannot both select themselves, even if they are at different simulated rounds.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L260)
+
+```lean
+/-- Independence at every boundary `k` of every legal execution (no fairness or `NoStops`). -/
+theorem asyncDecision_independent {n : Nat} {edge : Fin n → Fin n → Bool}
+    (hG : SyncLubyMIS.UndirectedLoopless edge) {tape : SyncLubyMIS.Tape n}
+    {r : AsyncPath edge} (run : r.IsExecution (asyncNetwork edge tape)) (k : Nat) :
+    SyncLubyMIS.IsIndependentSet edge (asyncSelected (r.stateAt k)) := by
+  intro u v hu hv
+  have hu' := asyncDecision_reflect_at_maxRound run k u true
+    ((asyncSelected_eq_true_iff _ u).mp hu)
+  have hv' := asyncDecision_reflect_at_maxRound run k v true
+    ((asyncSelected_eq_true_iff _ v).mp hv)
+  exact SyncLubyMIS.decision_independent hG tape (maxLocalRound (r.stateAt k)) u v
+    ((SyncLubyMIS.selectedAt_eq_true_iff _ _ _ _).mpr hu')
+    ((SyncLubyMIS.selectedAt_eq_true_iff _ _ _ _).mpr hv')
+```
+
+#### async_mis_by_round_deadline
+
+Under bounded local and wire delays, translates a successful logical round into a common timed decision cut.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSyncMIS.lean#L420)
+
+```lean
+/-- A successful logical round yields a common elapsed deadline under bounded
+local send and advance times and a FIFO wire delivery cap. -/
+theorem async_mis_by_round_deadline {n : Nat} {edge : Fin n → Fin n → Bool}
+    (hG : SyncLubyMIS.UndirectedLoopless edge) {tape : SyncLubyMIS.Tape n}
+    {r : AsyncPath edge} (run : r.IsExecution (asyncNetwork edge tape))
+    (noStops : LocalSync.NoStops r)
+    {bound : (asyncTasks edge tape).Task → Option Duration} {time : Nat → ℝ≥0}
+    {ell wireD : ℝ≥0}
+    (clock : r.Admissible (asyncTasks edge tape) bound time)
+    (wire : LocalSync.WireDeliveryCap (p := lubySyncProtocol edge) r time wireD)
+    (sendCap : ∀ e : SyncEdge edge, ∃ b, bound ⟨.inl e.1.1, .inl ⟨e, rfl⟩⟩ = some b ∧ b.val ≤ ell)
+    (advCap : ∀ v : Fin n, ∃ b, bound ⟨.inl v, .inr ()⟩ = some b ∧ b.val ≤ ell)
+    (T : Nat) (hdec : ∀ v, SyncLubyMIS.decision edge tape T v ≠ none) :
+    ∃ k, time k ≤ time 0 + (T : ℝ≥0) * (2 * ell + wireD) ∧
+      (∀ v, asyncDecision (r.stateAt k) v = SyncLubyMIS.decision edge tape T v) ∧
+      (∀ v, asyncDecision (r.stateAt k) v ≠ none) ∧
+      SyncLubyMIS.IsMaximalIndependentSet edge (asyncSelected (r.stateAt k)) := by
+  obtain ⟨k, deadline, rounds⟩ :=
+    LocalSync.common_timed_round (lubySyncProtocol edge) (privateTape tape)
+      run noStops clock wire sendCap advCap T
+  exact ⟨k, deadline, mis_at_round_cut hG run T k hdec rounds⟩
 ```
 
 #### beta_live
@@ -2806,7 +2889,7 @@ theorem safeSync_total_sends_le_two_mul_messages (run : r.IsExecution (network p
 
 Defines an s-session trace as a partition into s consecutive segments each containing at least one special event at every node.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L110)
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L103)
 
 ```lean
 /-- A trace `seq : List E` contains `s` **sessions** (with respect to node locations `loc` and
@@ -2825,7 +2908,7 @@ def HasSessions {n : Nat} {E : Type} (loc : E → Fin n) (isSpecial : E → Bool
 
 Constructs a valid causal reordering with fewer than s sessions whenever all events of a d-delay execution occur strictly before (s − 1) D d.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L449)
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L618)
 
 ```lean
 /-- **Theorem 16.9 Core Construction (Arjomandi–Fischer–Lynch 1983)**:
@@ -2843,153 +2926,15 @@ theorem afl83_reordering_exists
     (hFast : ∀ i : Fin E.m, E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d) :
     ∃ perm : List (Fin E.m),
       IsCausalReordering E perm ∧
-      ¬ HasSessions E.loc E.isSpecial s perm := by
-  let perm : List (Fin E.m) := (List.finRange E.m).mergeSort (aflLe D u0 E)
-  have hPerm : perm.Perm (List.finRange E.m) := List.mergeSort_perm _ _
-  have hNodup : perm.Nodup := hPerm.nodup_iff.mpr (List.nodup_finRange E.m)
-  have hPair : perm.Pairwise (fun x y => aflLe D u0 E x y = true) :=
-    List.pairwise_mergeSort (le := aflLe D u0 E)
-      (fun a b c h1 h2 => aflLe_trans D u0 E a b c h1 h2)
-      (fun a b => (Bool.or_eq_true _ _).mpr (aflLe_total D u0 E a b)) _
-  have hMem : ∀ i : Fin E.m, i ∈ perm := fun i => hPerm.mem_iff.mpr (List.mem_finRange i)
-  have hNotRev : ∀ i j : Fin E.m, i ≠ j → aflLe D u0 E i j = true → ¬ aflLe D u0 E j i = true := by
-    intro i j hne h1 h2
-    exact hne (aflLe_antisymm D u0 E i j h1 h2)
-  have hReord : IsCausalReordering E perm := by
-    refine ⟨hPerm, ?_, ?_⟩
-    · -- Local order preservation
-      intro i j hij hLoc
-      have hne : i ≠ j := fun h => by subst h; exact Nat.lt_irrefl _ hij
-      have hT : E.time i ≤ E.time j := E.local_time i j hij hLoc
-      have hB : blockIdx D d (E.time i) ≤ blockIdx D d (E.time j) := blockIdx_mono D d hT
-      have hAfl : aflLe D u0 E i j = true := by
-        rw [aflLe_iff]
-        rcases lt_or_eq_of_le hB with hBLt | hBEq
-        · exact Or.inl hBLt
-        · refine Or.inr ⟨hBEq, ?_⟩
-          have hKLe : sortKey D u0 E i ≤ sortKey D u0 E j := by
-            unfold sortKey
-            rw [hBEq, hLoc]
-            split_ifs <;> exact add_le_add_left hT _
-          rcases lt_or_eq_of_le hKLe with hKLt | hKEq
-          · exact Or.inl hKLt
-          · exact Or.inr ⟨hKEq, Nat.le_of_lt hij⟩
-      exact idxOf_lt_of_pairwise hPair hNodup (hMem i) (hMem j) (hNotRev i j hne hAfl) hne
-    · -- Message causality preservation
-      intro i j hMsg
-      have hij : i.val < j.val := E.msg_order i j hMsg
-      have hne : i ≠ j := fun h => by subst h; exact Nat.lt_irrefl _ hij
-      have hEdge : edge (E.loc i) (E.loc j) = true := E.msg_graph i j hMsg
-      have hDelay : E.time i + d ≤ E.time j := E.msg_delay i j hMsg
-      have hT : E.time i ≤ E.time j := le_trans (le_self_add) hDelay
-      have hB : blockIdx D d (E.time i) ≤ blockIdx D d (E.time j) := blockIdx_mono D d hT
-      have hAfl : aflLe D u0 E i j = true := by
-        rw [aflLe_iff]
-        rcases lt_or_eq_of_le hB with hBLt | hBEq
-        · exact Or.inl hBLt
-        · refine Or.inr ⟨hBEq, ?_⟩
-          have hKLe : sortKey D u0 E i ≤ sortKey D u0 E j := by
-            unfold sortKey
-            rw [hBEq]
-            split_ifs with hPar
-            · -- Even block: need `dist(loc i) ≤ dist(loc j) + 1` (by symmetry of `edge`)
-              have hTri : distCap edge D u0 (E.loc i) ≤ distCap edge D u0 (E.loc j) + 1 :=
-                distCap_edge_le edge D u0 (E.loc j) (E.loc i) (by rw [hSymm]; exact hEdge)
-              have hCast : (distCap edge D u0 (E.loc i) : ℝ≥0) * d ≤
-                  (distCap edge D u0 (E.loc j) : ℝ≥0) * d + d := by
-                have hC : (distCap edge D u0 (E.loc i) : ℝ≥0) ≤ (distCap edge D u0 (E.loc j) : ℝ≥0) + 1 := by
-                  exact_mod_cast hTri
-                calc (distCap edge D u0 (E.loc i) : ℝ≥0) * d
-                    ≤ ((distCap edge D u0 (E.loc j) : ℝ≥0) + 1) * d := mul_le_mul_of_nonneg_right hC zero_le
-                  _ = (distCap edge D u0 (E.loc j) : ℝ≥0) * d + d := by ring
-              calc E.time i + (distCap edge D u0 (E.loc i) : ℝ≥0) * d
-                  ≤ E.time i + ((distCap edge D u0 (E.loc j) : ℝ≥0) * d + d) := add_le_add_right hCast _
-                _ = (E.time i + d) + (distCap edge D u0 (E.loc j) : ℝ≥0) * d := by ring
-                _ ≤ E.time j + (distCap edge D u0 (E.loc j) : ℝ≥0) * d := add_le_add_left hDelay _
-            · -- Odd block: need `D - dist(loc i) ≤ (D - dist(loc j)) + 1`
-              have hTri : distCap edge D u0 (E.loc j) ≤ distCap edge D u0 (E.loc i) + 1 :=
-                distCap_edge_le edge D u0 (E.loc i) (E.loc j) hEdge
-              have hRev : D - distCap edge D u0 (E.loc i) ≤ (D - distCap edge D u0 (E.loc j)) + 1 := by
-                have := distCap_le edge D u0 (E.loc i)
-                have := distCap_le edge D u0 (E.loc j)
-                omega
-              have hCast : ((D - distCap edge D u0 (E.loc i) : Nat) : ℝ≥0) * d ≤
-                  ((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) * d + d := by
-                have hC : ((D - distCap edge D u0 (E.loc i) : Nat) : ℝ≥0) ≤
-                    ((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) + 1 := by
-                  exact_mod_cast hRev
-                calc ((D - distCap edge D u0 (E.loc i) : Nat) : ℝ≥0) * d
-                    ≤ (((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) + 1) * d :=
-                      mul_le_mul_of_nonneg_right hC zero_le
-                  _ = ((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) * d + d := by ring
-              calc E.time i + ((D - distCap edge D u0 (E.loc i) : Nat) : ℝ≥0) * d
-                  ≤ E.time i + (((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) * d + d) :=
-                    add_le_add_right hCast _
-                _ = (E.time i + d) + ((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) * d := by ring
-                _ ≤ E.time j + ((D - distCap edge D u0 (E.loc j) : Nat) : ℝ≥0) * d :=
-                    add_le_add_left hDelay _
-          rcases lt_or_eq_of_le hKLe with hKLt | hKEq
-          · exact Or.inl hKLt
-          · exact Or.inr ⟨hKEq, Nat.le_of_lt hij⟩
-      exact idxOf_lt_of_pairwise hPair hNodup (hMem i) (hMem j) (hNotRev i j hne hAfl) hne
-  refine ⟨perm, hReord, ?_⟩
-  intro hSess
-  -- Prove `eventBucket` is non-decreasing along `perm`, even at `u0`, odd at `v0`, and `≤ s - 1`!
-  have hPairB : perm.Pairwise (fun x y => eventBucket D u0 E x ≤ eventBucket D u0 E y) :=
-    hPair.imp (fun h => aflLe_implies_bucket_le D u0 E _ _ h)
-  have hEvenU : ∀ i : Fin E.m, E.loc i = u0 → eventBucket D u0 E i % 2 = 0 := by
-    classical
-    intro i hLoc
-    obtain ⟨hLo, hHi⟩ := blockIdx_bounds D d hD hd (E.time i)
-    unfold eventBucket sortKey
-    rw [hLoc, distCap_self]
-    by_cases hPar : blockIdx D d (E.time i) % 2 = 0
-    · simp only [hPar, ↓reduceIte, Nat.cast_zero, zero_mul, add_zero, hHi]
-    · have hGe : ¬ E.time i + ((D - 0 : Nat) : ℝ≥0) * d <
-          ((blockIdx D d (E.time i) + 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d := by
-        rw [not_lt, Nat.sub_zero]
-        calc ((blockIdx D d (E.time i) + 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d
-            = (blockIdx D d (E.time i) : ℝ≥0) * (D : ℝ≥0) * d + (D : ℝ≥0) * d := by
-              simp [Nat.cast_add, add_mul]
-          _ ≤ E.time i + (D : ℝ≥0) * d := add_le_add_left hLo _
-      simp only [hPar, ↓reduceIte, hGe]
-      omega
-  have hOddV : ∀ i : Fin E.m, E.loc i = v0 → eventBucket D u0 E i % 2 = 1 := by
-    classical
-    intro i hLoc
-    obtain ⟨hLo, hHi⟩ := blockIdx_bounds D d hD hd (E.time i)
-    unfold eventBucket sortKey
-    rw [hLoc, distCap_eq_of_ge edge D u0 v0 hDist]
-    by_cases hPar : blockIdx D d (E.time i) % 2 = 0
-    · have hGe : ¬ E.time i + (D : ℝ≥0) * d <
-          ((blockIdx D d (E.time i) + 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d := by
-        rw [not_lt]
-        calc ((blockIdx D d (E.time i) + 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d
-            = (blockIdx D d (E.time i) : ℝ≥0) * (D : ℝ≥0) * d + (D : ℝ≥0) * d := by
-              simp [Nat.cast_add, add_mul]
-          _ ≤ E.time i + (D : ℝ≥0) * d := add_le_add_left hLo _
-      simp only [hPar, ↓reduceIte, hGe]
-      omega
-    · simp only [hPar, ↓reduceIte, Nat.sub_self, Nat.cast_zero, zero_mul, add_zero, hHi]
-      omega
-  obtain ⟨e, _, hBucketGe⟩ :=
-    hasSessions_bucket_lower_bound E.loc E.isSpecial (eventBucket D u0 E) u0 v0 hEvenU hOddV hs
-      hPairB (fun _ _ => Nat.zero_le _) hSess
-  -- Every event in `E` has `blockIdx < s - 1`, hence `eventBucket ≤ s - 1`, contradicting `s ≤ eventBucket e`!
-  have hBlkLt : blockIdx D d (E.time e) < s - 1 :=
-    blockIdx_lt_of_time_lt D d hD hd (hFast e)
-  have hBucketLe : eventBucket D u0 E e ≤ s - 1 := by
-    classical
-    unfold eventBucket
-    split_ifs <;> omega
-  omega
+      ¬ HasSessions E.loc E.isSpecial s perm :=
+  afl83_reordering_of_early_special_events hSymm u0 v0 D hD hDist hd s hs E (fun i _ => hFast i)
 ```
 
 #### afl83_s_session_lower_bound
 
 Proves Theorem 16.9: any d-delay execution whose causal reorderings all achieve s sessions must contain an event at timestamp at least (s − 1) D d.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L605)
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L636)
 
 ```lean
 /-- **Theorem 16.9 (Arjomandi–Fischer–Lynch 1983, Lynch §16.6)**:
@@ -3013,11 +2958,37 @@ theorem afl83_s_session_lower_bound
   exact hNoSess (hSolves perm hReord)
 ```
 
+#### afl83_special_event_lower_bound
+
+With s sessions in every causal reordering, some special action is at or after the bound, regardless of later nonspecial events.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L656)
+
+```lean
+/-- The time bound is attained by a special action. Later communication or silent
+steps cannot substitute for time spent reaching the final special action. -/
+theorem afl83_special_event_lower_bound
+    (hSymm : ∀ u v, edge u v = edge v u)
+    (u0 v0 : Fin n) (D : Nat) (hD : 1 ≤ D)
+    (hDist : ∀ k < D, ¬ Walk edge k u0 v0)
+    (hd : 0 < d) (s : Nat) (hs : 1 ≤ s)
+    (E : AsyncTimedExec edge d)
+    (hSolves : ∀ perm, IsCausalReordering E perm → HasSessions E.loc E.isSpecial s perm) :
+    ∃ i : Fin E.m, E.isSpecial i = true ∧ ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d ≤ E.time i := by
+  by_contra fast
+  have early (i : Fin E.m) (h : E.isSpecial i = true) :
+      E.time i < ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d :=
+    lt_of_not_ge (fun bound => fast ⟨i, h, bound⟩)
+  obtain ⟨perm, causal, tooFew⟩ :=
+    afl83_reordering_of_early_special_events hSymm u0 v0 D hD hDist hd s hs E early
+  exact tooFew (hSolves perm causal)
+```
+
 #### causal_reordering_preserves_fifo
 
 Proves that preserving local node order and send-before-receive automatically preserves FIFO delivery order on every directed channel.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L266)
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L279)
 
 ```lean
 /-- **FIFO Channel Preservation**: any causal reordering automatically preserves FIFO order on
@@ -3044,7 +3015,7 @@ theorem causal_reordering_preserves_fifo {n : Nat} {edge : Fin n → Fin n → B
 
 Proves that s synchronous rounds achieve HasSessions s within elapsed time s · d.
 
-[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L199)
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionLowerBound.lean#L212)
 
 ```lean
 /-- **§16.6 Synchronous Upper Bound**: `s` synchronous rounds achieve `HasSessions s` with
@@ -3080,6 +3051,68 @@ theorem synchronous_s_session_upper_bound (n s : Nat) (d : ℝ≥0) :
     obtain ⟨v, _, rfl⟩ := hMap
     have hLe : ((r + 1 : Nat) : ℝ≥0) ≤ (s : ℝ≥0) := by exact_mod_cast hr
     exact mul_le_mul_of_nonneg_right hLe zero_le
+```
+
+#### reorderedZeroDelay
+
+Preserves each process's local history and message matching and constructs a legal schedule with admissible timestamps.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionProtocolBound.lean#L315)
+
+```lean
+/-- Every causal permutation of a legal complete execution yields a legal complete
+bounded-delay execution via identical node projections, relocated FIFO matching, and
+zero-delay retiming. -/
+def TimedBoundedExec.reorderedZeroDelay {n : Nat} {edge : Fin n → Fin n → Bool}
+    {State Msg IntAct : Type} {alg : LocalAlgorithm n edge State Msg IntAct} {d : ℝ≥0}
+    (T : TimedBoundedExec alg d) (perm : List (Fin T.word.length))
+    (hperm : perm.Perm (List.finRange T.word.length))
+    (hloc : ∀ i j : Fin T.word.length, i.val < j.val → T.word[i].node = T.word[j].node →
+      perm.idxOf i < perm.idxOf j)
+    (hmsg : ∀ i j : Fin T.word.length, (i, j) ∈ T.pairs → perm.idxOf i < perm.idxOf j) :
+    TimedBoundedExec alg d :=
+  let ev : Fin T.word.length → NetEvent n Msg IntAct := fun i => T.word[i]
+  zeroDelayRetiming alg d (perm.map ev)
+    (fun v => by
+      have hproj := nodeProj_map_eq_of_preserves_local ev hperm hloc v
+      rw [map_finRange_getElem T.word] at hproj
+      rw [hproj]
+      exact T.local_complete v)
+    (T.pairs.map fun p => (mapPosOf ev hperm p.1, mapPosOf ev hperm p.2))
+    (fifoMatching_causal_reordering T.fifo perm hperm hloc hmsg)
+```
+
+#### afl83_protocol_s_session_lower_bound
+
+If every legal complete bounded-delay execution solves the s-session problem, an exact-delay execution has a special action at or after (s − 1) D d.
+
+[Lean source](../DistributedAlgorithms/IOA/AsyncSessionProtocolBound.lean#L389)
+
+```lean
+/-- **§16.6 Protocol Bridge to Theorem 16.9 (`afl83_special_event_lower_bound`)**:
+If a clock-free FIFO local algorithm `alg` solves the `s`-session problem over all legal
+complete `[0, d]`-delay executions, then every admissible exact-`d` reference run `R` must
+contain a special action at timestamp at least `(s - 1) * D * d`. -/
+theorem afl83_protocol_s_session_lower_bound
+    {n : Nat} {edge : Fin n → Fin n → Bool} {State Msg IntAct : Type}
+    (hSymm : ∀ u v, edge u v = edge v u)
+    (u0 v0 : Fin n) (D : Nat) (hD : 1 ≤ D)
+    (hDist : ∀ k < D, ¬ Walk edge k u0 v0)
+    {d : ℝ≥0} (hd : 0 < d) (s : Nat) (hs : 1 ≤ s)
+    (alg : LocalAlgorithm n edge State Msg IntAct)
+    (hSolves : SolvesSessionsTimed alg d s)
+    (R : ExactDelayRun alg d) :
+    ∃ i : Fin R.word.length, R.word[i].isSpecial = true ∧ ((s - 1 : Nat) : ℝ≥0) * (D : ℝ≥0) * d ≤ R.time i := by
+  apply afl83_special_event_lower_bound hSymm u0 v0 D hD hDist hd s hs R.toAsyncTimedExec
+  intro perm hReord
+  let hTimed : TimedBoundedExec alg d :=
+    R.toTimedBoundedExec.reorderedZeroDelay perm hReord.is_perm
+      hReord.preserves_local hReord.preserves_msg
+  have hSess : HasSessions NetEvent.node NetEvent.isSpecial s hTimed.word :=
+    hSolves hTimed
+  change HasSessions NetEvent.node NetEvent.isSpecial s (perm.map (fun i => R.word[i])) at hSess
+  exact (hasSessions_map (fun i : Fin R.word.length => R.word[i])
+    NetEvent.node NetEvent.isSpecial s perm).mp hSess
 ```
 
 #### SimulatesSynchronous

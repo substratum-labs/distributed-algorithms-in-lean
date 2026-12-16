@@ -40,8 +40,34 @@ jobs:
       - run: lake env lean checks/IOAProjection.lean
       - run: lake env lean checks/Intro.lean
       - run: lake env lean checks/Ring.lean
+      - run: lake env lean -DwarningAsError=true checks/MutexMessageAccounting.lean
+      - run: lake env lean -DwarningAsError=true checks/Chapter16Synchronizers.lean
+      - run: lake env lean -DwarningAsError=true checks/Chapter18Banking.lean
+      - run: lake env lean -DwarningAsError=true checks/Chapter20Coloring.lean
       - run: lake env lean checks/Synchronous.lean
       - run: lake env lean checks/BFS.lean
+      - run: lake env lean checks/FloodMax.lean
+      - run: lake env lean -DwarningAsError=true checks/TreeConvergecast.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSCompletion.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSTermination.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSPiggyback.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSAllRoots.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSElection.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSDiameter.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSDirectedRegistration.lean
+      - run: lake env lean -DwarningAsError=true checks/BFSDirectedCompletion.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncShortestPaths.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTMinimum.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTJoin.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTRoots.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTNotify.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTReroot.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTIteration.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTTermination.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTRejection.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncMSTElection.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncLubyMIS.lean
+      - run: lake env lean -DwarningAsError=true checks/SyncLubyMISProgress.lean
       - run: lake env lean checks/TreeBroadcast.lean
       - run: lake env lean checks/Omission.lean
       - run: lake env lean checks/StoppingConsensus.lean
@@ -114,6 +140,8 @@ jobs:
       - run: lake env lean checks/NetworkCoordination.lean
       - run: lake env lean checks/RandomCoordination.lean
       - run: lake env lean checks/NetworkRandomCoordination.lean
+      - run: lake env lean -DwarningAsError=true checks/CausalClipping.lean
+      - run: lake env lean -DwarningAsError=true checks/CoordinationProbability.lean
       - run: lake env lean checks/RandomCoordinationLower.lean
       - run: lake env lean checks/TwoPhaseCommit.lean
       - run: python3 checks/two_phase_commit_reference.py

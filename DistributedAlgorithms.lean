@@ -110,6 +110,7 @@ import DistributedAlgorithms.IOA.AsyncGHSSettledQuietEarlyCountedSend
 import DistributedAlgorithms.IOA.AsyncGHSSettledQuietMasterV7
 import DistributedAlgorithms.IOA.AsyncGHSStaleBestExample
 import DistributedAlgorithms.IOA.AsyncGHSTimedLevelStepGlobal
+import DistributedAlgorithms.IOA.AsyncGHSObservableElection
 import DistributedAlgorithms.IOA.AsyncGHSWakePeerLevel
 import DistributedAlgorithms.IOA.BurnsLowerBound
 import DistributedAlgorithms.PetersonPhase
@@ -300,6 +301,8 @@ import DistributedAlgorithms.IOA.AsyncSyncGammaCluster
 import DistributedAlgorithms.IOA.AsyncSyncGamma
 import DistributedAlgorithms.IOA.AsyncSyncApplications
 import DistributedAlgorithms.IOA.AsyncSessionLowerBound
+import DistributedAlgorithms.IOA.AsyncSessionProtocolBound
+import DistributedAlgorithms.IOA.AsyncSyncMIS
 import DistributedAlgorithms.IOA.AsyncNetToSharedMem
 import DistributedAlgorithms.IOA.AsyncHomeNodeRegister
 import DistributedAlgorithms.IOA.AsyncHomeNodeRegisterCorrectness
@@ -310,6 +313,7 @@ import DistributedAlgorithms.IOA.AsyncABDMWMR
 import DistributedAlgorithms.IOA.AsyncABDMWMREndToEnd
 import DistributedAlgorithms.IOA.AsyncFLPTransfer
 import DistributedAlgorithms.IOA.AsyncLamportClocks
+import DistributedAlgorithms.IOA.AsyncBanking
 import DistributedAlgorithms.IOA.AsyncLamportRSM
 import DistributedAlgorithms.IOA.AsyncVectorClocks
 import DistributedAlgorithms.IOA.AsyncLogicalTimeSim
@@ -318,6 +322,7 @@ import DistributedAlgorithms.IOA.AsyncChandyLamport
 import DistributedAlgorithms.IOA.AsyncStableProperties
 import DistributedAlgorithms.IOA.AsyncTerminationDetection
 import DistributedAlgorithms.IOA.AsyncNetworkMutex
+import DistributedAlgorithms.IOA.AsyncNetworkColoring
 import DistributedAlgorithms.IOA.AsyncNetworkDining
 import DistributedAlgorithms.IOA.AsyncNetworkDrinking
 import DistributedAlgorithms.IOA.AsyncCrashFLP

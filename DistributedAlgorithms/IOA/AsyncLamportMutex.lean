@@ -4,7 +4,7 @@ import DistributedAlgorithms.IOA.PointToPoint
 import DistributedAlgorithms.IOA.TaskPartition
 
 /-!
-# Chapter 18 — §18.2c Lamport Distributed Mutual Exclusion (Lynch §18.2 / Lamport 1978)
+# Chapter 20 — §20.1.4 Lamport Distributed Mutual Exclusion
 
 Formalizes Lamport's (1978) logical-clock distributed mutual exclusion algorithm on a complete
 asynchronous point-to-point FIFO network (`completeTopo n`):
@@ -26,7 +26,7 @@ asynchronous point-to-point FIFO network (`completeTopo n`):
    - `lamport_mutex_safety`: **Mutual Exclusion** — at every step `k`, at most one process is in
      `.critical`.
    - `lamport_mutex_messages_bound`: **Message Complexity** — across any `k`-step prefix, the
-     total number of `.send` events is at most `3 * (n - 1) * numEntries r k`.
+     total number of `.send` events is at most `3 * (n - 1) * numEntries r k`, where `numEntries` counts attempts.
    - `lamport_mutex_eventually_enters`: **Lockout-Freedom (Liveness)** — in any weakly fair
      execution (`r.IsFairExecution (tasks n)`), every process in `.trying` eventually enters
      `.critical`.
@@ -1245,7 +1245,7 @@ theorem lamport_mutex_active_invariant {n : Nat} {r : Path (MutexConfig n) (Mute
             exact ⟨fun p hpi => Nat.lt_of_lt_of_le (hCts p hpi) (hClkMono p),
                    fun j hji rj hRj => hOrd j hji rj (by rw [(hPres j).2] at hRj; exact hRj)⟩
 
-/-- **Lamport Mutual Exclusion Safety Theorem (Lamport 1978; Lynch §18.2)**:
+/-- **Lamport Mutual Exclusion Safety Theorem (Lamport 1978; Lynch §20.1.4)**:
 At every step `k` of any execution of `LamportMutex.network n`, at most one process is in `.critical`. -/
 theorem lamport_mutex_safety {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
     (hExec : r.IsExecution (network n)) (k : Nat) {i j : Fin n}
@@ -1267,9 +1267,9 @@ theorem lamport_mutex_safety {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
   exact reqLt_asymm ((h2 i ri hi hRi).2 j (Ne.symm hne) rj hRj)
     ((h2 j rj hj hRj).2 i hne ri hRi)
 
-/-! ## §3. Message Complexity (`≤ 3 * (n - 1)` Messages per Critical-Section Entry) -/
+/-! ## §3. Message Accounting for Attempts and Completed Cycles -/
 
-/-- Number of effective entry invocations (`invoke u ()` when `phase_u = .idle`) in steps `[0, k)`. -/
+/-- Number of attempts started by an idle process invoking in steps `[0, k)`. -/
 def numEntries {n : Nat} (r : Path (MutexConfig n) (MutexAct n)) : Nat → Nat
   | 0 => 0
   | k + 1 =>
@@ -1312,10 +1312,12 @@ private def isReqMsg {n : Nat} : MutexMsg n → Bool
 private def activeCount {n : Nat} (cfg : MutexConfig n) : Nat :=
   Finset.univ.sum fun i : Fin n => if (node cfg i).phase = .idle then 0 else 1
 
-private def outboxTotal {n : Nat} (cfg : MutexConfig n) : Nat :=
+/-- Number of protocol packets queued for sending in all process outboxes. -/
+def outboxTotal {n : Nat} (cfg : MutexConfig n) : Nat :=
   Finset.univ.sum fun src : Fin n => Finset.univ.sum fun dst : Fin n => ((node cfg src).outbox dst).length
 
-private def reqInFlight {n : Nat} (cfg : MutexConfig n) : Nat :=
+/-- Number of undelivered requests, including requests still in an outbox. -/
+def reqInFlight {n : Nat} (cfg : MutexConfig n) : Nat :=
   Finset.univ.sum fun src : Fin n => Finset.univ.sum fun dst : Fin n =>
     ((node cfg src).outbox dst ++ wire cfg (src, dst)).countP isReqMsg
 
@@ -1330,7 +1332,7 @@ private lemma sum_other_ones {n : Nat} (u : Fin n) :
   have h3 : (Finset.univ.sum fun _ : Fin n => (1 : Nat)) = n := by simp
   omega
 
-/-- Conservation invariant proving the exact `3 * (n - 1)` messages-per-entry upper bound. -/
+/-- Conservation of attempts, requests, and sends across every prefix. -/
 private lemma mutex_message_conservation {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
     (hExec : r.IsExecution (network n)) (k : Nat) :
     numExits r k + activeCount (r.stateAt k) = numEntries r k ∧
@@ -1628,9 +1630,9 @@ private lemma mutex_message_conservation {n : Nat} {r : Path (MutexConfig n) (Mu
             have hOBtot : outboxTotal cfg' = outboxTotal (r.stateAt k) := by simp [outboxTotal, hOB]
             rw [hAct, hReq, hOBtot]; exact ⟨ih1, ih2, ih3⟩
 
-/-- **Lamport Mutual Exclusion Message Complexity Bound (Lamport 1978; Lynch §18.2)**:
+/-- **Lamport Mutual Exclusion Message Complexity Bound (Lamport 1978; Lynch §20.1.4)**:
 Across any `k`-step prefix of any execution of `LamportMutex.network n`, the total number of
-sent messages is at most `3 * (n - 1) * numEntries r k`. -/
+sent messages is at most `3 * (n - 1) * numEntries r k`, charged to effective attempts. -/
 theorem lamport_mutex_messages_bound {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
     (hExec : r.IsExecution (network n)) (k : Nat) :
     sentMsgs r k ≤ 3 * (n - 1) * numEntries r k := by
@@ -1640,6 +1642,68 @@ theorem lamport_mutex_messages_bound {n : Nat} {r : Path (MutexConfig n) (MutexA
   have hMulLe : (n - 1) * numExits r k ≤ (n - 1) * numEntries r k := Nat.mul_le_mul_left (n - 1) hExLe
   have hSum : 3 * (n - 1) * numEntries r k =
       (n - 1) * numEntries r k + (n - 1) * numEntries r k + (n - 1) * numEntries r k := by ring
+  omega
+
+/-- Exact message conservation for Lamport mutual exclusion:
+    `sentMsgs + outboxTotal + reqInFlight = (n - 1) * (2 * numEntries + numExits)`. -/
+theorem lamport_mutex_message_accounting {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) (k : Nat) :
+    sentMsgs r k + outboxTotal (r.stateAt k) + reqInFlight (r.stateAt k) =
+      (n - 1) * (2 * numEntries r k + numExits r k) := by
+  obtain ⟨_, h2, h3⟩ := mutex_message_conservation hExec k
+  have hMul : (n - 1) * (2 * numEntries r k + numExits r k) =
+      (n - 1) * numEntries r k + (n - 1) * numEntries r k + (n - 1) * numExits r k := by ring
+  omega
+
+/-- A configuration is drained when every process is `.idle` and all outboxes and wires are empty. -/
+def IsDrained {n : Nat} (cfg : MutexConfig n) : Prop :=
+  (∀ i : Fin n, (node cfg i).phase = .idle) ∧
+  (∀ src dst : Fin n, (node cfg src).outbox dst = []) ∧
+  (∀ src dst : Fin n, wire cfg (src, dst) = [])
+
+private lemma activeCount_eq_zero_of_drained {n : Nat} {cfg : MutexConfig n} (hDr : IsDrained cfg) :
+    activeCount cfg = 0 := by
+  unfold activeCount
+  apply Finset.sum_eq_zero
+  intro i _
+  simp [hDr.1 i]
+
+private lemma outboxTotal_eq_zero_of_drained {n : Nat} {cfg : MutexConfig n} (hDr : IsDrained cfg) :
+    outboxTotal cfg = 0 := by
+  unfold outboxTotal
+  apply Finset.sum_eq_zero
+  intro src _
+  apply Finset.sum_eq_zero
+  intro dst _
+  simp [hDr.2.1 src dst]
+
+private lemma reqInFlight_eq_zero_of_drained {n : Nat} {cfg : MutexConfig n} (hDr : IsDrained cfg) :
+    reqInFlight cfg = 0 := by
+  unfold reqInFlight
+  apply Finset.sum_eq_zero
+  intro src _
+  apply Finset.sum_eq_zero
+  intro dst _
+  simp [hDr.2.1 src dst, hDr.2.2 src dst]
+
+/-- At any drained cut, every effective attempt has completed a critical-section exit. -/
+theorem lamport_mutex_drained_entries_eq_exits {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) {k : Nat} (hDr : IsDrained (r.stateAt k)) :
+    numEntries r k = numExits r k := by
+  obtain ⟨h1, _, _⟩ := mutex_message_conservation hExec k
+  have hAct := activeCount_eq_zero_of_drained hDr
+  omega
+
+/-- Exact `3 * (n - 1)` sent-message cost per completed critical-section exit at a drained cut. -/
+theorem lamport_mutex_messages_at_drained_cut {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}
+    (hExec : r.IsExecution (network n)) {k : Nat} (hDr : IsDrained (r.stateAt k)) :
+    sentMsgs r k = 3 * (n - 1) * numExits r k := by
+  have hCons := lamport_mutex_message_accounting hExec k
+  have hEq := lamport_mutex_drained_entries_eq_exits hExec hDr
+  have hOut := outboxTotal_eq_zero_of_drained hDr
+  have hReq := reqInFlight_eq_zero_of_drained hDr
+  have hMul : 3 * (n - 1) * numExits r k = (n - 1) * (2 * numExits r k + numExits r k) := by ring
+  rw [hEq] at hCons
   omega
 
 /-! ## §4. Weak-Fairness Lockout-Freedom (`lamport_mutex_eventually_enters`) -/
@@ -2664,7 +2728,7 @@ private def ReqPresent {n : Nat} (cfg : MutexConfig n) (req : ReqId n) : Prop :=
   (∃ q : Fin n, req ∈ (node cfg q).pending) ∨
   (∃ q : Fin n, .req req ∈ wire cfg (req.origin, q) ++ (node cfg req.origin).outbox q)
 
-/-- **Lamport Mutual Exclusion Lockout-Freedom (Liveness, Lamport 1978; Lynch §18.2)**:
+/-- **Lamport Mutual Exclusion Lockout-Freedom (Liveness, Lamport 1978; Lynch §20.1.4)**:
 In any weakly fair execution `fair : r.IsFairExecution (tasks n)`, whenever process `i` is in
 `.trying` at step `k0`, there exists `k ≥ k0` at which process `i` is in `.critical`. -/
 theorem lamport_mutex_eventually_enters {n : Nat} {r : Path (MutexConfig n) (MutexAct n)}

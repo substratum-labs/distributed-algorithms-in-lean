@@ -2566,5 +2566,71 @@ class AtlasGrowthTest(unittest.TestCase):
                 self.assertEqual((page.parent / image).resolve(), DOCS / "stars.svg")
 
 
+class ReleaseReaderTest(unittest.TestCase):
+    def test_publisher_order_preserves_existing_bookmarks(self):
+        from build import DOCS, load
+
+        expected = {
+            17: [(2, "§17.1.2"), (4, "§17.1.3"), (5, "§17.1.3"),
+                 (3, "§17.1.4"), (1, "§17.2.1"), (8, "§17.2.2"), (6, "§17.2.3")],
+            18: [(1, "§18.1.1"), (2, "§18.2"), (3, "§18.3.1"), (7, "§18.3.2"),
+                 (8, "§18.3.3"), (5, "§18.4")],
+            19: [(4, "§19.1"), (1, "§19.2.1"), (2, "§19.2.2"), (3, "§19.2.3")],
+            20: [(7, "§20.1.1–20.1.2"), (1, "§20.1.3"), (8, "§20.1.4"),
+                 (2, "§20.1.5"), (3, "§20.2.1–20.2.2"), (9, "§20.2.3"), (4, "§20.2.4"),
+                 (5, "§20.2.5")],
+        }
+        sections = load("sections.json")
+        for number, bookmarks in expected.items():
+            chapter = (DOCS / f"chapter-{number}.en.md").read_text()
+            with self.subTest(chapter=number):
+                sequence = [(row["bookmark"], row["title"].split(" · ", 1)[0])
+                            for row in sections[str(number)]]
+                self.assertEqual(sequence[:len(bookmarks)], bookmarks)
+                positions = [chapter.index(f'<a id="section-{number}-{i}"></a>\n\n## {title} ·')
+                             for i, title in bookmarks]
+                self.assertEqual(positions, sorted(positions))
+
+    def test_source_normalization_rejects_malformed_links(self):
+        from build import align_source_links, markdown_links
+
+        declaration = "DistributedAlgorithms.LCR.elects_maximum"
+        route = "#source/" + declaration
+        nodes = {declaration: extracted_declarations()[declaration]}
+        sections = {"1": [{"text": f"[[proof|missing-file|{route}]] [[proof||{route}]]"}]}
+        align_source_links(sections, nodes)
+        expected = f"[[proof|../{nodes[declaration]['path']}#L{nodes[declaration]['line']}|{route}]]"
+        self.assertEqual(sections["1"][0]["text"], f"{expected} {expected}")
+        for text, error in (("[[citation|https://example.com]]", "Malformed reader link"),
+                            ("[[proof||#source/Missing]]", "undocumented declaration")):
+            with self.assertRaisesRegex(ValueError, error):
+                align_source_links({"1": [{"text": text}]}, nodes)
+        with self.assertRaisesRegex(ValueError, "Missing Markdown link"):
+            markdown_links("[[citation||https://example.com]]")
+
+    def test_sources_resolve_in_both_reader_formats(self):
+        from build import DOCS, align_source_links, load, markdown_links
+
+        sections = load("sections.json")
+        align_source_links(sections, declarations())
+        paper = "https://groups.csail.mit.edu/tds/papers/Lynch/jacm94-bounds.pdf"
+        source = next(row for row in sections["25"] if row["id"] == "section-25-5")
+        self.assertIn(f"|{paper}|{paper}]]", source["text"])
+        self.assertIn(f"]({paper})", markdown_links(source["text"]))
+        for number in (22, 23):
+            for row in sections[str(number)]:
+                for _, markdown_link, route in LINK.findall(row["text"]):
+                    if route.startswith("#source/") and markdown_link.startswith("../DistributedAlgorithms/"):
+                        node = extracted_declarations()[route.removeprefix("#source/")]
+                        self.assertEqual(markdown_link, f"../{node['path']}#L{node['line']}")
+        paper = "https://groups.csail.mit.edu/tds/papers/Lynch/jcss81.pdf#page=13"
+        coloring = next(row for row in sections["20"] if row["id"] == "section-20-network-coloring")
+        self.assertIn(f"|{paper}|{paper}]]", coloring["text"])
+        mutex = next(row for row in sections["20"] if row["bookmark"] == 8)
+        self.assertIn("|chapter-18.en.md#section-18-2|#chapter/18/section/2]]", mutex["text"])
+        coverage = (DOCS / "coverage.en.md").read_text()
+        self.assertEqual(re.findall(r"^\| \[(\d+)\]", coverage, re.M), list(map(str, range(1, 26))))
+
+
 if __name__ == "__main__":
     unittest.main()

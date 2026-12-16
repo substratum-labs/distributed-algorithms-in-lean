@@ -630,50 +630,7 @@ theorem ghs_operational_level_step_global
           have hMul : N * (2 * N + 1) = 2 * N * N + N := by ring
           omega))
 
-/-- **End-to-End Unconditional GHS §15.5.7 Elapsed-Time Theorem (from step `0`)**:
-For every live execution of `network W.toLinks` on a finite connected graph with distinct edge
-weights and unique oriented ports, where all nodes are awake at step `0` and the schedule is
-`Admissible` under concrete task caps `(ell, ellH, d)`, the execution reaches exact MST equality
-`CompletedJoinGraph W r m = T` and unique core-edge leader election within
-`time 0 + (Nat.log 2 N + 1) • OperationalLevelStepCap N P ell ellH d` — with **zero `levelStep`,
-zero `noHalt`, and zero `settled` premises**. -/
-theorem ghs_mst_and_core_leader_elapsed_time_global
-    [Fintype Port] [Fintype Node] [Nonempty Node]
-    {bound : (tasks W.toLinks).Task → Option Duration} {time : Nat → ℝ≥0}
-    (run : r.IsExecution (network W.toLinks))
-    (clock : r.Admissible (tasks W.toLinks) bound time)
-    (networkConnected : W.graph.Connected)
-    {T : SimpleGraph Node}
-    (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
-    (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
-    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q)
-    (uid : Node → Nat) (uidInj : Function.Injective uid)
-    {ell ellH d : Duration}
-    (sendCaps : ∀ p, bound (sendTask W.toLinks p) = some ell)
-    (handleCaps : ∀ i, bound (nodeHandleTask W.toLinks i) = some ellH)
-    (wireCaps : ∀ p, bound (wireDeliveryTask W.toLinks p) = some d)
-    (live : ∀ m x, (r.stateAt m (.inl x)).stopped = false)
-    (awake0 : ∀ z, (r.stateAt 0 (.inl z)).phase ≠ .asleep) :
-    ∃ m, CompletedJoinGraph W r m = T ∧
-      time m ≤ time 0 +
-        (Nat.log 2 (Fintype.card Node) + 1) •
-          OperationalLevelStepCap (Fintype.card Node) (Fintype.card Port) ell ellH d ∧
-      ∀ x0, 0 < completedLevels W r m x0 →
-        ∃ leader core birth,
-          T.Adj (W.source core) (W.target core) ∧
-          leader = coreLeader W uid core ∧
-          (leader = W.source core ∨ leader = W.target core) ∧
-          (∀ x, LogicalParticipationCore W r m x core birth) ∧
-          (∀ x core' birth', LogicalParticipationCore W r m x core' birth' →
-            birth' = birth ∧ core' = core ∧
-              coreLeader W uid core' = leader ∧ coreLeader W uid (W.reverse core') = leader) :=
-  ghs_mst_and_core_leader_elapsed_bound_global (time := time) run minimum distinct onePort uid uidInj
-    (OperationalLevelStepCap (Fintype.card Node) (Fintype.card Port) ell ellH d)
-    (fun _ m hComp => ghs_operational_level_step_global run clock networkConnected minimum distinct onePort
-      sendCaps handleCaps wireCaps live (fun z => awake_persists_global run (Nat.zero_le m) (awake0 z)) hComp)
-
-/-- **End-to-End Unconditional GHS §15.5.7 Elapsed-Time Theorem (from any awake cut `m0`)**:
-Same unconditional MST equality and unique core-edge leader election starting from an arbitrary
+/-- GHS elapsed-time bound and conditional logical core identification from an arbitrary
 cut `m0` at which all nodes are awake (`∀ z, (r.stateAt m0 (.inl z)).phase ≠ .asleep`), within
 `time m0 + (Nat.log 2 N + 1) • OperationalLevelStepCap N P ell ellH d`. -/
 theorem ghs_mst_and_core_leader_elapsed_time_from_awake_cut_global
@@ -744,6 +701,182 @@ theorem ghs_mst_and_core_leader_elapsed_time_from_awake_cut_global
     completed_join_graph_eq_mst_of_spanning run minimum hIncl hSpan
   refine ⟨m, hm0m, hEqT, hTimeM, fun x0 hPos => ?_⟩
   exact (spanning_mst_elects_unique_core_leader run uidInj minimum hIncl hSpan hPos).2
+
+/-! ### Startup Repair for Initialized Executions
+
+In any initialized execution of `network W.toLinks`, every node starts in `initial` with
+`phase = .asleep`, so an all-awake-at-step-0 premise is unsatisfiable on nonempty graphs.
+
+**Scope note (external startup deadlines vs. single-initiator message wakeup):**
+External `.invoke i ()` actions are inputs (not locally controlled, hence outside `tasks W.toLinks`),
+so `Admissible` cannot directly bound when external wakes arrive. The theorem below models
+multi-initiator startup where every node receives an external `.invoke i ()` input by a common
+nonnegative budget `B` relative to `time 0 = 0` (including `B = 0` when serial `.invoke` inputs
+share timestamp `0`). Single-initiator wakeup through messages is supported by `receiveConnect` /
+`receiveTest` calling `wake`, and the awake-cut theorem applies once all nodes are awake. The budget below is for schedules
+with an external wake input for every node. -/
+
+private lemma wake_phase_ne_asleep (ports : List Port) (weight : Port → Nat) (s : State Port) :
+    (wake ports weight s).phase ≠ .asleep := by
+  unfold wake
+  split_ifs with h
+  · cases least weight ports with
+    | none => simp
+    | some p => simp [emit, select]
+  · exact h
+
+/-- An actual `.invoke i ()` event at position `j` leaves node `i` awake at boundary `j + 1`,
+provided `i` is not stopped at `j`. -/
+theorem invoke_wakes_node_global
+    (run : r.IsExecution (network W.toLinks))
+    {i : Node} {j : Nat} {u : Config Node Port}
+    (hEv : r.events.get? j = some (.invoke i (), u))
+    (hLive : (r.stateAt j (.inl i)).stopped = false) :
+    (r.stateAt (j + 1) (.inl i)).phase ≠ .asleep := by
+  have hPost : r.stateAt (j + 1) = u := by simp only [Path.stateAt, hEv]
+  rw [hPost]
+  have hPart := (run.2 j (.invoke i ()) u hEv).2 (.inl i)
+  unfold Participates at hPart
+  split at hPart
+  · rename_i hAbs
+    rw [PointToPoint.family_role] at hAbs
+    simp [PointToPoint.role, PointToPoint.control, PointToPoint.listener] at hAbs
+  · obtain ⟨_, hEq⟩ := hPart
+    change u (.inl i) = wakeInput W.toLinks i (r.stateAt j (.inl i)) at hEq
+    rw [hEq]
+    simpa only [wakeInput, hLive, Bool.false_eq_true, ↓reduceIte] using
+      wake_phase_ne_asleep (W.toLinks.incident i) W.toLinks.weight (r.stateAt j (.inl i))
+
+private lemma finset_sup_nat_attained {α : Type*} [DecidableEq α]
+    (s : Finset α) (hs : s.Nonempty) (f : α → Nat) :
+    ∃ a ∈ s, s.sup f = f a := by
+  induction s using Finset.induction_on with
+  | empty =>
+    obtain ⟨x, hx⟩ := hs
+    simp at hx
+  | @insert a t ha ih =>
+    rcases t.eq_empty_or_nonempty with rfl | ht
+    · exact ⟨a, Finset.mem_singleton_self a, by simp⟩
+    · obtain ⟨b, hb, hEq⟩ := ih ht
+      rw [Finset.sup_insert, hEq]
+      rcases le_total (f a) (f b) with hle | hle
+      · exact ⟨b, Finset.mem_insert_of_mem hb, sup_eq_right.mpr hle⟩
+      · exact ⟨a, Finset.mem_insert_self a t, sup_eq_left.mpr hle⟩
+
+/-- Derive a single all-awake cut `m0 = Finset.univ.sup (fun i => j_i + 1)` with `time m0 ≤ B`
+from per-node `.invoke` wake events occurring by external startup budget `B`. -/
+theorem startup_awake_cut_global
+    [Fintype Node] [Nonempty Node]
+    {time : Nat → ℝ≥0} {B : ℝ≥0}
+    (run : r.IsExecution (network W.toLinks))
+    (live : ∀ m x, (r.stateAt m (.inl x)).stopped = false)
+    (wakes : ∀ i : Node, ∃ j u, r.events.get? j = some (.invoke i (), u) ∧ time (j + 1) ≤ B) :
+    ∃ m0, time m0 ≤ B ∧ ∀ z, (r.stateAt m0 (.inl z)).phase ≠ .asleep := by
+  classical
+  let wakeIdx : Node → Nat := fun i => (wakes i).choose
+  have hWake : ∀ i : Node,
+      ∃ u, r.events.get? (wakeIdx i) = some (.invoke i (), u) ∧ time (wakeIdx i + 1) ≤ B :=
+    fun i => (wakes i).choose_spec
+  let m0 : Nat := Finset.univ.sup (fun i : Node => wakeIdx i + 1)
+  refine ⟨m0, ?_, ?_⟩
+  · obtain ⟨iMax, _, hSupEq⟩ :=
+      finset_sup_nat_attained Finset.univ Finset.univ_nonempty (fun i : Node => wakeIdx i + 1)
+    obtain ⟨_, _, hTimeMax⟩ := hWake iMax
+    change time (Finset.univ.sup (fun i : Node => wakeIdx i + 1)) ≤ B
+    rw [hSupEq]
+    exact hTimeMax
+  · intro z
+    obtain ⟨u, hEv, _⟩ := hWake z
+    have hAw : (r.stateAt (wakeIdx z + 1) (.inl z)).phase ≠ .asleep :=
+      invoke_wakes_node_global run hEv (live (wakeIdx z) z)
+    have hLe : wakeIdx z + 1 ≤ m0 :=
+      Finset.le_sup (f := fun i : Node => wakeIdx i + 1) (Finset.mem_univ z)
+    exact awake_persists_global run hLe hAw
+
+/-- GHS elapsed-time bound from actual external wake inputs.
+For every live initialized execution of `network W.toLinks` on a finite connected graph with
+distinct edge weights and unique oriented ports, where the schedule is `Admissible` under concrete
+task caps `(ell, ellH, d)` and each node receives an actual `.invoke i ()` wake input by a common
+nonnegative external startup budget `B` (relative to `time 0 = 0`), the execution reaches exact
+MST equality `CompletedJoinGraph W r m = T` within
+`B + (Nat.log 2 N + 1) • OperationalLevelStepCap N P ell ellH d`. At positive completed rank it also identifies the unique logical core and its
+larger-UID endpoint. -/
+theorem ghs_mst_and_core_leader_elapsed_time_from_startup_global
+    [Fintype Port] [Fintype Node] [Nonempty Node]
+    {bound : (tasks W.toLinks).Task → Option Duration} {time : Nat → ℝ≥0}
+    (run : r.IsExecution (network W.toLinks))
+    (clock : r.Admissible (tasks W.toLinks) bound time)
+    (networkConnected : W.graph.Connected)
+    {T : SimpleGraph Node}
+    (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
+    (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
+    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q)
+    (uid : Node → Nat) (uidInj : Function.Injective uid)
+    {ell ellH d : Duration}
+    (sendCaps : ∀ p, bound (sendTask W.toLinks p) = some ell)
+    (handleCaps : ∀ i, bound (nodeHandleTask W.toLinks i) = some ellH)
+    (wireCaps : ∀ p, bound (wireDeliveryTask W.toLinks p) = some d)
+    (live : ∀ m x, (r.stateAt m (.inl x)).stopped = false)
+    {B : ℝ≥0}
+    (wakes : ∀ i : Node, ∃ j u, r.events.get? j = some (.invoke i (), u) ∧ time (j + 1) ≤ B) :
+    ∃ m, CompletedJoinGraph W r m = T ∧
+      time m ≤ B +
+        (Nat.log 2 (Fintype.card Node) + 1) •
+          OperationalLevelStepCap (Fintype.card Node) (Fintype.card Port) ell ellH d ∧
+      ∀ x0, 0 < completedLevels W r m x0 →
+        ∃ leader core birth,
+          T.Adj (W.source core) (W.target core) ∧
+          leader = coreLeader W uid core ∧
+          (leader = W.source core ∨ leader = W.target core) ∧
+          (∀ x, LogicalParticipationCore W r m x core birth) ∧
+          (∀ x core' birth', LogicalParticipationCore W r m x core' birth' →
+            birth' = birth ∧ core' = core ∧
+              coreLeader W uid core' = leader ∧ coreLeader W uid (W.reverse core') = leader) := by
+  obtain ⟨m0, hTimeM0, hAwakeM0⟩ := startup_awake_cut_global run live wakes
+  obtain ⟨m, _, hEqT, hTimeM, hLeader⟩ :=
+    ghs_mst_and_core_leader_elapsed_time_from_awake_cut_global run clock networkConnected minimum
+      distinct onePort uid uidInj sendCaps handleCaps wireCaps live hAwakeM0
+  refine ⟨m, hEqT, ?_, hLeader⟩
+  exact hTimeM.trans (add_le_add hTimeM0 le_rfl)
+
+/-- **Zero-Budget Startup Corollary**: because `Admissible.mono` only requires weak monotonicity,
+finitely many serial `.invoke i ()` inputs may all share timestamp `0` (`time (j + 1) = 0`),
+yielding zero startup overhead (`B = 0`). -/
+theorem ghs_mst_and_core_leader_elapsed_time_from_zero_wakes_global
+    [Fintype Port] [Fintype Node] [Nonempty Node]
+    {bound : (tasks W.toLinks).Task → Option Duration} {time : Nat → ℝ≥0}
+    (run : r.IsExecution (network W.toLinks))
+    (clock : r.Admissible (tasks W.toLinks) bound time)
+    (networkConnected : W.graph.Connected)
+    {T : SimpleGraph Node}
+    (minimum : GHS.IsMinimumTree W.graph W.edgeWeight T)
+    (distinct : Set.InjOn W.edgeWeight W.graph.edgeSet)
+    (onePort : ∀ {e q}, W.source e = W.source q → W.target e = W.target q → e = q)
+    (uid : Node → Nat) (uidInj : Function.Injective uid)
+    {ell ellH d : Duration}
+    (sendCaps : ∀ p, bound (sendTask W.toLinks p) = some ell)
+    (handleCaps : ∀ i, bound (nodeHandleTask W.toLinks i) = some ellH)
+    (wireCaps : ∀ p, bound (wireDeliveryTask W.toLinks p) = some d)
+    (live : ∀ m x, (r.stateAt m (.inl x)).stopped = false)
+    (wakes0 : ∀ i : Node, ∃ j u, r.events.get? j = some (.invoke i (), u) ∧ time (j + 1) = 0) :
+    ∃ m, CompletedJoinGraph W r m = T ∧
+      time m ≤
+        (Nat.log 2 (Fintype.card Node) + 1) •
+          OperationalLevelStepCap (Fintype.card Node) (Fintype.card Port) ell ellH d ∧
+      ∀ x0, 0 < completedLevels W r m x0 →
+        ∃ leader core birth,
+          T.Adj (W.source core) (W.target core) ∧
+          leader = coreLeader W uid core ∧
+          (leader = W.source core ∨ leader = W.target core) ∧
+          (∀ x, LogicalParticipationCore W r m x core birth) ∧
+          (∀ x core' birth', LogicalParticipationCore W r m x core' birth' →
+            birth' = birth ∧ core' = core ∧
+              coreLeader W uid core' = leader ∧ coreLeader W uid (W.reverse core') = leader) := by
+  obtain ⟨m, hEqT, hTimeM, hLeader⟩ :=
+    ghs_mst_and_core_leader_elapsed_time_from_startup_global (B := 0) run clock networkConnected
+      minimum distinct onePort uid uidInj sendCaps handleCaps wireCaps live
+      (fun i => let ⟨j, u, hEv, hT⟩ := wakes0 i; ⟨j, u, hEv, le_of_eq hT⟩)
+  exact ⟨m, hEqT, by simpa only [zero_add] using hTimeM, hLeader⟩
 
 end TimedLevelStepGlobal
 

@@ -4,9 +4,9 @@ import Mathlib.Tactic
 import DistributedAlgorithms.IOA.AsyncLamportClocks
 
 /-!
-# Chapter 18 — §18.3 Vector Clocks, Exact Causality & Charron-Bost Dimension Lower Bound
+# Chapter 18 companion — Vector Clocks, Exact Causality & Charron-Bost Dimension Lower Bound
 
-Formalizes Lynch (1996) §18.3, Fidge (1988), Mattern (1989), and Charron-Bost (1991):
+Formalizes results of Fidge (1988), Mattern (1989), and Charron-Bost (1991):
 1. **Vector Clock Order**: coordinatewise partial order `vcLe` and strict partial order `vcLt`
    on `Node → Nat`, with `vcMax` and `vcInc`.
 2. **Vector Clock IOA Transformer** (`vectorProcess`, `vectorEndpoints`, `vectorNetwork`):
@@ -628,7 +628,7 @@ private lemma vc_coord_le_imp_hb {P : Endpoints G State M Input Output Local}
     · exact absurd rfl hne
     · exact hIJ
 
-/-- **Mattern–Fidge Exact Causality Theorem (Lynch §18.3)**:
+/-- **Mattern–Fidge Exact Causality Theorem**:
 In any execution of `vectorNetwork P`, event `i` happened before event `j` IF AND ONLY IF
 `eventVC ex i < eventVC ex j` in the coordinatewise vector-clock order. -/
 theorem vector_clock_lt_iff_hb {P : Endpoints G State M Input Output Local}
@@ -1064,7 +1064,7 @@ private lemma cbActs_get_f {n : Nat} (hn : 2 ≤ n) (i : Fin n) :
   have hIdx : n + 2 * (cbEdges hn).length + i.1 - n - (cbEdges hn).length - (cbEdges hn).length = i.1 := by omega
   simp [hIdx]
 
-/-- **Charron-Bost (1991) Vector Clock Dimension Lower Bound (Lynch §18.3)**:
+/-- **Charron-Bost (1991) Vector Clock Dimension Lower Bound**:
 For any `n ≥ 2` and any `k < n`, there exists a valid finite execution `ex` on `n` processes
 (`cbEndpoints n` over `cbTopo n`) such that NO `k`-dimensional vector clock assignment
 `C : Fin ex.acts.length → (Fin k → Nat)` characterizes the happened-before partial order `HB`. -/

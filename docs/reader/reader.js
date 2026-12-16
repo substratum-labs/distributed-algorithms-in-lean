@@ -39,9 +39,10 @@ function inlineLinks(value) {
 }
 function chapterSections(c) {
   const sections = book.sections[String(c.number)] || [];
-  const navigation = sections.map((s,i) => '<a href="#chapter/'+c.number+'/section/'+(i+1)+'">'+esc(s.title)+'</a>').join(" · ");
+  const bookmark = (section, index) => section.bookmark ?? (index + 1);
+  const navigation = sections.map((s,i) => '<a href="#chapter/'+c.number+'/section/'+bookmark(s,i)+'">'+esc(s.title)+'</a>').join(" · ");
   return (navigation ? '<nav>'+navigation+'</nav>' : "") + sections.map((s,i) => {
-    return '<section id="section-'+c.number+'-'+(i+1)+'"><h2>'+esc(s.title)+'</h2><p>'+inlineLinks(s.text)+'</p>'+readingTable(s.table)+'</section>';
+    return '<section id="section-'+c.number+'-'+bookmark(s,i)+'"><h2>'+esc(s.title)+'</h2><p>'+inlineLinks(s.text)+'</p>'+readingTable(s.table)+'</section>';
   }).join("");
 }
 function chapter(c) {

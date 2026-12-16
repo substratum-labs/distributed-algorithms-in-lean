@@ -1,6 +1,6 @@
 # Chapter 1 · What distributed algorithms specify
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Models determine what an execution can do and which observations count as a solution.
 
@@ -14,7 +14,7 @@ This chapter contributes 6 declarations to the shared atlas. [Interactive reader
 
 ## 1.1 The Subject Matter
 
-A distributed algorithm specifies how independently executing processes use local information to solve a common problem. Communication can use shared memory or messages. Timing determines which steps and deliveries can overlap, and the failure model determines which actions may be missing or incorrect. These choices matter in communication networks, shared-memory computation and real-time control. In the worked example, processes start together on a directed ring. Each round delivers the message on every link that sends, and each process updates from its own state and incoming message. Its identifier is input, and its announcement is observable. [Lean model](../DistributedAlgorithms/LCR.lean). [First-edition preview](https://www.oreilly.com/library/view/distributed-algorithms/9781558603486/OEBPS/B9781558603486500018.htm).
+A distributed algorithm specifies how independently executing processes use local information to solve a common problem. Communication can use shared memory or messages. Timing determines which steps and deliveries can overlap, and the failure model determines which actions may be missing or incorrect. These choices matter in communication networks, shared-memory computation and real-time control. In the worked example, processes start together on a directed ring. Each round delivers the message on every link that sends, and each process updates from its own state and incoming message. Its identifier is input, and its announcement is observable. [Lean model](../DistributedAlgorithms/LCR.lean#L15). [First-edition preview](https://www.oreilly.com/library/view/distributed-algorithms/9781558603486/OEBPS/B9781558603486500018.htm).
 
 <a id="section-1-2"></a>
 
@@ -38,7 +38,7 @@ Nancy A. Lynch’s Distributed Algorithms (Morgan Kaufmann, 1996) organizes proo
 
 ## 1.5 Notation
 
-ℕ starts at zero and ℕ⁺ starts at one. The timing models distinguish nonnegative real values from strictly positive ones. The empty sequence has no events. Restricting a sequence to a set keeps its entries in that set, in their original order and with repetitions. In the ring example, Fin n indexes n processes, uid assigns natural-number identifiers, and t is the observation round. Round 0 observes the initial state. The quantifiers ∀ and ∃ express the difference between [any two announcements](../DistributedAlgorithms/Intro.lean) and [some announcement by the bound](../DistributedAlgorithms/Intro.lean).
+ℕ starts at zero and ℕ⁺ starts at one. The timing models distinguish nonnegative real values from strictly positive ones. The empty sequence has no events. Restricting a sequence to a set keeps its entries in that set, in their original order and with repetitions. In the ring example, Fin n indexes n processes, uid assigns natural-number identifiers, and t is the observation round. Round 0 observes the initial state. The quantifiers ∀ and ∃ express the difference between [any two announcements](../DistributedAlgorithms/Intro.lean#L6) and [some announcement by the bound](../DistributedAlgorithms/Intro.lean#L10).
 
 <a id="intro-observation"></a>
 

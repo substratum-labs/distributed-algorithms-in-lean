@@ -1,50 +1,54 @@
 # Chapter 19 · Observing a global state
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
-Consistent cuts and non-deterministic cut-prefix causal reordering, the Chandy–Lamport global snapshot IOA transformer (base projection, pre-snap cut consistency, Lynch Theorem 19.1 recorded snapshot equality, and weak-fairness completion on strongly connected graphs), stable-property detection safety and completeness from any pre-snapshot initiation state instantiated for global quiescence and wait-for cycle deadlocks, Dijkstra–Scholten diffusing-computation termination detection (credit conservation, acyclic parent tree, safety, ackSends ≤ basicSends, weak-fairness liveness), and Safra (EWD998) ring-token termination detection (integer count conservation, P0 ∨ P1 ∨ P2 invariant, safety, and two-pass liveness).
+Dijkstra–Scholten termination detection for diffusing computations, followed by consistent cuts, Chandy–Lamport marker snapshots and applications to quiescence and wait-for deadlock. Safra’s ring-token algorithm is a companion construction.
 
 <a href="https://substratumlabs.ai/distributed-algorithms-in-lean/docs/index.en.html#stars/chapter/19"><img src="stars.svg" alt="Open the interactive proof atlas" width="180"></a>
 
 This chapter contributes 21 declarations to the shared atlas. [Interactive reader](README.en.md#interactive)
 
-[19.1 · Consistent cuts and causal reordering](#section-19-1) · [19.2 · The Chandy–Lamport global snapshot algorithm](#section-19-2) · [19.3 · Stable properties, quiescence, and wait-for deadlocks](#section-19-3) · [19.4 · Dedicated termination detection: Dijkstra–Scholten and Safra (EWD998)](#section-19-4) · [19.5 · Bibliographic notes and scope boundaries](#section-19-5)
-
-<a id="section-19-1"></a>
-
-## 19.1 · Consistent cuts and causal reordering
-
-A cut C of an asynchronous execution is consistent when it is downward-closed under happened-before HB. For any finite execution of an arbitrary (possibly non-deterministic) point-to-point FIFO network, sorting events by the lexicographic key (!C i, i) yields a causally equivalent execution placing all cut events before all post-cut events while preserving initial and final configurations, every node’s local action trace, per-node cut frontiers, and the FIFO wire balance edgeSends e pre = edgeRecvs e pre ++ wireAt cut e. [Check FIFO cut equation](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L67) [Prove consistent-cut reordering](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L296)
-
-<a id="section-19-2"></a>
-
-## 19.2 · The Chandy–Lamport global snapshot algorithm
-
-The Chandy–Lamport IOA transformer wraps any point-to-point FIFO protocol with snapshot-initiation actions and FIFO marker messages, blocking post-snapshot basic sends on each outgoing edge until its marker has been emitted and logging basic messages received between local snapshot and incoming marker arrival. Erasing markers projects every execution to a valid base execution on every prefix, the pre-snapshot base events form a consistent cut, and once all nodes have snapped and all markers have arrived the recorded snapshot (snapState, chanLog) equals the reachable cut configuration of a causally equivalent base execution (Lynch Theorem 19.1). On any finite strongly connected directed graph, weak fairness of marker sends and FIFO delivery guarantees that every initiated snapshot completes. [Project to base execution](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L1196) [Verify pre-snap consistent cut](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L2138) [Prove Theorem 19.1](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L3141) [Prove snapshot completion](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L3525)
-
-<a id="section-19-3"></a>
-
-## 19.3 · Stable properties, quiescence, and wait-for deadlocks
-
-A global predicate Q is stable if every valid network transition preserves it. Because the recorded Chandy–Lamport snapshot lies on a valid base transition chain between any pre-snapshot initiation state tInit and the final projected configuration (proved directly without assuming process determinism), Q at the recorded cut implies Q at completion (safety), and Q at tInit implies Q at the recorded cut (completeness). [Lift stability along executions](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L75) [Prove stable-property detection](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L852)
-
-Two canonical applications follow immediately: global quiescence (all nodes passive and all FIFO channels empty under a diffusing-computation specification) and wait-for cycle deadlocks (a nonempty directed cycle of blocked processes with empty return channels along the cycle) are both stable properties detected by Chandy–Lamport snapshots. [Prove quiescence stability](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1033) [Detect quiescence](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1091) [Prove wait-for cycle stability](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1164) [Detect wait-for deadlock](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1273)
+[§19.1 · Dijkstra–Scholten termination detection](#section-19-4) · [§19.2.1 · Consistent cuts and causal reordering](#section-19-1) · [§19.2.2 · The Chandy–Lamport snapshot algorithm](#section-19-2) · [§19.2.3 · Quiescence and wait-for deadlocks](#section-19-3) · [§19.3–19.4 · Sources and exercises](#section-19-5) · [Companion · Safra’s ring-token termination detection](#section-19-6)
 
 <a id="section-19-4"></a>
 
-## 19.4 · Dedicated termination detection: Dijkstra–Scholten and Safra (EWD998)
+## §19.1 · Dijkstra–Scholten termination detection
 
-For diffusing computations rooted at a single initiator, the Dijkstra–Scholten (1980) algorithm maintains an acyclic spanning tree of parent pointers and exact per-edge credit conservation outDeficit = |basicWire| + inDeficit + |ackWire|, deferring a non-root node’s final parent acknowledgement until it is passive with zero outgoing and other incoming deficits. When the root is passive with zero outgoing deficit, the entire system is globally quiescent; total acknowledgements never exceed basic sends (ackSends ≤ basicSends); and once basic-quiescent, weak fairness drives the potential Φ = ∑ (2·inDeficit + |ackWire|) to zero so the root eventually detects termination. [Check credit conservation](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L646) [Verify acyclic parent tree](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L657) [Prove DS safety](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L672) [Bound ack messages](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L681) [Prove DS liveness](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L781)
+For diffusing computations rooted at a single initiator, the Dijkstra–Scholten (1980) algorithm maintains an acyclic spanning tree of parent pointers and exact per-edge credit conservation outDeficit = |basicWire| + inDeficit + |ackWire|, deferring a non-root node’s final parent acknowledgement until it is passive with zero outgoing and other incoming deficits. When the root is passive with zero outgoing deficit, the entire system is globally quiescent; total acknowledgements never exceed basic sends (ackSends ≤ basicSends); and once basic-quiescent, weak fairness drives the potential Φ = ∑ (2·inDeficit + |ackWire|) to zero so the root eventually detects termination. [Check credit conservation](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L643) [Verify acyclic parent tree](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L653) [Prove DS safety](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L668) [Bound ack messages](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L678) [Prove DS liveness](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L777)
 
-For arbitrary asynchronous (even non-FIFO) networks on an n-node ring, Safra’s (EWD998) extension of Dijkstra–Feijen–van Gasteren (1983) tracks integer send/receive balances summing to the total in-flight basic messages and preserves the three-way probe invariant P0 ∨ P1 ∨ P2. A white token returning to white passive node 0 with tokenCount + msgCount 0 = 0 guarantees global quiescence, and once quiescent, termination is detected after completing any tainted pass plus one whitening pass and one clean detection pass. [Check integer balance](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1347) [Verify EWD998 invariant](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1355) [Prove Safra safety](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1363) [Prove Safra liveness](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1407)
+<a id="section-19-1"></a>
+
+## §19.2.1 · Consistent cuts and causal reordering
+
+A cut C of an asynchronous execution is consistent when it is downward-closed under happened-before HB. For any finite execution of an arbitrary (possibly non-deterministic) point-to-point FIFO network, sorting events by the lexicographic key (!C i, i) yields a causally equivalent execution placing all cut events before all post-cut events while preserving initial and final configurations, every node’s local action trace, per-node cut frontiers, and the FIFO wire balance edgeSends e pre = edgeRecvs e pre ++ wireAt cut e. [Check FIFO cut equation](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L64) [Prove consistent-cut reordering](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L287)
+
+<a id="section-19-2"></a>
+
+## §19.2.2 · The Chandy–Lamport snapshot algorithm
+
+The Chandy–Lamport IOA transformer wraps any point-to-point FIFO protocol with snapshot-initiation actions and FIFO marker messages, blocking post-snapshot basic sends on each outgoing edge until its marker has been emitted and logging basic messages received between local snapshot and incoming marker arrival. Erasing markers projects every execution to a valid base execution on every prefix, the pre-snapshot base events form a consistent cut, and once all nodes have snapped and all markers have arrived the recorded snapshot (snapState, chanLog) equals the reachable cut configuration of a causally equivalent base execution (Lynch Theorem 19.1). On any finite strongly connected directed graph, weak fairness of marker sends and FIFO delivery guarantees that every initiated snapshot completes. [Project to base execution](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L1192) [Verify pre-snap consistent cut](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L2135) [Prove Theorem 19.1](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L3141) [Prove snapshot completion](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L3521)
+
+<a id="section-19-3"></a>
+
+## §19.2.3 · Quiescence and wait-for deadlocks
+
+A global predicate Q is stable if every valid network transition preserves it. Because the recorded Chandy–Lamport snapshot lies on a valid base transition chain between any pre-snapshot initiation state tInit and the final projected configuration (proved directly without assuming process determinism), Q at the recorded cut implies Q at completion (safety), and Q at tInit implies Q at the recorded cut (completeness). [Lift stability along executions](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L72) [Prove stable-property detection](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L840)
+
+Two canonical applications follow immediately: global quiescence (all nodes passive and all FIFO channels empty under a diffusing-computation specification) and wait-for cycle deadlocks (a nonempty directed cycle of blocked processes with empty return channels along the cycle) are both stable properties detected by Chandy–Lamport snapshots. [Prove quiescence stability](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1031) [Detect quiescence](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1088) [Prove wait-for cycle stability](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1162) [Detect wait-for deadlock](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L1270)
 
 <a id="section-19-5"></a>
 
-## 19.5 · Bibliographic notes and scope boundaries
+## §19.3–19.4 · Sources and exercises
 
 Marker-based FIFO global snapshots originate with Chandy and Lamport (1985); non-FIFO snapshot algorithms using message coloring and deficit counters were introduced by Lai and Yang (1987) and Mattern (1993). Stable-property detection and its applications to termination and wait-for deadlock cycles follow Lynch (1996), Chapter 19, alongside Chandy, Misra, and Haas (1983) for distributed deadlock models. Dedicated diffusing-computation termination detection is due to Dijkstra and Scholten (1980), and ring-token termination detection with integer message counters follows Dijkstra, Feijen, and van Gasteren (1983) and Safra’s EWD998 (1987).
 
-Explicit modeling boundaries: Chandy–Lamport snapshots record local states and incoming channel logs in place without formalizing a separate convergecast to one observer; non-FIFO snapshot variants (Lai–Yang, Mattern), OR-model knot deadlocks, and standalone exercises (§19.7) are deferred.
+Explicit modeling boundaries: Chandy–Lamport snapshots record local states and incoming channel logs in place without formalizing a separate convergecast to one observer; non-FIFO snapshot variants (Lai–Yang, Mattern), OR-model knot deadlocks, and standalone exercises (§19.4) are deferred.
+
+<a id="section-19-6"></a>
+
+## Companion · Safra’s ring-token termination detection
+
+For arbitrary asynchronous (even non-FIFO) networks on an n-node ring, Safra’s (EWD998) extension of Dijkstra–Feijen–van Gasteren (1983) tracks integer send/receive balances summing to the total in-flight basic messages and preserves the three-way probe invariant P0 ∨ P1 ∨ P2. A white token returning to white passive node 0 with tokenCount + msgCount 0 = 0 guarantees global quiescence, and once quiescent, termination is detected after completing any tainted pass plus one whitening pass and one clean detection pass. [Check integer balance](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1344) [Verify EWD998 invariant](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1352) [Prove Safra safety](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1360) [Prove Safra liveness](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1402)
 
 ## Supporting definitions and lemmas
 
@@ -686,7 +690,7 @@ Reorders any finite execution of a non-deterministic point-to-point FIFO network
 [Lean source](../DistributedAlgorithms/IOA/AsyncChandyLamport.lean#L287)
 
 ```lean
-/-- **Consistent-Cut Reachable Reordering Theorem (Lynch §19.1)**:
+/-- **Consistent-Cut Reachable Reordering Theorem (Lynch §19.2.1)**:
 Given any finite execution `ex : FinExec P` (without assuming process determinism) and any
 consistent cut `C : Fin ex.acts.length → Bool`, there exists a causally equivalent reordered
 execution `ex' : FinExec P` such that:
@@ -1116,7 +1120,7 @@ Proves both safety (Q at recorded snapshot implies Q at completion) and complete
 [Lean source](../DistributedAlgorithms/IOA/AsyncStableProperties.lean#L840)
 
 ```lean
-/-- **Lynch §19.3 — Chandy–Lamport Stable Property Detection**:
+/-- **Lynch §19.2.3 — Chandy–Lamport Stable Property Detection**:
     Let `ex` be any finite execution of the Chandy–Lamport snapshot
     algorithm over base system `P` in which all nodes have snapped and
     all channels have delivered their markers, and let `tInit` be ANY
@@ -1506,7 +1510,7 @@ Once basic-quiescent, weak fairness of ack-sends, ack-receives, and root-detect 
 [Lean source](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L777)
 
 ```lean
-/-- **Dijkstra–Scholten Termination Liveness (Lynch §19.4b)**:
+/-- **Dijkstra–Scholten Termination Liveness (Lynch §19.1.2)**:
     In any weakly fair run `r`, once the underlying diffusing computation is
     basic-quiescent at step `k0` (all nodes passive and all basic wires empty),
     `root` eventually sets `detected = true`. -/
@@ -1698,7 +1702,7 @@ Whenever root detects termination (passive with zero outgoing deficit), every no
 [Lean source](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L668)
 
 ```lean
-/-- **Dijkstra–Scholten Termination Safety (Lynch §19.4b)**:
+/-- **Dijkstra–Scholten Termination Safety (Lynch §19.1.2)**:
     Whenever `root` sets `detected = true` in a reachable configuration, the
     diffusing computation is globally quiescent: every node is passive and every
     basic-message channel is empty. -/
@@ -1748,7 +1752,7 @@ Once quiescent, any in-progress probe finishes, Pass 1 whitens all nodes, and Pa
 [Lean source](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1402)
 
 ```lean
-/-- **Safra (EWD998) Termination Liveness (Lynch §19.5)**:
+/-- **Safra (EWD998) Termination Liveness**:
     In any weakly fair run `r`, once the underlying computation becomes globally
     quiescent at step `k0`, node `0` eventually sets `detected = true`
     (completing any in-progress tainted probe, whitening all nodes on Pass 1,
@@ -1955,7 +1959,7 @@ When a white token returns to white passive node 0 with tokenCount + msgCount 0 
 [Lean source](../DistributedAlgorithms/IOA/AsyncTerminationDetection.lean#L1360)
 
 ```lean
-/-- **Safra (EWD998) Termination Safety (Lynch §19.5)**:
+/-- **Safra (EWD998) Termination Safety**:
     Whenever node `0` sets `detected = true` in a reachable configuration,
     every node is passive and zero basic messages are in flight. -/
 theorem safra_termination_safety {n : Nat} [NeZero n] {initActive : Fin n → Bool} {s : SafraConfig n}

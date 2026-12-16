@@ -6,9 +6,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-# Chapter 17 — §17.2 Simulating an Atomic Register in a Reliable Network (Home-Node Protocol)
+# Chapter 17 — §17.1.2 Simulating an Atomic Register in a Reliable Network (Home-Node Protocol)
 
-Formalizes the **Shared Memory → Reliable Network** simulation of Lynch Chapter 17 (§17.2):
+Formalizes the **Shared Memory → Reliable Network** simulation of Lynch Chapter 17 (§17.1.2):
 a complete asynchronous point-to-point FIFO network (`PointToPoint.network`) on `Fin n` with a
 designated coordinator `home : Fin n` implements a Multi-Writer Multi-Reader (MWMR) **atomic
 read/write register** (`RegisterPrecedence.registerStep`) with initial value `v0 : Val`:
@@ -1087,7 +1087,7 @@ private lemma nodeCredit_eq_stageCredit {n : Nat} {Val : Type} {home : Fin n}
       | resp _ _ => cases hmR
     simp [hNoAny, hSt.2.2.1, stageCredit]
 
-/-- **§17.2 Exact Message Complexity**:
+/-- **§17.1.2 Exact Message Complexity**:
 in every prefix `N` of every execution of `HomeNode.network` (unconditionally, without fairness
 or `NoStops`), total network sends are at most `2 * invokeCount r N`. -/
 theorem homeNode_sends_le_two_mul_invokes {n : Nat} {Val : Type} {v0 : Val} {home : Fin n}

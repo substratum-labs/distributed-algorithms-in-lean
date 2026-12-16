@@ -1,6 +1,6 @@
 # Chapter 24 · Exclusion using timing bounds
 
-[Book outline](README.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
+[Book outline](README.en.md) · [Coverage map](coverage.en.md) · [Copyright and sources](RIGHTS.md) · [Lean code license (Apache-2.0)](../LICENSE)
 
 Fischer’s single-register algorithm needs timing bounds for safety. FischerS preserves safety under arbitrary interleaving and uses timing bounds for trying progress. Two lower bounds quantify the cost of weaker timing or storage.
 
@@ -44,9 +44,9 @@ Suppose mutual exclusion and well-formedness hold at every reachable state and a
 
 ## §24.5 · Bibliographic notes
 
-Lynch and Shavit credit Michael Fischer by personal communication and analyze his one-register algorithm with a delay counted in process steps. They also give a two-register construction for timing-independent exclusion and analyze time and space lower bounds. Their Theorem 7.1 treats eventual step bounds. The §24.2 proofs connect the counted and separate-check schedules. In §24.3 the three-register construction adds an outer register to the two-register inner protocol. [Timing-Based Mutual Exclusion (1992)](https://groups.csail.mit.edu/tds/papers/Lynch/RTSS92.pdf) [Counted-to-timed execution projection](../DistributedAlgorithms/SharedMemory/FischerTimedCheck.lean#L965) [Inner protocol mutual exclusion](../DistributedAlgorithms/SharedMemory/FischerS.lean#L918)
+Lynch and Shavit credit Michael Fischer by personal communication and analyze his one-register algorithm with a delay counted in process steps. They also give a two-register construction for timing-independent exclusion and analyze time and space lower bounds. Their Theorem 7.1 treats eventual step bounds. The §24.2 proofs connect the counted and separate-check schedules. In §24.3 the three-register construction adds an outer register to the two-register inner protocol. [Timing-Based Mutual Exclusion (1992)](https://groups.csail.mit.edu/tds/papers/Lynch/RTSS92.pdf) [Counted-to-timed execution projection](../DistributedAlgorithms/SharedMemory/FischerTimedCheck.lean#L963) [Inner protocol mutual exclusion](../DistributedAlgorithms/SharedMemory/FischerS.lean#L917)
 
-Burns and Lynch obtain an asynchronous register lower bound by covering registers with poised writes. Theorem 24.7 obtains the finite progress witnesses by appending bounded schedules and then uses the covering argument inside the asynchronous prefix. [Bounds on Shared Memory for Mutual Exclusion (1993)](https://groups.csail.mit.edu/tds/papers/Lynch/ic93.pdf) [Eventual register lower bound](../DistributedAlgorithms/MutualExclusion/EventualRegisterCount.lean#L1379)
+Burns and Lynch obtain an asynchronous register lower bound by covering registers with poised writes. Theorem 24.7 obtains the finite progress witnesses by appending bounded schedules and then uses the covering argument inside the asynchronous prefix. [Bounds on Shared Memory for Mutual Exclusion (1993)](https://groups.csail.mit.edu/tds/papers/Lynch/ic93.pdf) [Eventual register lower bound](../DistributedAlgorithms/MutualExclusion/EventualRegisterCount.lean#L1375)
 
 Lynch’s MIT lecture places Fischer and timing-failure resilience in the partially synchronous shared-memory model. [MIT 6.852J lecture 25](https://ocw.mit.edu/courses/6-852j-distributed-algorithms-fall-2009/resources/mit6_852jf09_lec25/) [Lynch’s chapter outline](https://www.educate.elsevier.com/book/details/9781558603486)
 
