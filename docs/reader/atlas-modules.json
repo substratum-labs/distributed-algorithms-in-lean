@@ -63,6 +63,10 @@
     "chapter": 8,
     "label": "Finite trace projection and pasting"
   },
+  "DistributedAlgorithms.FloodMax": {
+    "chapter": 4,
+    "label": "Flooding-based leader election"
+  },
   "DistributedAlgorithms.BFS": {
     "chapter": 4,
     "label": "Single-shot search and reachability"
@@ -2570,5 +2574,89 @@
   "DistributedAlgorithms.TimeBoundedRingLowerBound": {
     "chapter": 3,
     "label": "Time-bounded ring election"
+  },
+  "DistributedAlgorithms.TreeConvergecast": {
+    "chapter": 4,
+    "label": "Synchronous BFS tree convergecast"
+  },
+  "DistributedAlgorithms.BFSCompletion": {
+    "chapter": 4,
+    "label": "Synchronous BFS completion from startup"
+  },
+  "DistributedAlgorithms.BFSTermination": {
+    "chapter": 4,
+    "label": "Synchronous BFS termination with local acknowledgments"
+  },
+  "DistributedAlgorithms.BFSPiggyback": {
+    "chapter": 4,
+    "label": "Broadcast during synchronous BFS"
+  },
+  "DistributedAlgorithms.BFSAllRoots": {
+    "chapter": 4,
+    "label": "Simultaneous tagged BFS"
+  },
+  "DistributedAlgorithms.BFSElection": {
+    "chapter": 4,
+    "label": "Election by tagged BFS"
+  },
+  "DistributedAlgorithms.BFSDiameter": {
+    "chapter": 4,
+    "label": "Diameter by BFS and convergecast"
+  },
+  "DistributedAlgorithms.BFSDirectedRegistration": {
+    "chapter": 4,
+    "label": "BFS child registration on directed networks"
+  },
+  "DistributedAlgorithms.BFSDirectedCompletion": {
+    "chapter": 4,
+    "label": "BFS completion on directed networks"
+  },
+  "DistributedAlgorithms.SyncShortestPaths": {
+    "chapter": 4,
+    "label": "Synchronous shortest paths"
+  },
+  "DistributedAlgorithms.SyncMSTMinimum": {
+    "chapter": 4,
+    "label": "Synchronous minimum outgoing edges"
+  },
+  "DistributedAlgorithms.SyncMSTJoin": {
+    "chapter": 4,
+    "label": "Synchronous MST fragment joins"
+  },
+  "DistributedAlgorithms.SyncMSTRoots": {
+    "chapter": 4,
+    "label": "Synchronous MST fragment roots"
+  },
+  "DistributedAlgorithms.SyncMSTNotify": {
+    "chapter": 4,
+    "label": "Synchronous MST endpoint notifications"
+  },
+  "DistributedAlgorithms.SyncMSTReroot": {
+    "chapter": 4,
+    "label": "Synchronous MST rerooting"
+  },
+  "DistributedAlgorithms.SyncMSTIteration": {
+    "chapter": 4,
+    "label": "Repeated synchronous MST phases"
+  },
+  "DistributedAlgorithms.SyncMSTTermination": {
+    "chapter": 4,
+    "label": "Local synchronous MST termination"
+  },
+  "DistributedAlgorithms.SyncMSTRejection": {
+    "chapter": 4,
+    "label": "Synchronous MST ordered probes"
+  },
+  "DistributedAlgorithms.SyncMSTElection": {
+    "chapter": 4,
+    "label": "Synchronous MST ties and election"
+  },
+  "DistributedAlgorithms.SyncLubyMIS": {
+    "chapter": 4,
+    "label": "Synchronous LubyMIS"
+  },
+  "DistributedAlgorithms.SyncLubyMISProgress": {
+    "chapter": 4,
+    "label": "LubyMIS randomized progress"
   }
 }

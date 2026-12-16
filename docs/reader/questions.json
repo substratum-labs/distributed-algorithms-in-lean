@@ -242,6 +242,19 @@
     "intro": "A producer may need a private preparation step before sending. Its observer sees only the handshake. Follow how the proof restores the preparation when building a global schedule, then see what remains observable after hiding."
   },
   {
+    "id": "synchronous-floodmax",
+    "section": "§4.1",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.FloodMax.protocol",
+      "DistributedAlgorithms.FloodMax.election_correct",
+      "DistributedAlgorithms.FloodMax.basic_messages",
+      "DistributedAlgorithms.FloodMax.optimized_messages_bound"
+    ],
+    "title": "How does the largest identifier win in a directed network?",
+    "intro": "A maximum estimate moves along directed edges. When a sender stops repeating an unchanged value, each outgoing neighbor has already seen that value or a larger one."
+  },
+  {
     "id": "bfs-tree-traffic",
     "section": "§§4.2.1–4.2.2",
     "chapter": 4,
@@ -285,6 +298,281 @@
     "chapter": 4,
     "title": "How much does reusing a BFS tree save?",
     "intro": "In a bidirectional diamond the search uses eight directed links. Registration learns three tree edges. Each later message needs just three transmissions, and the fourth vertex receives it in round two."
+  },
+  {
+    "id": "synchronous-tree-convergecast",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.TreeConvergecast.protocol",
+      "DistributedAlgorithms.TreeConvergecast.ready_agg_iff_inSubtree",
+      "DistributedAlgorithms.TreeConvergecast.root_convergecast_complete",
+      "DistributedAlgorithms.TreeConvergecast.messages_from_D",
+      "DistributedAlgorithms.TreeConvergecast.quiet_from_D"
+    ],
+    "title": "How does the root know every reachable process has reported?",
+    "intro": "A leaf can report immediately. A parent stores arrivals while it waits for its other registered children. Follow how exact subtree coverage combines with the one-hop depth difference to give the root a persistent completion result."
+  },
+  {
+    "id": "synchronous-bfs-completion",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSCompletion.protocol",
+      "DistributedAlgorithms.BFSCompletion.root_report_iff_reachable",
+      "DistributedAlgorithms.BFSCompletion.root_complete_persistent",
+      "DistributedAlgorithms.BFSCompletion.messages_total"
+    ],
+    "title": "When does the root finish if the search starts at round zero?",
+    "intro": "Follow a shared graph through the search, child registration and return phases. A common depth bound determines when each process changes phases."
+  },
+  {
+    "id": "synchronous-bfs-termination",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSTermination.protocol",
+      "DistributedAlgorithms.BFSTermination.bfs_projection_runTerm",
+      "DistributedAlgorithms.BFSTermination.safety_all_reachable_done",
+      "DistributedAlgorithms.BFSTermination.liveness_bound",
+      "DistributedAlgorithms.BFSTermination.messages_eq_after_bound"
+    ],
+    "title": "How can the root detect that BFS has finished?",
+    "intro": "On reliable bidirectional links, processes reply to searches and report up their chosen parent links. The same protocol runs with any depth."
+  },
+  {
+    "id": "synchronous-bfs-piggyback",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSPiggyback.protocol",
+      "DistributedAlgorithms.BFSPiggyback.run_projection",
+      "DistributedAlgorithms.BFSPiggyback.payload_iff_walk",
+      "DistributedAlgorithms.BFSPiggyback.messages_eq_bfs",
+      "DistributedAlgorithms.BFSPiggyback.messages_eq_reachable_edges"
+    ],
+    "title": "How can one BFS search carry a broadcast?",
+    "intro": "A vertex records the payload from the incoming port it chooses as its BFS parent."
+  },
+  {
+    "id": "synchronous-bfs-all-roots",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSAllRoots.protocol",
+      "DistributedAlgorithms.BFSAllRoots.run_bfs_eq",
+      "DistributedAlgorithms.BFSAllRoots.distanceAt_eq_some_iff",
+      "DistributedAlgorithms.BFSAllRoots.distanceAt_isSome_at_cover",
+      "DistributedAlgorithms.BFSAllRoots.messages_le_cover_mul_edges"
+    ],
+    "title": "How can every process start BFS in the same execution?",
+    "intro": "Every process starts its own search. Tags distinguish the searches when several share a physical message."
+  },
+  {
+    "id": "synchronous-bfs-election",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSElection.protocol",
+      "DistributedAlgorithms.BFSElection.payloadAt_eq_some_iff_walk",
+      "DistributedAlgorithms.BFSElection.decisionAt_isSome_iff_all_walks",
+      "DistributedAlgorithms.BFSElection.election_correct",
+      "DistributedAlgorithms.BFSElection.decision_persistent",
+      "DistributedAlgorithms.BFSElection.messages_eq_allRoots"
+    ],
+    "title": "How does tagged BFS elect a leader without a diameter bound?",
+    "intro": "Each source sends its UID with its search. A process can decide when every tag in the known roster has arrived."
+  },
+  {
+    "id": "synchronous-bfs-diameter",
+    "section": "§4.2.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSDiameter.maxProtocol",
+      "DistributedAlgorithms.BFSDiameter.heightAt_complete",
+      "DistributedAlgorithms.BFSDiameter.diameter_end_to_end",
+      "DistributedAlgorithms.BFSDiameter.scheduledDiameter_correct"
+    ],
+    "title": "How do two convergecasts compute a network’s diameter?",
+    "intro": "Each BFS root first learns the greatest depth in its own tree. A collector then gathers the maximum of those heights."
+  },
+  {
+    "id": "synchronous-directed-bfs-registration",
+    "section": "§4.2.2",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSDirectedRegistration.protocol",
+      "DistributedAlgorithms.BFSDirectedRegistration.reply_sound",
+      "DistributedAlgorithms.BFSDirectedRegistration.registration_complete",
+      "DistributedAlgorithms.BFSDirectedRegistration.messages_le_deadline",
+      "DistributedAlgorithms.BFSDirectedRegistration.tagEdgeSends_le_one"
+    ],
+    "title": "How can a BFS child reply without a reverse link?",
+    "intro": "A process advertises its parent in a tagged one-shot flood. Each sender reads its own accept or reject from the parent choices of its outgoing neighbors."
+  },
+  {
+    "id": "synchronous-directed-bfs-completion",
+    "section": "§4.2.2",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.BFSDirectedCompletion.run_reg_eq",
+      "DistributedAlgorithms.BFSDirectedCompletion.done_children_done_strict",
+      "DistributedAlgorithms.BFSDirectedCompletion.root_done_implies_all_reachable_done",
+      "DistributedAlgorithms.BFSDirectedCompletion.completion_complete",
+      "DistributedAlgorithms.BFSDirectedCompletion.messages_le_deadline",
+      "DistributedAlgorithms.BFSDirectedCompletion.doneTagEdgeSends_le_one"
+    ],
+    "title": "How does the BFS root learn that its directed tree is done?",
+    "intro": "Each process waits for local child registration and every child’s completion notice. Tagged floods carry the notices to parents over directed paths."
+  },
+  {
+    "id": "synchronous-shortest-paths",
+    "section": "§4.3",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncShortestPaths.bounded_walk_minimum",
+      "DistributedAlgorithms.SyncShortestPaths.final_shortest",
+      "DistributedAlgorithms.SyncShortestPaths.final_parent_chain",
+      "DistributedAlgorithms.SyncShortestPaths.messages_exact"
+    ],
+    "title": "How does synchronous Bellman–Ford build a shortest-path tree?",
+    "intro": "Each process sends its estimate and relaxes incoming edges once per round. When a process improves its estimate, it records the sender that justified the improvement."
+  },
+  {
+    "id": "synchronous-mst-fragment-minimum",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTMinimum.selected_sound",
+      "DistributedAlgorithms.SyncMSTMinimum.selected_none_iff",
+      "DistributedAlgorithms.SyncMSTMinimum.selected_none_iff_spanning",
+      "DistributedAlgorithms.SyncMSTMinimum.messages_phase",
+      "DistributedAlgorithms.SyncMSTMinimum.phase_preserves_mst"
+    ],
+    "title": "How does a fragment find its lightest outgoing edge?",
+    "intro": "Neighbors exchange fragment labels. Each member compares its incident crossing edges and the reports from its children, then passes the minimum up the fragment tree."
+  },
+  {
+    "id": "synchronous-mst-fragment-join",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTJoin.parentGraph_reachable_iff",
+      "DistributedAlgorithms.SyncMSTJoin.oldFragment_subset_joinedComponent",
+      "DistributedAlgorithms.SyncMSTJoin.all_joinedComponents_card_ge_twice",
+      "DistributedAlgorithms.SyncMSTJoin.joined_forest_and_minimum"
+    ],
+    "title": "Why does a synchronous MST phase grow every proper fragment?",
+    "intro": "Add each fragment’s chosen outgoing edge to the old parent edges. Each proper fragment connects to another entire fragment."
+  },
+  {
+    "id": "synchronous-mst-fragment-root",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTRoots.existsUnique_mutualEdge",
+      "DistributedAlgorithms.SyncMSTRoots.existsUnique_seedBool"
+    ],
+    "title": "Where does the next MST fragment choose its root?",
+    "intro": "Following the edges chosen by the old fragments leads to the unique edge chosen from both ends. Its higher-UID endpoint is the new fragment's root seed."
+  },
+  {
+    "id": "synchronous-mst-endpoint-notifications",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTNotify.delivery_classify",
+      "DistributedAlgorithms.SyncMSTNotify.localPort_iff_joinedGraph_adj",
+      "DistributedAlgorithms.SyncMSTNotify.existsUnique_seed_local",
+      "DistributedAlgorithms.SyncMSTNotify.messages_notify_le"
+    ],
+    "title": "How do endpoints learn which edges to join?",
+    "intro": "Each fragment sends its choice down its old tree and across the chosen link. The endpoints then have the information to decide which ports join and where rerooting starts."
+  },
+  {
+    "id": "synchronous-mst-rerooting",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTReroot.joined_validForest",
+      "DistributedAlgorithms.SyncMSTReroot.joined_parentGraph_eq",
+      "DistributedAlgorithms.SyncMSTReroot.joined_delivery_isSome_iff"
+    ],
+    "title": "How do joined fragments build their new trees?",
+    "intro": "Each component's local seed sends its label over the installed ports. The receiving process records the sending port as its parent and forwards the label on its other joined ports."
+  },
+  {
+    "id": "synchronous-mst-iteration",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTIteration.iterForest_fragment_card_ge_min",
+      "DistributedAlgorithms.SyncMSTIteration.syncMST_log2",
+      "DistributedAlgorithms.SyncMSTIteration.iterMessages_le"
+    ],
+    "title": "How do repeated fragments form a minimum spanning tree?",
+    "intro": "The first phase starts from singleton fragments. Each phase selects outgoing edges, notifies their endpoints and builds the next rooted forest."
+  },
+  {
+    "id": "synchronous-mst-termination",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTTermination.parent_delivery_downcast_none_iff",
+      "DistributedAlgorithms.SyncMSTTermination.stopped_iff",
+      "DistributedAlgorithms.SyncMSTTermination.syncMST_local_log2_succ"
+    ],
+    "title": "How does each process know when to stop building the MST?",
+    "intro": "In a connected network, the spanning fragment's root receives no outgoing candidate. The notification phase carries that empty result down the parent tree."
+  },
+  {
+    "id": "synchronous-mst-rejection",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTRejection.phase_local_minimum",
+      "DistributedAlgorithms.SyncMSTRejection.phases_message_bound",
+      "DistributedAlgorithms.SyncMSTRejection.syncMST_rejection_log2_succ"
+    ],
+    "title": "How does remembering rejected edges reduce MST traffic?",
+    "intro": "A process tests its remaining incident edges in order of weight. A reply identifies whether a port reaches outside the fragment."
+  },
+  {
+    "id": "synchronous-mst-election",
+    "section": "§4.4",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncMSTElection.liftedWeight_injective",
+      "DistributedAlgorithms.SyncMSTElection.isMinimumTree_of_lifted",
+      "DistributedAlgorithms.SyncMSTElection.syncMST_election_log2_succ"
+    ],
+    "title": "How can the synchronous MST algorithm break ties and elect a leader?",
+    "intro": "When two edges have the same weight, each endpoint uses the ordered pair of endpoint identifiers to break the tie consistently."
+  },
+  {
+    "id": "synchronous-luby-mis",
+    "section": "§4.5",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncLubyMIS.phase_boundary_summary",
+      "DistributedAlgorithms.SyncLubyMIS.decision_independent",
+      "DistributedAlgorithms.SyncLubyMIS.decision_maximal_independent"
+    ],
+    "title": "Why does a completed LubyMIS run produce a maximal independent set?",
+    "intro": "Each process compares its sampled priority with its active neighbors. A strict local winner joins the set, and its active neighbors withdraw."
+  },
+  {
+    "id": "synchronous-luby-mis-progress",
+    "section": "§4.5",
+    "chapter": 4,
+    "steps": [
+      "DistributedAlgorithms.SyncLubyMIS.expected_remaining_edges_contract",
+      "DistributedAlgorithms.SyncLubyMIS.undecided_probability_bound",
+      "DistributedAlgorithms.SyncLubyMIS.almost_sure_maximal_independent_set",
+      "DistributedAlgorithms.SyncLubyMIS.expected_rounds_log_bound"
+    ],
+    "title": "Why does LubyMIS finish in logarithmic expected rounds?",
+    "intro": "Fresh, independent uniform priorities remove a constant fraction of the live edges in expectation. Even when a particular stage stalls on a tie, the probability of an unfinished run drops geometrically after enough stages."
   },
   {
     "id": "coordination",
