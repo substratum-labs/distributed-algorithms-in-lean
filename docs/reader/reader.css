@@ -110,3 +110,7 @@ td,th { border-bottom:1px solid var(--line); padding:7px } th { background:#e9ee
 .sky-note code {overflow-wrap:anywhere}
 .atlas-empty {font-size:14px;color:var(--muted)}
 @media(max-width:790px){.sky-groups {max-height:24rem}}
+
+.reading-notes {max-width:740px}
+.reading-notes h2 {margin:1.4em 0 .2em}
+.reading-notes .folio {margin:0 0 .8em;color:var(--copper)}

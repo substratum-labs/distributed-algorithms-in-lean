@@ -182,6 +182,7 @@ function route() {
     const trail=args.filter(n=>Object.hasOwn(nodes,n));
     html=trail.length ? graph(trail) : proofDirectory(graphChapter);
   } else if(page==="rights")html=homeLink+document.getElementById("notice").innerHTML;
+  else if(page==="notes")html=homeLink+document.getElementById("reading-notes").innerHTML;
   else if(page==="questions")html=questionPage();
   else if(page==="example")html=example();
   else if(page==="chapter" && chapters.some(c=>c.number===Number(args[0])))html=chapter(chapters.find(c=>c.number===Number(args[0])));
