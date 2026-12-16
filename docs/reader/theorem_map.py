@@ -37,7 +37,7 @@ def reduce_paths(selection, references):
     return edges, len(paths)
 
 
-def render(nodes, rows, source):
+def render(nodes, rows, source, base, header):
     selection = json.loads((HERE / "selection.json").read_text())
     for i, node in enumerate(selection, 1):
         entry = nodes[node["name"]]
@@ -59,6 +59,6 @@ def render(nodes, rows, source):
     data = dict(nodes=selection, edges=edges, reach=reach, refs=refs)
     page = (HERE / "template.html").read_text()
     script = "\n".join((HERE / file).read_text() for file in ("concepts.js", "map.js"))
-    return (page.replace("{{STYLE}}", (HERE / "map.css").read_text())
+    return (page.replace("{{HEADER}}", header).replace("{{STYLE}}", base + (HERE / "map.css").read_text())
             .replace("{{SCRIPT}}", script)
             .replace("{{DATA}}", json.dumps(data, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")))

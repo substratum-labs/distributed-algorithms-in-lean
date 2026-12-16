@@ -7,15 +7,16 @@
 <style>{{STYLE}}</style>
 </head>
 <body>
+{{HEADER}}
 <main>
-<header><a href="index.en.html"><strong>✧　DISTRIBUTED ALGORITHMS IN LEAN</strong></a><a href="index.en.html#stars">Star atlas ↗</a></header>
-<div class="tabs" aria-label="Map view">
-<button id="conceptTab" aria-pressed="true">Conceptual Dependencies</button>
-<button id="proofTab" aria-pressed="false">Proof Dependencies</button>
-</div>
+<a class="up" href="index.en.html#home">← Book outline</a>
 <div class="top">
 <div><h1>Theorem Map · <em id="subject">Concepts</em></h1><p id="instructions"></p></div>
 <div class="stats" id="stats"></div>
+</div>
+<div class="tabs" aria-label="Map view">
+<button id="conceptTab" aria-pressed="true">Conceptual Dependencies</button>
+<button id="proofTab" aria-pressed="false">Proof Dependencies</button>
 </div>
 <div id="conceptView">
 <div class="bar"><div class="actions">
@@ -38,8 +39,8 @@
 <p>The selection spans all 25 chapters, emphasizing central problems, reusable arguments and transfers between models. A → B means the proof of B uses A, directly or through other project declarations. Open a line to trace the calls from B back to A.</p>
 <p>The map follows project references found in compiled declaration bodies with source locations. It omits type-only references and external libraries. We remove a link if a path through another selected theorem already connects its endpoints. Each remaining link shows one shortest path. The source file supplies the surrounding assumptions and namespace.</p>
 </details></div>
-<footer class="foot"><a href="index.en.html#graph">Browse all documented proofs</a> · <a href="index.en.html#rights">Copyright and sources</a> · <a href="../LICENSE">Lean code · Apache-2.0</a></footer>
 </main>
+<footer><a href="index.en.html#graph">Browse all documented proofs</a><a href="index.en.html#rights">Copyright and sources</a><a href="../LICENSE">Lean code · Apache-2.0</a></footer>
 <script type="application/json" id="theorems">{{DATA}}</script>
 <script>{{SCRIPT}}</script>
 </body></html>

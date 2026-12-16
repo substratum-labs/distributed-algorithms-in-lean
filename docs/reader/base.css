@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  --paper: #f9f8f3; --ink: #182e30; --muted: #536565;
+  --line: #cdd5cb; --teal: #176760; --copper: #a65331;
+}
+* { box-sizing: border-box }
+body { margin: 0; font: 16px/1.65 "Source Sans 3", system-ui, sans-serif; background: var(--paper); color: var(--ink) }
+header, footer { display:flex; justify-content:space-between; gap:20px; align-items:center; padding:16px max(5vw, calc((100vw - 1100px)/2)); border-bottom:1px solid var(--line) }
+header a, footer a { text-decoration:none }
+header nav,.paths,.crumb,.switches { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+header nav a { font-size:14px; color:var(--ink) }
+.brand { font: bold 21px Georgia,serif; color:var(--ink) }
+.brand em { font-weight:normal; color:var(--teal) }
+main { max-width:1120px; margin:auto; padding:42px 25px 62px; min-height:78vh }
+footer { border:0; border-top:1px solid var(--line); color:var(--muted); font-size:13px }
+a { color:var(--teal); text-underline-offset:3px; overflow-wrap:anywhere }
+a:hover { color:var(--copper) }
+:focus-visible { outline:3px solid #d7884b; outline-offset:3px }
+h1,h2,h3,p { margin:0 0 .65em }
+h1,h2 { font-family:"Source Serif 4","Songti SC",Georgia,serif; line-height:1.22 }
+h1 { font-size:clamp(32px,5vw,58px); margin-top:.18em; letter-spacing:-.035em }
+h2 { font-size:1.65rem }
+.lead { max-width:740px; font-size:1.15rem; color:#415959 }
+small,.folio,.up,.codehead { font-size:13px; color:var(--muted) }
+.folio { margin-top:9px; letter-spacing:.055em }
+@media(max-width:650px) {
+  header,footer {flex-wrap:wrap}
+  header {gap:8px}
+  main {padding:24px 16px 45px}
+}

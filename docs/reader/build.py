@@ -239,16 +239,19 @@ def main():
     def translate(match):
         return escape(ui[match[1]], quote=True)
 
+    header = re.sub(r"@@(\w+)@@", translate, (HERE / "header.html").read_text()).strip()
+    base = (HERE / "base.css").read_text()
     doc = re.sub(r"@@(\w+)@@", translate, (HERE / "template.html").read_text())
     script = re.sub(r"@@(\w+)@@", translate, (HERE / "stars.js").read_text() + "\n" + (HERE / "reader.js").read_text())
-    for marker, value in {"PLATE": plate, "STYLE": (HERE / "reader.css").read_text(),
+    for marker, value in {"PLATE": plate, "HEADER": header, "STYLE": base + (HERE / "reader.css").read_text(),
                           "SCRIPT": script, "NOTICE": rights_html,
                           "DATA": json.dumps(data, ensure_ascii=False, sort_keys=True).replace("<", "\\u003c")}.items():
         doc = doc.replace("{{" + marker + "}}", value)
     pages = {
         "stars.svg": plate + "\n",
         "index.en.html": doc,
-        "theorems.en.html": theorem_map.render(data["nodes"], rows, declaration_source),
+        "theorems.en.html": theorem_map.render(data["nodes"], rows, declaration_source, base,
+                                                header.replace('href="#', 'href="index.en.html#')),
         "README.en.md": homepage(data),
         "RIGHTS.md": "# Distributed Algorithms in Lean\n\n## " + title + "\n\n" +
                      "\n\n".join(paragraphs) + "\n\n" +

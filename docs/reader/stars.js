@@ -9,7 +9,7 @@ function starsView(name, sector, origin) {
   const prefix = origin ? '#stars/chapter/'+origin.number : '#stars';
   const starLink = n => prefix+'/'+encodeURIComponent(n);
   const chapterLabel = c => String(c.number).padStart(2,'0');
-  const back = origin ? '<a href="#stars" class="atlas-back">← All chapters</a>' : homeLink;
+  const back = origin ? '<a href="#stars" class="up">← All chapters</a>' : homeLink;
   const heading = origin ? 'Chapter '+chapterLabel(origin)+' <em>·</em> '+esc(origin.title)
     : '@@skyTitle@@ <em>@@skyAccent@@</em>';
   const intro = origin
@@ -33,7 +33,7 @@ function starsView(name, sector, origin) {
     '<div class="sky-actions"><a href="'+sourceLink(name)+'">@@readLean@@ ↗</a><a href="'+graphLink(name)+'">@@depsLink@@ ↗</a></div>'+
     '<details class="sky-chain" open><summary>@@skyPath@@ · '+(path.length-1)+'</summary><ol>'+
     path.map(n=>'<li><a href="'+starLink(n)+'">'+esc(nodes[n].title)+'</a></li>').join('')+'</ol></details>' : '';
-  return '<div class="astral '+(origin?'chapter-view':'atlas-overview')+'"><div class="sky-mast"><span>✧ DISTRIBUTED ALGORITHMS / ATLAS</span>'+back+'</div>'+
+  return '<div class="astral '+(origin?'chapter-view':'atlas-overview')+'">'+back+
     '<div class="sky-heading"><div><h1>'+heading+'</h1><p>'+intro+'</p></div>'+
     '<dl>'+numbers.map(([v,k])=>'<div><dt>'+v.toLocaleString('en-US')+'</dt><dd>'+k+'</dd></div>').join('')+'</dl></div>'+
     '<div class="sky-grid"><div class="sky-plate">'+document.getElementById('star-plate').innerHTML+

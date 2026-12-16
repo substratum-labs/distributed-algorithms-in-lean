@@ -9,7 +9,7 @@ const esc = (s) =>
 const groups = [
   [
     "Rounds & Lower Bounds",
-    "#92d7bb",
+    "#176760",
     [
       [3, 4, 5, 8, 9],
       [1, 6, 7, 10, 12],
@@ -18,7 +18,7 @@ const groups = [
   ],
   [
     "Shared Memory",
-    "#d8bf8c",
+    "#81591c",
     [
       [23, 24, 26, 27, 22],
       [25, 18, 19, 20, 21],
@@ -26,17 +26,17 @@ const groups = [
   ],
   [
     "Executions & Protocols",
-    "#8ccada",
+    "#285d78",
     [
       [16, 17, 28, 30, 31],
       [0, 29, 0, 32, 34],
       [38, 0, 0, 33, 0],
     ],
   ],
-  ["Causality & Links", "#ceb0e7", [[35, 36, 37, 44, 45]]],
+  ["Causality & Links", "#73518b", [[35, 36, 37, 44, 45]]],
   [
     "Consensus & Time",
-    "#edac85",
+    "#984728",
     [
       [39, 41, 42, 48, 49],
       [40, 43, 46, 47, 50],
@@ -421,7 +421,7 @@ function proofPath(a, b) {
 let current = 2,
   selectedConcept = null,
   mode = "concept";
-const colors = ["#91d7bc", "#93cfea", "#f2bc83", "#c6b3ef"];
+const colors = ["#176760", "#285d78", "#984728", "#73518b"];
 const topics = [
   "Consensus and timing",
   "Symmetry and graphs",
