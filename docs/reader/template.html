@@ -10,7 +10,32 @@
 <main id="reader" tabindex="-1"></main>
 <template id="star-plate">{{PLATE}}</template>
 <template id="notice">{{NOTICE}}</template>
-<footer><a href="#rights">@@rights@@</a><a href="https://www.educate.elsevier.com/book/details/9781558603486">@@publisher@@ ↗</a></footer>
+<template id="reading-notes">
+  <article class="reading-notes">
+    <h1>Notes on the text</h1>
+    <p class="lead">Four places where a small change in wording or in a transition rule changes what we can prove. The page numbers refer to Nancy Lynch’s <cite>Distributed Algorithms</cite> (1996).</p>
+
+    <h2>What if there is nobody to scan?</h2>
+    <p class="folio">Chapter 10 · Theorem 10.6, pp. 266–268 · Candidate correction</p>
+    <p>Consider Dijkstra’s mutual exclusion algorithm with just one process. It requests entry, writes 1 to its flag, reads <code>turn</code> and writes 2. The transitions on p. 268 then put it in a scan state with its own index already visited. There is no other index to inspect. The request remains pending, yet the <a href="#source/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_closed_singleton_fair">four-step execution is fair</a> because no task can advance. This breaks <a href="#source/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_singleton_not_solves">entry progress</a>.</p>
+    <p>The loop on p. 266 suggests a simple convention. Finish an empty scan immediately. With that rule the result holds for <a href="#source/DistributedAlgorithms.MutualExclusion.Dijkstra.vacuous_theorem_10_6">every positive population</a>. With <a href="#source/DistributedAlgorithms.MutualExclusion.Dijkstra.literal_theorem_10_6">at least two processes</a>, the <a href="#source/DistributedAlgorithms.MutualExclusion.Dijkstra.machine_eq_with_peers">two machines coincide</a>. The counterexample matters only if the text admits a single participant and the scan transitions are read literally.</p>
+
+    <h2>Whose estimate stays in range?</h2>
+    <p class="folio">Chapter 7 · Lemma 7.16, p. 179 · Published correction</p>
+    <p>The <a href="https://groups.csail.mit.edu/tds/distalgs.html">author’s second-printing errata</a> require the process in the conclusion to be nonfaulty. If an interval contains the estimates of all nonfaulty processes at one round boundary, it contains their estimates at every later boundary. A faulty process can ignore the update rule. In <a href="#source/DistributedAlgorithms.ConvergeApproxAgreement.Iteration.range_preserved">the Lean statement</a>, the restriction appears on both sides of the implication.</p>
+
+    <h2>When can two processes agree?</h2>
+    <p class="folio">Chapter 6 · Exercise 6.40 · Validity condition</p>
+    <p>Two processes exchange bits once. Each takes the Boolean AND of its own bit and its peer’s bit, treating silence as false. With no faults they compute the same answer and preserve unanimous inputs. With one fault only one honest process remains, so agreement still holds. This <a href="#source/DistributedAlgorithms.WeakByzantine.two_solves">solves weak agreement</a>, where unanimity constrains only fault-free runs.</p>
+    <p>Now let the honest process start with true and the faulty peer stay silent. The honest process decides false. This <a href="#source/DistributedAlgorithms.WeakByzantine.not_strong">violates strong validity</a>, which requires the unanimous honest input to prevail even when faults occur.</p>
+
+    <h2>Can a saved edge go stale?</h2>
+    <p class="folio">Chapter 15 · Gallager–Humblet–Spira · Proof technique</p>
+    <p>In a <a href="https://github.com/substratum-labs/distributed-algorithms-in-lean/blob/v1.0.0/DistributedAlgorithms/IOA/AsyncGHSStaleBestExample.lean#L251-L314">four-node FIFO execution</a>, node 0 stores an edge of weight 4 at step 53. By step 62, three lighter edges connect its endpoints if we count a <code>Branch</code> mark at either endpoint. Node 0 still remembers weight 4. Neither endpoint has marked that edge as a branch.</p>
+    <p>This rules out assuming that a saved candidate always crosses the current component boundary under that definition of connectivity. The example concerns an intermediate proof step. It leaves the algorithm’s minimum spanning tree guarantee intact.</p>
+  </article>
+</template>
+<footer><a href="#notes">Notes on the text</a><a href="#rights">@@rights@@</a><a href="https://www.educate.elsevier.com/book/details/9781558603486">@@publisher@@ ↗</a></footer>
 <script type="application/json" id="book">{{DATA}}</script>
 <script>{{SCRIPT}}</script>
 </body></html>

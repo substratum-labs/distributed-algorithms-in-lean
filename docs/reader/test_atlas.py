@@ -2597,6 +2597,19 @@ class TheoremMapTest(unittest.TestCase):
 
 
 class ReleaseReaderTest(unittest.TestCase):
+    def test_reading_notes_link_to_reader_declarations(self):
+        from build import DOCS
+
+        html = (DOCS / "index.en.html").read_text()
+        notes = html.split('<template id="reading-notes">', 1)[1].split('</template>', 1)[0]
+        book = json.loads(html.split('id="book">', 1)[1].split('</script>', 1)[0])
+        targets = re.findall(r'href="#source/([^"]+)"', notes)
+        self.assertTrue(targets)
+        self.assertEqual({book["nodes"][name]["chapter"] for name in targets}, {6, 7, 10})
+        self.assertIn("AsyncGHSStaleBestExample.lean", notes)
+        self.assertIn('href="#notes"', html.split('<footer>', 1)[1].split('</footer>', 1)[0])
+
+
     def test_publisher_order_preserves_existing_bookmarks(self):
         from build import DOCS, load
 
